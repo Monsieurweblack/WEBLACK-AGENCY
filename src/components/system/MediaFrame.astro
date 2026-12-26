@@ -1,0 +1,54 @@
+---
+import "../../styles/system.css";
+import RemoteImage from "../media/RemoteImage.astro";
+/** Photographie dans un cadre au rapport choisi, avec légende et crédit. */
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  ratio?: string;
+  position?: string;
+  legende?: string;
+  credit?: string;
+  sizes?: string;
+  loading?: "lazy" | "eager";
+}
+const { src, alt, width, height, ratio = "3 / 2", position = "50% 50%", legende, credit, sizes, loading } = Astro.props;
+---
+
+<figure class="media">
+  <div class="cadre" style={`--ratio:${ratio};--position:${position}`}>
+    <RemoteImage src={src} alt={alt} width={width} height={height} sizes={sizes} loading={loading} />
+  </div>
+  {(legende || credit) && <figcaption>{[legende, credit && `Photo : ${credit}`].filter(Boolean).join(". ")}</figcaption>}
+</figure>
+
+<style>
+  .media {
+    margin: 0;
+  }
+  .cadre {
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+    background-color: var(--rule);
+  }
+  .cadre :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--position);
+  }
+  .cadre :global(picture),
+  .cadre :global(figure) {
+    display: block;
+    height: 100%;
+    margin: 0;
+  }
+  figcaption {
+    padding-top: 0.75rem;
+    font-size: var(--t-cartel);
+    color: var(--text-soft);
+  }
+</style>

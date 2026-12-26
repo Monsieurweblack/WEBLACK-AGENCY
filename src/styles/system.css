@@ -1,0 +1,93 @@
+/*
+ * Système 2027 — surfaces, rôles, typographie, espaces. Voir DESIGN_SYSTEM.md.
+ * Chargé seulement par les composants de src/components/system/ : les pages
+ * actuelles ne le portent pas. Les styles propres à un composant vivent dans
+ * ce composant.
+ */
+:root {
+  /* Matières. Seul endroit où une couleur s'écrit en clair. */
+  --noir: #0a0a0a;
+  --obsidienne: #141412;
+  --graphite: #242321;
+  --ivoire: #f8f6f1;
+  --or: #b8955f;
+  --or-sombre: #7d5f34;
+  --gris-clair: #c4c0b8;
+  --gris-sombre: #4b4843;
+
+  /* Échelle typographique */
+  --t-monument: clamp(3.6rem, 8.6vw, 9.5rem);
+  --t-division: clamp(4rem, 13.5vw, 15rem);
+  --t-titre-1: clamp(2.8rem, 5.6vw, 6.2rem);
+  --t-titre-2: clamp(2.4rem, 4.4vw, 4.8rem);
+  --t-titre-3: clamp(1.9rem, 2.9vw, 3.1rem);
+  --t-appel: 1.2rem;
+  --t-texte: 1.0625rem;
+  --t-cartel: 0.9375rem;
+
+  /* Espaces : marge de page, et trois densités de section. */
+  --marge: clamp(1.25rem, 4.4vw, 5rem);
+  --e-vide: clamp(7rem, 13vw, 13rem);
+  --e-lecture: clamp(5rem, 10vw, 9rem);
+  --gouttiere: 2rem;
+
+  --duree-reponse: 200ms;
+  --duree-geste: 700ms;
+}
+
+/* Une surface fixe les cinq rôles d'un coup. Un composant ne nomme jamais une matière. */
+[data-surface] {
+  background-color: var(--surface);
+  color: var(--text);
+  font: 400 var(--t-texte) / 1.65 var(--font-sans);
+}
+[data-surface="noir"] {
+  --surface: var(--noir);
+  --text: var(--ivoire);
+  --text-soft: var(--gris-clair);
+  --accent: var(--or);
+  --rule: #3a3835;
+}
+[data-surface="obsidienne"] {
+  --surface: var(--obsidienne);
+  --text: var(--ivoire);
+  --text-soft: var(--gris-clair);
+  --accent: var(--or);
+  --rule: #3f3d39;
+}
+[data-surface="graphite"] {
+  --surface: var(--graphite);
+  --text: var(--ivoire);
+  --text-soft: var(--gris-clair);
+  --accent: var(--or);
+  --rule: #4b4843;
+}
+[data-surface="ivoire"] {
+  --surface: var(--ivoire);
+  --text: var(--noir);
+  --text-soft: var(--gris-sombre);
+  --accent: var(--or-sombre);
+  --rule: var(--noir);
+}
+
+.t-monument,
+.t-division,
+.t-titre-1,
+.t-titre-2,
+.t-titre-3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-optical-sizing: auto;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.t-monument { font-size: var(--t-monument); }
+.t-division { font-size: var(--t-division); letter-spacing: -0.05em; margin-inline-start: -0.04em; }
+.t-titre-1 { font-size: var(--t-titre-1); }
+.t-titre-2 { font-size: var(--t-titre-2); }
+.t-titre-3 { font-size: var(--t-titre-3); line-height: 1.08; }
+.t-appel { font-size: var(--t-appel); line-height: 1.5; text-wrap: pretty; }
+.t-texte { max-width: 38rem; text-wrap: pretty; }
+.t-doux { color: var(--text-soft); }

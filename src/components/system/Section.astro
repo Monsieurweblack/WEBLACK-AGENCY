@@ -1,0 +1,22 @@
+---
+import "../../styles/system.css";
+/** Section : une surface et une densité. Deux voisines ne partagent jamais la même composition. */
+interface Props {
+  surface: "noir" | "obsidienne" | "graphite" | "ivoire";
+  densite?: "vide" | "lecture" | "plein";
+  id?: string;
+  label?: string;
+}
+const { surface, densite = "lecture", id, label } = Astro.props;
+---
+
+<section class:list={["section", densite]} data-surface={surface} id={id} aria-label={label}><slot /></section>
+
+<style>
+  .vide {
+    padding: var(--e-vide) var(--marge);
+  }
+  .lecture {
+    padding: var(--e-lecture) var(--marge);
+  }
+</style>

@@ -6,6 +6,7 @@ import { defineConfig } from 'astro/config';
 
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { designPreview } from './scripts/lib/design-preview.mjs';
 import { pruneInlineCss } from './scripts/lib/prune-css.mjs';
 
 // https://astro.build/config
@@ -151,6 +152,7 @@ export default defineConfig({
         return lastmod ? { ...item, lastmod } : item;
       },
     }),
+    designPreview(),
     // Après toutes les autres : retire de chaque page le CSS qui ne peut pas s'y appliquer.
     pruneInlineCss(),
   ],

@@ -1,0 +1,58 @@
+---
+import "../../styles/system.css";
+/** Action principale : une seule par écran. Lien si `href`, bouton sinon. */
+interface Props {
+  href?: string;
+  variant?: "plein" | "contour";
+  type?: "button" | "submit";
+  [attr: string]: unknown;
+}
+const { href, variant = "plein", type = "button", class: className, ...rest } = Astro.props;
+const Tag = href ? "a" : "button";
+---
+
+<Tag class:list={["bouton", variant, className]} href={href} type={href ? undefined : type} {...rest}><slot /></Tag>
+
+<style>
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.5rem 1.75rem;
+    border: 1px solid var(--text);
+    font: 600 1rem / 1.2 var(--font-sans);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--duree-reponse) ease,
+      border-color var(--duree-reponse) ease,
+      color var(--duree-reponse) ease;
+  }
+  .plein {
+    background-color: var(--text);
+    color: var(--surface);
+  }
+  .contour {
+    background-color: transparent;
+    color: var(--text);
+  }
+  .bouton:hover {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: var(--surface);
+  }
+  .bouton:active {
+    transform: translateY(1px);
+  }
+  .bouton:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .bouton:disabled {
+    border-color: var(--rule);
+    background-color: transparent;
+    color: var(--text-soft);
+    cursor: not-allowed;
+  }
+</style>

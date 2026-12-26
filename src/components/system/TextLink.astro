@@ -1,0 +1,30 @@
+---
+import "../../styles/system.css";
+/** Lien d'accompagnement : souligné en permanence, jamais signalé par la seule couleur. */
+interface Props {
+  href: string;
+  [attr: string]: unknown;
+}
+const { href, class: className, ...rest } = Astro.props;
+---
+
+<a class:list={["lien", className]} href={href} {...rest}><slot /></a>
+
+<style>
+  .lien {
+    display: inline-block;
+    padding-block: 0.6rem;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.45em;
+  }
+  .lien:hover {
+    text-decoration-thickness: 2px;
+  }
+  .lien:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+</style>
