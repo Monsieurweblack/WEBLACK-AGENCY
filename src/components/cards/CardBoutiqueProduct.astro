@@ -12,7 +12,7 @@ interface Props {
 
 const { lang, product, index = 0 } = Astro.props;
 const t = useTranslations(lang);
-const href = localizedPath(lang, `/boutique/${product.slug}/`);
+const href = localizedPath(lang, `/showroom/${product.slug}/`);
 const priceLabel = formatBoutiquePrice(product.pricing, lang, t);
 const notAvailable = product.availability === "sold-out" || product.availability === "unavailable";
 ---
@@ -27,7 +27,7 @@ const notAvailable = product.availability === "sold-out" || product.availability
   data-code={product.productCode.toLowerCase()}
   data-category={product.category?.slug ?? ""}
   data-collection={product.collection?.slug ?? ""}
-  data-availability={product.availability}
+    data-availability={product.availability}
   data-price={typeof product.pricing.amount === "number" ? String(product.pricing.amount) : ""}
   data-created={product.createdAt}
   data-featured={String(product.featured)}
@@ -43,7 +43,7 @@ const notAvailable = product.availability === "sold-out" || product.availability
       height={1000}
       fit={imageFit(product.coverImage!)}
       class:list={["h-full w-full transition-[transform,filter] duration-700 ease-(--ease-signature) group-hover:scale-105", notAvailable && "grayscale opacity-60"]}
-      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
     />
     {
       notAvailable && (
@@ -55,8 +55,8 @@ const notAvailable = product.availability === "sold-out" || product.availability
     <div class="absolute inset-0 bg-gradient-to-t from-(--color-ink) via-(--color-ink)/5 to-transparent"></div>
     <div class="absolute inset-x-0 bottom-0 p-5">
       {product.collection && <p class="label-tracked text-(--color-gold)">{product.collection.name}</p>}
-      <h3 class="font-display mt-2 text-xl text-(--color-paper) transition-colors group-hover:text-(--color-gold)">{product.name}</h3>
-      <p class="mt-2 text-sm text-(--color-paper)/60">{priceLabel}</p>
+      <h2 class="font-display mt-2 text-xl text-(--color-paper) transition-colors group-hover:text-(--color-gold)">{product.name}</h2>
+      <p class="mt-2 text-(--color-paper)/80">{priceLabel}</p>
     </div>
   </div>
 </a>

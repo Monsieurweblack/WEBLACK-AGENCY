@@ -7,7 +7,7 @@
  *
  * L'état (recherche, filtres, tri) est répliqué dans l'URL via
  * history.replaceState — partage, retour navigateur, sans jamais générer
- * de page indexable par filtre (la page elle-même reste /boutique/,
+ * de page indexable par filtre (la page elle-même reste /showroom/,
  * canonicalisée par Seo.astro indépendamment des query params).
  */
 let initialized = false;

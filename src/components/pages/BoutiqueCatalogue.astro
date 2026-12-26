@@ -1,6 +1,7 @@
 ---
 import CardBoutiqueProduct from "../cards/CardBoutiqueProduct.astro";
 import { useTranslations, type Lang, type UiKey } from "../../i18n/utils";
+import { SHOWROOM_FILTERS_FROM } from "../../lib/contact";
 import type { BoutiqueProductData, BoutiqueCategoryData, BoutiqueCollectionData } from "../../lib/content";
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
   products: BoutiqueProductData[];
   categories: BoutiqueCategoryData[];
   collections: BoutiqueCollectionData[];
-  /** Filtre pré-appliqué côté serveur (ex. /boutique/collection/[slug] réutilise cette même grille) — masque le sélecteur correspondant, il n'a plus de sens à changer depuis cette page. */
+  /** Filtre pré-appliqué côté serveur (ex. /showroom/collection/[slug] réutilise cette même grille) — masque le sélecteur correspondant, il n'a plus de sens à changer depuis cette page. */
   lockedCollectionSlug?: string;
 }
 
@@ -25,19 +26,26 @@ const initialQuery = params.get("q") ?? "";
 const SORT_OPTIONS: { value: string; labelKey: UiKey }[] = [
   { value: "recommended", labelKey: "boutique.sort.recommended" },
   { value: "latest", labelKey: "boutique.sort.latest" },
-  { value: "price-asc", labelKey: "boutique.sort.priceAsc" },
-  { value: "price-desc", labelKey: "boutique.sort.priceDesc" },
+  // Trier par prix n'a de sens que si des prix sont publiés.
+  ...(products.some((product) => typeof product.pricing.amount === "number" && product.pricing.displayMode !== "request")
+    ? ([
+        { value: "price-asc", labelKey: "boutique.sort.priceAsc" },
+        { value: "price-desc", labelKey: "boutique.sort.priceDesc" },
+      ] as const)
+    : []),
 ];
+/** Un catalogue court se lit d'un regard : ni recherche, ni filtres, ni tri. */
+const withFilters = products.length >= SHOWROOM_FILTERS_FROM;
 
 const AVAILABILITY_OPTIONS: BoutiqueProductData["availability"][] = ["available", "limited", "sold-out", "unavailable"];
 ---
 
 {
   products.length === 0 ? (
-    <p class="mt-14 text-(--color-paper)/60">{t("boutique.empty")}</p>
+    <p class="text-(--color-paper)/75">{t("boutique.empty")}</p>
   ) : (
     <>
-      <form
+      {withFilters && <form
         id="boutique-filter"
         class="flex flex-wrap items-end gap-x-8 gap-y-5 border-y border-(--color-line) py-6"
         data-reveal
@@ -47,20 +55,20 @@ const AVAILABILITY_OPTIONS: BoutiqueProductData["availability"][] = ["available"
           <legend class="sr-only">{t("boutique.filter.legend")}</legend>
 
           <label class="flex min-w-48 flex-1 flex-col gap-2 sm:flex-none">
-            <span class="label-tracked text-(--color-paper)/50">{t("boutique.search.label")}</span>
+            <span class="label-tracked text-(--color-paper)/70">{t("boutique.search.label")}</span>
             <input
               type="search"
               name="q"
               value={initialQuery}
               placeholder={t("boutique.search.placeholder")}
-              class="min-w-0 border-b border-(--color-line) bg-transparent pb-2 text-(--color-paper) placeholder:text-(--color-paper)/50 focus-visible:border-(--color-gold) focus-visible:outline-none"
+              class="min-w-0 border-b border-(--color-line) bg-transparent pb-2 text-(--color-paper) placeholder:text-(--color-paper)/70 focus-visible:border-(--color-gold) focus-visible:outline-none"
               data-boutique-search
             />
           </label>
 
           {categories.length > 0 && (
             <label class="flex min-w-0 flex-col gap-2">
-              <span class="label-tracked text-(--color-paper)/50">{t("boutique.filter.category")}</span>
+              <span class="label-tracked text-(--color-paper)/70">{t("boutique.filter.category")}</span>
               <select
                 name="category"
                 class="min-w-40 border-b border-(--color-line) bg-transparent pb-2 text-(--color-paper) focus-visible:border-(--color-gold) focus-visible:outline-none"
@@ -79,7 +87,7 @@ const AVAILABILITY_OPTIONS: BoutiqueProductData["availability"][] = ["available"
 
           {collections.length > 0 && !lockedCollectionSlug && (
             <label class="flex min-w-0 flex-col gap-2">
-              <span class="label-tracked text-(--color-paper)/50">{t("boutique.filter.collection")}</span>
+              <span class="label-tracked text-(--color-paper)/70">{t("boutique.filter.collection")}</span>
               <select
                 name="collection"
                 class="min-w-40 border-b border-(--color-line) bg-transparent pb-2 text-(--color-paper) focus-visible:border-(--color-gold) focus-visible:outline-none"
@@ -97,7 +105,7 @@ const AVAILABILITY_OPTIONS: BoutiqueProductData["availability"][] = ["available"
           )}
 
           <label class="flex min-w-0 flex-col gap-2">
-            <span class="label-tracked text-(--color-paper)/50">{t("boutique.filter.availability")}</span>
+            <span class="label-tracked text-(--color-paper)/70">{t("boutique.filter.availability")}</span>
             <select
               name="availability"
               class="min-w-40 border-b border-(--color-line) bg-transparent pb-2 text-(--color-paper) focus-visible:border-(--color-gold) focus-visible:outline-none"
@@ -114,7 +122,7 @@ const AVAILABILITY_OPTIONS: BoutiqueProductData["availability"][] = ["available"
           </label>
 
           <label class="flex min-w-0 flex-col gap-2">
-            <span class="label-tracked text-(--color-paper)/50">{t("boutique.sort.label")}</span>
+            <span class="label-tracked text-(--color-paper)/70">{t("boutique.sort.label")}</span>
             <select
               name="sort"
               class="min-w-40 border-b border-(--color-line) bg-transparent pb-2 text-(--color-paper) focus-visible:border-(--color-gold) focus-visible:outline-none"
@@ -130,14 +138,14 @@ const AVAILABILITY_OPTIONS: BoutiqueProductData["availability"][] = ["available"
 
         <button
           type="reset"
-          class="label-tracked ml-auto border-b border-transparent pb-2 text-(--color-paper)/50 transition-colors hover:border-(--color-gold) hover:text-(--color-gold)"
+          class="label-tracked ml-auto border-b border-transparent pb-2 text-(--color-paper)/70 transition-colors hover:border-(--color-gold) hover:text-(--color-gold)"
           data-boutique-reset
         >
           {t("boutique.filter.reset")}
         </button>
-      </form>
+      </form>}
 
-      <div id="boutique-grid" class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4" data-boutique-grid>
+      <div id="boutique-grid" class:list={["grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4", withFilters && "mt-10"]} data-boutique-grid>
         {products.map((product, i) => (
           <CardBoutiqueProduct lang={lang} product={product} index={i} />
         ))}

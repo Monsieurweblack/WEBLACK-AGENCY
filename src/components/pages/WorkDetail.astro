@@ -2,12 +2,14 @@
 import RemoteImage from "../media/RemoteImage.astro";
 import CardWork from "../cards/CardWork.astro";
 import CtaContact from "../sections/CtaContact.astro";
+import PageHead from "../system/PageHead.astro";
 import JsonLd from "../layout/JsonLd.astro";
 import { workCreativeWorkSchema } from "../../lib/structured-data";
 import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
-import { getEntriesByLang, imageFit, type WorkEntry } from "../../lib/content";
+import { getEntriesByLang, type WorkEntry } from "../../lib/content";
 import { getRelatedProjects } from "../../lib/content-graph";
-import { WORK_HERO_WIDTH, WORK_HERO_PORTRAIT } from "../../lib/hero-images";
+import { DIVISION_COPY, PROOF } from "../../lib/divisions";
+import { disciplineLabels, projectPhoto } from "../../lib/projects";
 
 interface Props {
   lang: Lang;
@@ -19,83 +21,65 @@ const t = useTranslations(lang);
 
 const related = getRelatedProjects(work, await getEntriesByLang("work", lang));
 
-/**
- * Le hero est un bandeau large ; la couverture y est recadrée pour le
- * remplir. C'est juste pour une photographie, faux pour une image dont la
- * composition est le sujet — un logo, une affiche : un cadrage 16/9 lui
- * couperait la tête et les pieds.
- *
- * On compare donc les proportions réelles de l'image à celles du cadre.
- * Loin du format large, elle est contenue plutôt que rognée, sur un fond
- * qui prolonge la page. Aucune liste de cas particuliers à tenir : c'est
- * l'image elle-même qui décide.
- */
+/** L'ouverture montre une photographie du projet, jamais son logo ; la galerie ne la répète pas. */
+const photo = projectPhoto(work);
+const gallery = (work.data.galleryImages ?? []).filter((image) => image.url !== photo.url);
+const place = `${work.data.location.city}, ${work.data.location.country}`;
+/** Le Studio saisit parfois l'enjeu avec des lignes « * » : elles deviennent une vraie liste. */
+const challengeLines = work.data.challenge.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+const challengeText = challengeLines.filter((line) => !line.startsWith("*"));
+const challengeList = challengeLines.filter((line) => line.startsWith("*")).map((line) => line.replace(/^\*\s*/, ""));
+/** Division qui a porté le projet : elle préremplit le brief et relie la fiche à ses offres. */
+const division = work.data.slug.includes(PROOF.consulting) ? "consulting" : "creative";
+
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 ---
 
 <JsonLd data={workCreativeWorkSchema(work, lang, canonicalUrl)} />
 
 <article class="bg-(--color-ink)">
-  <header class="relative flex min-h-[60vh] items-end overflow-hidden">
-    <div class="absolute inset-0" aria-hidden="true" data-vt-hero>
-      <RemoteImage
-        src={work.data.coverImage.url}
-        alt=""
-        width={WORK_HERO_WIDTH}
-        height={Math.round((WORK_HERO_WIDTH * 9) / 16)}
-        loading="eager"
-        fetchpriority="high"
-        fit={imageFit(work.data.coverImage)}
-        portrait={WORK_HERO_PORTRAIT}
-        class="h-full w-full opacity-55"
-      />
-      <div class="absolute inset-0 bg-gradient-to-t from-(--color-ink) via-(--color-ink)/40 to-(--color-ink)/10"></div>
-    </div>
-    <div class="relative z-10 mx-auto w-full max-w-(--container-content) px-6 pb-16 pt-40 md:px-10">
-      <a
-        href={localizedPath(lang, "/selected-work")}
-        class="label-tracked text-(--color-paper)/60 transition-colors hover:text-(--color-gold)"
-      >
-        &larr; {t("selectedwork.back")}
-      </a>
-      <p class="label-tracked label-tracked-dot mt-8 text-(--color-gold)">
-        {work.data.client} · {work.data.year} · {work.data.location.city}, {work.data.location.country}
-      </p>
-      <h1 class="font-display mt-4 max-w-3xl text-4xl text-(--color-paper) sm:text-5xl">
-        {work.data.title}
-      </h1>
-    </div>
-  </header>
+  <PageHead
+    lang={lang}
+    titre={work.data.title}
+    texte={`${place} · ${work.data.year}`}
+    fil={work.data.title}
+    image={{ src: photo.url, alt: photo.alt, width: photo.width ?? 1440, height: photo.height ?? 960, legende: `${work.data.title}, ${place}` }}
+  />
 
   <div class="mx-auto max-w-(--container-content) px-6 py-16 md:px-10 md:py-24">
     <div class="grid grid-cols-1 gap-16 lg:grid-cols-[1.4fr_1fr]">
       <div class="space-y-10">
         <div>
-          <p class="label-tracked text-(--color-gold)">{t("selectedwork.detail.context")}</p>
+          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.context")}</h2>
           <p class="mt-3 text-(--color-paper)/80">{work.data.context}</p>
         </div>
         <div>
-          <p class="label-tracked text-(--color-gold)">{t("selectedwork.detail.challenge")}</p>
-          <p class="mt-3 text-(--color-paper)/80">{work.data.challenge}</p>
+          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.challenge")}</h2>
+          {challengeText.map((line) => <p class="mt-3 text-(--color-paper)/80">{line}</p>)}
+          {challengeList.length > 0 && (
+            <ul class="mt-4 text-(--color-paper)/80">
+              {challengeList.map((line) => <li class="border-t border-(--color-line) py-3">{line}</li>)}
+            </ul>
+          )}
         </div>
         <div>
-          <p class="label-tracked text-(--color-gold)">{t("selectedwork.detail.response")}</p>
+          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.response")}</h2>
           <p class="mt-3 text-(--color-paper)/80">{work.data.creativeResponse}</p>
         </div>
       </div>
       <aside class="space-y-8 lg:pl-8">
         <div class="border-t border-(--color-line) pt-5">
-          <p class="label-tracked text-(--color-gold)">{t("selectedwork.detail.role")}</p>
+          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.role")}</h2>
           <p class="mt-2 text-(--color-paper)/80">{work.data.role}</p>
         </div>
         <div class="border-t border-(--color-line) pt-5">
-          <p class="label-tracked text-(--color-gold)">{t("selectedwork.detail.disciplines")}</p>
-          <p class="mt-2 text-(--color-paper)/80">{work.data.disciplines.join(" · ")}</p>
+          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.disciplines")}</h2>
+          <p class="mt-2 text-(--color-paper)/80">{disciplineLabels(work.data.disciplines, lang).join(", ")}</p>
         </div>
         {
           work.data.results && work.data.results.length > 0 && (
             <div class="border-t border-(--color-line) pt-5">
-              <p class="label-tracked text-(--color-gold)">{t("selectedwork.detail.results")}</p>
+              <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.results")}</h2>
               <ul class="mt-3 space-y-3">
                 {work.data.results.map((result) => (
                   <li class="flex items-start gap-3 text-(--color-paper)/80">
@@ -107,6 +91,14 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
             </div>
           )
         }
+        <div class="border-t border-(--color-line) pt-5">
+          <h2 class="label-tracked text-(--color-gold)">Division</h2>
+          <p class="mt-2">
+            <a href={localizedPath(lang, `/${division}`)} class="text-(--color-paper) underline decoration-(--color-gold) underline-offset-4 hover:text-(--color-gold)">
+              {DIVISION_COPY[lang][division].name}{lang === "fr" ? "\u00a0: " : ": "}{DIVISION_COPY[lang][division].verb.toLowerCase()}
+            </a>
+          </p>
+        </div>
       </aside>
     </div>
 
@@ -119,9 +111,9 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
       (essayé, mesuré : mêmes requêtes au même instant).
     */}
     {
-      work.data.galleryImages && work.data.galleryImages.length > 0 && (
+      gallery.length > 0 && (
         <div class="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2" data-after-lcp>
-          {work.data.galleryImages.map((image) => (
+          {gallery.map((image) => (
             <div class="aspect-[4/3] overflow-hidden bg-(--color-ink-soft)" data-reveal data-unveil>
               <RemoteImage src={image.url} alt={image.alt} width={900} height={675} credit={image.credit} class="h-full w-full" />
             </div>
@@ -135,7 +127,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
     related.length > 0 && (
       <section class="border-t border-(--color-line) bg-(--color-ink) py-20 md:py-28">
         <div class="mx-auto max-w-(--container-content) px-6 md:px-10">
-          <p class="label-tracked text-(--color-gold)">{t("selectedwork.detail.related")}</p>
+          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.related")}</h2>
           <div class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3" data-after-lcp>
             {related.map((w, i) => (
               <CardWork lang={lang} work={w} index={i} />
@@ -146,5 +138,5 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
     )
   }
 
-  <CtaContact lang={lang} />
+  <CtaContact lang={lang} division={division} from="work" />
 </article>

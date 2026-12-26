@@ -11,7 +11,7 @@ interface Props {
 
 const { lang, work, index = 0 } = Astro.props;
 const t = useTranslations(lang);
-const href = localizedPath(lang, `/selected-work/${work.data.slug}`);
+const href = localizedPath(lang, `/projets/${work.data.slug}`);
 ---
 
 <a href={href} class="group block focus-visible:outline-none" data-reveal data-reveal-delay={String((index % 3) * 0.08)}>

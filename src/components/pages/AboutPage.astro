@@ -1,0 +1,222 @@
+---
+/** À propos : l'agence, sa méthode, son fondateur, ses engagements, ses partenaires, son entité légale. */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RemoteImage from "../media/RemoteImage.astro";
+import CtaContact from "../sections/CtaContact.astro";
+import FounderBioModal from "../sections/FounderBioModal.astro";
+import PageHead from "../system/PageHead.astro";
+import Section from "../system/Section.astro";
+import Button from "../system/Button.astro";
+import TextLink from "../system/TextLink.astro";
+import { localizedPath, useTranslations, type Lang, type UiKey } from "../../i18n/utils";
+import { getEntriesByLang, getTeamMembers } from "../../lib/content";
+import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { LEGAL_NOTE } from "../../lib/contact";
+import { insecable } from "../../lib/offers";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const fr = lang === "fr";
+const [team, partners] = await Promise.all([getTeamMembers(lang), getEntriesByLang("partners", lang)]);
+const founder = team.find((person) => /kpodo/i.test(person.name));
+const founderName = founder?.name ?? t("about.founder.name");
+const stage = {
+  src: "/photos/founder-ze-defile-stage.jpg",
+  width: 1400,
+  height: 933,
+  alt: fr ? "Deo-Gratias Kpodo sur la scène de ZÉ DÉFILÉ, à Paris." : "Deo-Gratias Kpodo on stage at ZÉ DÉFILÉ, Paris.",
+  legende: fr ? "Deo-Gratias Kpodo à ZÉ DÉFILÉ, Paris" : "Deo-Gratias Kpodo at ZÉ DÉFILÉ, Paris",
+};
+const l = fr
+  ? {
+      title: "L'agence créative fondée par Deo-Gratias Kpodo",
+      description: "WEBLACK, agence créative indépendante fondée en 2010 : vision africaine et afro-descendante, méthode, fondateur, engagements et partenaires.",
+      method: "La méthode : WEBLACK Perspective",
+      story: "Lire son parcours",
+      commitments: "Nos engagements",
+      partners: "Nos partenaires",
+      project: "Voir le projet",
+    }
+  : {
+      title: "The creative agency founded by Deo-Gratias Kpodo",
+      description: "WEBLACK, an independent creative agency founded in 2010: an African and Afro-descendant vision, a method, its founder, commitments and partners.",
+      method: "The method: WEBLACK Perspective",
+      story: "Read his story",
+      commitments: "Our commitments",
+      partners: "Our partners",
+      project: "See the project",
+    };
+const k = (key: string) => insecable(t(key as UiKey));
+---
+
+<BaseLayout lang={lang} title={l.title} description={l.description} image={stage.src} imageAlt={stage.alt} lcpImage={{ src: stage.src, width: stage.width, sizes: HEAD_IMAGE_SIZES }}>
+  <PageHead lang={lang} titre={t("about.hero.title")} texte={t("about.intro")} image={stage} />
+
+  <Section surface="obsidienne">
+    <div class="duo">
+      <div class="recit t-texte">
+        <p>{k("about.body1")}</p>
+        <p>{k("about.body2")}</p>
+        <p>{k("about.body3")}</p>
+      </div>
+      <div>
+        <h2 class="t-titre-3">{t("about.vision.title")}</h2>
+        <p class="t-doux">{k("about.vision.body")}</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section surface="ivoire" id="methode">
+    <h2 class="t-titre-2">{insecable(l.method)}</h2>
+    <ol class="etapes">
+      {
+        [1, 2, 3, 4, 5].map((step) => (
+          <li>
+            <h3 class="t-titre-4">{k(`perspective.step${step}.name`)}</h3>
+            <p>{k(`perspective.step${step}.desc`)}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section surface="noir" id="equipe">
+    <div class="fondateur">
+      <RemoteImage src={founder?.photo?.url ?? "/photos/founder-deo-gratias-kpodo.png"} alt={founder?.photo?.alt || founderName} width={950} height={1266} sizes="(max-width: 860px) 100vw, 30vw" />
+      <div>
+        <p class="t-surtitre">{founder?.role ?? t("about.founder.role")}</p>
+        <h2 class="t-titre-2">{founderName}</h2>
+        <p class="t-appel t-doux">{k("about.founder.bio.short")}</p>
+        <div class="actions">
+          <Button variant="contour" data-founder-bio-trigger>{t("about.founder.bio.cta")}</Button>
+          <TextLink href={localizedPath(lang, "/deo-gratias-kpodo")}>{l.story}</TextLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+  <FounderBioModal lang={lang} member={founder} />
+
+  <Section surface="obsidienne" id="engagements">
+    <h2 class="t-titre-2">{l.commitments}</h2>
+    <p class="t-appel t-doux chapeau">{k("responsibility.hero.lead")}</p>
+    <ul class="engagements">
+      {
+        ["people", "culture", "practice"].map((key) => (
+          <li>
+            <h3 class="t-titre-4">{k(`responsibility.${key}.name`)}</h3>
+            <p class="t-doux">{k(`responsibility.${key}.desc`)}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="t-doux entite">{insecable(LEGAL_NOTE[lang])}</p>
+  </Section>
+
+  {
+    partners.length > 0 && (
+      <Section surface="noir" id="partenaires">
+        <h2 class="t-titre-2">{l.partners}</h2>
+        <ul class="partenaires">
+          {partners.map(({ data }) => (
+            <li>
+              <h3 class="t-titre-4">{data.name.trim()}</h3>
+              <p class="t-doux">{[data.location?.city, data.location?.country].filter(Boolean).join(", ")}</p>
+              {data.relatedWorkSlug && (
+                <TextLink href={localizedPath(lang, `/projets/${data.relatedWorkSlug}`)} aria-label={`${l.project} ${data.name.trim()}`}>{l.project}</TextLink>
+              )}
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  <CtaContact lang={lang} from="about" />
+</BaseLayout>
+
+<style>
+  .duo {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 3rem clamp(2rem, 6vw, 6rem);
+  }
+  .recit p {
+    max-width: 38rem;
+    margin: 0 0 1.25rem;
+  }
+  .duo h2 + p {
+    margin-top: 1rem;
+  }
+  ol,
+  ul {
+    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .etapes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .etapes li,
+  .engagements li,
+  .partenaires li {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  li p {
+    margin: 0.6rem 0 0;
+  }
+  .fondateur {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .fondateur :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .fondateur h2 {
+    margin: 0.75rem 0 1.25rem;
+  }
+  .fondateur .t-appel,
+  .chapeau {
+    max-width: 40rem;
+  }
+  .chapeau {
+    margin: 1.25rem 0 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: 2rem;
+  }
+  .engagements,
+  .partenaires {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 2rem;
+  }
+  .entite {
+    max-width: 46rem;
+    margin: 3rem 0 0;
+  }
+  @media (max-width: 960px) {
+    .etapes {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 860px) {
+    .duo,
+    .fondateur {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

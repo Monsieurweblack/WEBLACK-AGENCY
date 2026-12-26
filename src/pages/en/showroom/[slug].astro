@@ -1,29 +1,21 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import BoutiqueProductDetail from "../../components/pages/BoutiqueProductDetail.astro";
-import { useTranslations, localizedPath, type TranslationMap } from "../../i18n/utils";
-import { getBoutiqueSettings, getBoutiqueProducts, getSiteSettings, type BoutiqueProductData } from "../../lib/content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import BoutiqueProductDetail from "../../../components/pages/BoutiqueProductDetail.astro";
+import { useTranslations, localizedPath, type TranslationMap } from "../../../i18n/utils";
+import { getBoutiqueSettings, getBoutiqueProducts, type BoutiqueProductData } from "../../../lib/content";
 
-const lang = "fr" as const;
+const lang = "en" as const;
 
 export async function getStaticPaths() {
-  const settings = await getBoutiqueSettings("fr");
+  const settings = await getBoutiqueSettings("en");
   if (!settings.active) return [];
-  const products = await getBoutiqueProducts("fr");
+  const products = await getBoutiqueProducts("en");
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
 }
 
 const { product } = Astro.props as { product: BoutiqueProductData };
 const t = useTranslations(lang);
-const siteSettings = await getSiteSettings(lang);
 
-/**
- * Sélection manuelle (relatedProducts) si renseignée, sinon rapprochement
- * automatique : même collection, puis même catégorie, jamais l'un OU
- * l'autre mélangé de façon incohérente — la collection est le lien
- * éditorial le plus fort, la catégorie le repli. Aucun rapprochement
- * inventé : liste vide si rien ne correspond réellement.
- */
 async function findRelated(current: BoutiqueProductData): Promise<BoutiqueProductData[]> {
   const all = await getBoutiqueProducts(lang);
   if (current.relatedProductSlugs.length > 0) {
@@ -42,19 +34,19 @@ async function findRelated(current: BoutiqueProductData): Promise<BoutiqueProduc
 const related = await findRelated(product);
 
 const translations: TranslationMap = {
-  en: localizedPath("en", `/boutique/${product.slug}/`),
+  fr: localizedPath("fr", `/showroom/${product.slug}/`),
 };
 ---
 
 <BaseLayout
   lang={lang}
-  title={`${product.name} — ${t("nav.boutique")}`}
+  title={`${product.name} — ${t("nav.showroom")}`}
   description={product.shortDescription || t("boutique.seo.description")}
   image={product.coverImage?.url}
   imageAlt={product.coverImage?.alt}
   translations={translations}
 >
-  <BoutiqueProductDetail lang={lang} product={product} related={related} contactEmail={siteSettings?.contactEmail} />
+  <BoutiqueProductDetail lang={lang} product={product} related={related} />
 </BaseLayout>
 
 {
@@ -87,6 +79,6 @@ const translations: TranslationMap = {
 }
 
 <script>
-  import { initScrollChoreography } from "../../scripts/gsap/scroll-choreography";
+  import { initScrollChoreography } from "../../../scripts/gsap/scroll-choreography";
   initScrollChoreography();
 </script>

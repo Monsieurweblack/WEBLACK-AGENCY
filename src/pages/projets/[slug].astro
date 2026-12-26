@@ -2,9 +2,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import WorkDetail from "../../components/pages/WorkDetail.astro";
 import { useTranslations, localizedPath, type TranslationMap } from "../../i18n/utils";
-import { getEntriesByLang, imageFit } from "../../lib/content";
+import { getEntriesByLang } from "../../lib/content";
 import { resolveContentId } from "../../lib/content-graph";
-import { WORK_HERO_WIDTH, WORK_HERO_PORTRAIT } from "../../lib/hero-images";
+import { projectPhoto } from "../../lib/projects";
+import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 
 /**
  * FR and EN slugs of the same project can differ (NTA, ZÉ DÉFILÉ): the
@@ -17,7 +18,7 @@ export async function getStaticPaths() {
   const otherById = new Map(others.map((entry) => [resolveContentId("work", "en", entry.data.slug), entry]));
   return entries.map((work) => {
     const match = otherById.get(resolveContentId("work", "fr", work.data.slug));
-    const translations: TranslationMap = match ? { en: localizedPath("en", `/selected-work/${match.data.slug}/`) } : {};
+    const translations: TranslationMap = match ? { en: localizedPath("en", `/projets/${match.data.slug}/`) } : {};
     return { params: { slug: work.data.slug }, props: { work, translations } };
   });
 }
@@ -25,20 +26,17 @@ export async function getStaticPaths() {
 const { work, translations } = Astro.props;
 const lang = "fr" as const;
 const t = useTranslations(lang);
+const photo = projectPhoto(work);
 ---
 
 <BaseLayout
   lang={lang}
-  title={`${work.data.title} — ${t("nav.selectedwork")}`}
+  title={`${work.data.title}, ${work.data.location.city} ${work.data.year} — ${t("nav.selectedwork")}`}
   description={work.data.context}
-  image={work.data.coverImage.url}
+  image={photo.url}
+  imageAlt={photo.alt}
   translations={translations}
-  lcpImage={{
-    src: work.data.coverImage.url,
-    width: WORK_HERO_WIDTH,
-    // Même condition que RemoteImage : pas de recadrage pour une image contenue (logo, affiche).
-    portrait: imageFit(work.data.coverImage) === "cover" ? WORK_HERO_PORTRAIT : undefined,
-  }}
+  lcpImage={{ src: photo.url, width: photo.width ?? 1440, sizes: HEAD_IMAGE_SIZES }}
 >
   <WorkDetail lang={lang} work={work} />
 </BaseLayout>

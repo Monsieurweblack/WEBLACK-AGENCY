@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/system/Breadcrumb.astro";
 import CtaContact from "../../components/sections/CtaContact.astro";
 import RemoteImage from "../../components/media/RemoteImage.astro";
 import { useTranslations, localizedPath, type TranslationMap } from "../../i18n/utils";
@@ -71,15 +72,16 @@ const structuredData = {
 
 <BaseLayout
   lang={lang}
-  title={founderName}
-  description={founderTitle}
+  title={`${founderName}, founder`}
+  description="Profile of Deo-Gratias Kpodo, founder and creative director of WEBLACK: communication strategy, editorial and art direction since 2010."
   image={founderPhotoUrl}
   imageAlt={founderName}
   translations={translations}
 >
-  <section class="bg-(--color-ink) px-6 pb-16 pt-40 md:px-10">
+  <section class="bg-(--color-ink) px-6 pb-16 pt-28 md:px-10">
     <div class="mx-auto max-w-(--container-content)" data-reveal>
-      <p class="label-tracked label-tracked-dot text-(--color-gold)">FOUNDER</p>
+      <Breadcrumb lang={lang} title={founderName} />
+      <p class="label-tracked mt-6 text-(--color-gold)">FOUNDER</p>
       <h1 class="font-display mt-4 max-w-3xl text-4xl text-(--color-paper) sm:text-5xl">
         {founderName}
       </h1>

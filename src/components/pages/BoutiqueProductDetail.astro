@@ -1,39 +1,32 @@
 ---
 import ProductGallery from "../media/ProductGallery.astro";
 import CardBoutiqueProduct from "../cards/CardBoutiqueProduct.astro";
-import { useTranslations, localizedPath, type Lang, type UiKey } from "../../i18n/utils";
+import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
 import type { BoutiqueProductData } from "../../lib/content";
+import Breadcrumb from "../system/Breadcrumb.astro";
+import Button from "../system/Button.astro";
+import { briefPath } from "../../lib/offers";
 import { formatBoutiquePrice } from "../../lib/boutique-format";
 
 interface Props {
   lang: Lang;
   product: BoutiqueProductData;
   related: BoutiqueProductData[];
-  /** siteSettings.contactEmail — le même canal réel déjà utilisé partout ailleurs sur le site, jamais une adresse inventée pour la Boutique. */
-  contactEmail?: string;
 }
 
-const { lang, product, related, contactEmail } = Astro.props;
+const { lang, product, related } = Astro.props;
 const t = useTranslations(lang);
 
 const galleryImages = product.coverImage ? [product.coverImage, ...product.gallery] : product.gallery;
 const priceLabel = formatBoutiquePrice(product.pricing, lang, t);
-const notAvailable = product.availability === "sold-out" || product.availability === "unavailable";
 
-// Jamais un bouton sans destination : chaque mode commercial a exactement
-// une seule sortie possible, les deux autres sont simplement absentes.
-const inquirySubject = `[WEBLACK Boutique] ${product.productCode} — ${product.name}`;
-const inquiryHref = contactEmail ? `mailto:${contactEmail}?subject=${encodeURIComponent(inquirySubject)}` : undefined;
-
-const catalogueHref = localizedPath(lang, "/boutique/");
-const collectionHref = product.collection ? localizedPath(lang, `/boutique/collection/${product.collection.slug}/`) : undefined;
+const inquiryHref = briefPath(lang, { division: "creative", ref: product.productCode, from: "showroom" });
+const collectionHref = product.collection ? localizedPath(lang, `/showroom/collection/${product.collection.slug}/`) : undefined;
 ---
 
-<article class="bg-(--color-ink) px-6 pb-24 pt-40 md:px-10 md:pb-32">
+<article class="bg-(--color-ink) px-6 pb-24 pt-28 md:px-10 md:pb-32">
   <div class="mx-auto max-w-(--container-content)">
-    <a href={catalogueHref} class="label-tracked inline-flex items-center gap-2 text-(--color-paper)/50 transition-colors hover:text-(--color-gold)">
-      &larr; {t("boutique.cta.backToCatalogue")}
-    </a>
+    <Breadcrumb lang={lang} title={product.name} />
 
     <div class="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_1fr]">
       <div>
@@ -51,32 +44,18 @@ const collectionHref = product.collection ? localizedPath(lang, `/boutique/colle
           </a>
         )}
         <h1 class="font-display mt-3 max-w-xl text-3xl text-(--color-paper) sm:text-4xl">{product.name}</h1>
-        <p class="label-tracked mt-3 text-(--color-paper)/50">{t("boutique.productCode")} · {product.productCode}</p>
+        <p class="label-tracked mt-3 text-(--color-paper)/70">{t("boutique.productCode")} · {product.productCode}</p>
 
-        <div class="mt-6 flex flex-wrap items-center gap-4">
-          <p class="text-xl text-(--color-paper)">{priceLabel}</p>
-          <span
-            class:list={["label-tracked border px-3 py-1.5", notAvailable ? "border-(--color-line) text-(--color-paper)/50" : "border-(--color-gold) text-(--color-gold)"]}
-          >
-            {t(`boutique.availability.${product.availability}` as UiKey)}
-          </span>
-        </div>
+        <p class="mt-6 text-xl text-(--color-paper)">{priceLabel}</p>
 
-        {product.shortDescription && <p class="mt-6 text-(--color-paper)/70">{product.shortDescription}</p>}
+        {product.shortDescription && <p class="mt-6 text-(--color-paper)/80">{product.shortDescription}</p>}
 
         {product.descriptionHtml && (
           <div class="prose-weblack mt-8 max-w-none" set:html={product.descriptionHtml} />
         )}
 
         <div class="mt-8 flex flex-wrap gap-4">
-          {product.commerceMode === "inquiry" && inquiryHref && (
-            <a
-              href={inquiryHref}
-              class="label-tracked inline-flex items-center gap-2 border border-(--color-gold) px-6 py-4 text-(--color-gold) transition-colors hover:bg-(--color-gold) hover:text-(--color-on-gold)"
-            >
-              {t("boutique.cta.inquiry")}
-            </a>
-          )}
+          <Button href={inquiryHref} data-cta-division="creative" data-cta-location="showroom">{t("boutique.cta.inquiry")}</Button>
           {product.commerceMode === "external-shop" && product.externalShopUrl && (
             <a
               href={product.externalShopUrl}
@@ -84,14 +63,14 @@ const collectionHref = product.collection ? localizedPath(lang, `/boutique/colle
               rel="noopener noreferrer"
               class="label-tracked inline-flex items-center gap-2 border border-(--color-gold) px-6 py-4 text-(--color-gold) transition-colors hover:bg-(--color-gold) hover:text-(--color-on-gold)"
             >
-              {t("boutique.cta.externalShop")} &rarr;
+              {t("boutique.cta.externalShop")} <span class="sr-only">({t("common.newTab")})</span> &nearr;
             </a>
           )}
         </div>
 
         {product.downloads.length > 0 && (
           <div class="mt-12 border-t border-(--color-line) pt-8">
-            <p class="label-tracked text-(--color-paper)/50">{t("boutique.downloads.title")}</p>
+            <p class="label-tracked text-(--color-paper)/70">{t("boutique.downloads.title")}</p>
             <ul class="mt-4 flex flex-col gap-3">
               {product.downloads.map((download) => (
                 <li>
