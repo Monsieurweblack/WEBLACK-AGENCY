@@ -3,8 +3,8 @@ import type { Lang } from "../i18n/utils";
 
 export const MEMBER_COPY = {
   fr: {
-    seoTitle: "Mon espace — WEBLACK TALENT",
-    eyebrow: "WEBLACK TALENT · Mon espace",
+    seoTitle: "Mon espace",
+    eyebrow: "Mon espace",
     title: "Votre espace candidat·e.",
     lead: "Consultez l'avancement de votre candidature et mettez à jour vos informations. Votre profil reste privé : il n'est jamais publié.",
     loginTitle: "Recevoir un lien de connexion",
@@ -61,8 +61,8 @@ export const MEMBER_COPY = {
     error: "Une erreur est survenue. Réessayez.",
   },
   en: {
-    seoTitle: "My space — WEBLACK TALENT",
-    eyebrow: "WEBLACK TALENT · My space",
+    seoTitle: "My space",
+    eyebrow: "My space",
     title: "Your applicant space.",
     lead: "Follow your application and update your details. Your profile stays private: it is never published.",
     loginTitle: "Get a sign-in link",

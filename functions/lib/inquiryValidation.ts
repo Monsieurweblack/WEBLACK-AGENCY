@@ -7,10 +7,13 @@ import {
   BUDGETS,
   ENTRY_POINTS,
   INQUIRY_LIMITS,
+  PRODUCT_REF_RE,
+  PROFILE_LABELS,
   TIMELINES,
   isDivision,
   isServiceOf,
   type Division,
+  type Profile,
 } from "./inquiryOptions.ts";
 
 export type InquiryErrorReason = "required" | "invalid" | "too_long" | "too_short";
@@ -108,6 +111,15 @@ export function parseInquiry(raw: unknown): InquiryParseResult {
   const entry = clean(body.entryPoint).toLowerCase();
   const entryPoint = entry ? ((ENTRY_POINTS as readonly string[]).includes(entry) ? entry : "other") : null;
 
+  // Profil et référence du Showroom : une ligne en tête de la description, lisible
+  // dans l'administration et dans l'e-mail de notification sans colonne de plus.
+  const profile = clean(body.profile);
+  const productRef = clean(body.productRef).toUpperCase();
+  const context = [
+    Object.hasOwn(PROFILE_LABELS, profile) ? `Profil : ${PROFILE_LABELS[profile as Profile]}` : "",
+    PRODUCT_REF_RE.test(productRef) ? `Référence Showroom : ${productRef}` : "",
+  ].filter(Boolean);
+
   if (errors.length) return { ok: false, errors };
   return {
     ok: true,
@@ -120,7 +132,7 @@ export function parseInquiry(raw: unknown): InquiryParseResult {
       email,
       organisation: organisation || null,
       country,
-      description,
+      description: context.length ? `${context.join(" · ")}\n\n${description}` : description,
       timeline: timeline || null,
       budget: budget || null,
       channel,

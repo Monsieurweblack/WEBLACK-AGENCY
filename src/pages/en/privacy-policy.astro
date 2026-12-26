@@ -13,15 +13,22 @@ import { CONTACT_EMAIL } from "../../lib/contact";
 
 const lang = "en" as const;
 const t = useTranslations(lang);
+/**
+ * MALYA n'est décrite que là où elle existe : même interrupteur que le
+ * service (wrangler.toml). Éteinte en production, sa section disparaît et
+ * les suivantes se renumérotent.
+ */
+const malya = process.env.MALYA_ENABLED === "true";
+const section = (number: number) => (malya ? number : number - 1);
 const mail = `mailto:${CONTACT_EMAIL}`;
 ---
 
 <BaseLayout lang={lang} title={t("footer.privacy")} description={t("privacy.seo.description")}>
-  <section class="bg-(--color-paper) px-6 pb-24 pt-40 md:px-10 md:pb-32">
+  <section class="bg-(--color-paper) px-6 pb-24 pt-28 md:px-10 md:pb-32">
     <div class="prose-weblack prose-weblack--ink mx-auto max-w-3xl">
       <h1 class="font-display text-4xl text-(--color-ink) sm:text-5xl">{t("footer.privacy")}</h1>
-      <p class="text-sm text-(--color-ink)/60">
-        Last updated: 24 November 2026 · <a href={localizedPath("fr", "/politique-de-confidentialite")} hreflang="fr" lang="fr">Version française</a> ·
+      <p class="text-(--color-ink)/75">
+        Last updated: 26 December 2026 · <a href={localizedPath("fr", "/politique-de-confidentialite")} hreflang="fr" lang="fr">Version française</a> ·
         <a href="#google-user-data">Google user data</a>
       </p>
 
@@ -48,25 +55,17 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         hosted by the website itself.
       </p>
 
-      <h3>2.2 Contact form</h3>
-      <p>
-        The contact form does not go through any server: it opens your own email client, pre-filled with your name, email
-        address, organisation (optional), the profile you chose and your message. You send that message to
-        {" "}{CONTACT_EMAIL} yourself. It is used only to answer your request and kept in WEBLACK's mailbox for as long as
-        needed to handle it.
-      </p>
-
-      <h3>2.2 bis Brief — business requests</h3>
+      <h3>2.2 Brief: project requests</h3>
       <p>
         The <a href={localizedPath(lang, "/brief")}>brief</a> lets you send a project request to WEBLACK. It collects:
-        full name, email address, organisation (optional), country, the division and service concerned, the project
-        description, an indicative timeline and budget (optional), and the visit's origin channel (campaign source or
+        profile (brand, institution, partner, media or designer, optional), full name, email address, organisation (optional), country, the division and service concerned, the project
+        description, the Showroom item reference when the request starts there, an indicative timeline and budget (optional), and the visit's origin channel (campaign source or
         referring site, never a personal identifier). This data is stored in WEBLACK's database at Cloudflare; the team
         is alerted by an email sent via Resend. Purposes: reviewing the request, replying to you, preparing and following
         up a possible commercial proposal. None of this information is sent to Google Analytics.
       </p>
 
-      <h3>2.2 ter Applicant space (WEBLACK TALENT)</h3>
+      <h3>2.3 Applicant space</h3>
       <p>
         A person who has applied can access their <a href={localizedPath(lang, "/espace/")}>space</a> without a password,
         through a sign-in link sent to their email address. We keep: the link's fingerprint (never the link itself), its
@@ -76,16 +75,16 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         carries it out after verification. This data is deleted together with the application.
       </p>
 
-      <h3>2.3 Newsletter</h3>
+      <h3>2.4 Newsletter</h3>
       <p>
         If you subscribe, your email address is added to the mailing list managed by our email provider Resend, based on
         your consent. It is used only to send you the newsletter; you can unsubscribe at any time, which ends the retention
         of your address for this purpose.
       </p>
 
-      <h3>2.4 WEBLACK TALENTS applications</h3>
+      <h3>2.5 WEBLACK TALENTS applications</h3>
       <p>
-        The <a href={localizedPath(lang, "/talent/candidature")}>application form</a>, open to people aged 18 and over only,
+        The <a href={localizedPath(lang, "/candidater")}>application form</a>, open to people aged 18 and over only,
         collects:
       </p>
       <ul>
@@ -114,14 +113,14 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         administration area, by authorised WEBLACK staff.
       </p>
 
-      <h3>2.5 Security and abuse prevention</h3>
+      <h3>2.6 Security and abuse prevention</h3>
       <p>
         To limit automated submissions (form, photographs, administration sign-in), the number of requests per IP address
         is counted for one hour at most. The IP address is not stored in clear: only a truncated cryptographic hash is
         used, then erased when that period ends.
       </p>
 
-      <h3>2.6 Cookies, local storage and analytics</h3>
+      <h3>2.7 Cookies, local storage and analytics</h3>
       <ul>
         <li>
           Analytics: Google Analytics 4 is loaded only after your explicit consent, which you can withdraw at any time from
@@ -136,7 +135,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
           and revoked on sign-out.
         </li>
         <li>
-          Videos: the "Live" pages embed the YouTube player in privacy-enhanced mode (youtube-nocookie.com); Google
+          Videos: the “Replays” pages embed the YouTube player in privacy-enhanced mode (youtube-nocookie.com); Google
           (YouTube) may process data when you start playback.
         </li>
       </ul>
@@ -234,7 +233,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         <li>Photos uploaded but not attached to an application: deleted automatically after two hours.</li>
         <li>Abuse-prevention counters: one hour at most. Administration session: 12 hours at most.</li>
         <li>Newsletter: until you unsubscribe.</li>
-        <li>Messages received through the contact form: as long as needed to handle the request.</li>
+        <li>Messages sent to the contact address: as long as needed to handle the request.</li>
         <li>
           Requests received through the brief: up to three years after the last exchange, then deleted automatically;
           the team may delete a request earlier, including at your request.
@@ -249,6 +248,8 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         created by the application; secrets kept only by the host. No measure guarantees zero risk.
       </p>
 
+      {malya && (
+        <Fragment>
       <h2>9. MALYA, the conversational assistant</h2>
       <p>
         MALYA is an artificial intelligence offered on the site to introduce WEBLACK and help prepare a project. It is not
@@ -282,8 +283,10 @@ const mail = `mailto:${CONTACT_EMAIL}`;
           are those described in the next section.
         </li>
       </ul>
+        </Fragment>
+      )}
 
-      <h2>10. Your rights</h2>
+      <h2>{section(10)}. Your rights</h2>
       <p>
         Under the General Data Protection Regulation (GDPR), you have the right of access, rectification, erasure,
         restriction, objection and, where applicable, portability, and the right to withdraw your consent at any time. To
@@ -292,10 +295,10 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).
       </p>
 
-      <h2>11. Minors</h2>
+      <h2>{section(11)}. Minors</h2>
       <p>WEBLACK TALENTS applications are open to people aged 18 and over only; an application from a minor is refused by the server.</p>
 
-      <h2>12. Changes</h2>
+      <h2>{section(12)}. Changes</h2>
       <p>This policy is updated when processing, providers or obligations change. The date of the last update is shown at the top of the page.</p>
     </div>
   </section>

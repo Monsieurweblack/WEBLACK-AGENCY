@@ -14,15 +14,22 @@ import { CONTACT_EMAIL } from "../lib/contact";
 
 const lang = "fr" as const;
 const t = useTranslations(lang);
+/**
+ * MALYA n'est décrite que là où elle existe : même interrupteur que le
+ * service (wrangler.toml). Éteinte en production, sa section disparaît et
+ * les suivantes se renumérotent.
+ */
+const malya = process.env.MALYA_ENABLED === "true";
+const section = (number: number) => (malya ? number : number - 1);
 const mail = `mailto:${CONTACT_EMAIL}`;
 ---
 
 <BaseLayout lang={lang} title={t("footer.privacy")} description={t("privacy.seo.description")}>
-  <section class="bg-(--color-paper) px-6 pb-24 pt-40 md:px-10 md:pb-32">
+  <section class="bg-(--color-paper) px-6 pb-24 pt-28 md:px-10 md:pb-32">
     <div class="prose-weblack prose-weblack--ink mx-auto max-w-3xl">
       <h1 class="font-display text-4xl text-(--color-ink) sm:text-5xl">{t("footer.privacy")}</h1>
-      <p class="text-sm text-(--color-ink)/60">
-        Dernière mise à jour : 24 novembre 2026 · <a href={localizedPath("en", "/politique-de-confidentialite")} hreflang="en" lang="en">English version</a> ·
+      <p class="text-(--color-ink)/75">
+        Dernière mise à jour : 26 décembre 2026 · <a href={localizedPath("en", "/politique-de-confidentialite")} hreflang="en" lang="en">English version</a> ·
         <a href="#donnees-google">Données utilisateur Google</a>
       </p>
 
@@ -50,26 +57,18 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         du visiteur. Les polices de caractères sont hébergées par le site lui-même.
       </p>
 
-      <h3>2.2 Formulaire de contact</h3>
-      <p>
-        Le formulaire de contact ne transite par aucun serveur : il ouvre votre propre messagerie, pré-remplie avec votre
-        nom, votre adresse e-mail, votre organisation (facultative), le profil choisi et votre message. C'est vous qui
-        envoyez ce message à {CONTACT_EMAIL}. Il est utilisé uniquement pour répondre à votre demande et conservé dans la
-        messagerie de WEBLACK le temps nécessaire à son traitement.
-      </p>
-
-      <h3>2.2 bis Brief — demandes commerciales</h3>
+      <h3>2.2 Brief : demandes de projet</h3>
       <p>
         Le <a href={localizedPath(lang, "/brief")}>brief</a> permet de transmettre une demande de projet à WEBLACK. Il
-        recueille : nom et prénom, adresse e-mail, organisation (facultative), pays, division et prestation concernées,
-        description du projet, échéance et budget indicatifs (facultatifs), ainsi que le canal d'origine de la visite
+        recueille : profil (marque, institution, partenaire, média ou créateur, facultatif), nom et prénom, adresse e-mail, organisation (facultative), pays, division et prestation concernées,
+        description du projet, référence de la pièce du Showroom si la demande en part, échéance et budget indicatifs (facultatifs), ainsi que le canal d'origine de la visite
         (source de campagne ou site référent, jamais d'identifiant personnel). Ces données sont enregistrées dans la base
         de données de WEBLACK chez Cloudflare ; l'équipe est prévenue par un e-mail envoyé via Resend. Finalités : étudier
         la demande, vous répondre, préparer et suivre une éventuelle proposition commerciale. Aucune de ces informations
         n'est transmise à Google Analytics.
       </p>
 
-      <h3>2.2 ter Espace candidat·e (WEBLACK TALENT)</h3>
+      <h3>2.3 Espace candidat·e</h3>
       <p>
         Une personne ayant déposé une candidature peut accéder à son <a href={localizedPath(lang, "/espace/")}>espace</a>
         sans mot de passe, par un lien de connexion envoyé à son adresse e-mail. Sont conservés : l'empreinte du lien
@@ -80,16 +79,16 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         après vérification. Ces données sont supprimées avec la candidature.
       </p>
 
-      <h3>2.3 Lettre d'information</h3>
+      <h3>2.4 Lettre d'information</h3>
       <p>
         Si vous vous inscrivez, votre adresse e-mail est ajoutée à la liste de diffusion gérée par notre prestataire
         d'envoi Resend, sur la base de votre consentement. Elle sert uniquement à vous adresser la lettre d'information ;
         vous pouvez vous désinscrire à tout moment, ce qui met fin à la conservation de votre adresse pour cette finalité.
       </p>
 
-      <h3>2.4 Candidatures WEBLACK TALENTS</h3>
+      <h3>2.5 Candidatures WEBLACK TALENTS</h3>
       <p>
-        Le <a href={localizedPath(lang, "/talent/candidature")}>formulaire de candidature</a>, réservé aux personnes de
+        Le <a href={localizedPath(lang, "/candidater")}>formulaire de candidature</a>, réservé aux personnes de
         18 ans et plus, collecte :
       </p>
       <ul>
@@ -118,14 +117,14 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         d'administration, protégé par mot de passe, par les personnes habilitées de WEBLACK.
       </p>
 
-      <h3>2.5 Sécurité et prévention des abus</h3>
+      <h3>2.6 Sécurité et prévention des abus</h3>
       <p>
         Pour limiter les envois automatisés (formulaire, photographies, connexion à l'administration), le nombre de
         requêtes par adresse IP est compté pendant une heure au plus. L'adresse IP n'est pas conservée en clair : seule une
         empreinte cryptographique tronquée est utilisée, puis effacée à l'expiration de ce délai.
       </p>
 
-      <h3>2.6 Cookies, stockage local et mesure d'audience</h3>
+      <h3>2.7 Cookies, stockage local et mesure d'audience</h3>
       <ul>
         <li>
           Mesure d'audience : Google Analytics 4 n'est chargé qu'après votre consentement explicite, que vous pouvez
@@ -141,7 +140,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
           connectent, valable 12 heures et révoqué à la déconnexion.
         </li>
         <li>
-          Vidéos : les pages « Live » intègrent le lecteur YouTube en mode de confidentialité renforcée
+          Vidéos : les pages « Replays » intègrent le lecteur YouTube en mode de confidentialité renforcée
           (youtube-nocookie.com) ; Google (YouTube) peut traiter des données lorsque vous lancez la lecture.
         </li>
       </ul>
@@ -250,7 +249,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         <li>Photographies envoyées mais non rattachées à une candidature : effacement automatique après deux heures.</li>
         <li>Compteurs anti-abus : une heure au plus. Session d'administration : 12 heures au plus.</li>
         <li>Lettre d'information : jusqu'à la désinscription.</li>
-        <li>Messages reçus via le formulaire de contact : le temps nécessaire au traitement de la demande.</li>
+        <li>Messages envoyés à l'adresse de contact : le temps nécessaire au traitement de la demande.</li>
         <li>
           Demandes reçues via le brief : trois ans au plus après le dernier échange, suppression automatique au-delà ;
           l'équipe peut supprimer une demande plus tôt, notamment à votre demande.
@@ -266,6 +265,8 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         uniquement chez l'hébergeur. Aucune mesure ne garantit un risque nul.
       </p>
 
+      {malya && (
+        <Fragment>
       <h2>9. MALYA, l'assistante conversationnelle</h2>
       <p>
         MALYA est une intelligence artificielle proposée sur le site pour présenter WEBLACK et aider à préparer un projet.
@@ -302,8 +303,10 @@ const mail = `mailto:${CONTACT_EMAIL}`;
           consentement. Vos droits sont ceux décrits à la section suivante.
         </li>
       </ul>
+        </Fragment>
+      )}
 
-      <h2>10. Vos droits</h2>
+      <h2>{section(10)}. Vos droits</h2>
       <p>
         Conformément au Règlement général sur la protection des données (RGPD), vous disposez d'un droit d'accès, de
         rectification, d'effacement, de limitation, d'opposition et, le cas échéant, de portabilité, ainsi que du droit de
@@ -312,13 +315,13 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).
       </p>
 
-      <h2>11. Mineurs</h2>
+      <h2>{section(11)}. Mineurs</h2>
       <p>
         Les candidatures WEBLACK TALENTS sont réservées aux personnes de 18 ans et plus ; une candidature d'une personne
         mineure est refusée par le serveur.
       </p>
 
-      <h2>12. Modifications</h2>
+      <h2>{section(12)}. Modifications</h2>
       <p>
         Cette politique est mise à jour lorsque les traitements, les prestataires ou les obligations évoluent. La date de
         dernière mise à jour figure en haut de la page.

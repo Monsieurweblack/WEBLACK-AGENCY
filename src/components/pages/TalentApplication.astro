@@ -1,188 +1,266 @@
 ---
+/**
+ * Candidater — la page d'un talent. Le formulaire est là dès le premier
+ * écran ; viennent ensuite pour qui, les critères, le parcours, les
+ * protections, puis le texte de conformité. Aucun délai ni sélection promis.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
 import RemoteImage from "../media/RemoteImage.astro";
 import TalentApplicationForm from "../forms/TalentApplicationForm.astro";
 import TalentApplicationPdfLinks from "../forms/TalentApplicationPdfLinks.astro";
 import JsonLd from "../layout/JsonLd.astro";
+import Breadcrumb from "../system/Breadcrumb.astro";
+import Section from "../system/Section.astro";
+import TextLink from "../system/TextLink.astro";
 import { faqSchema } from "../../lib/structured-data";
-import weblackMark from "../../assets/logo/weblack-mark-gold-180.png";
 import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
-import type { TalentApplicationSettingsData } from "../../lib/content";
+import { getTalentApplicationSettings } from "../../lib/content";
 import { TALENT_APPLICATION_IMAGE } from "../../lib/hero-images";
+import { TALENT_TERMS, briefPath, insecable } from "../../lib/offers";
 
 interface Props {
   lang: Lang;
-  settings: TalentApplicationSettingsData;
 }
-
-/**
- * /talent/candidature — l'entrée WEBLACK TALENTS, puis le dossier.
- *
- * Premier écran : une photographie réelle (ZÉ DÉFILÉ by WAXFASHION, ou celle
- * choisie dans Sanity — jamais la photo d'un·e candidat·e), le monogramme,
- * la promesse, qui peut candidater et ce qu'il faut préparer. Rien n'y est
- * promis : ni délai de réponse, ni sélection, ni gratuité (non confirmée).
- * Le formulaire suit, dans la même page : l'appel principal y conduit sans
- * rechargement, et rien n'est masqué en attendant un script.
- */
-const { lang, settings } = Astro.props;
+const { lang } = Astro.props;
 const t = useTranslations(lang);
+const fr = lang === "fr";
+const settings = await getTalentApplicationSettings(lang);
 
 const image = settings.welcomeImage
-  ? { src: settings.welcomeImage.url, width: settings.welcomeImage.width, height: settings.welcomeImage.height, alt: settings.welcomeImage.alt, focus: "50% 40%" }
-  : { ...TALENT_APPLICATION_IMAGE, alt: "" };
-const title = settings.welcomeTitle ?? t("talentApplication.welcome.title");
-const subtitle = settings.welcomeSubtitle ?? t("talentApplication.welcome.subtitle");
-const selection = settings.intro ?? t("talentApplication.welcome.selection");
-const facts = ["age", "account", "privacy"] as const;
+  ? { src: settings.welcomeImage.url, width: settings.welcomeImage.width, height: settings.welcomeImage.height, alt: settings.welcomeImage.alt }
+  : { src: TALENT_APPLICATION_IMAGE.src, width: TALENT_APPLICATION_IMAGE.width, height: TALENT_APPLICATION_IMAGE.height, alt: "" };
+
+const l = fr
+  ? {
+      title: "Candidater : mannequins, créateurs, artistes",
+      description: "Mannequin, créateur, artiste, photographe ou styliste : candidatez en ligne auprès de WEBLACK, dès 18 ans, sans créer de compte.",
+      h1: "Candidatez auprès de WEBLACK.",
+      lead: "Mannequins, créateurs, artistes, photographes, stylistes, dès 18 ans. Cinq étapes, sans créer de compte.",
+      who: "Pour qui",
+      criteria: "Ce que nous regardons",
+      criteriaItems: [
+        "Vous avez 18 ans ou plus : l'âge est vérifié à l'envoi.",
+        "Trois photos récentes : portrait, profil et en pied, habillé·e.",
+        "Des informations exactes, et vos liens portfolio si vous en avez.",
+        "Votre niveau et vos mensurations ne sont jamais éliminatoires.",
+      ],
+      process: "Le parcours",
+      steps: [
+        { title: "Vous déposez votre dossier", body: "Une référence vous est attribuée et un e-mail de confirmation vous est adressé." },
+        { title: "L'équipe l'examine", body: "Chaque dossier est lu par les personnes habilitées de WEBLACK, jamais rendu public." },
+        { title: "Vous suivez son avancement", body: "Dans votre espace, par un lien de connexion envoyé à votre adresse, sans mot de passe." },
+        { title: "Nous vous proposons un projet", body: "Si votre profil correspond, les conditions sont fixées par contrat, au cas par cas." },
+      ],
+      protection: "Ce qui vous protège",
+      protections: [
+        "Déposer une candidature ne donne lieu à aucun frais.",
+        "Vos photos ne sont pas publiées sans votre autorisation.",
+        "Vous pouvez demander l'effacement de votre dossier à tout moment.",
+      ],
+      space: "Suivre une candidature déjà déposée",
+      casting: "Marque ou organisateur : confier un casting",
+      legal: "Données et conformité",
+      legalText: "Le fonctionnement de la plateforme de candidature, l'archivage dans Google Drive et vos droits sont décrits en détail.",
+    }
+  : {
+      title: "Apply: models, designers, artists",
+      description: "Model, designer, artist, photographer or stylist: apply online to WEBLACK, from age 18, without creating an account.",
+      h1: "Apply to WEBLACK.",
+      lead: "Models, designers, artists, photographers, stylists, from age 18. Five steps, no account needed.",
+      who: "Who it is for",
+      criteria: "What we look at",
+      criteriaItems: [
+        "You are 18 or over: age is checked on submission.",
+        "Three recent photos: portrait, profile and full length, dressed.",
+        "Accurate information, and your portfolio links if you have any.",
+        "Your level and your measurements never rule you out.",
+      ],
+      process: "How it goes",
+      steps: [
+        { title: "You submit your application", body: "A reference is issued and a confirmation email is sent to you." },
+        { title: "The team reviews it", body: "Every application is read by authorised WEBLACK staff and never made public." },
+        { title: "You follow its progress", body: "In your own space, through a sign-in link sent to your address, without a password." },
+        { title: "We offer you a project", body: "If your profile fits, terms are set by contract, case by case." },
+      ],
+      protection: "What protects you",
+      protections: [
+        "Submitting an application is free of charge.",
+        "Your photos are not published without your permission.",
+        "You can ask for your application to be erased at any time.",
+      ],
+      space: "Follow an application already submitted",
+      casting: "Brand or organiser: commission a casting",
+      legal: "Data and compliance",
+      legalText: "How the application platform works, archiving in Google Drive and your rights are described in detail.",
+    };
 ---
 
-<section class="talent-welcome relative overflow-hidden bg-(--color-ink)" aria-labelledby="talent-welcome-title">
-  <div class="lg:grid lg:min-h-[100svh] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]">
-    <div class="welcome-photo relative h-[44svh] min-h-[18rem] overflow-hidden lg:sticky lg:top-0 lg:order-2 lg:h-[100svh] lg:self-start" style={`--focus: ${image.focus}`}>
-      <RemoteImage
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        loading="eager"
-        fetchpriority="high"
-        class="h-full w-full"
-        sizes={TALENT_APPLICATION_IMAGE.sizes}
-        crop={settings.welcomeImage ? undefined : TALENT_APPLICATION_IMAGE.crop}
-      />
-      <div class="welcome-photo-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    </div>
+<BaseLayout lang={lang} title={l.title} description={l.description} image={image.src}>
+  <header class="tete" data-surface="noir">
+    <Breadcrumb lang={lang} />
+    <h1 class="t-titre-3">{l.h1}</h1>
+    <p class="t-doux">{insecable(l.lead)}</p>
+  </header>
 
-    <div class="relative z-10 -mt-24 px-6 pb-20 md:px-10 lg:mt-0 lg:flex lg:flex-col lg:justify-center lg:py-40 lg:pl-[max(2.5rem,calc((100vw-var(--container-content))/2+2.5rem))] lg:pr-16">
-      <a href={localizedPath(lang, "/talent")} class="label-tracked hidden text-(--color-paper)/60 transition-colors hover:text-(--color-gold) lg:inline-block">
-        &larr; {t("talentApplication.back")}
-      </a>
-      <img src={weblackMark.src} alt="" width="56" height="56" class="lg:mt-12" decoding="async" />
-      <p class="label-tracked label-tracked-dot mt-8 text-(--color-gold)">{t("talentApplication.welcome.eyebrow")}</p>
-      <h1 id="talent-welcome-title" class="font-display mt-5 max-w-xl text-balance text-[2.6rem] leading-[1.02] text-(--color-paper) sm:text-6xl">
-        {title}
-      </h1>
-      <p class="mt-6 max-w-lg text-lg text-(--color-paper)/80">{subtitle}</p>
-      <p class="mt-5 max-w-lg text-(--color-paper)/60">{selection}</p>
-
-      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-        {
-          settings.applicationsOpen && (
-            <a
-              href="#candidature"
-              data-press
-              data-application-start
-              class="cta-arrow inline-flex min-h-12 items-center gap-3 bg-(--color-gold) px-8 py-4 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) transition-[background-color] duration-300 hover:bg-(--color-gold-bright)"
-            >
-              {t("talentApplication.welcome.start")}
-              <span aria-hidden="true" class="welcome-arrow">&darr;</span>
-            </a>
-          )
-        }
-        <a href={localizedPath(lang, "/talent/plateforme")} class="text-sm text-(--color-paper)/70 underline underline-offset-4 transition-colors hover:text-(--color-gold)">
-          {t("talentApplication.welcome.platformLink")}
-        </a>
-        <a href={localizedPath(lang, "/politique-de-confidentialite")} class="text-sm text-(--color-paper)/70 underline underline-offset-4 transition-colors hover:text-(--color-gold)">
-          {t("talentApplication.welcome.privacyLink")}
-        </a>
-      </div>
-
-      <div class="mt-14 grid grid-cols-1 gap-10 border-t border-(--color-line) pt-10 sm:grid-cols-2">
-        <div>
-          <h2 class="label-tracked text-(--color-paper)/50">{t("talentApplication.welcome.audience")}</h2>
-          <ul class="mt-4 space-y-3 text-sm text-(--color-paper)/80">
-            {facts.map((fact) => (
-              <li class="welcome-fact">{t(`talentApplication.welcome.fact.${fact}`)}</li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 class="label-tracked text-(--color-paper)/50">{t("talentApplication.welcome.prepare")}</h2>
-          <ul class="mt-4 space-y-3 text-sm text-(--color-paper)/80">
-            <li class="welcome-fact">{t("talentApplication.welcome.prepare.photos")}</li>
-            <li class="welcome-fact">{t("talentApplication.welcome.prepare.links")}</li>
-            <li class="welcome-fact text-(--color-gold)">{t("talentApplication.beginnersWelcome")}</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="candidature" class="scroll-mt-[var(--header-h,6rem)] border-t border-(--color-line) bg-(--color-ink) px-6 pb-24 pt-16 md:px-10 md:pb-32 md:pt-24">
-  <div class="mx-auto max-w-(--container-content)">
+  <section id="candidature" class="scroll-mt-[var(--header-h,6rem)] border-t border-(--color-line) bg-(--color-ink) pb-20 pt-10 md:pb-28">
     {
       settings.applicationsOpen ? (
         <TalentApplicationForm lang={lang} settings={settings} />
       ) : (
         <div class="max-w-2xl">
           <h2 class="font-display text-3xl text-(--color-paper)">{t("talentApplication.closed.title")}</h2>
-          {settings.closedMessage && <p class="mt-6 text-(--color-paper)/70">{settings.closedMessage}</p>}
+          {settings.closedMessage && <p class="mt-6 text-(--color-paper)/80">{settings.closedMessage}</p>}
         </div>
       )
     }
+  </section>
 
-    <div class="mt-24 grid grid-cols-1 gap-16 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
-      <div class="hidden lg:block" aria-hidden="true"></div>
-      <div class="max-w-3xl space-y-16">
-        <TalentApplicationPdfLinks lang={lang} />
-        {settings.faqItems.length > 0 && (
-          <div class="border-t border-(--color-line) pt-12">
-            <JsonLd data={faqSchema(settings.faqItems, new URL(Astro.url.pathname, Astro.site).toString(), lang)} />
-            <h2 class="font-display text-2xl text-(--color-paper)">FAQ</h2>
-            <dl class="mt-6 space-y-6">
-              {settings.faqItems.map((item) => (
-                <div>
-                  <dt class="text-(--color-paper)">{item.question}</dt>
-                  <dd class="mt-2 text-(--color-paper)/70">{item.answer}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        )}
+  <Section surface="obsidienne">
+    <div class="duo">
+      <figure>
+        <RemoteImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 860px) 100vw, 42vw" />
+      </figure>
+      <div>
+        <h2 class="t-titre-3">{l.who}</h2>
+        <p class="t-texte">{insecable(settings.intro ?? t("talentApplication.welcome.selection"))}</p>
+        <h2 class="t-titre-3 suite">{l.criteria}</h2>
+        <ul class="traits">{l.criteriaItems.map((item) => <li>{insecable(item)}</li>)}</ul>
       </div>
     </div>
-  </div>
-</section>
+  </Section>
+
+  <Section surface="ivoire" id="parcours">
+    <h2 class="t-titre-2">{l.process}</h2>
+    <ol>
+      {
+        l.steps.map((step) => (
+          <li>
+            <h3 class="t-titre-4">{step.title}</h3>
+            <p>{insecable(step.body)}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section surface="noir" id="protection">
+    <div class="duo">
+      <div>
+        <h2 class="t-titre-3">{l.protection}</h2>
+        <ul class="traits">{l.protections.map((item) => <li>{insecable(item)}</li>)}</ul>
+        <p class="t-doux suite">{insecable(TALENT_TERMS[lang])}</p>
+        <p class="liens">
+          <TextLink href={localizedPath(lang, "/espace")}>{l.space}</TextLink>
+          <TextLink href={briefPath(lang, { division: "talent", service: "event_partnership", from: "talent" })}>{l.casting}</TextLink>
+        </p>
+      </div>
+      <TalentApplicationPdfLinks lang={lang} />
+    </div>
+  </Section>
+
+  {
+    settings.faqItems.length > 0 && (
+      <Section surface="obsidienne" id="questions">
+        <JsonLd data={faqSchema(settings.faqItems, new URL(Astro.url.pathname, Astro.site).toString(), lang)} />
+        <h2 class="t-titre-3">{fr ? "Questions fréquentes" : "Frequent questions"}</h2>
+        <dl>
+          {settings.faqItems.map((item) => (
+            <div>
+              <dt>{item.question}</dt>
+              <dd class="t-doux">{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+    )
+  }
+
+  <Section surface="graphite" id="conformite">
+    <h2 class="t-titre-4">{l.legal}</h2>
+    <p class="t-doux">{insecable(l.legalText)}</p>
+    <p class="liens">
+      <TextLink href={localizedPath(lang, "/candidater/donnees")}>{t("talentApplication.welcome.platformLink")}</TextLink>
+      <TextLink href={localizedPath(lang, "/politique-de-confidentialite")}>{t("talentApplication.welcome.privacyLink")}</TextLink>
+    </p>
+  </Section>
+</BaseLayout>
 
 <style>
-  .welcome-photo :global(img) {
-    object-position: var(--focus, 50% 50%);
+  .tete {
+    padding: calc(var(--header-h) + 1.25rem) var(--marge) 1.5rem;
   }
-
-  /* La photographie se fond dans le noir : vers le bas sur téléphone, vers le texte sur grand écran. */
-  .welcome-photo-fade {
-    background: linear-gradient(to top, var(--color-ink) 4%, color-mix(in srgb, var(--color-ink) 35%, transparent) 45%, transparent 75%);
+  #candidature {
+    padding-inline: var(--marge);
   }
-
-  @media (min-width: 1024px) {
-    .welcome-photo-fade {
-      background: linear-gradient(to right, var(--color-ink), transparent 22%);
+  h1 {
+    margin-top: 1rem;
+  }
+  .tete p {
+    max-width: 44rem;
+    margin: 0.75rem 0 0;
+  }
+  .duo {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 3rem clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  figure {
+    margin: 0;
+  }
+  figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  h2 + p,
+  h2 + .traits {
+    margin-top: 1rem;
+  }
+  .suite {
+    margin-top: 2.5rem;
+  }
+  .traits,
+  ol {
+    margin-bottom: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .traits li {
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  ol li {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  ol p,
+  dd {
+    margin: 0.6rem 0 0;
+  }
+  dl div {
+    max-width: 46rem;
+    margin-top: 1.75rem;
+  }
+  dt {
+    font-weight: 600;
+  }
+  .liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 1.75rem 0 0;
+  }
+  @media (max-width: 860px) {
+    .duo,
+    ol {
+      grid-template-columns: 1fr;
     }
-  }
-
-  .welcome-fact {
-    position: relative;
-    padding-inline-start: 1.25rem;
-  }
-
-  .welcome-fact::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: 0;
-    top: 0.6em;
-    width: 0.5rem;
-    height: 1px;
-    background: var(--color-gold);
-  }
-
-  .welcome-arrow {
-    display: inline-block;
-    transition: transform var(--motion-fast, 240ms) var(--ease-signature);
-  }
-
-  .cta-arrow:hover .welcome-arrow,
-  .cta-arrow:focus-visible .welcome-arrow {
-    transform: translateY(3px);
   }
 </style>

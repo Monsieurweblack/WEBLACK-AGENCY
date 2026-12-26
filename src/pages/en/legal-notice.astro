@@ -1,14 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { useTranslations, localizedPath } from "../../i18n/utils";
-import { CONTACT_EMAIL } from "../../lib/contact";
+import { CONTACT_EMAIL, PENDING } from "../../lib/contact";
 
 const lang = "en" as const;
 const t = useTranslations(lang);
 ---
 
 <BaseLayout lang={lang} title={t("footer.mentions")} description={t("mentions.seo.description")}>
-  <section class="bg-(--color-paper) px-6 pb-24 pt-40 md:px-10 md:pb-32">
+  <section class="bg-(--color-paper) px-6 pb-24 pt-28 md:px-10 md:pb-32">
     <div class="prose-weblack prose-weblack--ink mx-auto max-w-3xl">
       <h1 class="font-display text-4xl text-(--color-ink) sm:text-5xl">{t("footer.mentions")}</h1>
 
@@ -17,6 +17,7 @@ const t = useTranslations(lang);
         WEBLACK AFRICA<br />
         Sole proprietorship (entreprise individuelle)<br />
         Paris, France
+        {PENDING.siret && <><br />SIRET: {PENDING.siret}</>}
       </p>
       <p>
         Phone: <a href="tel:+33743700063">+33 7 43 70 00 63</a><br />
@@ -48,8 +49,19 @@ const t = useTranslations(lang);
         is prohibited.
       </p>
       <p>
-        The WEBLACK AFRICA trademark, its visual identity, logos and graphic elements are protected
+        The WEBLACK trademark, its visual identity, logos and graphic elements are protected
         and may not be used without authorisation.
+      </p>
+      <p>
+        WEBLACK AFRICA owns the intellectual property rights and holds the rights of use over all
+        elements accessible on the website, including text, images, graphics, logos, videos, icons
+        and sounds. Any reproduction, representation, modification, publication or adaptation of all
+        or part of the site's elements, by any means or process whatsoever, is prohibited without the
+        prior written authorisation of{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`}>WEBLACK AFRICA</a>.
+        Any unauthorised use of the site or of any of the elements it contains will be considered an
+        infringement and prosecuted in accordance with the provisions of Articles L.335-2 et seq. of
+        the French Intellectual Property Code.
       </p>
 
       <h2>Liability</h2>
@@ -73,19 +85,6 @@ const t = useTranslations(lang);
         rights, you may contact us at: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
 
-      <h2>Intellectual property and infringement</h2>
-      <p>
-        WEBLACK AFRICA owns the intellectual property rights and holds the rights of use over all
-        elements accessible on the website, including text, images, graphics, logos, videos, icons
-        and sounds. Any reproduction, representation, modification, publication or adaptation of all
-        or part of the site's elements, by any means or process whatsoever, is prohibited without the
-        prior written authorisation of{" "}
-        <a href="https://www.weblack.fr" target="_blank" rel="noopener noreferrer">www.weblack.fr</a>.
-        Any unauthorised use of the site or of any of the elements it contains will be considered an
-        infringement and prosecuted in accordance with the provisions of Articles L.335-2 et seq. of
-        the French Intellectual Property Code.
-      </p>
-
       <h2>Cookies</h2>
       <p>
         The site may use cookies or similar technologies necessary for its operation and, where
@@ -96,7 +95,7 @@ const t = useTranslations(lang);
         <a href={localizedPath(lang, "/politique-de-confidentialite")}>Privacy Policy</a>.
       </p>
 
-      <p class="text-sm text-(--color-ink)/60">Last updated: 20 October 2026</p>
+      <p class="text-sm text-(--color-ink)/75">Last updated: 26 December 2026</p>
     </div>
   </section>
 </BaseLayout>

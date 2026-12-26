@@ -285,3 +285,14 @@ test("reprise — notifications en échec relancées à la demande suivante, jus
   const listed = (await (await list({ request: req("https://weblack.test/api/admin/inquiries", { cookie: c }), env: env2 as never, params: {} })).json()) as { unnotified: number };
   assert.equal(listed.unnotified, 1);
 });
+
+test("brief — profil et référence Showroom : consignés s'ils sont connus, ignorés sinon", () => {
+  const known = parseInquiry(valid({ profile: "institution", productRef: "wbl-dress-001" }));
+  assert.ok(known.ok);
+  const text = JSON.stringify(known.value);
+  assert.match(text, /Profil : /);
+  assert.match(text, /Référence Showroom : WBL-DRESS-001/);
+  const unknown = parseInquiry(valid({ profile: "<b>", productRef: "bad ref !" }));
+  assert.ok(unknown.ok);
+  assert.doesNotMatch(JSON.stringify(unknown.value), /Profil : |Référence Showroom/);
+});

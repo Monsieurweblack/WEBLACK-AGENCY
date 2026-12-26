@@ -1,8 +1,8 @@
 /**
  * Brief WEBLACK — comportement du formulaire de demande commerciale.
  *
- * - Présélection depuis l'URL (?division=, ?service=, ?from=) relue contre
- *   les listes fermées embarquées (data-services) : une valeur inconnue est
+ * - Présélection depuis l'URL (?profile=, ?division=, ?service=, ?ref=,
+ *   ?from=) relue contre les listes fermées embarquées : une valeur inconnue est
  *   ignorée.
  * - Canal d'origine : utm_source, sinon domaine référent externe, sinon
  *   "direct". Jamais l'URL complète ni une donnée personnelle.
@@ -70,6 +70,21 @@ export function initBusinessInquiry() {
       radio.checked = true;
       fillServices(requestedDivision, params.get("service") ?? undefined);
     }
+  }
+
+  // Sans indication : « Je ne sais pas encore » est déjà coché dans la page.
+  if (!divisionValue()) form.querySelector<HTMLInputElement>('input[name="division"][value="unsure"]')?.click();
+  if (serviceSelect.options.length < 2) fillServices(divisionValue());
+
+  const profileSelect = form.querySelector<HTMLSelectElement>("#profile");
+  const requestedProfile = params.get("profile") ?? "";
+  if (profileSelect && [...profileSelect.options].some((option) => option.value === requestedProfile)) profileSelect.value = requestedProfile;
+
+  const requestedRef = (params.get("ref") ?? "").toUpperCase();
+  const productRef = /^[A-Z0-9][A-Z0-9-]{2,39}$/.test(requestedRef) ? requestedRef : undefined;
+  if (productRef) {
+    form.querySelector("[data-product-ref]")!.textContent = productRef;
+    form.querySelector<HTMLElement>("[data-product-note]")!.hidden = false;
   }
 
   form.addEventListener("change", (event) => {
@@ -146,6 +161,14 @@ export function initBusinessInquiry() {
     return out;
   }
 
+  // Un champ rempli puis quitté est vérifié aussitôt ; un champ vide attend l'envoi.
+  form.addEventListener("focusout", (event) => {
+    const { name } = event.target as HTMLInputElement;
+    if (!name || !value(name)) return;
+    const error = validate().find((item) => item.name === name);
+    if (error) setError(error.name, error.message);
+  });
+
   function labelFor(name: string): string {
     if (name === "division") return document.getElementById("division-label")?.firstChild?.textContent?.trim() ?? name;
     return form!.querySelector(`label[for="${name}"]`)?.firstChild?.textContent?.trim() ?? name;
@@ -206,6 +229,8 @@ export function initBusinessInquiry() {
       lang: config.lang,
       division: divisionValue(),
       service: value("service"),
+      profile: value("profile"),
+      productRef,
       description: value("description"),
       timeline: value("timeline"),
       budget: value("budget"),

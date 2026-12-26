@@ -1,14 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { useTranslations, localizedPath } from "../i18n/utils";
-import { CONTACT_EMAIL } from "../lib/contact";
+import { CONTACT_EMAIL, PENDING } from "../lib/contact";
 
 const lang = "fr" as const;
 const t = useTranslations(lang);
 ---
 
 <BaseLayout lang={lang} title={t("footer.mentions")} description={t("mentions.seo.description")}>
-  <section class="bg-(--color-paper) px-6 pb-24 pt-40 md:px-10 md:pb-32">
+  <section class="bg-(--color-paper) px-6 pb-24 pt-28 md:px-10 md:pb-32">
     <div class="prose-weblack prose-weblack--ink mx-auto max-w-3xl">
       <h1 class="font-display text-4xl text-(--color-ink) sm:text-5xl">{t("footer.mentions")}</h1>
 
@@ -17,6 +17,7 @@ const t = useTranslations(lang);
         WEBLACK AFRICA<br />
         Entreprise individuelle<br />
         Paris, France
+        {PENDING.siret && <><br />SIRET : {PENDING.siret}</>}
       </p>
       <p>
         Téléphone : <a href="tel:+33743700063">+33 7 43 70 00 63</a><br />
@@ -48,8 +49,19 @@ const t = useTranslations(lang);
         est interdite.
       </p>
       <p>
-        La marque WEBLACK AFRICA, son identité visuelle, ses logos et éléments graphiques sont
+        La marque WEBLACK, son identité visuelle, ses logos et éléments graphiques sont
         protégés et ne peuvent être utilisés sans autorisation.
+      </p>
+      <p>
+        WEBLACK AFRICA est propriétaire des droits de propriété intellectuelle et détient les droits
+        d'usage sur tous les éléments accessibles sur le site internet, notamment les textes, images,
+        graphismes, logos, vidéos, icônes et sons. Toute reproduction, représentation, modification,
+        publication, adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le
+        procédé utilisé, est interdite, sauf autorisation écrite préalable de{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`}>WEBLACK AFRICA</a>.
+        Toute exploitation non autorisée du site ou de l'un quelconque des éléments qu'il contient sera
+        considérée comme constitutive d'une contrefaçon et poursuivie conformément aux dispositions des
+        articles L.335-2 et suivants du Code de Propriété Intellectuelle.
       </p>
 
       <h2>Responsabilité</h2>
@@ -74,19 +86,6 @@ const t = useTranslations(lang);
         droits, vous pouvez nous contacter à l'adresse : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
 
-      <h2>Propriété intellectuelle et contrefaçons</h2>
-      <p>
-        WEBLACK AFRICA est propriétaire des droits de propriété intellectuelle et détient les droits
-        d'usage sur tous les éléments accessibles sur le site internet, notamment les textes, images,
-        graphismes, logos, vidéos, icônes et sons. Toute reproduction, représentation, modification,
-        publication, adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le
-        procédé utilisé, est interdite, sauf autorisation écrite préalable de{" "}
-        <a href="https://www.weblack.fr" target="_blank" rel="noopener noreferrer">www.weblack.fr</a>.
-        Toute exploitation non autorisée du site ou de l'un quelconque des éléments qu'il contient sera
-        considérée comme constitutive d'une contrefaçon et poursuivie conformément aux dispositions des
-        articles L.335-2 et suivants du Code de Propriété Intellectuelle.
-      </p>
-
       <h2>Cookies</h2>
       <p>
         Le site peut utiliser des cookies ou technologies similaires nécessaires à son fonctionnement
@@ -97,7 +96,7 @@ const t = useTranslations(lang);
         <a href={localizedPath(lang, "/politique-de-confidentialite")}>Politique de confidentialité</a>.
       </p>
 
-      <p class="text-sm text-(--color-ink)/60">Dernière mise à jour : 20 octobre 2026</p>
+      <p class="text-sm text-(--color-ink)/75">Dernière mise à jour : 26 décembre 2026</p>
     </div>
   </section>
 </BaseLayout>

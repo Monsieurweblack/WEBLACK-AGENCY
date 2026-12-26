@@ -1,18 +1,20 @@
 ---
-import { useTranslations, localizedPath, type Lang, type UiKey } from "../../i18n/utils";
+import { localizedPath, type Lang } from "../../i18n/utils";
 import { intlTagFor } from "../../i18n/locales";
 import { CONTACT_EMAIL } from "../../lib/contact";
 import { INQUIRY_COPY } from "../../lib/inquiry-copy";
-import { SHARED, TALENT_SERVICES } from "../../lib/offers";
+import { PENDING } from "../../lib/contact";
+import { DIVISION_COPY, type OfferDivision } from "../../lib/divisions";
+import { OTHER_SERVICE, PROCESS } from "../../lib/offers";
+import Breadcrumb from "../system/Breadcrumb.astro";
 import { COUNTRIES } from "../../../functions/lib/talentOptions.ts";
-import { BUDGETS, DIVISIONS, INQUIRY_LIMITS, SERVICES_BY_DIVISION, TIMELINES } from "../../../functions/lib/inquiryOptions.ts";
+import { BUDGETS, DIVISIONS, INQUIRY_LIMITS, PROFILES, TIMELINES } from "../../../functions/lib/inquiryOptions.ts";
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const t = useTranslations(lang);
 const c = INQUIRY_COPY[lang];
 
 /**
@@ -21,21 +23,24 @@ const c = INQUIRY_COPY[lang];
  * Une page, trois temps (besoin, projet, vous), uniquement les champs utiles
  * à la qualification. Toutes les listes viennent de
  * functions/lib/inquiryOptions.ts, la même source que la validation serveur.
- * La prestation dépend de la division : le script reconstruit la liste à
+ * Rien n'est à choisir d'avance : « Je ne sais pas encore » est coché par
+ * défaut, et le lien d'origine préremplit profil, division, offre et
+ * référence. L'offre dépend de la division : le script reconstruit la liste à
  * partir de data-services (Safari iOS ignore `hidden` sur <option>).
  *
  * « Demande reçue » n'apparaît qu'après la réponse positive du serveur,
  * référence comprise (scripts/forms/business-inquiry.ts).
  */
-const serviceLabel = (division: string, service: string): string => {
-  if (service === "other") return SHARED[lang].otherService;
-  if (division === "talent") return TALENT_SERVICES[lang][service]?.name ?? service;
-  const prefix = division === "creative" ? "creative.capability" : "consulting.offer";
-  return t(`${prefix}.${service}.name` as UiKey);
-};
 const servicesMap = Object.fromEntries(
-  DIVISIONS.map((division) => [division, SERVICES_BY_DIVISION[division].map((value) => ({ value, label: serviceLabel(division, value) }))]),
+  DIVISIONS.map((division) => [
+    division,
+    [
+      ...(division === "unsure" ? [] : DIVISION_COPY[lang][division as OfferDivision].offers.map((offer) => ({ value: offer.service, label: offer.name }))),
+      { value: "other", label: OTHER_SERVICE[lang] },
+    ],
+  ]),
 );
+const responseTime = PENDING.responseTime[lang];
 
 const collator = new Intl.Collator(intlTagFor(lang));
 const regionNames = new Intl.DisplayNames([intlTagFor(lang)], { type: "region" });
@@ -51,16 +56,16 @@ const clientConfig = {
   descriptionMin: INQUIRY_LIMITS.descriptionMin,
 };
 
-const label = "label-tracked text-(--color-paper)/70";
-const help = "mt-2 text-sm text-(--color-paper)/50";
-const optionalTag = `<span class="normal-case tracking-normal text-(--color-paper)/55">· ${c.optional}</span>`;
+const label = "font-semibold text-(--color-paper)";
+const help = "mt-2 text-(--color-paper)/70";
+const optionalTag = `<span class="font-normal text-(--color-paper)/70">(${c.optional})</span>`;
 const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</span>`;
 ---
 
-<section class="bg-(--color-ink) px-6 pb-24 pt-36 md:px-10 md:pb-32 md:pt-40">
+<section class="bg-(--color-ink) px-6 pb-24 pt-24 md:px-10 md:pb-32 md:pt-28">
   <div class="mx-auto grid max-w-(--container-content) grid-cols-1 gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
     <aside class="lg:sticky lg:top-32 lg:self-start" data-reveal>
-      <p class="label-tracked label-tracked-dot text-(--color-gold)">{c.eyebrow}</p>
+      <Breadcrumb lang={lang} />
       <h1 class="font-display mt-4 text-4xl text-(--color-paper) sm:text-5xl">{c.title}</h1>
       <p class="mt-6 max-w-md text-lg text-(--color-paper)/70">{c.lead}</p>
       <ol class="mt-10 hidden border-t border-(--color-line) sm:block">
@@ -73,10 +78,10 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
           ))
         }
       </ol>
-      <div class="mt-10 space-y-4 text-sm text-(--color-paper)/60">
+      <div class="mt-10 space-y-4 text-(--color-paper)/75">
         <p>
           {c.talentApplyNote}{" "}
-          <a href={localizedPath(lang, "/talent/candidature")} class="text-(--color-paper) underline underline-offset-4 transition-colors hover:text-(--color-gold)">{c.talentApplyLink}</a>
+          <a href={localizedPath(lang, "/candidater")} class="text-(--color-paper) underline underline-offset-4 transition-colors hover:text-(--color-gold)">{c.talentApplyLink}</a>
         </p>
         <p>
           {c.emailFallback}{" "}
@@ -89,7 +94,7 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
       <p hidden data-inquiry-offline class="notice mb-10" role="status">{c.offline}{" "}<a href={`mailto:${CONTACT_EMAIL}`} class="underline underline-offset-4">{CONTACT_EMAIL}</a></p>
 
       <form id="inquiry-form" novalidate data-config={JSON.stringify(clientConfig)} data-services={JSON.stringify(servicesMap)} class="space-y-16">
-        <div hidden data-error-summary class="border border-red-400/50 p-5 text-sm text-(--color-paper)" role="alert" tabindex="-1">
+        <div hidden data-error-summary class="border border-red-400/50 p-5 text-(--color-paper)" role="alert" tabindex="-1">
           <p class="font-semibold">{c.errorSummary}</p>
           <ul class="mt-3 list-disc space-y-1 pl-5" data-error-list></ul>
         </div>
@@ -97,17 +102,27 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
         <fieldset class="space-y-8">
           <legend class="font-display text-2xl text-(--color-paper)"><span class="label-tracked mr-4 align-middle text-(--color-gold)">01</span>{c.section1}</legend>
 
+          <div data-field="profile">
+            <label for="profile" class={label}>{c.profile} <Fragment set:html={optionalTag} /></label>
+            <select id="profile" name="profile" class="form-input form-select">
+              <option value="">{c.selectPlaceholder}</option>
+              {PROFILES.map((value) => <option value={value}>{c.profiles[value]}</option>)}
+            </select>
+          </div>
+
+          <p class="notice" data-product-note hidden>{c.productRef} <strong data-product-ref></strong></p>
+
           <div role="radiogroup" aria-labelledby="division-label" aria-describedby="division-error" data-field="division">
             <p id="division-label" class={label}>{c.division} <Fragment set:html={requiredTag} /></p>
             <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {
                 DIVISIONS.map((division) => (
                   <label class="choice">
-                    <input type="radio" name="division" value={division} class="choice-input" required />
+                    <input type="radio" name="division" value={division} checked={division === "unsure"} class="choice-input" required />
                     <span class="choice-mark" aria-hidden="true" />
                     <span>
                       <span class="block text-(--color-paper)">{c.divisions[division]}</span>
-                      <span class="mt-1 block text-sm text-(--color-paper)/55">{c.divisionHints[division]}</span>
+                      <span class="mt-1 block text-(--color-paper)/70">{c.divisionHints[division]}</span>
                     </span>
                   </label>
                 ))
@@ -133,7 +148,7 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
             <textarea id="description" name="description" required rows="6" minlength={INQUIRY_LIMITS.descriptionMin} maxlength={INQUIRY_LIMITS.description} class="form-input resize-y" aria-describedby="description-help description-error"></textarea>
             <div class="flex items-start justify-between gap-4">
               <p id="description-help" class={help}>{c.descriptionHelp}</p>
-              <p class="mt-2 shrink-0 text-sm tabular-nums text-(--color-paper)/55" data-description-count aria-hidden="true">0 / {INQUIRY_LIMITS.description}</p>
+              <p class="mt-2 shrink-0 tabular-nums text-(--color-paper)/70" data-description-count aria-hidden="true">0 / {INQUIRY_LIMITS.description}</p>
             </div>
             <p id="description-error" class="field-error" data-error-for="description" hidden></p>
           </div>
@@ -195,7 +210,7 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
         </fieldset>
 
         <div class="space-y-6 border-t border-(--color-line) pt-10">
-          <p class="max-w-xl text-sm text-(--color-paper)/60">
+          <p class="max-w-xl text-(--color-paper)/75">
             {c.privacy}{" "}
             <a href={localizedPath(lang, "/politique-de-confidentialite")} class="text-(--color-paper)/80 underline underline-offset-4 hover:text-(--color-gold)">{c.privacyLink}</a>
           </p>
@@ -204,12 +219,12 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
               type="submit"
               data-press
               data-inquiry-submit
-              class="inline-flex min-h-12 items-center justify-center bg-(--color-gold) px-8 py-4 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-(--color-gold-bright) disabled:cursor-wait disabled:opacity-60"
+              class="inline-flex min-h-12 items-center justify-center bg-(--color-gold) px-8 py-4 text-base font-semibold text-(--color-on-gold) transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-(--color-gold-bright) disabled:cursor-wait disabled:opacity-60"
             >
               {c.submit}
             </button>
           </div>
-          <p data-inquiry-status role="status" aria-live="polite" class="min-h-[1.5em] max-w-xl text-sm text-red-300"></p>
+          <p data-inquiry-status role="status" aria-live="polite" class="min-h-[1.5em] max-w-xl text-red-300"></p>
         </div>
       </form>
 
@@ -224,10 +239,15 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
           <p class="label-tracked text-(--color-paper)/60">{c.successReference}</p>
           <p class="font-display mt-2 text-3xl tracking-wide text-(--color-gold)" data-inquiry-reference></p>
         </div>
-        <p class="mt-6 max-w-xl text-sm text-(--color-paper)/65">{c.successKeep}</p>
+        <p class="mt-6 max-w-xl text-(--color-paper)/75">{c.successKeep}</p>
+        <h3 class="font-display mt-10 text-2xl text-(--color-paper)">{c.successNext}</h3>
+        <ol class="mt-4 max-w-xl list-decimal space-y-2 pl-5 text-(--color-paper)/80">
+          {PROCESS[lang].slice(1).map((step) => <li><strong class="font-semibold">{step.title}.</strong> {step.body}</li>)}
+        </ol>
+        {responseTime && <p class="mt-4 text-(--color-paper)/80">{c.responseTime} {responseTime}.</p>}
         <div class="mt-10 flex flex-wrap gap-x-8 gap-y-4">
-          <a href={localizedPath(lang, "/selected-work")} class="label-tracked text-(--color-paper) transition-colors hover:text-(--color-gold)">{c.successWork} &rarr;</a>
-          <a href={localizedPath(lang, "/")} class="label-tracked text-(--color-paper)/60 transition-colors hover:text-(--color-gold)">{c.successBack}</a>
+          <a href={localizedPath(lang, "/projets")} class="label-tracked text-(--color-paper) transition-colors hover:text-(--color-gold)">{c.successWork} &rarr;</a>
+          <a href={localizedPath(lang, "/")} class="label-tracked text-(--color-paper)/75 transition-colors hover:text-(--color-gold)">{c.successBack}</a>
         </div>
       </div>
     </div>

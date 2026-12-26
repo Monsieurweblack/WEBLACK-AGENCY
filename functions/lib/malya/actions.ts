@@ -7,10 +7,11 @@
  * depuis son propre client mail (même mécanisme que les formulaires du
  * site). Deux validations humaines, donc.
  */
+import { CONTACT_EMAIL } from "../../../src/lib/contact.ts";
 import type { ActionProposal } from "./types.ts";
 import { LIMITS, cleanText, singleLine } from "./safety.ts";
 
-export const HANDOFF_RECIPIENT = "weblackconsulting@gmail.com";
+export const HANDOFF_RECIPIENT = CONTACT_EMAIL;
 
 /** Les demandes ne sont pas mélangées : l'objet du mail porte la catégorie, l'équipe trie sans relire. */
 export const HANDOFF_CATEGORIES = ["talent", "consulting", "creative", "event", "partnership", "general"] as const;
