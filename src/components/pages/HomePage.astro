@@ -42,7 +42,7 @@ const portrait = founder?.photo?.url
 const current = momentItems(moment, lang).slice(0, 3);
 
 /** Première image de la boucle vidéo : même plan, même cadrage, la photo laisse la place au film sans saut. */
-const hero = { src: "/photos/nta-defile-capes.jpg", width: 1800, height: 1200, sizes: "(max-width: 900px) 100vw, 75vw" };
+const hero = { src: "/photos/nta-defile-satin.jpg", width: 1560, height: 1040, sizes: "(max-width: 900px) 100vw, 75vw" };
 
 const l = fr
   ? {
@@ -52,7 +52,7 @@ const l = fr
       h1: "De l'Afrique vers le monde.",
       lead: "WEBLACK est l'agence créative indépendante qui connecte talents, marques et institutions des industries créatives africaines et afro-diasporiques, depuis 2010.",
       apply: "Candidater comme talent",
-      heroAlt: "Deux mannequins en capes brune et orange sur le podium de la Nuit du Textile Africain, à Bamako.",
+      heroAlt: "Mannequins en tenues de satin orange et de franges dorées sur le podium de la Nuit du Textile Africain, à Bamako.",
       heroCaption: "Nuit du Textile Africain, Bamako, 2024",
       since: "Depuis 2010",
       sinceText: "Agence indépendante",
@@ -84,7 +84,7 @@ const l = fr
       h1: "From Africa to the world.",
       lead: "WEBLACK is the independent creative agency connecting talent, brands and institutions across the African and Afro-diasporic creative industries, since 2010.",
       apply: "Apply as a talent",
-      heroAlt: "Two models in brown and orange capes on the Nuit du Textile Africain runway in Bamako.",
+      heroAlt: "Models in orange satin and golden fringe on the Nuit du Textile Africain runway in Bamako.",
       heroCaption: "Nuit du Textile Africain, Bamako, 2024",
       since: "Since 2010",
       sinceText: "Independent agency",
@@ -320,7 +320,8 @@ const l = fr
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 50%;
+    /* Cale la photo sur le cadrage du premier plan du film. */
+    object-position: 32% 50%;
   }
   .hero video {
     position: absolute;
