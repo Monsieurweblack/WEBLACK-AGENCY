@@ -172,7 +172,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
             )
           }
           <p class="text-(--color-paper)/55" data-when={o.organizerVerified ? "verified" : "pending"}>{o.organizerVerified ? c.verifiedNote : c.pendingNote}</p>
-          <p class="text-(--color-paper)/45" data-verified-on={o.lastVerifiedAt}>{c.checkedOn} {verifiedOn}.</p>
+          <p class="text-(--color-paper)/55" data-verified-on={o.lastVerifiedAt}>{c.checkedOn} {verifiedOn}.</p>
         </div>
       </aside>
     </div>

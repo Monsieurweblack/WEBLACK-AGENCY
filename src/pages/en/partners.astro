@@ -33,7 +33,7 @@ const projects = await getEntriesByLang("work", lang);
               <div class="aspect-[4/3] overflow-hidden bg-(--color-ink-soft)">
                 <RemoteImage
                   src={partner.data.coverImage.url}
-                  alt={partner.data.coverImage.alt}
+                  alt={partner.data.coverImage.alt || partner.data.name}
                   width={900}
                   height={675}
                   credit={partner.data.coverImage.credit}

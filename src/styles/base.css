@@ -378,10 +378,10 @@
     font-family: var(--font-sans);
     font-size: 0.8rem;
     letter-spacing: 0.02em;
-    color: color-mix(in srgb, var(--color-paper) 45%, transparent);
+    color: color-mix(in srgb, var(--color-paper) 55%, transparent);
   }
   .prose-weblack--ink figcaption {
-    color: color-mix(in srgb, var(--color-ink) 45%, transparent);
+    color: color-mix(in srgb, var(--color-ink) 65%, transparent);
   }
 
   .prose-weblack--ink {
@@ -415,6 +415,14 @@
    * since background-color: var(--color-paper) on that same element would
    * pick up the override too.
    */
+  /*
+   * Texte posé sur un fond --color-ink À L'INTÉRIEUR d'un .on-light-panel
+   * (bouton plein). Résolu ici, sur la racine, donc avant la redéfinition de
+   * --color-paper ci-dessous : text-(--color-paper) y donnait du noir sur noir.
+   */
+  :root {
+    --color-on-ink: var(--color-paper);
+  }
   .on-light-panel {
     --color-gold: var(--color-gold-inverse);
     --color-paper: var(--color-ink);

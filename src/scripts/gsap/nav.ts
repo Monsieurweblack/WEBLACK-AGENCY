@@ -60,6 +60,25 @@ export function initNav() {
   }).observe(header);
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  // Menu ouvert, la page derrière n'est plus atteignable : ni au clavier, ni au lecteur d'écran.
+  const background = document.querySelectorAll<HTMLElement>("#main-content, body > footer");
+  const setBackgroundInert = (inert: boolean) => background.forEach((element) => element.toggleAttribute("inert", inert));
+
+  /** Tab boucle dans l'en-tête (qui reste visible) et le menu — ou dans la recherche, quand elle est ouverte par-dessus. */
+  function keepFocusInMenu(event: KeyboardEvent) {
+    const search = document.getElementById("search-panel");
+    const stops = (search && !search.inert ? [search] : [header!, panel!]).flatMap((root) =>
+      [...root.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, select, textarea, [tabindex="0"]')].filter(
+        (element) => !element.closest("[inert]") && element.getClientRects().length > 0 && getComputedStyle(element).visibility !== "hidden",
+      ),
+    );
+    const index = stops.indexOf(document.activeElement as HTMLElement);
+    const edge = event.shiftKey ? 0 : stops.length - 1;
+    if (index !== -1 && index !== edge) return;
+    event.preventDefault();
+    stops[event.shiftKey ? stops.length - 1 : 0]?.focus();
+  }
+
   async function openMenu() {
     isOpen = true;
     trigger!.setAttribute("aria-expanded", "true");
@@ -71,6 +90,9 @@ export function initNav() {
     panel!.classList.remove("pointer-events-none");
     document.body.style.overflow = "hidden";
     setHeaderSolid(true);
+    setBackgroundInert(true);
+    // Avant toute animation : le focus ne dépend ni de GSAP ni du mouvement réduit.
+    links?.[0]?.focus({ preventScroll: true });
 
     if (prefersReducedMotion) {
       panel!.style.opacity = "1";
@@ -93,7 +115,6 @@ export function initNav() {
         delay: 0.1,
       });
     }
-    links?.[0]?.focus();
   }
 
   async function closeMenu(returnFocus = false) {
@@ -105,6 +126,7 @@ export function initNav() {
     barTop?.style.setProperty("transform", "none");
     barBottom?.style.setProperty("transform", "none");
     document.body.style.overflow = "";
+    setBackgroundInert(false);
     setHeaderSolid(window.scrollY > 24);
     if (returnFocus) trigger!.focus();
 
@@ -131,6 +153,8 @@ export function initNav() {
   links?.forEach((link) => link.addEventListener("click", () => closeMenu()));
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && isOpen) closeMenu(true);
+    if (!isOpen) return;
+    if (event.key === "Escape") closeMenu(true);
+    if (event.key === "Tab") keepFocusInMenu(event);
   });
 }

@@ -1,5 +1,6 @@
 import { ui, defaultLang, languages, type Lang, type UiKey } from "./ui";
 import { LOCALE_CODES } from "./locales";
+import { withTrailingSlash } from "../lib/trailing-slash";
 
 export { languages, defaultLang };
 export type { Lang, UiKey };
@@ -37,7 +38,7 @@ export function switchLocalePath(pathname: string, targetLang: Lang): string {
 }
 
 export function localizedPath(lang: Lang, path: string): string {
-  const clean = path.startsWith("/") ? path : `/${path}`;
+  const clean = withTrailingSlash(path.startsWith("/") ? path : `/${path}`);
   return lang === defaultLang ? clean : `/${lang}${clean}`;
 }
 

@@ -20,6 +20,7 @@
  * le CMS.
  */
 import { getEntriesByLang, sortByDateDesc, getAllPublicAgendaEvents, getOpportunities } from "../lib/content";
+import { isClosed } from "../lib/opportunities";
 
 const SITE = "https://weblack.fr";
 
@@ -55,7 +56,8 @@ export async function GET() {
     .slice(0, 30)
     .map((e) => `- [${e.eventName}](${SITE}/agenda/${e.slug}/) — ${e.startDate}, ${e.city}${e.country ? ` (${e.country})` : ""}.`);
 
-  const opportunityLines = opportunities.map(
+  // Un appel clos garde sa page, mais ne doit jamais être annoncé « en cours ».
+  const opportunityLines = opportunities.filter((o) => !isClosed(o)).map(
     (o) =>
       `- [${o.text.fr.title}](${SITE}/opportunities/${o.slug}/) — ${o.text.fr.category}, ${o.text.fr.location}. Dépôt jusqu'au ${o.deadline.slice(0, 10)}. Organisateur : ${o.organizer.name}.`,
   );
@@ -77,12 +79,12 @@ Les deux versions partagent les mêmes identifiants de page.
 
 ## Les trois divisions
 
-- [Talent](${SITE}/talent) — management, représentation et développement de
+- [Talent](${SITE}/talent/) — management, représentation et développement de
   talents : mannequins, créateurs, artistes, photographes, stylistes.
-  Candidature ouverte : [${SITE}/talent/candidature](${SITE}/talent/candidature)
-- [Creative](${SITE}/creative) — direction créative, campagnes, production
+  Candidature ouverte : [${SITE}/talent/candidature/](${SITE}/talent/candidature/)
+- [Creative](${SITE}/creative/) — direction créative, campagnes, production
   de contenu, mode, événements.
-- [Consulting](${SITE}/consulting) — stratégie de marque, positionnement,
+- [Consulting](${SITE}/consulting/) — stratégie de marque, positionnement,
   intelligence culturelle.
 
 ## La méthode — WEBLACK Perspective
@@ -94,16 +96,16 @@ l'agence revendique.
 
 ## Pages principales
 
-- [À propos](${SITE}/about) — l'agence, son histoire, sa méthode.
-- [Deo-Gratias Kpodo](${SITE}/deo-gratias-kpodo) — fondateur et directeur de création.
-- [Selected Work](${SITE}/selected-work) — études de cas des projets menés.
-- [Journal](${SITE}/journal) — récits, entretiens et analyses. Flux RSS : ${SITE}/journal/rss.xml
-- [Agenda](${SITE}/agenda) — événements de la mode et des industries créatives.
-- [Opportunities](${SITE}/opportunities) — appels à candidatures vérifiés.
-- [Engagements](${SITE}/responsibility) — responsabilité et pratiques de l'agence.
-- [Partenaires](${SITE}/partners)
-- [Contact](${SITE}/contact) — entrée segmentée : talent, marque, créatif, partenaire, média, autre.
-- [Mentions légales](${SITE}/mentions-legales)
+- [À propos](${SITE}/about/) — l'agence, son histoire, sa méthode.
+- [Deo-Gratias Kpodo](${SITE}/deo-gratias-kpodo/) — fondateur et directeur de création.
+- [Selected Work](${SITE}/selected-work/) — études de cas des projets menés.
+- [Journal](${SITE}/journal/) — récits, entretiens et analyses. Flux RSS : ${SITE}/journal/rss.xml
+- [Agenda](${SITE}/agenda/) — événements de la mode et des industries créatives.
+- [Opportunities](${SITE}/opportunities/) — appels à candidatures vérifiés.
+- [Engagements](${SITE}/responsibility/) — responsabilité et pratiques de l'agence.
+- [Partenaires](${SITE}/partners/)
+- [Contact](${SITE}/contact/) — entrée segmentée : talent, marque, créatif, partenaire, média, autre.
+- [Mentions légales](${SITE}/mentions-legales/)
 
 ## Collaborations réelles et vérifiées
 

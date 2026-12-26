@@ -42,8 +42,10 @@ interface Props {
   lcpImage?: { src: string; width: number; sizes?: string; portrait?: string; crop?: ImageCrop };
 }
 
-// MALYA est proposée sur toutes les pages publiques, sauf sa propre page et l'administration.
-const showMalya = !/^\/(en\/)?(malya|admin)(\/|$)/.test(Astro.url.pathname);
+// MALYA est proposée sur toutes les pages publiques, sauf sa propre page et l'administration —
+// et seulement là où son API répond : MALYA_ENABLED (wrangler.toml) commande à la fois les
+// fonctions et ce bouton. Sans elle, l'API renvoie 503 et le lanceur ouvrirait « Indisponible ».
+const showMalya = process.env.MALYA_ENABLED === "true" && !/^\/(en\/)?(malya|admin)(\/|$)/.test(Astro.url.pathname);
 const { lang, title, description, image, imageAlt, noindex, bodyClass, translations, lcpImage, ogType, publishedTime, modifiedTime, author, section } = Astro.props;
 const t = useTranslations(lang);
 const siteSettings = await getSiteSettings(lang);
