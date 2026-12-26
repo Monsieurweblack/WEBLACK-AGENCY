@@ -134,6 +134,12 @@
 }
 
 @layer base {
+  /* Rôles par défaut, sur la surface de la page — voir .surface-inverse. */
+  :root {
+    --text: var(--color-paper);
+    --accent: var(--color-gold);
+  }
+
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
@@ -204,7 +210,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 }
@@ -313,7 +319,7 @@
 
   .label-tracked-dot::before {
     content: "·";
-    color: var(--color-gold);
+    color: var(--accent);
     margin-inline-end: 0.75em;
   }
 
@@ -399,33 +405,17 @@
   }
 
   /*
-   * Marks the content wrapper *inside* a section that intentionally renders
-   * bg-(--color-paper) as an accent panel against the page's dominant tone
-   * (Perspective, About method, Journal/Work preview). --color-gold is
-   * tuned for the page's own surface, not this panel's — which is the
-   * *other* one, since the panel is deliberately inverted from the page.
-   * Same for --color-paper: shared card components (CardJournal, CardWork)
-   * set their title with text-(--color-paper), correct on the page's own
-   * ink surface but invisible on this panel's paper surface — here it
-   * needs to resolve to --color-ink instead.
+   * Panneau inversé (Perspective, méthode, aperçu du Journal, offre Talent) :
+   * bg-(--color-paper) au milieu d'une page --color-ink.
    *
-   * This must live on a wrapper *inside* the panel section, never on the
-   * section element itself (the one with bg-(--color-paper)) — overriding
-   * --color-paper there would also repaint the panel's own background,
-   * since background-color: var(--color-paper) on that same element would
-   * pick up the override too.
+   * --text et --accent sont des RÔLES, résolus selon la surface qui les
+   * porte ; la palette (--color-*) ne change jamais de sens selon l'endroit.
+   * Un composant partagé (CardJournal) emploie donc les rôles, et reste
+   * lisible sur les deux surfaces sans rien savoir de son parent.
    */
-  /*
-   * Texte posé sur un fond --color-ink À L'INTÉRIEUR d'un .on-light-panel
-   * (bouton plein). Résolu ici, sur la racine, donc avant la redéfinition de
-   * --color-paper ci-dessous : text-(--color-paper) y donnait du noir sur noir.
-   */
-  :root {
-    --color-on-ink: var(--color-paper);
-  }
-  .on-light-panel {
-    --color-gold: var(--color-gold-inverse);
-    --color-paper: var(--color-ink);
+  .surface-inverse {
+    --text: var(--color-ink);
+    --accent: var(--color-gold-inverse);
   }
 
   /*

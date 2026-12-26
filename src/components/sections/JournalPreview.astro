@@ -31,15 +31,15 @@ const featuredCategoryLabel = featured
 {
   articles.length > 0 && (
     <section class="bg-(--color-paper) py-24 md:py-32">
-      <div class="on-light-panel mx-auto max-w-(--container-content) px-6 md:px-10">
+      <div class="surface-inverse mx-auto max-w-(--container-content) px-6 md:px-10">
         <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
           <div class="max-w-2xl">
-            <p class="label-tracked label-tracked-dot text-(--color-gold)">{t("home.journal.eyebrow")}</p>
+            <p class="label-tracked label-tracked-dot text-(--accent)">{t("home.journal.eyebrow")}</p>
             <h2 class="font-display mt-4 text-4xl text-(--color-ink) sm:text-5xl">{t("home.journal.title")}</h2>
           </div>
           <a
             href={localizedPath(lang, "/journal")}
-            class="label-tracked shrink-0 text-(--color-ink)/60 transition-colors hover:text-(--color-gold)"
+            class="label-tracked shrink-0 text-(--color-ink)/60 transition-colors hover:text-(--accent)"
           >
             {t("home.journal.cta")} &rarr;
           </a>
@@ -67,11 +67,11 @@ const featuredCategoryLabel = featured
               <p class="label-tracked mt-4 text-(--color-ink)/60 lg:mt-0">
                 {featuredCategoryLabel} · {featuredDate}
               </p>
-              <h3 class="font-display mt-4 text-2xl text-(--color-ink) transition-colors group-hover:text-(--color-gold) sm:text-3xl">
+              <h3 class="font-display mt-4 text-2xl text-(--color-ink) transition-colors group-hover:text-(--accent) sm:text-3xl">
                 {featured.data.title}
               </h3>
               <p class="mt-4 max-w-xl text-(--color-ink)/70">{featured.data.excerpt}</p>
-              <span class="label-tracked mt-5 inline-flex items-center gap-2 text-(--color-ink)/60 transition-colors group-hover:text-(--color-gold)">
+              <span class="label-tracked mt-5 inline-flex items-center gap-2 text-(--color-ink)/60 transition-colors group-hover:text-(--accent)">
                 {t("journal.readMore")} &rarr;
               </span>
             </div>

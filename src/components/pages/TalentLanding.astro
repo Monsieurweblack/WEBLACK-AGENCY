@@ -251,9 +251,9 @@ const collaborationHref = briefPath(lang, { division: "talent", from: "talent" }
       déjà établi ailleurs sur le site (Perspective.astro, JournalPreview)
       plutôt que d'inventer une nouvelle rupture visuelle. */}
   <section class="bg-(--color-paper) py-24 md:py-32">
-    <div class="on-light-panel mx-auto max-w-(--container-content) px-6 md:px-10">
+    <div class="surface-inverse mx-auto max-w-(--container-content) px-6 md:px-10">
       <div class="max-w-2xl" data-reveal>
-        <p class="label-tracked label-tracked-dot text-(--color-gold)">{t("talent.journey.eyebrow")}</p>
+        <p class="label-tracked label-tracked-dot text-(--accent)">{t("talent.journey.eyebrow")}</p>
         <h2 class="font-display mt-4 text-4xl text-(--color-ink) sm:text-5xl">{t("talent.journey.title")}</h2>
         <p class="mt-4 max-w-xl text-(--color-ink)/70">{t("talent.journey.body")}</p>
       </div>
@@ -328,10 +328,10 @@ const collaborationHref = briefPath(lang, { division: "talent", from: "talent" }
       des promoteurs, marques, agences et organisateurs — séparé de la
       candidature individuelle, jamais confondu avec elle. */}
   <section id="collaborations" class="scroll-mt-24 bg-(--color-paper) py-24 md:py-32">
-    <div class="on-light-panel mx-auto max-w-(--container-content) px-6 md:px-10">
+    <div class="surface-inverse mx-auto max-w-(--container-content) px-6 md:px-10">
       <div class="grid grid-cols-1 gap-8 md:grid-cols-[1fr_1.2fr] md:gap-16" data-reveal>
         <div>
-          <p class="label-tracked label-tracked-dot text-(--color-gold)">{offer.name} · {offer.audiencesTitle}</p>
+          <p class="label-tracked label-tracked-dot text-(--accent)">{offer.name} · {offer.audiencesTitle}</p>
           <h2 class="font-display mt-4 text-4xl text-(--color-ink) sm:text-5xl">{offer.valueTitle}</h2>
         </div>
         <div>
@@ -353,9 +353,9 @@ const collaborationHref = briefPath(lang, { division: "talent", from: "talent" }
               data-reveal
               data-reveal-delay={String(i * 0.06)}
             >
-              <h3 class="font-display text-2xl text-(--color-ink) transition-colors group-hover:text-(--color-gold)">{TALENT_SERVICES[lang][service]!.name}</h3>
+              <h3 class="font-display text-2xl text-(--color-ink) transition-colors group-hover:text-(--accent)">{TALENT_SERVICES[lang][service]!.name}</h3>
               <p class="mt-3 text-(--color-ink)/70">{TALENT_SERVICES[lang][service]!.desc}</p>
-              <span class="label-tracked mt-auto pt-6 text-(--color-ink)/65 transition-colors group-hover:text-(--color-gold)">{SHARED[lang].briefCta} &rarr;</span>
+              <span class="label-tracked mt-auto pt-6 text-(--color-ink)/65 transition-colors group-hover:text-(--accent)">{SHARED[lang].briefCta} &rarr;</span>
             </a>
           ))
         }
@@ -383,7 +383,7 @@ const collaborationHref = briefPath(lang, { division: "talent", from: "talent" }
           href={collaborationHref}
           data-cta-division="talent"
           data-cta-location="final"
-          class="label-tracked inline-flex min-h-12 shrink-0 items-center gap-2 bg-(--color-ink) px-7 py-3.5 text-(--color-on-ink) transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-(--color-ink-soft)"
+          class="label-tracked inline-flex min-h-12 shrink-0 items-center gap-2 bg-(--color-ink) px-7 py-3.5 text-(--color-paper) transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-(--color-ink-soft)"
         >
           {offer.cta} &rarr;
         </a>
