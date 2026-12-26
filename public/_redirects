@@ -1,41 +1,145 @@
-# Real, edge-level 301s for retired routes (mirrors astro.config.mjs `redirects`).
-# Cloudflare Pages serves these before any HTML is generated — without this
-# file, visitors and crawlers only ever saw Astro's client-side fallback (a
-# 0-delay meta-refresh page, itself still generated and left in place as a
-# safety net for anything not covered here).
-/institut       /about       301
-/en/institut    /en/about    301
-/poles          /about       301
-/en/poles       /en/about    301
-/a-propos       /about       301
-/en/a-propos    /en/about    301
-/talents        /talent      301
-/en/talents     /en/talent   301
-/talents/*      /talent/:splat      301
-/en/talents/*   /en/talent/:splat   301
-/evenements       /selected-work     301
-/en/evenements    /en/selected-work  301
-/etudes-de-cas    /selected-work     301
-/en/etudes-de-cas /en/selected-work  301
-/actualites       /journal     301
-/en/actualites    /en/journal  301
-/partenaires      /partners    301
-/en/partenaires   /en/partners 301
+# 301 servies par Cloudflare Pages, avant tout HTML. Chaque ancienne adresse
+# mène directement à l'adresse finale (barre comprise) : jamais de chaîne.
+# Les adresses en vigueur vivent dans src/i18n/routes.ts.
+# Ordre : la première règle qui correspond gagne.
+# Règles fixes d'abord, règles à variable ensuite : Cloudflare compte dans son
+# plafond de 100 règles dynamiques tout ce qui suit la première, et ignore le reste.
 
-# Langues retirées le 2026-11-04 (WEBLACK est exclusivement FR / EN).
-# Seules /nb/, /nb/about/, /zh/ et /zh/about/ ont été publiées ; chacune
-# renvoie vers son équivalent anglais exact — pour un lecteur norvégien ou
-# chinois, l'anglais est la langue la plus probablement lue. Le joker garde
-# le chemin (jamais tout vers l'accueil) ; registre dans docs/i18n.md.
-/nb     /en/          301
-/nb/*   /en/:splat    301
-/zh     /en/          301
-/zh/*   /en/:splat    301
 
-# TEMPORAIRE (302), validé le 2026-11-04 : la version anglaise de l'annonce
-# du partenariat NTA n'existe plus qu'en brouillon dans Sanity. L'URL,
-# publiée jusqu'au 31 octobre, renvoie vers l'article français — la même
-# annonce — plutôt que vers une 404. À RETIRER dès qu'une version anglaise
-# validée est publiée (sinon ce renvoi masquerait la page).
-/en/journal/partenariat-nuit-du-textile-africain    /journal/l-agence-weblack-annonce-un-partenariat-avec-la-nuit-du-textile-africain-une-nouvelle-ambition-pour-la-creation-africaine/  302
-/en/journal/partenariat-nuit-du-textile-africain/   /journal/l-agence-weblack-annonce-un-partenariat-avec-la-nuit-du-textile-africain-une-nouvelle-ambition-pour-la-creation-africaine/  302
+# Adresses en vigueur jusqu'en décembre 2026 (site « écosystème »), français
+/about                                             /a-propos/  301
+/about/                                            /a-propos/  301
+/creative                                          /creatif/  301
+/creative/                                         /creatif/  301
+/selected-work                                     /projets/  301
+/selected-work/                                    /projets/  301
+/boutique                                          /showroom/  301
+/boutique/                                         /showroom/  301
+/agenda                                            /en-ce-moment/  301
+/agenda/                                           /en-ce-moment/  301
+/opportunities                                     /en-ce-moment/  301
+/opportunities/                                    /en-ce-moment/  301
+/live                                              /en-ce-moment/  301
+/live/                                             /en-ce-moment/  301
+/live/archive                                      /en-ce-moment/  301
+/live/archive/                                     /en-ce-moment/  301
+/partners                                          /projets/  301
+/partners/                                         /projets/  301
+/responsibility                                    /a-propos/#engagements  301
+/responsibility/                                   /a-propos/#engagements  301
+/talent/candidature                                /candidater/  301
+/talent/candidature/                               /candidater/  301
+/talent/plateforme                                 /candidater/protection-des-donnees/  301
+/talent/plateforme/                                /candidater/protection-des-donnees/  301
+
+# Les mêmes, anglais
+/en/selected-work                                  /en/projects/  301
+/en/selected-work/                                 /en/projects/  301
+/en/boutique                                       /en/showroom/  301
+/en/boutique/                                      /en/showroom/  301
+/en/agenda                                         /en/whats-on/  301
+/en/agenda/                                        /en/whats-on/  301
+/en/opportunities                                  /en/whats-on/  301
+/en/opportunities/                                 /en/whats-on/  301
+/en/live                                           /en/whats-on/  301
+/en/live/                                          /en/whats-on/  301
+/en/live/archive                                   /en/whats-on/  301
+/en/live/archive/                                  /en/whats-on/  301
+/en/partners                                       /en/projects/  301
+/en/partners/                                      /en/projects/  301
+/en/responsibility                                 /en/about/#engagements  301
+/en/responsibility/                                /en/about/#engagements  301
+/en/talent/candidature                             /en/apply/  301
+/en/talent/candidature/                            /en/apply/  301
+/en/talent/plateforme                              /en/apply/data-protection/  301
+/en/talent/plateforme/                             /en/apply/data-protection/  301
+/en/partenaires                                    /en/projects/  301
+/en/partenaires/                                   /en/projects/  301
+/en/a-propos                                       /en/about/  301
+/en/a-propos/                                      /en/about/  301
+/en/mentions-legales                               /en/legal-notice/  301
+/en/mentions-legales/                              /en/legal-notice/  301
+/en/politique-de-confidentialite                   /en/privacy-policy/  301
+/en/politique-de-confidentialite/                  /en/privacy-policy/  301
+
+# Adresses plus anciennes encore
+/institut                                          /a-propos/  301
+/institut/                                         /a-propos/  301
+/en/institut                                       /en/about/  301
+/en/institut/                                      /en/about/  301
+/poles                                             /a-propos/  301
+/poles/                                            /a-propos/  301
+/en/poles                                          /en/about/  301
+/en/poles/                                         /en/about/  301
+/talents                                           /talent/  301
+/talents/                                          /talent/  301
+/en/talents                                        /en/talent/  301
+/en/talents/                                       /en/talent/  301
+/talent/apply                                      /candidater/  301
+/talent/apply/                                     /candidater/  301
+/en/talent/apply                                   /en/apply/  301
+/en/talent/apply/                                  /en/apply/  301
+/evenements                                        /projets/  301
+/evenements/                                       /projets/  301
+/en/evenements                                     /en/projects/  301
+/en/evenements/                                    /en/projects/  301
+/etudes-de-cas                                     /projets/  301
+/etudes-de-cas/                                    /projets/  301
+/en/etudes-de-cas                                  /en/projects/  301
+/en/etudes-de-cas/                                 /en/projects/  301
+/actualites                                        /journal/  301
+/actualites/                                       /journal/  301
+/en/actualites                                     /en/journal/  301
+/en/actualites/                                    /en/journal/  301
+/partenaires                                       /projets/  301
+/partenaires/                                      /projets/  301
+
+# Langues retirées le 2026-11-04 : seules /nb/, /nb/about/, /zh/ et /zh/about/
+# ont été publiées ; chacune renvoie vers son équivalent anglais (docs/i18n.md).
+/nb                                                /en/  301
+/nb/                                               /en/  301
+/nb/about                                          /en/about/  301
+/nb/about/                                         /en/about/  301
+/zh                                                /en/  301
+/zh/                                               /en/  301
+/zh/about                                          /en/about/  301
+/zh/about/                                         /en/about/  301
+
+# TEMPORAIRE (302), validé le 2026-11-04 : la version anglaise de l'annonce NTA
+# n'existe qu'en brouillon. À RETIRER dès qu'elle est publiée.
+/en/journal/partenariat-nuit-du-textile-africain   /journal/l-agence-weblack-annonce-un-partenariat-avec-la-nuit-du-textile-africain-une-nouvelle-ambition-pour-la-creation-africaine/  302
+/en/journal/partenariat-nuit-du-textile-africain/  /journal/l-agence-weblack-annonce-un-partenariat-avec-la-nuit-du-textile-africain-une-nouvelle-ambition-pour-la-creation-africaine/  302
+
+# --- Règles à variable (:slug, *) ---
+/selected-work/:slug                               /projets/:slug/  301
+/selected-work/:slug/                              /projets/:slug/  301
+/boutique/collection/:slug                         /showroom/collection/:slug/  301
+/boutique/collection/:slug/                        /showroom/collection/:slug/  301
+/boutique/:slug                                    /showroom/:slug/  301
+/boutique/:slug/                                   /showroom/:slug/  301
+/agenda/:slug                                      /en-ce-moment/rendez-vous/:slug/  301
+/agenda/:slug/                                     /en-ce-moment/rendez-vous/:slug/  301
+/opportunities/:slug                               /en-ce-moment/opportunites/:slug/  301
+/opportunities/:slug/                              /en-ce-moment/opportunites/:slug/  301
+/live/:slug/calendar.ics                           /en-ce-moment/replays/:slug/calendar.ics  301
+/live/:slug                                        /en-ce-moment/replays/:slug/  301
+/live/:slug/                                       /en-ce-moment/replays/:slug/  301
+/en/selected-work/:slug                            /en/projects/:slug/  301
+/en/selected-work/:slug/                           /en/projects/:slug/  301
+/en/boutique/collection/:slug                      /en/showroom/collection/:slug/  301
+/en/boutique/collection/:slug/                     /en/showroom/collection/:slug/  301
+/en/boutique/:slug                                 /en/showroom/:slug/  301
+/en/boutique/:slug/                                /en/showroom/:slug/  301
+/en/agenda/:slug                                   /en/whats-on/events/:slug/  301
+/en/agenda/:slug/                                  /en/whats-on/events/:slug/  301
+/en/opportunities/:slug                            /en/whats-on/opportunities/:slug/  301
+/en/opportunities/:slug/                           /en/whats-on/opportunities/:slug/  301
+/en/live/:slug/calendar.ics                        /en/whats-on/replays/:slug/calendar.ics  301
+/en/live/:slug                                     /en/whats-on/replays/:slug/  301
+/en/live/:slug/                                    /en/whats-on/replays/:slug/  301
+/talents/:slug                                     /talent/:slug/  301
+/talents/:slug/                                    /talent/:slug/  301
+/en/talents/:slug                                  /en/talent/:slug/  301
+/en/talents/:slug/                                 /en/talent/:slug/  301
+/nb/*                                              /en/:splat  301
+/zh/*                                              /en/:splat  301

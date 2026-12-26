@@ -1,0 +1,98 @@
+---
+import "../../styles/system.css";
+import Breadcrumb from "./Breadcrumb.astro";
+import RemoteImage from "../media/RemoteImage.astro";
+import type { Lang } from "../../i18n/utils";
+import { insecable } from "../../lib/offers";
+import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+/** Ouverture de page : fil d'Ariane, H1, une phrase, une action. Photographie réelle à droite quand elle existe. */
+interface Props {
+  lang: Lang;
+  titre: string;
+  texte?: string;
+  /** Libellé du dernier maillon du fil, si la page n'est pas une rubrique. */
+  fil?: string;
+  image?: { src: string; alt: string; width: number; height: number; legende?: string; position?: string };
+}
+const { lang, titre, texte, fil, image } = Astro.props;
+---
+
+<header class:list={["tete-page", { illustree: image }]} data-surface="noir">
+  <div class="texte">
+    <Breadcrumb lang={lang} title={fil} />
+    <h1 class="t-titre-2">{insecable(titre)}</h1>
+    {texte && <p class="t-appel t-doux">{insecable(texte)}</p>}
+    <slot />
+  </div>
+  {
+    image && (
+      <figure>
+        <div class="cadre" style={`--position:${image.position ?? "50% 50%"}`}>
+          <RemoteImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={HEAD_IMAGE_SIZES} loading="eager" fetchpriority="high" />
+        </div>
+        {image.legende && <figcaption>{image.legende}</figcaption>}
+      </figure>
+    )
+  }
+</header>
+
+<style>
+  .tete-page {
+    padding: calc(var(--header-h) + clamp(1.25rem, 3vw, 3rem)) var(--marge) clamp(3rem, 6vw, 5.5rem);
+  }
+  .illustree {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  h1 {
+    max-width: 14em;
+    margin-top: clamp(1.25rem, 3vw, 2.5rem);
+    line-height: 1.04;
+  }
+  .t-appel {
+    max-width: 38rem;
+    margin: 1.5rem 0 0;
+  }
+  .texte > :global(.actions-page) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: 2rem;
+  }
+  figure {
+    margin: 0;
+  }
+  .cadre {
+    aspect-ratio: 4 / 5;
+    max-height: 72svh;
+    width: 100%;
+    overflow: hidden;
+    background: var(--obsidienne);
+  }
+  .cadre :global(figure),
+  .cadre :global(picture) {
+    display: block;
+    height: 100%;
+    margin: 0;
+  }
+  .cadre :global(img) {
+    object-position: var(--position);
+  }
+  figcaption {
+    padding-top: 0.75rem;
+    color: var(--text-soft);
+    font-size: var(--t-legende);
+    line-height: 1.5;
+  }
+  @media (max-width: 860px) {
+    .illustree {
+      grid-template-columns: 1fr;
+    }
+    .cadre {
+      aspect-ratio: 3 / 2;
+    }
+  }
+</style>

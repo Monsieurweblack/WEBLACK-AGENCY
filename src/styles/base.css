@@ -96,11 +96,11 @@
      * forçait une mise en page complète (164 ms, processeur ralenti 4 fois).
      * nav.ts la remplace ensuite par la mesure réelle.
      */
-    --header-h: calc(68px + env(safe-area-inset-top, 0px));
+    --header-h: calc(65px + env(safe-area-inset-top, 0px));
   }
   @media (min-width: 768px) {
     :root {
-      --header-h: calc(84px + env(safe-area-inset-top, 0px));
+      --header-h: calc(73px + env(safe-area-inset-top, 0px));
     }
   }
 
@@ -277,8 +277,8 @@
     font-family: var(--font-sans);
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.22em;
-    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    font-size: 0.8125rem;
   }
 
   .label-tracked-dot::before {
@@ -298,6 +298,7 @@
   }
 
   .prose-weblack {
+    overflow-wrap: anywhere; /* adresses et URL longues, zoom fort */
     color: color-mix(in srgb, var(--color-paper) 78%, transparent);
     font-size: 1.0625rem;
     line-height: 1.75;
@@ -346,12 +347,12 @@
   .prose-weblack figcaption {
     margin-top: 0.75em;
     font-family: var(--font-sans);
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     letter-spacing: 0.02em;
-    color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+    color: color-mix(in srgb, var(--color-paper) 65%, transparent);
   }
   .prose-weblack--ink figcaption {
-    color: color-mix(in srgb, var(--color-ink) 65%, transparent);
+    color: color-mix(in srgb, var(--color-ink) 70%, transparent);
   }
 
   .prose-weblack--ink {
@@ -362,7 +363,7 @@
     color: var(--color-ink);
   }
   .prose-weblack--ink em {
-    color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+    color: color-mix(in srgb, var(--color-ink) 70%, transparent);
   }
   .prose-weblack--ink a {
     color: var(--color-gold-inverse);

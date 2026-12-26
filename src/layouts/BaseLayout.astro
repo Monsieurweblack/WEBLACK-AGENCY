@@ -6,7 +6,6 @@ import Seo from "../components/layout/Seo.astro";
 import ConsentBanner from "../components/layout/ConsentBanner.astro";
 import NewsletterPopup from "../components/sections/NewsletterPopup.astro";
 import MalyaLauncher from "../components/layout/MalyaLauncher.astro";
-import Snowfall from "../components/Seasonal/Snowfall.astro";
 import { useTranslations, type Lang, type TranslationMap } from "../i18n/utils";
 import { LOCALES } from "../i18n/locales";
 import { getSiteSettings } from "../lib/content";
@@ -32,7 +31,11 @@ interface Props {
   author?: string;
   section?: string;
   bodyClass?: string;
+  /** Ton de l'en-tête au premier rendu : "clair" quand la page s'ouvre sur une surface claire. */
+  headerTone?: "sombre" | "clair";
   translations?: TranslationMap;
+  /** Faux quand la page porte déjà le formulaire de la lettre (accueil, « En ce moment »). */
+  footerLetter?: boolean;
   /**
    * L'image LCP de la page, avec EXACTEMENT les mêmes src, width et sizes
    * que le RemoteImage qui l'affiche. Elle arrive sinon après ~110 Ko de
@@ -46,7 +49,7 @@ interface Props {
 // et seulement là où son API répond : MALYA_ENABLED (wrangler.toml) commande à la fois les
 // fonctions et ce bouton. Sans elle, l'API renvoie 503 et le lanceur ouvrirait « Indisponible ».
 const showMalya = process.env.MALYA_ENABLED === "true" && !/^\/(en\/)?(malya|admin)(\/|$)/.test(Astro.url.pathname);
-const { lang, title, description, image, imageAlt, noindex, bodyClass, translations, lcpImage, ogType, publishedTime, modifiedTime, author, section } = Astro.props;
+const { lang, title, description, image, imageAlt, noindex, bodyClass, headerTone, translations, lcpImage, ogType, publishedTime, modifiedTime, author, section, footerLetter } = Astro.props;
 const t = useTranslations(lang);
 const siteSettings = await getSiteSettings(lang);
 // Variante locale : seules les sources AVIF sont préchargées, filtrées par
@@ -207,7 +210,7 @@ const lcpPreload = lcpPreloads.length > 0;
     <script is:inline>
       (function () {
         var NAME = "work-media";
-        var WORK = /\/selected-work\/[^/]+\/?$/;
+        var WORK = /\/(projets|projects)\/[^/]+\/?$/;
         var path = function (url) {
           return new URL(url, location.href).pathname.replace(/\/$/, "");
         };
@@ -265,14 +268,13 @@ const lcpPreload = lcpPreloads.length > 0;
     >
       {t("common.skipToContent")}
     </a>
-    <Header lang={lang} translations={translations} siteSettings={siteSettings} />
+    <Header lang={lang} translations={translations} tone={headerTone} />
     <main id="main-content">
       <slot />
     </main>
-    <Footer lang={lang} siteSettings={siteSettings} />
+    <Footer lang={lang} siteSettings={siteSettings} letter={footerLetter} />
     <NewsletterPopup lang={lang} />
     <ConsentBanner lang={lang} />
-    <Snowfall lang={lang} />
     {showMalya && <MalyaLauncher lang={lang} />}
     {
       /*

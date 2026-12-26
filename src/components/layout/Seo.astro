@@ -1,6 +1,9 @@
 ---
 import { useTranslations, resolveTranslations, type Lang, type TranslationMap } from "../../i18n/utils";
 import { LOCALES, defaultLocale, ogLocaleFor } from "../../i18n/locales";
+import { localizedPath } from "../../i18n/utils";
+import { breadcrumb } from "../../lib/breadcrumb";
+import { DIVISION_COPY, DIVISION_ORDER } from "../../lib/divisions";
 import { SOCIAL_LINKS } from "../../lib/social";
 import type { SiteSettingsData } from "../../lib/content";
 
@@ -28,7 +31,7 @@ interface Props {
   author?: string;
   /** Rubrique de l'article (catégorie éditoriale réelle). */
   section?: string;
-  /** From the "siteSettings" Sanity singleton — used only as the fallback source for title/description/OG image when the page doesn't supply its own. Falls back to i18n copy when unavailable. */
+  /** From the "siteSettings" Sanity singleton — fallback for the OG image, site name and social links when the page doesn't supply its own. Falls back to i18n copy when unavailable. */
   siteSettings?: SiteSettingsData;
   /**
    * Per-locale map of this exact content's URL in each other locale —
@@ -47,8 +50,8 @@ interface Props {
 const { lang, title, description, image, imageAlt, noindex = false, translations, siteSettings, ogType = "website", publishedTime, modifiedTime, author, section } = Astro.props;
 const t = useTranslations(lang);
 
-const pageTitle = title ? `${title} — WEBLACK` : (siteSettings?.seoTitle ?? t("seo.default.title"));
-const pageDescription = description ?? siteSettings?.seoDescription ?? t("seo.default.description");
+const pageTitle = title ? `${title} — WEBLACK` : t("seo.default.title");
+const pageDescription = description ?? t("seo.default.description");
 const DEFAULT_OG_IMAGE = lang === "fr" ? "/photos/og-weblack-fr.jpg" : "/photos/og-weblack-en.jpg";
 const ogImage = new URL(image ?? siteSettings?.ogImage?.url ?? DEFAULT_OG_IMAGE, Astro.site);
 const isDefaultOgImage = !image;
@@ -115,47 +118,19 @@ const FOUNDER_ID = `${homeUrl}#founder`;
  * maillon porte le titre de la page et non son slug, et la home n'a pas de
  * fil — on n'annonce pas un chemin qui n'en est pas un.
  */
-const SECTION_LABELS: Record<string, string> = {
-  journal: t("nav.journal"),
-  agenda: t("nav.agenda"),
-  "selected-work": t("nav.selectedwork"),
-  talent: t("nav.talent"),
-  creative: t("nav.creative"),
-  consulting: t("nav.consulting"),
-  partners: t("nav.partners"),
-  about: t("nav.about"),
-  responsibility: t("nav.responsibility"),
-  contact: t("nav.contact"),
-  live: t("nav.live"),
-};
-
-const pathSegments = Astro.url.pathname.split("/").filter(Boolean).filter((s) => s !== lang);
-
-const breadcrumb =
-  pathSegments.length > 0
-    ? {
-        "@type": "BreadcrumbList",
-        "@id": `${canonicalUrl.toString()}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "WEBLACK", item: homeUrl },
-          ...pathSegments.map((segment, index) => ({
-            "@type": "ListItem",
-            position: index + 2,
-            // Une rubrique garde toujours son nom de navigation, y compris
-            // en bout de chemin : sur /selected-work le fil doit dire
-            // « Projets », pas la phrase d'accroche de la page. Seul un
-            // segment qui n'est pas une rubrique — un slug d'article, un
-            // événement — prend le titre, qui est alors le seul libellé
-            // lisible dont on dispose.
-            name: SECTION_LABELS[segment] ?? (index === pathSegments.length - 1 ? (title ?? segment) : segment),
-            item: new URL(
-              `${lang === defaultLocale ? "" : `/${lang}`}/${pathSegments.slice(0, index + 1).join("/")}/`,
-              Astro.site,
-            ).toString(),
-          })),
-        ],
-      }
-    : undefined;
+const crumbs = breadcrumb(lang, Astro.url.pathname, title);
+const breadcrumbSchema = crumbs.length
+  ? {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl.toString()}#breadcrumb`,
+      itemListElement: crumbs.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: new URL(crumb.path, Astro.site).toString(),
+      })),
+    }
+  : undefined;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -166,8 +141,7 @@ const structuredData = {
       name: siteSettings?.siteName ?? "WEBLACK",
       url: homeUrl,
       logo: logoUrl,
-      image: ogImage.toString(),
-      description: siteSettings?.seoDescription ?? t("seo.default.description"),
+      description: t("seo.default.description"),
       // Fondée en 2010 — le seul repère temporel que le projet établisse.
       foundingDate: "2010",
       founder: { "@id": FOUNDER_ID },
@@ -209,23 +183,20 @@ const structuredData = {
               "Création africaine et afro-descendante",
               "Industries créatives africaines",
             ],
-      // Les trois divisions, telles qu'elles existent dans la navigation du
-      // site — pas une liste d'offres inventée pour le balisage.
-      hasOfferCatalog: {
+            hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: siteSettings?.siteName ?? "WEBLACK",
-        itemListElement: [
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Talent", url: `${homeUrl}talent` } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Creative", url: `${homeUrl}creative` } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Consulting", url: `${homeUrl}consulting` } },
-        ],
+        itemListElement: DIVISION_ORDER.map((division) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: DIVISION_COPY[lang][division].name, url: new URL(localizedPath(lang, `/${division}`), Astro.site).toString() },
+        })),
       },
     },
     {
       "@type": "Person",
       "@id": FOUNDER_ID,
       name: "Deo-Gratias Kpodo",
-      jobTitle: "Founder & Creative Director",
+      jobTitle: t("about.founder.role"),
       worksFor: { "@id": ORG_ID },
     },
     {
@@ -244,11 +215,11 @@ const structuredData = {
       description: pageDescription,
       isPartOf: { "@id": `${homeUrl}#website` },
       inLanguage: schemaLang,
-      ...(breadcrumb ? { breadcrumb: { "@id": breadcrumb["@id"] } } : {}),
+      ...(breadcrumbSchema ? { breadcrumb: { "@id": breadcrumbSchema["@id"] } } : {}),
     },
     // Le fil n'apparaît que sur les pages qui en ont un : la home n'est pas
     // au bout d'un chemin.
-    ...(breadcrumb ? [breadcrumb] : []),
+    ...(breadcrumbSchema ? [breadcrumbSchema] : []),
   ],
 };
 ---

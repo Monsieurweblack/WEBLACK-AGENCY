@@ -42,7 +42,7 @@ const indexUrl = localizedPath(lang, "/search-index.json");
 >
   <div class="w-full max-w-2xl">
     <div class="flex items-center gap-4 border-b border-(--color-line) pb-4">
-      <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 text-(--color-paper)/50" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 text-(--color-paper)/70" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
         <circle cx="10.8" cy="10.8" r="6.3" />
         <path d="m19.5 19.5-4.15-4.15" stroke-linecap="round" />
       </svg>
@@ -58,14 +58,14 @@ const indexUrl = localizedPath(lang, "/search-index.json");
         type="button"
         id="search-close"
         aria-label={t("search.close")}
-        class="shrink-0 text-(--color-paper)/50 transition-colors hover:text-(--color-gold)"
+        class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-(--color-paper)/70 transition-colors hover:text-(--color-gold)"
       >
         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M6 6l12 12M18 6 6 18" stroke-linecap="round" />
         </svg>
       </button>
     </div>
-    <p id="search-hint" class="mt-4 text-sm text-(--color-paper)/50">{t("search.hint")}</p>
+    <p id="search-hint" class="mt-4 text-sm text-(--color-paper)/70">{t("search.hint")}</p>
     <ul id="search-results" class="mt-2 max-h-[60vh] space-y-1 overflow-y-auto"></ul>
   </div>
 </div>
@@ -75,9 +75,9 @@ const indexUrl = localizedPath(lang, "/search-index.json");
     <a class="group flex items-baseline justify-between gap-4 border-b border-(--color-line) py-4 transition-colors hover:border-(--color-gold)">
       <span>
         <span class="block text-(--color-paper) group-hover:text-(--color-gold)" data-result-title></span>
-        <span class="mt-1 block text-sm text-(--color-paper)/50" data-result-description></span>
+        <span class="mt-1 block text-sm text-(--color-paper)/70" data-result-description></span>
       </span>
-      <span class="label-tracked shrink-0 text-(--color-paper)/50" data-result-type></span>
+      <span class="label-tracked shrink-0 text-(--color-paper)/70" data-result-type></span>
     </a>
   </li>
 </template>

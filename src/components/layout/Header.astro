@@ -1,499 +1,343 @@
 ---
+/**
+ * En-tête : six rubriques, une action (« Démarrer un brief »), la langue.
+ *
+ * Toujours sur un fond plein, donc toujours lisible : noir sur les pages
+ * sombres, ivoire avec texte noir sur les surfaces claires. La page choisit
+ * le ton de départ (`tone`) ; nav.ts suit ensuite la surface sous la barre.
+ * Sous 1080 px, les mêmes rubriques passent dans une liste simple.
+ */
 import "../../styles/system.css";
-import { Image, getImage } from "astro:assets";
-import LanguageSwitcher from "./LanguageSwitcher.astro";
-import WorkWithPicker from "./WorkWithPicker.astro";
-import SocialLinks from "./SocialLinks.astro";
-import SearchOverlay from "./SearchOverlay.astro";
-import talentVolume from "../../assets/core/core-talent-d.jpg";
-import creativeVolume from "../../assets/core/core-crea-d.jpg";
-import consultingVolume from "../../assets/core/core-cons-d.jpg";
+import { Image } from "astro:assets";
 import weblackIcon from "../../assets/logo/weblack-icon-gold-180.png";
-import type { ImageMetadata } from "astro";
 import { useTranslations, localizedPath, resolveTranslations, type Lang, type TranslationMap } from "../../i18n/utils";
 import { LOCALES } from "../../i18n/locales";
-import { getLiveEntries, primaryLive, getBoutiqueSettings, type SiteSettingsData } from "../../lib/content";
+import { getMoment } from "../../lib/content";
+import { CONTACT_PHONE } from "../../lib/contact";
+import { briefPath } from "../../lib/offers";
 
 interface Props {
   lang: Lang;
   translations?: TranslationMap;
-  siteSettings?: SiteSettingsData;
+  tone?: "sombre" | "clair";
 }
 
-const { lang, translations, siteSettings } = Astro.props;
+const { lang, translations, tone = "sombre" } = Astro.props;
 const t = useTranslations(lang);
-
-/**
- * Indicateur Header (WEBLACK LIVE PRIORITY EXPERIENCE) : même source de
- * vérité que /live et que la homepage — primaryLive()/resolveLiveState(),
- * jamais une seconde règle de priorité ou de détection. Le calcul au build
- * (youtube toujours "unknown" hors EDITORIAL) ne peut par nature jamais
- * confirmer ON_AIR pour un live AUTOMATED/HYBRID réel : le script client
- * partagé (live-experience.ts) reprend le calcul en temps réel et révèle
- * l'indicateur seulement sur confirmation réelle.
- */
-// Les deux fetch Sanity de ce Header (Live + Boutique) tournent en
-// parallèle — jamais l'un après l'autre : ce composant est rendu sur
-// chaque page du site, donc toute latence ajoutée ici se multiplie par le
-// nombre de pages du build (getBoutiqueSettings reste par ailleurs
-// mémoïsée pour tout le build, voir content.ts).
-const [liveEntries, boutiqueSettings] = await Promise.all([getLiveEntries(lang), getBoutiqueSettings(lang)]);
-const activeLive = primaryLive(liveEntries, new Date());
-const isEditorialOnAir = Boolean(activeLive && activeLive.controlMode === "EDITORIAL" && activeLive.state === "ON_AIR");
-const isTimeSensitive = Boolean(
-  activeLive &&
-    activeLive.controlMode !== "EDITORIAL" &&
-    (activeLive.state === "SCHEDULED" || activeLive.state === "PRELIVE" || activeLive.state === "ON_AIR" || activeLive.state === "ENDING"),
-);
-const showNow = isEditorialOnAir || (isTimeSensitive && (activeLive!.state === "ON_AIR" || activeLive!.state === "ENDING"));
-const dynamicLiveHref = activeLive ? localizedPath(lang, `/live/${activeLive.slug}/`) : undefined;
-
-const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
-
-/**
- * Le menu : les trois divisions en très grand, puis tout le reste en liste.
- * Deux listes nommées, pour qu'un lecteur d'écran et un moteur distinguent les
- * métiers de l'agence de ce qu'elle publie et de ce qu'elle est.
- */
-const link = (label: string, route: string) => {
+const currentPath = Astro.url.pathname;
+const items = (
+  [
+    ["nav.talent", "/talent"],
+    ["nav.creative", "/creative"],
+    ["nav.consulting", "/consulting"],
+    ["nav.selectedwork", "/projets"],
+    ["nav.journal", "/journal"],
+    ["nav.about", "/a-propos"],
+  ] as const
+).map(([label, route]) => {
   const href = localizedPath(lang, route);
-  return { label, href, isActive: href.replace(/\/$/, "") === currentPath };
-};
-// Le volume de chaque division apparaît au survol ou au focus de son nom ; l'image n'est demandée qu'à ce moment.
-const volume = async (src: ImageMetadata) => (await getImage({ src, width: 1600, format: "webp", quality: 76 })).src;
-const divisions = [
-  { ...link(t("nav.talent"), "/talent"), id: "talent", image: await volume(talentVolume) },
-  { ...link(t("nav.creative"), "/creative"), id: "creatif", image: await volume(creativeVolume) },
-  { ...link(t("nav.consulting"), "/consulting"), id: "consulting", image: await volume(consultingVolume) },
-];
-const pages = [
-  link(t("nav.selectedwork"), "/selected-work"),
-  link(t("nav.journal"), "/journal"),
-  link(t("nav.agenda"), "/agenda"),
-  link(t("nav.opportunities"), "/opportunities"),
-  ...(boutiqueSettings.active ? [link(boutiqueSettings.navigationLabel, "/boutique")] : []),
-  link(t("nav.about"), "/about"),
-  link(t("nav.responsibility"), "/responsibility"),
-  link(t("nav.partners"), "/partners"),
-  link(t("nav.live"), "/live"),
-  link(t("nav.contact"), "/contact"),
-];
-// Liste à plat, pour la navigation sans JavaScript : les mêmes entrées, jamais une seconde définition.
-const navItems = [...divisions, ...pages];
-
-// Sur téléphone, la langue quitte la barre pour le pied du menu : une ligne d'en-tête au lieu de deux.
-const otherLanguages = resolveTranslations(lang, Astro.url.pathname, translations).filter((entry) => entry.lang !== lang);
-
-const homeHref = localizedPath(lang, "/");
-const liveHref = localizedPath(lang, "/live");
+  // « page » sur la rubrique elle-même, « true » sur ses pages filles : l'état actif reste visible en profondeur.
+  const current = currentPath === href ? ("page" as const) : currentPath.startsWith(href) ? ("true" as const) : undefined;
+  return { label: t(label), href, current };
+});
+const brief = briefPath(lang, { from: "header" });
+const contact = localizedPath(lang, "/contact");
+const apply = localizedPath(lang, "/candidater");
+const [other] = resolveTranslations(lang, currentPath, translations);
+const { onAir } = await getMoment(lang);
 ---
 
-<header
-  id="site-header"
-  class="fixed inset-x-0 top-0 z-[76] transition-colors duration-500"
-  data-header
->
-  <div
-    class="site-header-row mx-auto flex max-w-(--container-content) items-center justify-between gap-4 px-6 pb-5 md:px-10"
-  >
-    <a
-      href={homeHref}
-      class="flex items-center gap-3 transition-opacity hover:opacity-80"
-    >
-      <span class="relative inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center">
-        <span class="logo-ring pointer-events-none absolute -inset-1 rounded-full" aria-hidden="true"></span>
-        <Image src={weblackIcon} alt="" width={34} height={34} loading="eager" class="relative" />
-      </span>
-      <span class="font-display text-lg tracking-[0.05em] text-(--color-paper)">WEBLACK</span>
+<header id="site-header" data-header data-tone={tone}>
+  <div class="barre">
+    <a href={localizedPath(lang, "/")} class="marque" aria-label={`WEBLACK, ${t("nav.home").toLowerCase()}`}>
+      <Image src={weblackIcon} alt="" width={36} height={36} loading="eager" />
+      <span>WEBLACK</span>
     </a>
 
-    <div class="header-cluster flex items-center gap-3">
-      <a
-        href={dynamicLiveHref ?? liveHref}
-        data-live-indicator-link
-        data-live-key={activeLive?.slug}
-        data-label-onair={t("live.header.onair")}
-        data-label-default={t("nav.live")}
-        class:list={[
-          "entete-live label-tracked inline-flex items-center gap-2 transition-[color,transform] duration-300 hover:-translate-y-px",
-          showNow ? "live-on-air" : "text-(--color-paper) hover:text-(--color-gold)",
-        ]}
-        {...(isTimeSensitive
-          ? {
-              "data-live-widget": "",
-              "data-control-mode": activeLive!.controlMode,
-              "data-manual-status": activeLive!.manualStatus,
-              "data-scheduled-start": activeLive!.scheduledStart,
-              "data-scheduled-end": activeLive!.scheduledEnd,
-              "data-youtube-video-id": activeLive!.youtubeVideoId,
-              "data-replay-enabled": String(activeLive!.replayEnabled),
-              "data-title": activeLive!.title,
-            }
-          : {})}
-      >
-        <span data-live-indicator-dot hidden={!showNow} class="live-on-air-dot" aria-hidden="true" />
-        <span data-live-indicator-label>{showNow ? t("live.header.onair") : t("nav.live")}</span>
-      </a>
-      <WorkWithPicker lang={lang} />
-      <LanguageSwitcher lang={lang} translations={translations} class="max-md:hidden" />
-      <button
-        type="button"
-        id="menu-trigger"
-        class="label-tracked inline-flex min-h-11 items-center gap-2 border border-(--color-line) px-3.5 py-1.5 text-(--color-paper) transition-colors duration-300 hover:border-(--color-gold) hover:text-(--color-gold)"
-        aria-haspopup="true"
-        aria-expanded="false"
-        aria-controls="site-menu"
-        data-close-label={t("nav.close")}
-      >
+    <nav class="rubriques" aria-label={t("nav.ariaLabel")}>
+      <ul>
+        {items.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.current}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      {onAir && <a class="direct" href={localizedPath(lang, `/moment/replays/${onAir.slug}`)}>{t("live.header.onair")}</a>}
+      {other && (
+        <a class="langue" href={other.path} hreflang={LOCALES[other.lang].htmlLang} aria-label={`${other.lang.toUpperCase()}, ${t("nav.language").toLowerCase()}`}>{other.lang.toUpperCase()}</a>
+      )}
+      <a class="brief" href={brief}>{t("nav.brief")}</a>
+      <button type="button" id="menu-trigger" aria-expanded="false" aria-controls="site-menu" data-close-label={t("nav.close")}>
         <span data-menu-label>{t("nav.menu")}</span>
-        <span class="relative block h-2.5 w-4" aria-hidden="true">
-          <span
-            class="absolute left-0 top-0 block h-px w-4 bg-current transition-transform duration-300"
-            data-menu-bar-top></span>
-          <span
-            class="absolute bottom-0 left-0 block h-px w-4 bg-current transition-transform duration-300"
-            data-menu-bar-bottom></span>
-        </span>
+        <span class="barres" aria-hidden="true"></span>
       </button>
     </div>
   </div>
   <noscript>
-    <nav
-      class="border-t border-(--color-line) bg-(--color-ink) px-6 py-4 md:px-10"
-      aria-label={t("nav.ariaLabel")}
-    >
-      <ul class="flex flex-wrap gap-x-6 gap-y-1">
-        {
-          navItems.map((item) => (
-            <li>
-              <a href={item.href} class="inline-flex min-h-11 items-center underline" aria-current={item.isActive ? "page" : undefined}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+    <nav class="repli" aria-label={t("nav.ariaLabel")}>
+      {items.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href={contact}>{t("nav.contact")}</a>
     </nav>
   </noscript>
 </header>
-<div
-  id="site-menu"
-  role="region"
-  aria-label="Menu"
-  class="menu fixed inset-0 z-[75] flex flex-col opacity-0 pointer-events-none"
-  data-menu-panel
-  data-surface="noir"
-  aria-hidden="true"
-  inert
->
-  {divisions.map((division) => <div class:list={["volume", division.id]} style={`--volume:url(${division.image})`} aria-hidden="true" />)}
-  <nav class="menu-nav" aria-label={t("nav.ariaLabel")}>
-    <ul class="divisions" aria-label={t("nav.group.divisions")}>
-      {
-        divisions.map((division) => (
-          <li>
-            <a href={division.href} class:list={["menu-link", "menu-in", `vers-${division.id}`]} aria-current={division.isActive ? "page" : undefined}>
-              {division.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <ul class="pages">
-      {
-        pages.map((page) => (
-          <li>
-            <a href={page.href} class="menu-link menu-in" aria-current={page.isActive ? "page" : undefined}>
-              {page.label}
-            </a>
-          </li>
-        ))
-      }
+
+<div id="site-menu" data-surface="noir" data-menu-panel inert>
+  <nav aria-label={t("nav.ariaLabel")}>
+    <ul>
+      {items.map((item) => (
+        <li>
+          <a href={item.href} aria-current={item.current}>{item.label}</a>
+        </li>
+      ))}
     </ul>
   </nav>
-  <div class="menu-pied">
-    <SocialLinks siteSettings={siteSettings} />
-    <div class="flex items-center gap-4">
-      {
-        otherLanguages.map((entry) => (
-          <a href={entry.path} hreflang={LOCALES[entry.lang].htmlLang} lang={LOCALES[entry.lang].htmlLang} class="menu-langue md:hidden">
-            {LOCALES[entry.lang].nativeName}
-          </a>
-        ))
-      }
-      <SearchOverlay lang={lang} class="inline-flex" />
-    </div>
+  <div class="menu-contact">
+    <a class="menu-brief" href={brief}>{t("nav.brief")}</a>
+    <a class="menu-second" href={contact}>{t("nav.contact")}</a>
+    <a class="menu-second" href={apply}>{t("nav.apply")}</a>
+    <p>
+      <a href={CONTACT_PHONE.href}>{CONTACT_PHONE.label}</a>
+      {other && <a href={other.path} hreflang={LOCALES[other.lang].htmlLang} lang={LOCALES[other.lang].htmlLang}>{LOCALES[other.lang].nativeName}</a>}
+    </p>
   </div>
 </div>
 
 <style>
-  /*
-   * Ordre d'empilement :
-   *   80  fenêtre de préférences (un choix que rien ne doit masquer)
-   *   78  inscription à la lettre
-   *   77  sélecteur de profil de l'en-tête
-   *   76  en-tête (le bouton Fermer reste atteignable)
-   *   75  menu
-   *   70  bandeau de consentement
-   */
-  .site-header-row {
-    padding-top: calc(1.25rem + env(safe-area-inset-top, 0px));
+  /* Empilement : 80 préférences · 78 lettre · 76 en-tête · 75 menu · 70 consentement. */
+  #site-header {
+    --fond: var(--noir);
+    --encre: var(--ivoire);
+    --filet: #3a3835;
+    --trait: var(--or);
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 76;
+    border-bottom: 1px solid var(--filet);
+    background-color: var(--fond);
+    color: var(--encre);
+    font-family: var(--font-sans);
   }
-
-  /*
-   * Sous 768 px, l'en-tête tient sur une ligne : logo, projet, menu. La langue
-   * et le Live passent dans le menu ; le Live revient dans la barre dès qu'un
-   * direct a réellement lieu (classe posée au build ou par live-experience.ts).
-   */
-  @media (max-width: 767px) {
-    .site-header-row {
-      flex-wrap: wrap;
-      padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 1rem 0.75rem;
-      gap: 0.5rem;
-    }
-
-    .header-cluster {
-      gap: 0.5rem;
-      margin-inline-start: auto;
-    }
-
-    .entete-live:not(.live-on-air) {
-      display: none;
-    }
+  #site-header[data-tone="clair"] {
+    --fond: var(--ivoire);
+    --encre: var(--noir);
+    --filet: #d5d0c5;
+    --trait: var(--or-sombre);
   }
-
-  /* 320 px : tout reste sur une ligne, la hauteur de l'en-tête (--header-h) ne change pas. */
-  @media (max-width: 359px) {
-    .site-header-row {
-      padding-inline: 0.625rem;
-      column-gap: 0.25rem;
-    }
-
-    .header-cluster .label-tracked {
-      letter-spacing: 0.08em;
-    }
-
-    .header-cluster #menu-trigger {
-      padding-inline: 0.6rem;
-    }
+  .barre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: 100rem;
+    min-height: 4rem;
+    margin: 0 auto;
+    padding: env(safe-area-inset-top, 0px) var(--marge) 0;
   }
-
-  @media (min-width: 821px) {
-    :global(:root:has([data-core][data-live="complete"])) #site-header[data-sur-scene]:not(:has([aria-expanded="true"])) {
-      border-color: transparent;
-      background: linear-gradient(rgb(10 10 10 / 88%), rgb(10 10 10 / 0%));
-      backdrop-filter: none;
-    }
+  a {
+    color: inherit;
+    text-decoration: none;
   }
-
-  /*
-   * --header-h : constante dans base.css, puis mesure réelle par nav.ts.
-   * Les corps suivent la largeur ET la hauteur : un téléphone couché fait
-   * 844 px de large et 390 px de haut. Quand rien ne tient, le panneau défile.
-   */
-  .menu {
-    overflow-y: auto;
-    padding-top: calc(var(--header-h, 80px) + clamp(0.5rem, 4svh, 3rem));
-  }
-
-  .menu-nav {
-    position: relative;
-    display: grid;
-    flex: 1 0 auto;
-    grid-template-columns: 1fr max-content;
-    gap: 2rem 4rem;
-    align-items: end;
-    padding: 0 var(--marge) clamp(0.5rem, 3svh, 2rem);
-  }
-
-  .menu ul {
+  ul {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-
-  .menu-link {
+  .marque {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 2.75rem;
+    font: 400 1.125rem / 1 var(--font-display);
+    letter-spacing: 0.05em;
+  }
+  .rubriques ul {
+    display: flex;
+    gap: clamp(1rem, 1.9vw, 2.25rem);
+  }
+  .rubriques a,
+  .langue,
+  .direct {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    color: var(--text);
-    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    white-space: nowrap;
   }
-
-  .divisions .menu-link {
-    font: 300 clamp(2.75rem, min(11vw, 17.5svh), 12rem) / 1.08 var(--font-display);
-    letter-spacing: -0.045em;
-  }
-
-  .pages .menu-link {
-    font-size: 1.125rem;
-  }
-
-  .menu-link:hover,
-  .menu-link[aria-current="page"] {
+  .rubriques a:hover,
+  .rubriques a[aria-current],
+  .langue:hover {
     text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.3em;
-  }
-
-  .divisions .menu-link:hover,
-  .divisions .menu-link[aria-current="page"] {
+    text-decoration-color: var(--trait);
     text-decoration-thickness: 2px;
-    text-underline-offset: 0.12em;
+    text-underline-offset: 0.5em;
   }
-
-  .menu-langue {
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .langue {
+    justify-content: center;
+    min-width: 2.75rem;
+  }
+  .direct::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: 0.5rem;
+    border-radius: 50%;
+    background: #e11d2e;
+  }
+  .brief,
+  .menu-brief {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-height: 2.75rem;
-    color: var(--text);
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
+    padding: 0.4rem 1.25rem;
+    background-color: var(--bouton-fond);
+    color: var(--bouton-texte);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color var(--duree-reponse) ease;
   }
-
-  .menu-link:focus-visible,
-  .menu-langue:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
+  .brief:hover,
+  .menu-brief:hover {
+    background-color: var(--bouton-fond-survol);
   }
-
-  /* État de départ de l'ouverture ; nav.ts l'amène en place, d'un coup en mouvement réduit. */
-  .menu-in {
-    opacity: 0;
-    transform: translateY(1rem);
+  #menu-trigger {
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
   }
-
-  .menu-pied {
-    position: relative;
+  .barres {
+    width: 1.25rem;
+    height: 0.5rem;
+    border-block: 2px solid currentColor;
+    transition: height var(--duree-reponse) ease;
+  }
+  [aria-expanded="true"] .barres {
+    height: 2px;
+    border-bottom: 0;
+  }
+  #site-header a:focus-visible,
+  #site-header button:focus-visible,
+  #site-menu a:focus-visible {
+    outline: 2px solid var(--trait, var(--or));
+    outline-offset: 3px;
+  }
+  .repli {
     display: flex;
     flex-wrap: wrap;
+    gap: 0 1.5rem;
+    padding: 0 var(--marge) 0.5rem;
+  }
+  .repli a {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.75rem var(--marge) calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    min-height: 2.75rem;
+    text-decoration: underline;
   }
 
-  .volume {
+  #site-menu {
     position: fixed;
     inset: 0;
-    background: center / cover no-repeat;
+    z-index: 75;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    overflow-y: auto;
+    padding: calc(var(--header-h) + 1rem) var(--marge) calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    visibility: hidden;
     opacity: 0;
-    transition: opacity var(--duree-geste) var(--ease-signature);
+    transition:
+      opacity var(--duree-reponse) ease,
+      visibility 0s var(--duree-reponse);
+  }
+  #site-menu:not([inert]) {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+  #site-menu li {
+    border-bottom: 1px solid var(--rule);
+  }
+  #site-menu li a {
+    display: flex;
+    align-items: center;
+    min-height: 3.25rem;
+    font: 300 1.625rem / 1.2 var(--font-display);
+  }
+  #site-menu li a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+  .menu-contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .menu-brief {
+    grid-column: 1 / -1;
+    min-height: 3.25rem;
+  }
+  .menu-second {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    border: 1px solid var(--text-soft);
+    font-weight: 600;
+  }
+  .menu-contact p {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    margin: 0;
+  }
+  .menu-contact p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
 
-  @media (min-width: 821px) and (min-height: 500px) {
-    .menu:has(.vers-talent:is(:hover, :focus-visible)) .talent,
-    .menu:has(.vers-creatif:is(:hover, :focus-visible)) .creatif,
-    .menu:has(.vers-consulting:is(:hover, :focus-visible)) .consulting {
-      background-image: var(--volume);
-      opacity: 0.34;
+  @media (max-width: 1079px) {
+    .rubriques,
+    .brief,
+    .langue {
+      display: none;
+    }
+    #menu-trigger {
+      display: inline-flex;
     }
   }
-
-  @media (max-width: 820px) {
-    .menu-nav {
-      grid-template-columns: 1fr;
-      align-content: space-between;
+  @media (min-width: 1080px) {
+    #site-menu {
+      display: none;
     }
-
-    .divisions .menu-link {
-      font-size: clamp(2.5rem, min(17vw, 11svh), 7rem);
-    }
-
-    .pages {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0 1rem;
-    }
-  }
-
-  /* Téléphone couché : les deux listes côte à côte. */
-  @media (max-height: 499px) and (min-width: 600px) {
-    .menu-nav {
-      grid-template-columns: max-content 1fr;
-      align-items: start;
-    }
-
-    .divisions .menu-link {
-      font-size: 2.5rem;
-    }
-
-    .pages {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0 1rem;
-    }
-  }
-
-  .live-on-air {
-    color: #e11d2e;
-  }
-
-  .live-on-air-dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: #e11d2e;
-    animation: live-on-air-pulse 1.8s ease-in-out infinite;
-  }
-
-  @keyframes live-on-air-pulse {
-    0%,
-    100% {
-      opacity: 1;
-      box-shadow: 0 0 0 0 rgba(225, 29, 46, 0.45);
-    }
-    50% {
-      opacity: 0.55;
-      box-shadow: 0 0 0 4px rgba(225, 29, 46, 0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .live-on-air-dot {
-      animation: none;
-    }
-  }
-
-  /*
-   * Logo mark is a single flattened image (circle + W baked into one file,
-   * no separable layers) — isolating just the circle for rotation would
-   * require reconstructing the artwork, which risks visible degradation.
-   * Instead: a thin gold arc sits behind the untouched logo and rotates
-   * slowly, giving the header a sense of life without touching a single
-   * pixel of the actual mark. transform-only, so it's cheap, and covered
-   * by the site's existing global prefers-reduced-motion rule (global.css
-   * forces animation-duration to ~0 for every element under that setting).
-   */
-  .logo-ring {
-    background: conic-gradient(
-      from 0deg,
-      transparent 0deg,
-      transparent 250deg,
-      var(--color-gold) 305deg,
-      var(--color-gold-bright) 320deg,
-      var(--color-gold) 335deg,
-      transparent 360deg
-    );
-    opacity: 0.8;
-    animation: logo-ring-spin 10s linear infinite;
-  }
-
-  @keyframes logo-ring-spin {
-    to {
-      transform: rotate(360deg);
+    .barre {
+      min-height: 4.5rem;
     }
   }
 </style>
 
 <script>
-  import { initNav } from "../../scripts/gsap/nav";
-  import { initLiveExperience } from "../../scripts/video/live-experience";
-  // Idempotent (voir `initialized` dans live-experience.ts) : sans effet
-  // sur les pages qui montent déjà le même module (LivePlayer/LivePriority)
-  // depuis le Header, qui est présent sur tout le site.
-  initLiveExperience();
+  import { initNav } from "../../scripts/nav";
   initNav();
 </script>

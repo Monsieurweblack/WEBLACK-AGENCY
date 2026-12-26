@@ -8,3 +8,16 @@
 @source not "../pages/admin";
 @source not "../scripts/admin";
 @import "./base.css";
+
+/* Texte secondaire jamais sous 16 px, légendes jamais sous 13 px (voir --t-cartel et --t-legende). */
+@theme {
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+}
+
+/* Les gabarits en utilitaires partagent la marge de page du système : tout s'aligne sur l'en-tête. */
+.px-6.md\:px-10 {
+  padding-inline: var(--marge);
+}

@@ -1,0 +1,65 @@
+---
+import "../../styles/system.css";
+import { useTranslations, type Lang } from "../../i18n/utils";
+import { breadcrumb } from "../../lib/breadcrumb";
+/** Fil d'Ariane visible, à partir de deux niveaux. Même source que le balisage de Seo.astro. */
+interface Props {
+  lang: Lang;
+  title?: string;
+}
+const { lang, title } = Astro.props;
+const t = useTranslations(lang);
+const crumbs = breadcrumb(lang, Astro.url.pathname, title);
+---
+
+{
+  crumbs.length > 1 && (
+    <nav class="fil" aria-label={t("nav.breadcrumb")}>
+      <ol>
+        {crumbs.map((crumb, index) => (
+          <li>{index === crumbs.length - 1 ? <span aria-current="page">{crumb.name}</span> : <a href={crumb.path}>{crumb.name}</a>}</li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+<style>
+  .fil {
+    font-family: var(--font-sans);
+  }
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--t-legende);
+  }
+  li {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+  li + li::before {
+    content: "/";
+    margin-inline: 0.6rem;
+    opacity: 0.7;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--accent, var(--or));
+    outline-offset: 2px;
+  }
+  span {
+    overflow-wrap: anywhere;
+  }
+</style>

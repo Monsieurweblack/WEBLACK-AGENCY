@@ -10,7 +10,7 @@ import { designPreview } from './scripts/lib/design-preview.mjs';
 import { pruneInlineCss } from './scripts/lib/prune-css.mjs';
 
 // https://astro.build/config
-const NOINDEX_PATHS = ['/404/', '/en/404/', '/politique-de-confidentialite/', '/en/politique-de-confidentialite/', '/admin/', '/admin/candidatures/', '/admin/demandes/', '/espace/', '/en/espace/', '/malya/', '/en/malya/', '/apercu/systeme/', '/apercu/core/'];
+const NOINDEX_PATHS = ['/404/', '/en/404/', '/admin/', '/admin/candidatures/', '/admin/demandes/', '/espace/', '/en/espace/', '/malya/', '/en/malya/', '/apercu/systeme/', '/apercu/core/'];
 
 // astro.config.mjs runs outside Vite, so `import.meta.env` (populated by
 // Vite for the rest of the app) isn't available here — same constraint
@@ -44,19 +44,20 @@ function loadEnv() {
 // dataset, les interroger séparément multipliait les allers-retours sans
 // rien apporter.
 //
-// Les segments d'URL sont ceux des routes réelles (src/pages/) : ils ne
-// coïncident PAS avec les noms de types Sanity (`work` →
-// /selected-work/, `partners` → /partners/, qui est une page unique sans
-// détail et n'entre donc pas ici). Jamais fabriqué : un type ou une page
-// sans correspondance n'obtient simplement pas de lastmod, ce qui reste
-// une entrée de sitemap parfaitement valide.
-/** @type {Record<string, string>} */
-const SITEMAP_ROUTE_SEGMENT = {
-  journal: 'journal',
-  work: 'selected-work',
-  talent: 'talent',
-  opportunity: 'opportunities',
+// Les segments d'URL sont ceux des routes réelles (src/i18n/routes.ts), par
+// langue. Jamais fabriqué : une page sans correspondance n'a pas de lastmod.
+/** @type {Record<string, { fr: string, en: string }>} */
+const SITEMAP_ROUTES = {
+  journal: { fr: '/journal/', en: '/en/journal/' },
+  work: { fr: '/projets/', en: '/en/projects/' },
+  talent: { fr: '/talent/', en: '/en/talent/' },
+  boutiqueProduct: { fr: '/showroom/', en: '/en/showroom/' },
+  event: { fr: '/en-ce-moment/rendez-vous/', en: '/en/whats-on/events/' },
+  opportunity: { fr: '/en-ce-moment/opportunites/', en: '/en/whats-on/opportunities/' },
+  live: { fr: '/en-ce-moment/replays/', en: '/en/whats-on/replays/' },
 };
+/** Pages de rubrique datées par leur contenu le plus récent. */
+const SITEMAP_INDEXES = new Set(['journal', 'work', 'boutiqueProduct']);
 
 async function loadContentLastmodByPath() {
   const env = loadEnv();
@@ -70,21 +71,21 @@ async function loadContentLastmodByPath() {
       useCdn: false,
       perspective: 'published',
     });
-    const types = Object.keys(SITEMAP_ROUTE_SEGMENT);
+    const types = Object.keys(SITEMAP_ROUTES);
     const docs = await client.fetch(
       `*[_type in $types && defined(slug.current)]{ _type, lang, "slug": slug.current, _updatedAt }`,
       { types },
     );
     const map = new Map();
     for (const doc of docs) {
-      const segment = SITEMAP_ROUTE_SEGMENT[doc._type];
-      if (!segment) continue;
-      // Les opportunités n'ont pas de champ `lang` : un même document sert
-      // les deux langues (textes FR et EN dans le même document). Les deux
-      // chemins portent donc la même date, ce qui est exact.
-      const prefixes = doc.lang === 'en' ? ['/en'] : doc.lang === 'fr' ? [''] : ['', '/en'];
-      for (const prefix of prefixes) {
-        map.set(`${prefix}/${segment}/${doc.slug}/`, doc._updatedAt);
+      const routes = SITEMAP_ROUTES[doc._type];
+      if (!routes) continue;
+      // Sans champ `lang`, un même document sert les deux langues.
+      for (const lang of /** @type {const} */ (['fr', 'en'])) {
+        if (doc.lang && doc.lang !== lang) continue;
+        map.set(`${routes[lang]}${doc.slug}/`, doc._updatedAt);
+        const latest = map.get(routes[lang]);
+        if (SITEMAP_INDEXES.has(doc._type) && (!latest || latest < doc._updatedAt)) map.set(routes[lang], doc._updatedAt);
       }
     }
     return map;
@@ -96,6 +97,13 @@ async function loadContentLastmodByPath() {
 }
 
 const contentLastmodByPath = await loadContentLastmodByPath();
+
+/** Une page construite avec `noindex` (replay non daté, par exemple) ne figure pas au sitemap : la page fait foi. */
+/** @param {string} page */
+function isNoindexPage(page) {
+  const file = path.join(fileURLToPath(new URL('./dist/', import.meta.url)), decodeURIComponent(new URL(page).pathname), 'index.html');
+  return fs.existsSync(file) && /<meta name="robots" content="[^"]*noindex/.test(fs.readFileSync(file, 'utf8'));
+}
 
 export default defineConfig({
   site: 'https://weblack.fr',
@@ -145,6 +153,7 @@ export default defineConfig({
       // indexables » sur un site qui n'en a par ailleurs aucune.
       filter: (page) =>
         !NOINDEX_PATHS.some((path) => page.endsWith(path)) &&
+        !isNoindexPage(page) &&
         !/\.(xml|txt|ics|json)$/.test(new URL(page).pathname),
       serialize(item) {
         const pathname = new URL(item.url).pathname;
@@ -174,30 +183,7 @@ export default defineConfig({
        * (Lighthouse Slow 4G simulé, mesuré le 2026-11-05). Tout le reste :
        * comportement par défaut (undefined → seuil de 4 Ko).
        */
-      assetsInlineLimit: (file) =>
-        /(HeroHome|DivisionsChapters)\.astro_astro_type_script/.test(file) ? false : undefined,
+      assetsInlineLimit: (file) => (/(Header|HomePage)\.astro_astro_type_script/.test(file) ? false : undefined),
     },
-  },
-  redirects: {
-    '/institut': '/about',
-    '/en/institut': '/en/about',
-    '/poles': '/about',
-    '/en/poles': '/en/about',
-    '/a-propos': '/about',
-    '/en/a-propos': '/en/about',
-    '/talents': '/talent',
-    '/en/talents': '/en/talent',
-    '/talent/apply': '/talent/candidature',
-    '/en/talent/apply': '/en/talent/candidature',
-    '/talents/[slug]': '/talent/[slug]',
-    '/en/talents/[slug]': '/en/talent/[slug]',
-    '/evenements': '/selected-work',
-    '/en/evenements': '/en/selected-work',
-    '/etudes-de-cas': '/selected-work',
-    '/en/etudes-de-cas': '/en/selected-work',
-    '/actualites': '/journal',
-    '/en/actualites': '/en/journal',
-    '/partenaires': '/partners',
-    '/en/partenaires': '/en/partners',
   },
 });

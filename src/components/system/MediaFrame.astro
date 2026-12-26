@@ -21,7 +21,7 @@ const { src, alt, width, height, ratio = "3 / 2", position = "50% 50%", legende,
   <div class="cadre" style={`--ratio:${ratio};--position:${position}`}>
     <RemoteImage src={src} alt={alt} width={width} height={height} sizes={sizes} loading={loading} />
   </div>
-  {(legende || credit) && <figcaption>{[legende, credit && `Photo : ${credit}`].filter(Boolean).join(". ")}</figcaption>}
+  {(legende || credit) && <figcaption>{[legende, credit && `Photo : ${credit}`].filter(Boolean).join(" · ")}</figcaption>}
 </figure>
 
 <style>
@@ -48,7 +48,8 @@ const { src, alt, width, height, ratio = "3 / 2", position = "50% 50%", legende,
   }
   figcaption {
     padding-top: 0.75rem;
-    font-size: var(--t-cartel);
+    font-size: var(--t-legende);
+    line-height: 1.5;
     color: var(--text-soft);
   }
 </style>

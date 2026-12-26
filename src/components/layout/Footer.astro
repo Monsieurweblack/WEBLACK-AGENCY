@@ -2,62 +2,51 @@
 import "../../styles/system.css";
 import SocialLinks from "./SocialLinks.astro";
 import NewsletterForm from "../forms/NewsletterForm.astro";
-import ShareButtons from "./ShareButtons.astro";
+import SearchOverlay from "./SearchOverlay.astro";
 import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
-import type { SiteSettingsData } from "../../lib/content";
+import { getMoment, type SiteSettingsData } from "../../lib/content";
 
 interface Props {
   lang: Lang;
   /** From the "siteSettings" Sanity singleton — falls back to i18n copy below when a field isn't set. */
   siteSettings?: SiteSettingsData;
+  /** Faux quand la page porte déjà le formulaire de la lettre. */
+  letter?: boolean;
 }
 
-const { lang, siteSettings } = Astro.props;
+const { lang, siteSettings, letter = true } = Astro.props;
 const t = useTranslations(lang);
 const tagline = siteSettings?.baseline ?? t("footer.tagline");
 const sinceText = siteSettings?.footerText ?? t("footer.since");
 const year = new Date().getFullYear();
-const currentUrl = new URL(Astro.url.pathname, Astro.site).toString();
 
-/**
- * Trois listes : ce que l'agence fait, ce qu'elle publie, qui elle est et comment
- * la joindre. Le légal a sa propre barre, et rien d'autre n'y entre.
- */
+/** Trois listes : ce que l'agence fait, ce qu'elle publie, qui elle est. Le légal a sa propre barre. */
+const { isFresh } = await getMoment(lang);
 const columns = [
   {
     title: t("footer.explore"),
     links: [
-      { label: t("nav.talent"), href: "/talent" },
-      { label: t("nav.creative"), href: "/creative" },
-      { label: t("nav.consulting"), href: "/consulting" },
-      { label: t("nav.selectedwork"), href: "/selected-work" },
+      [t("nav.talent"), "/talent"],
+      [t("nav.creative"), "/creative"],
+      [t("nav.consulting"), "/consulting"],
+      [t("nav.selectedwork"), "/projets"],
+      [t("nav.showroom"), "/showroom"],
     ],
   },
   {
     title: t("footer.publications"),
-    links: [
-      { label: t("nav.journal"), href: "/journal" },
-      { label: t("nav.agenda"), href: "/agenda" },
-      { label: t("nav.opportunities"), href: "/opportunities" },
-      // Le flux de la langue de la page, jamais l'autre.
-      { label: t("footer.rss"), href: "/journal/rss.xml" },
-    ],
+    // « En ce moment » quitte la navigation quand rien n'est à jour.
+    links: [[t("nav.journal"), "/journal"], ...(isFresh ? [[t("nav.moment"), "/moment"]] : [])],
   },
   {
     title: t("footer.studio"),
     links: [
-      { label: t("nav.about"), href: "/about" },
-      { label: t("nav.responsibility"), href: "/responsibility" },
-      { label: t("nav.partners"), href: "/partners" },
-      { label: t("nav.contact"), href: "/contact" },
-      // Page d'accueil de l'application déclarée dans Google Auth Platform : atteignable depuis toutes les pages.
-      { label: t("footer.talentPlatform"), href: "/talent/plateforme" },
+      [t("nav.about"), "/a-propos"],
+      [t("nav.contact"), "/contact"],
+      [t("nav.apply"), "/candidater"],
     ],
   },
-].map((column) => ({
-  ...column,
-  links: column.links.map((link) => ({ ...link, href: link.href.endsWith(".xml") ? (lang === "fr" ? link.href : `/en${link.href}`) : localizedPath(lang, link.href) })),
-}));
+];
 ---
 
 <footer class="pied" data-surface="noir">
@@ -65,17 +54,22 @@ const columns = [
     <div class="lettre">
       <p class="signature">{tagline}</p>
       <p class="t-doux">{sinceText}</p>
-      <p class="titre-lettre">{t("newsletter.title")}</p>
-      <p class="t-doux">{t("newsletter.intro")}</p>
-      <NewsletterForm lang={lang} />
+      {letter && (
+        <>
+          <p class="titre-lettre">{t("newsletter.title")}</p>
+          <p class="t-doux">{t("newsletter.intro")}</p>
+          <NewsletterForm lang={lang} />
+        </>
+      )}
     </div>
     {
       columns.map((column) => (
         <nav aria-label={column.title}>
+          <h2 class="t-surtitre">{column.title}</h2>
           <ul>
-            {column.links.map((link) => (
+            {column.links.map(([label, route]) => (
               <li>
-                <a href={link.href}>{link.label}</a>
+                <a href={localizedPath(lang, route)}>{label}</a>
               </li>
             ))}
           </ul>
@@ -86,7 +80,7 @@ const columns = [
 
   <div class="liens">
     <SocialLinks siteSettings={siteSettings} />
-    <ShareButtons lang={lang} url={currentUrl} title={t("seo.default.title")} label={t("share.site")} />
+    <SearchOverlay lang={lang} class="inline-flex" />
   </div>
 
   <div class="nom" aria-hidden="true"></div>
@@ -109,8 +103,9 @@ const columns = [
     gap: 3rem 2rem;
     padding: var(--e-lecture) var(--marge) 3rem;
   }
-  .haut p {
-    margin: 0;
+  .haut .t-doux,
+  .signature {
+    margin: 0.5rem 0 0;
   }
   .lettre {
     max-width: 26rem;
@@ -120,7 +115,7 @@ const columns = [
     letter-spacing: -0.015em;
   }
   .haut .titre-lettre {
-    margin-top: 2.5rem;
+    margin: 2.5rem 0 0;
     font-weight: 600;
   }
   ul {
@@ -134,6 +129,9 @@ const columns = [
     color: var(--text-soft);
     text-align: start;
     text-decoration: none;
+  }
+  .haut nav .t-surtitre {
+    margin-bottom: 0.75rem;
   }
   .haut nav a {
     display: inline-flex;

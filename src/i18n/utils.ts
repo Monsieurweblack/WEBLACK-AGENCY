@@ -1,5 +1,6 @@
 import { ui, defaultLang, languages, type Lang, type UiKey } from "./ui";
 import { LOCALE_CODES } from "./locales";
+import { keyFor, routeFor } from "./routes";
 import { withTrailingSlash } from "../lib/trailing-slash";
 
 export { languages, defaultLang };
@@ -23,22 +24,20 @@ export function otherLocales(lang: Lang): Lang[] {
 }
 
 /**
- * Swaps the locale segment of a path (e.g. /poles/talents -> /en/poles/talents,
- * /en/poles/talents -> /poles/talents). Used as the *default* resolution for
- * the language switcher and hreflang when a route doesn't supply an explicit
- * `translations` map — correct for any page whose slug is identical across
- * locales (true for every static page and most content today).
+ * Même page, autre langue : /creatif/ -> /en/creative/, /en/apply/ -> /candidater/.
+ * Résolution par défaut du sélecteur de langue et des hreflang, quand la page
+ * ne fournit pas sa propre carte `translations`.
  */
 export function switchLocalePath(pathname: string, targetLang: Lang): string {
   const segments = pathname.split("/").filter(Boolean);
-  if (segments[0] in languages) segments.shift();
-  const prefix = targetLang === defaultLang ? "" : `/${targetLang}`;
-  const rest = segments.length ? `/${segments.join("/")}` : "";
-  return `${prefix}${rest}/` || "/";
+  const from: Lang = segments[0] in languages ? (segments.shift() as Lang) : defaultLang;
+  if (!segments.length) return localizedPath(targetLang, "/");
+  return localizedPath(targetLang, keyFor(from, `/${segments.join("/")}`));
 }
 
+/** Clé interne (voir routes.ts) -> adresse publiée dans la langue, barre finale comprise. */
 export function localizedPath(lang: Lang, path: string): string {
-  const clean = withTrailingSlash(path.startsWith("/") ? path : `/${path}`);
+  const clean = withTrailingSlash(routeFor(lang, path.startsWith("/") ? path : `/${path}`));
   return lang === defaultLang ? clean : `/${lang}${clean}`;
 }
 

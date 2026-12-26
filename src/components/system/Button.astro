@@ -1,6 +1,6 @@
 ---
 import "../../styles/system.css";
-/** Action principale : une seule par écran. Lien si `href`, bouton sinon. */
+/** Action : `plein` (or, une seule par écran) ou `contour` (secondaire). Lien si `href`, bouton sinon. */
 interface Props {
   href?: string;
   variant?: "plein" | "contour";
@@ -30,17 +30,21 @@ const Tag = href ? "a" : "button";
       color var(--duree-reponse) ease;
   }
   .plein {
-    background-color: var(--text);
-    color: var(--surface);
+    border-color: var(--bouton-fond);
+    background-color: var(--bouton-fond);
+    color: var(--bouton-texte);
+  }
+  .plein:hover {
+    border-color: var(--bouton-fond-survol);
+    background-color: var(--bouton-fond-survol);
   }
   .contour {
     background-color: transparent;
     color: var(--text);
   }
-  .bouton:hover {
+  .contour:hover {
     border-color: var(--accent);
-    background-color: var(--accent);
-    color: var(--surface);
+    color: var(--accent);
   }
   .bouton:active {
     transform: translateY(1px);
