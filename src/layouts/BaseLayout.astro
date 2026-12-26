@@ -6,6 +6,7 @@ import Seo from "../components/layout/Seo.astro";
 import ConsentBanner from "../components/layout/ConsentBanner.astro";
 import NewsletterPopup from "../components/sections/NewsletterPopup.astro";
 import MalyaLauncher from "../components/layout/MalyaLauncher.astro";
+import Snowfall from "../components/Seasonal/Snowfall.astro";
 import { useTranslations, type Lang, type TranslationMap } from "../i18n/utils";
 import { LOCALES } from "../i18n/locales";
 import { getSiteSettings } from "../lib/content";
@@ -278,6 +279,7 @@ const lcpPreload = lcpPreloads.length > 0;
     <Footer lang={lang} siteSettings={siteSettings} />
     <NewsletterPopup lang={lang} />
     <ConsentBanner lang={lang} />
+    <Snowfall lang={lang} />
     {showMalya && <MalyaLauncher lang={lang} />}
     {
       /*

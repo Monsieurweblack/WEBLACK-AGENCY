@@ -37,6 +37,8 @@ const translations = {
 
     "theme.toggle.toLight": "Activer le mode clair",
     "theme.toggle.toDark": "Activer le mode sombre",
+    "season.snow.off": "Désactiver la neige",
+    "season.snow.on": "Activer la neige",
 
     "search.trigger": "Rechercher",
     "search.placeholder": "Rechercher sur WEBLACK…",
@@ -877,6 +879,8 @@ const translations = {
 
     "theme.toggle.toLight": "Switch to light mode",
     "theme.toggle.toDark": "Switch to dark mode",
+    "season.snow.off": "Turn off the snow",
+    "season.snow.on": "Turn on the snow",
 
     "search.trigger": "Search",
     "search.placeholder": "Search WEBLACK…",
