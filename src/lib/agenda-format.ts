@@ -21,7 +21,9 @@ function utcDate(iso: string): Date | undefined {
 function format(iso: string, lang: Lang, options: Intl.DateTimeFormatOptions): string {
   const date = utcDate(iso);
   if (!date) return iso;
-  return date.toLocaleDateString(intlTagFor(lang), { ...options, timeZone: "UTC" });
+  const text = date.toLocaleDateString(intlTagFor(lang), { ...options, timeZone: "UTC" });
+  // En français, le premier du mois s'écrit « 1er ».
+  return lang === "fr" ? text.replace(/^1 /, "1er ") : text;
 }
 
 /** « 27 septembre 2026 » — la date complète, telle qu'on l'écrit dans la langue de la page. */
@@ -81,8 +83,8 @@ export function placeLine(event: AgendaEventData): string {
  * n'apprend rien et fait passer une redite pour une information.
  */
 export function whoOf(event: AgendaEventData): string | undefined {
-  if (event.artistOrCreator) return event.artistOrCreator;
-  if (!event.institution) return undefined;
+  if (event.artistOrCreator?.trim()) return event.artistOrCreator.trim();
+  if (!event.institution?.trim()) return undefined;
   const meme = event.institution.trim().toLowerCase();
   return (event.venue ?? "").trim().toLowerCase().includes(meme) ? undefined : event.institution;
 }

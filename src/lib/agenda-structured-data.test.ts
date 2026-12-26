@@ -11,6 +11,7 @@ const base: AgendaEventData = {
   city: "Paris",
   officialUrl: "https://example.org/expo",
   sourceUrls: [],
+  organizedByWeblack: false,
   status: "UPCOMING",
 };
 

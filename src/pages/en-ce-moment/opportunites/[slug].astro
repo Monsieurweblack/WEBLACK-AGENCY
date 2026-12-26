@@ -1,9 +1,9 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import OpportunityDetail from "../../components/pages/OpportunityDetail.astro";
-import { getOpportunities } from "../../lib/content";
-import type { Opportunity } from "../../lib/opportunities";
-import { OPPORTUNITY_HERO_SIZES } from "../../lib/opportunity-copy";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import OpportunityDetail from "../../../components/pages/OpportunityDetail.astro";
+import { getOpportunities } from "../../../lib/content";
+import type { Opportunity } from "../../../lib/opportunities";
+import { OPPORTUNITY_HERO_SIZES } from "../../../lib/opportunity-copy";
 
 /**
  * Une page par annonce Sanity en ligne, clôturée ou archivée (jamais « en
@@ -21,7 +21,7 @@ const x = opportunity.text[lang];
 
 <BaseLayout
   lang={lang}
-  title={x.seoTitle ?? `${x.title} · Opportunities`}
+  title={x.seoTitle ?? `${x.title} · Opportunité`}
   description={x.seoDescription ?? [x.summary, [x.location, x.eventDate].filter(Boolean).join(", ")].join(" ") + "."}
   image={opportunity.ogImage}
   imageAlt={opportunity.image?.alt[lang]}

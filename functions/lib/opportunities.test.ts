@@ -26,8 +26,8 @@ test("passerelle : seuls les blocs open/closed sont pilotés à la requête", ()
 });
 
 test("passerelle : chemins", () => {
-  assert.deepEqual(parseOpportunityPath("/opportunities/"), { lang: "fr", slug: undefined });
-  assert.deepEqual(parseOpportunityPath("/en/opportunities/zedefile-2027/"), { lang: "en", slug: "zedefile-2027" });
-  assert.equal(parseOpportunityPath("/opportunities/a/b/"), null);
+  assert.deepEqual(parseOpportunityPath("/en-ce-moment/"), { lang: "fr", slug: undefined });
+  assert.deepEqual(parseOpportunityPath("/en/whats-on/opportunities/zedefile-2027/"), { lang: "en", slug: "zedefile-2027" });
+  assert.equal(parseOpportunityPath("/en-ce-moment/opportunites/a/b/"), null);
   assert.equal(parseOpportunityPath("/journal/"), null);
 });

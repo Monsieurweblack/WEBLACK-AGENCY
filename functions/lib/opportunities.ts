@@ -30,12 +30,13 @@ export function shouldShow(when: string | null, state: PublicState): boolean | n
   return null;
 }
 
-const PATH_RE = /^(\/en)?\/opportunities(?:\/([a-z0-9-]+))?\/?$/;
+const PATH_RE = /^(?:\/en-ce-moment(?:\/opportunites\/([a-z0-9-]+))?|(\/en)\/whats-on(?:\/opportunities\/([a-z0-9-]+))?)\/?$/;
 
+/** La page « En ce moment » (slug absent) ou une fiche d'opportunité, dans l'une des deux langues. */
 export function parseOpportunityPath(pathname: string): { lang: "fr" | "en"; slug?: string } | null {
   const m = PATH_RE.exec(pathname);
   if (!m) return null;
-  return { lang: m[1] ? "en" : "fr", slug: m[2] };
+  return m[2] ? { lang: "en", slug: m[3] } : { lang: "fr", slug: m[1] };
 }
 
 export async function gateOpportunities(ctx: { request: Request; next: () => Promise<Response> }): Promise<Response> {

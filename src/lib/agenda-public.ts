@@ -51,6 +51,8 @@ export interface AgendaEventData {
   lastVerifiedAt?: string;
   editorialRelevance?: number;
   geographicPriority?: GeographicPriority;
+  /** « Organisé par WEBLACK » si vrai ; sinon « Repéré par WEBLACK » (défaut : l'agence ne s'attribue jamais un événement tiers). */
+  organizedByWeblack: boolean;
 }
 
 const PUBLIC_STATUSES: PublicAgendaStatus[] = ["UPCOMING", "ONGOING"];
@@ -96,6 +98,7 @@ export function toPublicEvent(doc: Record<string, any>): AgendaEventData | undef
     lastVerifiedAt: doc.lastVerifiedAt || undefined,
     editorialRelevance: typeof doc.editorialRelevance === "number" ? doc.editorialRelevance : undefined,
     geographicPriority: isGeographicPriority(doc.geographicPriority) ? doc.geographicPriority : undefined,
+    organizedByWeblack: doc.organizedByWeblack === true,
   };
 }
 

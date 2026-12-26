@@ -1,0 +1,207 @@
+---
+/**
+ * « En ce moment » — Rendez-vous, Opportunités, Replays. Un onglet n'existe
+ * que s'il a du contenu à jour (src/lib/moment.ts) ; le mot « direct »
+ * n'apparaît que pendant une diffusion réelle. Sans JavaScript, les listes se
+ * suivent sous leurs titres ; le script les range en onglets.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NewsletterForm from "../forms/NewsletterForm.astro";
+import Button from "../system/Button.astro";
+import MomentRow from "../system/MomentRow.astro";
+import PageHead from "../system/PageHead.astro";
+import Section from "../system/Section.astro";
+import TextLink from "../system/TextLink.astro";
+import { localizedPath, type Lang } from "../../i18n/utils";
+import { getArchivedAgendaEvents, getMoment, getOpportunities } from "../../lib/content";
+import { eventItem, liveItem, opportunityItem } from "../../lib/moment-items";
+import { isClosed } from "../../lib/opportunities";
+import { briefPath, insecable } from "../../lib/offers";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fr = lang === "fr";
+const [moment, allOpportunities, archivedEvents] = await Promise.all([getMoment(lang), getOpportunities(), getArchivedAgendaEvents(lang)]);
+
+const names = fr
+  ? { "rendez-vous": "Rendez-vous", opportunites: "Opportunités", replays: "Replays" }
+  : { "rendez-vous": "Events", opportunites: "Opportunities", replays: "Replays" };
+const ids = fr ? { "rendez-vous": "rendez-vous", opportunites: "opportunites", replays: "replays" } : { "rendez-vous": "events", opportunites: "opportunities", replays: "replays" };
+const items = {
+  "rendez-vous": moment.events.map((event) => eventItem(event, lang)),
+  opportunites: moment.opportunities.map((item) => opportunityItem(item, lang)),
+  replays: moment.replays.map((live) => liveItem(live, lang)),
+};
+const past = [
+  ...allOpportunities.filter((item) => isClosed(item)).map((item) => opportunityItem(item, lang, true)),
+  ...archivedEvents.map((event) => eventItem(event, lang)),
+];
+const noOpportunity = moment.opportunities.length === 0;
+const l = fr
+  ? {
+      title: "Rendez-vous et opportunités de la création africaine",
+      description: "Rendez-vous, opportunités et replays des industries créatives africaines et afro-diasporiques, organisés ou repérés par WEBLACK.",
+      h1: "En ce moment",
+      lead: "Ce que WEBLACK organise, et ce qu'elle repère pour vous. Chaque date est vérifiée à la source.",
+      empty: "Rien à annoncer aujourd'hui. Les prochains rendez-vous paraîtront ici.",
+      live: "En direct maintenant",
+      alertClosed: "Aucune opportunité ouverte aujourd'hui.",
+      alertClosedText: "Laissez votre adresse : la prochaine annonce vous parviendra par e-mail.",
+      alertOpen: "Ne manquez pas la prochaine.",
+      alertOpenText: "Les nouvelles annonces et les rendez-vous vous parviennent par e-mail.",
+      apply: "Candidater comme talent",
+      brief: "Proposer un événement",
+      past: "Archives",
+    }
+  : {
+      title: "Events and opportunities in African creative industries",
+      description: "Events, opportunities and replays from the African and Afro-diasporic creative industries, organised or spotted by WEBLACK.",
+      h1: "What's on",
+      lead: "What WEBLACK organises, and what it spots for you. Every date is checked at the source.",
+      empty: "Nothing to announce today. Upcoming events will appear here.",
+      live: "Live now",
+      alertClosed: "No open opportunity today.",
+      alertClosedText: "Leave your address and the next call will reach you by email.",
+      alertOpen: "Don't miss the next one.",
+      alertOpenText: "New calls and events reach you by email.",
+      apply: "Apply as a talent",
+      brief: "Suggest an event",
+      past: "Archive",
+    };
+---
+
+<BaseLayout lang={lang} title={l.title} description={l.description} footerLetter={false}>
+  <PageHead lang={lang} titre={l.h1} texte={l.lead} />
+
+  {
+    moment.onAir && (
+      <Section surface="graphite" id="direct">
+        <h2 class="t-titre-3">{l.live}</h2>
+        <ul><MomentRow {...liveItem(moment.onAir, lang, true)} /></ul>
+      </Section>
+    )
+  }
+
+  <Section surface="obsidienne">
+    {moment.tabs.length === 0 && !moment.onAir && <p class="t-appel">{l.empty}</p>}
+    <div data-tabs>
+      {
+        moment.tabs.length > 1 && (
+          <ul class="onglets" data-tablist aria-label={l.h1}>
+            {moment.tabs.map((tab) => (
+              <li>
+                <a href={`#${ids[tab]}`} data-tab>{names[tab]}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        moment.tabs.map((tab) => (
+          <section class="panneau" id={ids[tab]} data-panel data-moment-tab={tab} aria-labelledby={`${ids[tab]}-titre`}>
+            <h2 class="t-titre-3" id={`${ids[tab]}-titre`}>{names[tab]}</h2>
+            <ul>{items[tab].map((item) => <MomentRow {...item} />)}</ul>
+          </section>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section surface="graphite" id="alerte">
+    <div class="alerte">
+      <div>
+        <h2 class="t-titre-3">{noOpportunity ? l.alertClosed : l.alertOpen}</h2>
+        <p class="t-texte t-doux">{insecable(noOpportunity ? l.alertClosedText : l.alertOpenText)}</p>
+        <div class="actions">
+          <Button href={localizedPath(lang, "/candidater")} variant="contour">{l.apply}</Button>
+          <TextLink href={briefPath(lang, { profile: "partner", from: "moment" })}>{l.brief}</TextLink>
+        </div>
+      </div>
+      <NewsletterForm lang={lang} idPrefix="alerte" />
+    </div>
+  </Section>
+
+  {
+    past.length > 0 && (
+      <Section surface="noir" id="archives">
+        <h2 class="t-titre-3 archives">{l.past}</h2>
+        <ul>{past.map((item) => <MomentRow {...item} opportunity={undefined} />)}</ul>
+      </Section>
+    )
+  }
+</BaseLayout>
+
+<script>
+  import { initTabs } from "../../scripts/tabs";
+  initTabs();
+</script>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .onglets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .onglets a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    color: var(--text-soft);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .onglets a:hover {
+    color: var(--text);
+  }
+  .onglets a[aria-selected="true"] {
+    border-bottom-color: var(--accent);
+    color: var(--text);
+  }
+  .onglets a:focus-visible,
+  .panneau:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .panneau h2,
+  .archives {
+    margin-bottom: 1.5rem;
+  }
+  .panneau + .panneau {
+    margin-top: 4rem;
+  }
+  [data-ready] .panneau {
+    margin-top: 0;
+  }
+  .panneau[hidden] {
+    display: none;
+  }
+  .alerte {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 3rem clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 860px) {
+    .alerte {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

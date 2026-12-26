@@ -3,6 +3,8 @@ import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
 import { LOCALES } from "../../i18n/locales";
 import type { AgendaEventData, LivePublicData } from "../../lib/content";
 import { longDate, dateRange, placeLine, whoOf } from "../../lib/agenda-format";
+import Breadcrumb from "../system/Breadcrumb.astro";
+import { eventBadge } from "../../lib/moment-items";
 import { buildEventJsonLd } from "../../lib/agenda-structured-data";
 
 interface Props {
@@ -20,7 +22,7 @@ const t = useTranslations(lang);
 // Rien à regarder pour une diffusion annulée ou archivée sans replay — le
 // lien n'apparaît que lorsqu'il mène quelque part de réellement consultable.
 const showLiveCta = relatedLive && relatedLive.state !== "CANCELLED" && relatedLive.state !== "ARCHIVED";
-const liveHref = showLiveCta ? localizedPath(lang, `/live/${relatedLive!.slug}/`) : undefined;
+const liveHref = showLiveCta ? localizedPath(lang, `/moment/replays/${relatedLive!.slug}/`) : undefined;
 const liveCtaLabel = relatedLive?.state === "REPLAY" ? t("live.event.watchReplay") : t("live.event.watchLive");
 
 /**
@@ -57,18 +59,13 @@ const facts: { label: string; value: string }[] = [
 ];
 ---
 
-<article class="bg-(--color-ink) px-6 pb-24 pt-40 md:px-10 md:pb-32">
+<article class="bg-(--color-ink) px-6 pb-24 pt-28 md:px-10 md:pb-32">
   <div class="mx-auto max-w-(--container-content)">
-    <a
-      href={localizedPath(lang, "/agenda/")}
-      class="label-tracked inline-flex items-center gap-2 text-(--color-paper)/50 transition-colors hover:text-(--color-gold)"
-    >
-      &larr; {t("agenda.back")}
-    </a>
+    <Breadcrumb lang={lang} title={event.eventName} />
 
     <header class="mt-10 max-w-4xl" data-reveal>
       <p class="label-tracked label-tracked-dot text-(--color-gold)">
-        {archived ? t("agenda.archive.label") : t(`agenda.status.${event.status}`)}
+        {[archived ? t("agenda.archive.label") : t(`agenda.status.${event.status}`), eventBadge(event, lang)].join(" · ")}
       </p>
       <h1 class="font-display text-balance mt-4 text-4xl text-(--color-paper) sm:text-5xl">{event.eventName}</h1>
       {event.description && <p class="mt-6 text-lg text-(--color-paper)/70">{event.description}</p>}
@@ -80,9 +77,9 @@ const facts: { label: string; value: string }[] = [
       data-reveal
     >
       {
-        facts.map((fact) => (
+        facts.filter((fact) => String(fact.value ?? "").trim()).map((fact) => (
           <div class="min-w-0">
-            <dt class="label-tracked text-(--color-paper)/50">{fact.label}</dt>
+            <dt class="label-tracked text-(--color-paper)/70">{fact.label}</dt>
             <dd class="mt-2 text-lg text-(--color-paper)">{fact.value}</dd>
           </div>
         ))
@@ -96,7 +93,7 @@ const facts: { label: string; value: string }[] = [
         rel="noopener noreferrer"
         class="label-tracked inline-flex items-center gap-2 border border-(--color-gold) px-6 py-4 text-(--color-gold) transition-colors hover:bg-(--color-gold) hover:text-(--color-on-gold)"
       >
-        {t("agenda.official")} &rarr;
+        {t("agenda.official")} <span class="sr-only">({t("common.newTab")})</span> &nearr;
       </a>
       {
         showLiveCta && (
@@ -110,7 +107,14 @@ const facts: { label: string; value: string }[] = [
       }
     </div>
 
-    <footer class="mt-16 border-t border-(--color-line) pt-8 text-sm text-(--color-paper)/50">
+    <p class="mt-10 text-(--color-paper)/80">
+      {lang === "fr" ? "Vous préparez un défilé, une exposition ou un événement ?" : "Planning a runway show, an exhibition or an event?"}{" "}
+      <a href={localizedPath(lang, "/creative")} class="text-(--color-gold) underline underline-offset-4">
+        {lang === "fr" ? "Voir ce que produit la division Créatif" : "See what the Creative division produces"}
+      </a>
+    </p>
+
+    <footer class="mt-16 border-t border-(--color-line) pt-8 text-(--color-paper)/70">
       {
         event.lastVerifiedAt && (
           <p>
@@ -121,7 +125,7 @@ const facts: { label: string; value: string }[] = [
       {
         event.sourceUrls.length > 0 && (
           <div class="mt-4">
-            <p class="label-tracked text-(--color-paper)/50">{t("agenda.sources")}</p>
+            <p class="label-tracked text-(--color-paper)/70">{t("agenda.sources")}</p>
             <ul class="mt-2 flex flex-col gap-1">
               {event.sourceUrls.map((url) => (
                 <li class="min-w-0">

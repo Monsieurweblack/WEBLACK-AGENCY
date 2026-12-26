@@ -1,6 +1,6 @@
 ---
-import LiveDetail from "../../../components/pages/LiveDetail.astro";
-import { getLiveEntries } from "../../../lib/content";
+import LiveDetail from "../../../../components/pages/LiveDetail.astro";
+import { getLiveEntries } from "../../../../lib/content";
 
 export async function getStaticPaths() {
   const entries = await getLiveEntries("en");

@@ -16,17 +16,17 @@ import { placeLine } from "../../../lib/agenda-format";
  * de traductions n'a besoin d'être fournie.
  */
 export async function getStaticPaths() {
-  const events = await getAllPublicAgendaEvents("en");
+  const events = await getAllPublicAgendaEvents("fr");
   // Archives : événements vérifiés terminés, à la même adresse (voir getArchivedAgendaEvents).
   const live = new Set(events.map((event) => event.slug));
-  const archived = (await getArchivedAgendaEvents("en")).filter((event) => !live.has(event.slug));
+  const archived = (await getArchivedAgendaEvents("fr")).filter((event) => !live.has(event.slug));
   return [
     ...events.map((event) => ({ params: { slug: event.slug }, props: { event, archived: false } })),
     ...archived.map((event) => ({ params: { slug: event.slug }, props: { event, archived: true } })),
   ];
 }
 
-const lang = "en" as const;
+const lang = "fr" as const;
 const { event, archived } = Astro.props;
 const description = event.description ?? `${event.eventName} — ${placeLine(event)}`;
 const relatedLive = await getLiveForEvent(event.slug, lang);

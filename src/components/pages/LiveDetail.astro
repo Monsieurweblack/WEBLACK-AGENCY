@@ -4,6 +4,7 @@ import LivePlayer from "../sections/LivePlayer.astro";
 import CtaContact from "../sections/CtaContact.astro";
 import { useTranslations, localizedPath, type Lang, type TranslationMap } from "../../i18n/utils";
 import { LOCALES } from "../../i18n/locales";
+import { isDatedReplay } from "../../lib/moment";
 import type { LivePublicData } from "../../lib/content";
 
 interface Props {
@@ -13,6 +14,9 @@ interface Props {
 
 const { lang, live } = Astro.props;
 const t = useTranslations(lang);
+
+/** Un replay sans date fiable reste accessible par son adresse, mais n'est ni listé ni indexé. */
+const listed = isDatedReplay(live) || live.state === "ON_AIR" || live.state === "ENDING" || live.state === "SCHEDULED" || live.state === "PRELIVE";
 
 const description = live.description ?? t("live.seo.detail.description");
 
@@ -46,11 +50,11 @@ const structuredData = {
 };
 
 const translations: TranslationMap = {
-  [lang === "fr" ? "en" : "fr"]: localizedPath(lang === "fr" ? "en" : "fr", `/live/${live.slug}/`),
+  [lang === "fr" ? "en" : "fr"]: localizedPath(lang === "fr" ? "en" : "fr", `/moment/replays/${live.slug}/`),
 } as TranslationMap;
 ---
 
-<BaseLayout lang={lang} title={live.title} description={description} image={live.coverImageUrl} translations={translations}>
+<BaseLayout lang={lang} title={live.title} description={description} image={live.coverImageUrl} noindex={!listed} translations={translations}>
   <LivePlayer lang={lang} live={live} isDetailPage />
   <CtaContact lang={lang} />
 </BaseLayout>

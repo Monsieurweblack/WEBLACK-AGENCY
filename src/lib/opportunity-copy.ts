@@ -3,8 +3,8 @@ import type { Lang } from "../i18n/utils";
 
 export const OPPORTUNITY_COPY = {
   fr: {
-    catalogSeoTitle: "Opportunities",
-    catalogEyebrow: "WEBLACK Opportunities",
+    catalogSeoTitle: "Opportunités",
+    catalogEyebrow: "Opportunité",
     catalogTitle: "Des opportunités réelles, transmises par WEBLACK.",
     catalogLead:
       "Appels à candidatures, sélections et projets ouverts aux talents et aux marques de la création. Chaque annonce publiée ici est communiquée par WEBLACK, avec ses conditions et sa date limite.",
@@ -31,6 +31,9 @@ export const OPPORTUNITY_COPY = {
     archives: "Archives",
     call: "Appeler",
     closedLead: "Cet appel est clôturé : les candidatures ne sont plus reçues.",
+    alertLead: "Recevoir la prochaine annonce par e-mail",
+    applyLink: "Candidater auprès de la division Talent",
+    newTab: "nouvel onglet",
     organizerSite: "Site de l'organisateur",
     verifiedNote: "Annonce confirmée par l'organisateur.",
     pendingNote: "Annonce diffusée par WEBLACK ; la confirmation de l'organisateur est en cours.",
@@ -39,7 +42,7 @@ export const OPPORTUNITY_COPY = {
   },
   en: {
     catalogSeoTitle: "Opportunities",
-    catalogEyebrow: "WEBLACK Opportunities",
+    catalogEyebrow: "Opportunity",
     catalogTitle: "Real opportunities, shared by WEBLACK.",
     catalogLead:
       "Calls for applications, selections and open projects for creative talent and brands. Every listing published here is shared by WEBLACK, with its terms and its deadline.",
@@ -65,6 +68,9 @@ export const OPPORTUNITY_COPY = {
     archives: "Archives",
     call: "Call",
     closedLead: "This call is closed: applications are no longer accepted.",
+    alertLead: "Receive the next call by email",
+    applyLink: "Apply to the Talent division",
+    newTab: "new tab",
     organizerSite: "Organiser's website",
     verifiedNote: "Listing confirmed by the organiser.",
     pendingNote: "Listing shared by WEBLACK; confirmation from the organiser is in progress.",

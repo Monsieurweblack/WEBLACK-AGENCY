@@ -4,7 +4,7 @@
  *
  * Contenu lu dans Sanity au build (src/lib/opportunities.ts). Seule la
  * clôture à la date limite est réappliquée à la requête par
- * functions/opportunities/[[path]].ts (data-deadline / data-status → blocs
+ * functions/en-ce-moment/opportunites/[[path]].ts (data-deadline / data-status → blocs
  * data-when="open|closed"), pour qu'une annonce soit affichée clôturée dès
  * l'échéance, sans attendre une reconstruction. « Organisateur confirmé »
  * n'apparaît que si la case est cochée dans Studio.
@@ -13,6 +13,8 @@ import { localizedPath, type Lang } from "../../i18n/utils";
 import { isClosed, type Opportunity } from "../../lib/opportunities";
 import { OPPORTUNITY_COPY, OPPORTUNITY_HERO_SIZES, formatDeadline } from "../../lib/opportunity-copy";
 import RemoteImage from "../media/RemoteImage.astro";
+import NewsletterForm from "../forms/NewsletterForm.astro";
+import Breadcrumb from "../system/Breadcrumb.astro";
 import JsonLd from "../layout/JsonLd.astro";
 import { opportunitySchema } from "../../lib/structured-data";
 
@@ -44,17 +46,17 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 <JsonLd data={opportunitySchema(o, lang, canonicalUrl)} />
 
 <article class="bg-(--color-ink)" data-opportunity={o.slug} data-deadline={o.deadline} data-status={o.status}>
-  <header class="px-6 pb-14 pt-36 md:px-10 md:pt-44">
+  <header class="px-6 pb-14 pt-28 md:px-10">
     <div class="mx-auto grid max-w-(--container-content) grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-16">
       <div class="min-w-0">
-      <a href={localizedPath(lang, "/opportunities")} class="label-tracked text-(--color-paper)/55 transition-colors hover:text-(--color-gold)">&larr; {c.back}</a>
+      <Breadcrumb lang={lang} title={x.title} />
       <p class="label-tracked label-tracked-dot mt-10 text-(--color-gold)">{c.catalogEyebrow} · {x.category}</p>
       <h1 class="font-display mt-5 max-w-4xl text-4xl leading-[1.05] text-balance text-(--color-paper) sm:text-6xl">{x.title}</h1>
       <p class="mt-6 max-w-2xl text-lg text-(--color-paper)/75">{x.summary}</p>
 
       <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-y border-(--color-line) py-6">
         <div>
-          <p class="label-tracked text-(--color-paper)/55">{c.deadline}</p>
+          <p class="label-tracked text-(--color-paper)/70">{c.deadline}</p>
           <p class="font-display mt-1 text-3xl text-(--color-gold) sm:text-4xl">{deadline}</p>
         </div>
         <p class="label-tracked border border-(--color-gold) px-3 py-2 text-(--color-gold)" data-when="open" hidden={closedAtBuild}>{c.open}</p>
@@ -82,7 +84,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
                 class="h-full w-full"
               />
             </div>
-            {o.imageCredit && <figcaption class="mt-3 text-xs text-(--color-paper)/50">{o.imageCredit}</figcaption>}
+            {o.imageCredit && <figcaption class="mt-3 text-xs text-(--color-paper)/70">{o.imageCredit}</figcaption>}
           </figure>
         )
       }
@@ -150,14 +152,21 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
               }
             </ul>
           </div>
-          <p class="mt-3 text-(--color-paper)/75" data-when="closed" hidden={!closedAtBuild}>{c.closedLead}</p>
+          <div data-when="closed" hidden={!closedAtBuild}>
+            <p class="mt-3 text-(--color-paper)/80">{c.closedLead}</p>
+            <p class="mt-4 font-semibold text-(--color-paper)">{c.alertLead}</p>
+            <NewsletterForm lang={lang} idPrefix="opportunite" />
+          </div>
+          <p class="mt-6 text-(--color-paper)/80">
+            <a href={localizedPath(lang, "/candidater")} class="text-(--color-gold) underline underline-offset-4">{c.applyLink}</a>
+          </p>
         </div>
 
         <dl class="divide-y divide-(--color-line) border-y border-(--color-line) text-sm">
           {
             facts.map((f) => (
               <div class="grid grid-cols-[9rem_1fr] gap-4 py-3">
-                <dt class="label-tracked text-(--color-paper)/50">{f.label}</dt>
+                <dt class="label-tracked text-(--color-paper)/70">{f.label}</dt>
                 <dd class="text-(--color-paper)/90">{f.value}</dd>
               </div>
             ))
@@ -167,12 +176,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
           {
             o.organizer.url && (
               <a href={o.organizer.url} rel="noopener" target="_blank" class="label-tracked inline-flex text-(--color-paper)/70 hover:text-(--color-gold)">
-                {c.organizerSite} &nearr;
+                {c.organizerSite} <span class="sr-only">({c.newTab})</span> &nearr;
               </a>
             )
           }
-          <p class="text-(--color-paper)/55" data-when={o.organizerVerified ? "verified" : "pending"}>{o.organizerVerified ? c.verifiedNote : c.pendingNote}</p>
-          <p class="text-(--color-paper)/55" data-verified-on={o.lastVerifiedAt}>{c.checkedOn} {verifiedOn}.</p>
+          <p class="text-(--color-paper)/70" data-when={o.organizerVerified ? "verified" : "pending"}>{o.organizerVerified ? c.verifiedNote : c.pendingNote}</p>
+          <p class="text-(--color-paper)/70" data-verified-on={o.lastVerifiedAt}>{c.checkedOn} {verifiedOn}.</p>
         </div>
       </aside>
     </div>
@@ -184,7 +193,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
         <div class="mx-auto max-w-(--container-content) border-t border-(--color-line) pt-12">
           <div class="flex flex-wrap items-baseline justify-between gap-4">
             <h2 id={`opp-gallery-${g.id}`} class="label-tracked text-(--color-gold)">{g.title[lang]}</h2>
-            {o.imageCredit && <p class="text-xs text-(--color-paper)/50">{o.imageCredit}</p>}
+            {o.imageCredit && <p class="text-xs text-(--color-paper)/70">{o.imageCredit}</p>}
           </div>
           <ul class="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3" data-opportunity-gallery={g.id}>
             {g.items.map((item) => (
