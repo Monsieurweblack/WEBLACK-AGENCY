@@ -210,6 +210,18 @@ export const CONSULTING_PILLARS: Record<Lang, readonly Pillar[]> = {
   ],
 };
 
+/** Créatif : les huit prestations publiées, dans les deux temps de `valueTitle` (de la direction à la production). */
+export const CREATIVE_MOVEMENTS: Record<Lang, readonly Pillar[]> = {
+  fr: [
+    { verbe: "La direction", apport: "Chaque univers visuel découle de ce que la marque ou le projet doit affirmer — jamais d'un gabarit.", services: ["direction", "artdirection", "campaign", "storytelling"] },
+    { verbe: "La production", apport: "Une même équipe pense la campagne, l'événement ou le contenu, puis le produit.", services: ["fashion", "content", "editorial", "events"] },
+  ],
+  en: [
+    { verbe: "Direction", apport: "Every visual world follows from what the brand or project needs to assert — never from a template.", services: ["direction", "artdirection", "campaign", "storytelling"] },
+    { verbe: "Production", apport: "The same team thinks through the campaign, event or content, then produces it.", services: ["fashion", "content", "editorial", "events"] },
+  ],
+};
+
 /** Collaboration professionnelle Talent : libellés des prestations propres à cette division. */
 export const TALENT_SERVICES: Record<Lang, Record<string, { name: string; desc: string }>> = {
   fr: {
@@ -254,3 +266,7 @@ export const TALENT_PRO_LINK: Record<Lang, string> = {
   fr: "Vous êtes un professionnel ? Collaborer",
   en: "A professional? Collaborate",
 };
+
+/** Typographie : pas de ponctuation double seule en début de ligne, pas de coupe dans « afro-descendant ». */
+export const insecable = (texte: string): string =>
+  texte.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/afro-descendant/gi, (mot) => mot.replace("-", "\u2060-\u2060"));

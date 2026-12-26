@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import DivisionPage from "../../components/pages/DivisionPage.astro";
+import CreativePage from "../../components/pages/CreativePage.astro";
 import { useTranslations } from "../../i18n/utils";
 
 const lang = "en" as const;
@@ -8,5 +8,5 @@ const t = useTranslations(lang);
 ---
 
 <BaseLayout lang={lang} title={t("creative.seo.title")} description={t("creative.hero.lead")}>
-  <DivisionPage lang={lang} division="creative" />
+  <CreativePage lang={lang} />
 </BaseLayout>

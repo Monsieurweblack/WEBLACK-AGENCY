@@ -52,6 +52,7 @@ Pas de capitales espacées au-dessus des titres, pas de mot isolé en or ou en i
 | `MediaFrame` | Photo, légende, crédit | Texte alternatif obligatoire |
 | `ProjectRoom` | Un projet, un écran | |
 | `DivisionHero` | Ouverture d'une division | Un cadrage par format, texte du côté libre |
+| `DivisionNext` | Fin d'une page de division | Invitation, brief présélectionné, trois étapes |
 | `PerspectiveLine` | Méthode en cinq étapes | Seule méthode affichée |
 
 Le composant `Eyebrow` prévu dans l'architecture n'est pas créé : la direction rend ces petits labels exceptionnels, un composant les aurait rendus automatiques.
