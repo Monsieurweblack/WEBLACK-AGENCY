@@ -1,5 +1,9 @@
-import { CanvasTexture, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, RepeatWrapping } from "three";
-import type { Material } from "three";
+import { CanvasTexture, CubeTexture, DataTexture, DataUtils, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, LinearSRGBColorSpace, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, RepeatWrapping } from "three";
+import type { Material, Texture } from "three";
+import envImage from "../../assets/core/env.webp";
+
+/** Rend la main au navigateur entre deux étapes : la page reste réactive pendant l'installation. */
+export const souffle = () => new Promise<void>((ok) => setTimeout(ok, 0));
 
 /** Paliers du prototype : la forme seule, puis la lumière, puis les matières. */
 export type Rendu = "gris" | "lumiere" | "matiere";
@@ -48,7 +52,53 @@ function texture(kind: "pierre" | "brosse", n: number) {
   return t;
 }
 
+/** Reflets précalculés : racine cubique sur 0 à 8, voir scripts/bake-core-env.mjs. */
+export async function reflets(): Promise<CubeTexture> {
+  const img = new Image();
+  img.src = envImage.src;
+  await img.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight;
+  const g = canvas.getContext("2d", { willReadFrequently: true })!;
+  g.drawImage(img, 0, 0);
+  const table = Uint16Array.from({ length: 256 }, (_, v) => DataUtils.toHalfFloat((v / 255) ** 3 * 8));
+  const un = DataUtils.toHalfFloat(1);
+  const face = (n: number, x: number, y: number) => {
+    const data = new Uint16Array(n * n * 4);
+    if (y >= 0) {
+      const px = g.getImageData(x, y, n, n).data;
+      for (let i = 0; i < px.length; i++) data[i] = i % 4 === 3 ? un : table[px[i]!]!;
+    }
+    return new DataTexture(data, n, n, undefined, HalfFloatType);
+  };
+  const cube = async (n: number, y: number) => {
+    const faces: DataTexture[] = [];
+    for (let f = 0; f < 6; f++) {
+      if (n > 32 && y >= 0) await souffle();
+      faces.push(face(n, f * n, y));
+    }
+    return faces;
+  };
+  // Niveau 0 vide (miroir parfait, aucune matière ne le lit), puis 128 à 8 px. Three.js compte un
+  // niveau de moins que l'envoi : le dernier, de 4 px, ne sert qu'à tomber juste.
+  const niveaux: DataTexture[][] = [];
+  for (let n = 128, y = 0; n >= 8; y += n, n /= 2) niveaux.push(await cube(n, y));
+  niveaux.push(await cube(4, -1));
+  const t = new CubeTexture((await cube(256, -1)) as unknown as HTMLImageElement[]);
+  t.mipmaps = niveaux.map((image) => ({ image })) as unknown as CubeTexture["mipmaps"];
+  t.type = HalfFloatType;
+  t.colorSpace = LinearSRGBColorSpace;
+  t.magFilter = LinearFilter;
+  t.minFilter = LinearMipmapLinearFilter;
+  t.generateMipmaps = false;
+  t.isPMREMTexture = true;
+  t.needsUpdate = true;
+  return t;
+}
+
 export interface Matieres {
+  textures: readonly Texture[];
   pierre: Material;
   or: Material;
   sol: Material;
@@ -56,9 +106,9 @@ export interface Matieres {
   dispose(): void;
 }
 
-export function matieres(rendu: Rendu, taille: number): Matieres {
+export async function matieres(rendu: Rendu, taille: number): Promise<Matieres> {
   const textures: CanvasTexture[] = [];
-  let set: Omit<Matieres, "dispose">;
+  let set: Omit<Matieres, "dispose" | "textures">;
   if (rendu === "gris") {
     set = {
       pierre: new MeshLambertMaterial({ color: 0x8c8c8c }),
@@ -71,6 +121,7 @@ export function matieres(rendu: Rendu, taille: number): Matieres {
     set = { pierre: plein(0x3a3a3a), or: plein(0x8a8a8a), sol: plein(0x161616), mur: plein(0x363636) };
   } else {
     const pierre = texture("pierre", taille);
+    await souffle();
     const brosse = texture("brosse", taille / 2);
     textures.push(pierre, brosse);
     set = {
@@ -82,6 +133,7 @@ export function matieres(rendu: Rendu, taille: number): Matieres {
   }
   return {
     ...set,
+    textures,
     dispose() {
       for (const t of textures) t.dispose();
       for (const m of Object.values(set)) m.dispose();

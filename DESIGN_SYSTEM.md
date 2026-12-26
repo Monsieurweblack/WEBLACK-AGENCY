@@ -70,9 +70,22 @@ Page interne `/apercu/core/`, absente de la production. Paliers : `?rendu=gris`,
 | `scripts/core/mount.ts` | Défilement, curseur, pause, libération |
 
 - En mouvement, l'image est rendue une fois, éventuellement réduite. À l'arrêt, elle s'affine en 28 passes (16 sur mobile), puis la carte graphique se repose.
+- Les reflets sont précalculés dans `src/assets/core/env.webp`. Si le studio change : `node scripts/bake-core-env.mjs`. Leur format suit Three.js 0.188 : revérifier le rendu à chaque mise à jour de cette bibliothèque.
+- L'installation est découpée en tranches (`souffle()`) et les programmes graphiques se compilent avant la première image.
 - Aucune rotation automatique : rien ne bouge sans un geste, donc pas de bouton pause à prévoir.
 - Mobile : la scène joue l'assemblage et la séparation ; les trois divisions sont des images.
 - Une animation liée au défilement ne s'écrit jamais avec le raccourci `animation` et `animation-timeline` dans la même règle : le compresseur les fusionne et Chrome rejette le résultat.
+
+Mesures du 26 décembre 2026, sur un ordinateur à puce Intel UHD 630 :
+
+| Mesure | Relevé | Cible |
+|---|---|---|
+| Fluidité, 1440 et 1920 px, mobile émulé | 60 images/s en médiane | 60 / 30 |
+| JavaScript de la scène, gzip | 144 Ko | 220 Ko |
+| LCP mobile, page isolée | 2,2 s (5 passages) | 2,5 s |
+| TBT mobile, scène comprise | 149 ms (médiane de 5, de 114 à 588) | 200 ms |
+| Images, ordinateur / mobile | 236 / 224 Ko | 400 / 200 Ko |
+| Appels de dessin, au plus | 61 / 18 | 40 / 20 |
 
 ## Site actuel
 

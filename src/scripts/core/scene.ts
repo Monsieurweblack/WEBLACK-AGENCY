@@ -1,11 +1,11 @@
 import {
-  AgXToneMapping, AddEquation, BackSide, Color, CustomBlending, DoubleSide, FloatType, Fog, HalfFloatType, HemisphereLight,
+  AgXToneMapping, AddEquation, Color, CustomBlending, FloatType, Fog, HalfFloatType, HemisphereLight,
   Mesh, MeshBasicMaterial, NearestFilter, NoBlending, OneFactor, OneMinusSrcAlphaFactor, OrthographicCamera, PCFShadowMap,
-  PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, Scene, ShaderMaterial, SphereGeometry, SpotLight, SrcAlphaFactor,
+  PerspectiveCamera, PlaneGeometry, PointLight, Scene, ShaderMaterial, SpotLight, SrcAlphaFactor,
   Vector2, WebGLRenderer, WebGLRenderTarget,
 } from "three";
 import { construireBloc } from "./geometry";
-import { matieres, type Rendu } from "./materials";
+import { matieres, reflets, souffle, type Rendu } from "./materials";
 import type { Pose } from "./director";
 
 /**
@@ -22,7 +22,7 @@ export interface Options {
 
 const VERTEX = "varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}";
 
-export function creerScene(canvas: HTMLCanvasElement, { mode, rendu }: Options) {
+export async function creerScene(canvas: HTMLCanvasElement, { mode, rendu }: Options) {
   const complete = mode === "complete";
   const PASSES = complete ? 28 : 16;
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "default" });
@@ -36,9 +36,12 @@ export function creerScene(canvas: HTMLCanvasElement, { mode, rendu }: Options) 
   scene.background = new Color(0x050505);
   scene.fog = new Fog(0x0a0a0a, 16, 34);
   const camera = new PerspectiveCamera(28, 1, 0.5, 60);
-  const mat = matieres(rendu, complete ? 1024 : 512);
-  const bloc = construireBloc(mat.pierre, mat.or, complete);
+  await souffle();
+  const mat = await matieres(rendu, complete ? 1024 : 512);
+  await souffle();
+  const bloc = await construireBloc(mat.pierre, mat.or, complete);
   scene.add(bloc.racine);
+  await souffle();
 
   const plan = new PlaneGeometry(80, 80);
   const sol = new Mesh(plan, mat.sol);
@@ -51,32 +54,21 @@ export function creerScene(canvas: HTMLCanvasElement, { mode, rendu }: Options) 
   mur.renderOrder = 2;
   scene.add(sol, mur);
 
-  // Reflets : un studio neutre de quatre panneaux, calculé une fois sur place.
-  let env: WebGLRenderTarget | null = null;
-  if (rendu === "matiere") {
-    const studio = new Scene();
-    const jetables: { dispose(): void }[] = [];
-    const add = (geo: PlaneGeometry | SphereGeometry, m: MeshBasicMaterial) => {
-      jetables.push(geo, m);
-      const o = new Mesh(geo, m);
-      studio.add(o);
-      return o;
-    };
-    add(new SphereGeometry(30, 16, 8), new MeshBasicMaterial({ color: 0x0b0a0a, side: BackSide }));
-    const panneau = (w: number, h: number, p: [number, number, number], force: number, teinte = 0xffffff) => {
-      const o = add(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(teinte).multiplyScalar(force), side: DoubleSide }));
-      o.position.set(...p);
-      o.lookAt(0, 1, 0);
-    };
-    panneau(7, 12, [-11, 7, 5], 5, 0xfff1df);
-    panneau(3, 14, [11, 6, -6], 6, 0xefe9e0);
-    panneau(12, 3, [0, 14, 0], 2.2);
-    panneau(10, 5, [3, 3, 14], 0.55);
-    const pmrem = new PMREMGenerator(renderer);
-    env = pmrem.fromScene(studio, 0.03);
-    scene.environment = env.texture;
-    pmrem.dispose();
-    for (const j of jetables) j.dispose();
+  const courante = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: complete ? 4 : 2 });
+  // Les programmes graphiques se compilent en parallèle, avant la première image et non pendant.
+  const prechauffer = async (s: Scene, c: PerspectiveCamera | OrthographicCamera, cible: WebGLRenderTarget | null) => {
+    renderer.setRenderTarget(cible);
+    const pret = renderer.compileAsync(s, c);
+    renderer.setRenderTarget(null);
+    await pret;
+  };
+
+  // Reflets : un studio neutre de quatre panneaux, précalculé (scripts/bake-core-env.mjs).
+  const env = rendu === "matiere" ? await reflets() : null;
+  scene.environment = env;
+  for (const t of env ? [...mat.textures, env] : mat.textures) {
+    await souffle();
+    renderer.initTexture(t);
   }
 
   const spot = (teinte: number, angle: number, ombre: number) => {
@@ -114,7 +106,6 @@ export function creerScene(canvas: HTMLCanvasElement, { mode, rendu }: Options) 
 
   // À l'arrêt : image courante → moyenne → écran. En mouvement : petite image → écran, sans moyenne.
   const mobile = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: complete ? 4 : 2 });
-  const courante = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: complete ? 4 : 2 });
   const moyenne = new WebGLRenderTarget(1, 1, { type: FloatType, depthBuffer: false, minFilter: NearestFilter, magFilter: NearestFilter });
   // Sans extension de mélange flottant, un demi-flottant suffit à 20 ou 40 passes.
   if (!renderer.extensions.has("EXT_float_blend") || !renderer.extensions.has("EXT_color_buffer_float")) moyenne.texture.type = HalfFloatType;
@@ -140,6 +131,11 @@ export function creerScene(canvas: HTMLCanvasElement, { mode, rendu }: Options) 
   const ecran = new Scene();
   ecran.add(quad);
   const ortho = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+  await prechauffer(scene, camera, courante);
+  await prechauffer(ecran, ortho, moyenne);
+  quad.material = sortie;
+  await prechauffer(ecran, ortho, null);
 
   const taille = new Vector2(1, 1);
   let passe = 0;

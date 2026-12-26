@@ -16,7 +16,7 @@ export interface Mesures {
   repos: boolean;
 }
 
-export function monter(racine: HTMLElement, mode: "complete" | "legere", rendu: Rendu = "matiere") {
+export async function monter(racine: HTMLElement, mode: "complete" | "legere", rendu: Rendu = "matiere") {
   const scenePlace = racine.querySelector<HTMLElement>("[data-core-stage]")!;
   const chapitres = [...racine.querySelectorAll<HTMLElement>("[data-core-chapter]")];
   const partition = mode === "legere" ? PORTRAIT : PAYSAGE;
@@ -26,9 +26,9 @@ export function monter(racine: HTMLElement, mode: "complete" | "legere", rendu: 
 
   const stop = new AbortController();
   const { signal } = stop;
-  let scene: ReturnType<typeof creerScene>;
+  let scene: Awaited<ReturnType<typeof creerScene>>;
   try {
-    scene = creerScene(canvas, { mode, rendu });
+    scene = await creerScene(canvas, { mode, rendu });
   } catch {
     canvas.remove();
     return null;

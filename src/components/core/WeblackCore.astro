@@ -24,10 +24,10 @@ const mobile = "(max-width: 820px)";
 const chapitres = await Promise.all(
   Astro.props.chapitres.map(async (c) => {
     const v = (src: ImageMetadata, widths: number[], format: "avif" | "webp") =>
-      getImage({ src, widths, format, quality: format === "avif" ? 80 : 88 });
+      getImage({ src, widths, format, quality: format === "avif" ? 62 : 80 });
     const [pa, pw, oa, ow] = await Promise.all([
-      v(c.portrait, [480, 780, 1170], "avif"),
-      v(c.portrait, [480, 780, 1170], "webp"),
+      v(c.portrait, [480, 780], "avif"),
+      v(c.portrait, [480, 780], "webp"),
       v(c.paysage, [1200, 1800, 2400], "avif"),
       v(c.paysage, [1200, 1800, 2400], "webp"),
     ]);
@@ -81,7 +81,7 @@ const chapitres = await Promise.all(
     const rendu = essai ? params.get("rendu") : null;
     try {
       const { monter } = await import("../../scripts/core/mount");
-      const scene = monter(racine, mode, rendu === "gris" || rendu === "lumiere" ? rendu : "matiere");
+      const scene = await monter(racine, mode, rendu === "gris" || rendu === "lumiere" ? rendu : "matiere");
       if (essai) racine.dispatchEvent(new CustomEvent("core:pret", { bubbles: true, detail: scene }));
     } catch {
       // Téléchargement ou initialisation en échec : l'image fixe est déjà là.

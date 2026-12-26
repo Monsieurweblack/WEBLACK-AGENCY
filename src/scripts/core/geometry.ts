@@ -3,6 +3,7 @@ import type { Material } from "three";
 import { ConvexGeometry } from "three/addons/geometries/ConvexGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Pose } from "./director";
+import { souffle } from "./materials";
 
 /**
  * Les Trois Masses, construites par code. Un seul profil est tracé, puis
@@ -105,7 +106,7 @@ export interface Bloc {
 }
 
 /** `lamelles` : faux pour la scène légère, dont le Créatif ne s'ouvre jamais. */
-export function construireBloc(pierre: Material, or: Material, lamelles: boolean): Bloc {
+export async function construireBloc(pierre: Material, or: Material, lamelles: boolean): Promise<Bloc> {
   const D = PROFONDEUR;
   const geos: BufferGeometry[] = [];
   const mesh = (geo: BufferGeometry) => {
@@ -152,19 +153,23 @@ export function construireBloc(pierre: Material, or: Material, lamelles: boolean
   for (const v of voiles) v.dispose();
   structure.position.y = 0.4;
 
+  await souffle();
   // Talent : un fût fendu.
   const talent = new Group();
   const fenteG = mesh(prisme(extrude(gauche(partTalent, -0.98, HAUT_BASE, K_FENTE), -D, D), [nFente]));
   const fenteD = mesh(prisme(extrude(droite(partTalent, -0.98, HAUT_BASE, K_FENTE), -D, D), [nFente.clone().negate(), nCoupe]));
   talent.add(fenteG, fenteD);
 
+  await souffle();
   // Créatif : la même masse débitée en cinq lames, articulées sur la coupe.
   const crea = new Group();
   const LAMES = 5;
   // Tant que les lames sont serrées, un seul volume les remplace : dix appels de moins.
   const creaPlein = mesh(prisme(extrude(partCrea, -D, D), [nCoupe.clone().negate()]));
   crea.add(creaPlein);
-  const lames = Array.from({ length: lamelles ? LAMES : 0 }, (_, i) => {
+  const lames: { axe: Group; zc: number }[] = [];
+  for (let i = 0; i < (lamelles ? LAMES : 0); i++) {
+    await souffle();
     const z0 = -D + (2 * D * i) / LAMES;
     const z1 = -D + (2 * D * (i + 1)) / LAMES;
     const zc = (z0 + z1) / 2;
@@ -176,8 +181,8 @@ export function construireBloc(pierre: Material, or: Material, lamelles: boolean
     axe.position.set(X_COUPE, 0, zc);
     axe.add(m);
     crea.add(axe);
-    return { axe, zc };
-  });
+    lames.push({ axe, zc });
+  }
 
   const racine = new Group();
   racine.add(plein, semelle, sommier, structure, talent, crea);
