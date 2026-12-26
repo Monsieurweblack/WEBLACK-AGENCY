@@ -62,6 +62,10 @@
 /photos/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+# Vidéo d'accueil venue de Sanity : le nom est tiré du contenu du fichier.
+/videos/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Icônes et favicon : stables, mais pas empreintés non plus.
 /*.png
   Cache-Control: public, max-age=604800

@@ -1,6 +1,7 @@
 import { buildMoment, type Moment } from "./moment.ts";
 import { createClient, type SanityClient } from "@sanity/client";
 import { normalizeOpportunity, OPPORTUNITY_PROJECTION, type Opportunity } from "./opportunities";
+import { HOME_VIDEO_PROJECTION, normalizeHomeVideo, type HomeVideo } from "./home-video";
 import { toHTML } from "@portabletext/to-html";
 import { parseSanityImageUrl, sanityResponsiveImage } from "./sanity-image";
 import type { PortableTextBlock } from "@portabletext/types";
@@ -506,6 +507,16 @@ export async function getSiteSettings(lang: Lang): Promise<SiteSettingsData | un
     publicLocation: doc.publicLocation,
     footerText: localized(lang, doc.footerTextFr, doc.footerTextEn) || undefined,
   };
+}
+
+// --- Vidéo d'accueil (singleton, _id "homeVideo") ----------------------------
+
+let homeVideoPromise: Promise<HomeVideo | undefined> | undefined;
+
+/** undefined tant que la rubrique est vide, désactivée ou incomplète. Lue une seule fois par compilation. */
+export function getHomeVideo(): Promise<HomeVideo | undefined> {
+  homeVideoPromise ??= sanityClient.fetch(`*[_id == "homeVideo"][0]${HOME_VIDEO_PROJECTION}`).then(normalizeHomeVideo);
+  return homeVideoPromise;
 }
 
 // --- Homepage (singleton, _id "homepage") -----------------------------------

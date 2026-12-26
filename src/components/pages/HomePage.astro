@@ -19,9 +19,10 @@ import videoCarre from "../../assets/video/accueil-nta-carre.mp4?url";
 import videoLarge from "../../assets/video/accueil-nta-large.mp4?url";
 import mark from "../../assets/logo/weblack-icon-gold-180.png";
 import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
-import { getEntriesByLang, getLiveEntries, getMoment, getTeamMembers, primaryLive } from "../../lib/content";
+import { getEntriesByLang, getHomeVideo, getLiveEntries, getMoment, getTeamMembers, primaryLive } from "../../lib/content";
 import { momentItems } from "../../lib/moment-items";
 import { DIVISION_COPY, DIVISION_ORDER, PROOF } from "../../lib/divisions";
+import { homeVideoUrl } from "../../lib/home-video";
 import { PROCESS, briefPath, insecable } from "../../lib/offers";
 import { PENDING } from "../../lib/contact";
 
@@ -33,7 +34,7 @@ const t = useTranslations(lang);
 const fr = lang === "fr";
 const path = (key: string) => localizedPath(lang, key);
 
-const [work, moment, team, lives] = await Promise.all([getEntriesByLang("work", lang), getMoment(lang), getTeamMembers(lang), getLiveEntries(lang)]);
+const [work, moment, team, lives, film] = await Promise.all([getEntriesByLang("work", lang), getMoment(lang), getTeamMembers(lang), getLiveEntries(lang), getHomeVideo()]);
 const projects = Object.values({ creative: PROOF.creative, consulting: PROOF.consulting }).flatMap((key) => work.find((entry) => entry.data.slug.includes(key)) ?? []);
 const founder = team.find((person) => /kpodo/i.test(person.name));
 const portrait = founder?.photo?.url
@@ -41,8 +42,14 @@ const portrait = founder?.photo?.url
   : { src: "/photos/founder-deo-gratias-kpodo.png", alt: "Deo-Gratias Kpodo" };
 const current = momentItems(moment, lang).slice(0, 3);
 
-/** Première image de la boucle vidéo : même plan, même cadrage, la photo laisse la place au film sans saut. */
-const hero = { src: "/photos/nta-defile-satin.jpg", width: 1560, height: 1040, sizes: "(max-width: 900px) 100vw, 75vw" };
+/**
+ * Ouverture : la rubrique « Vidéo d'accueil » de Sanity si elle est remplie,
+ * sinon la boucle intégrée au code. La photo est la première image du film :
+ * même plan, même cadrage, elle lui laisse la place sans saut.
+ */
+const poster = film?.poster ?? { src: "/photos/nta-defile-satin.jpg", width: 1560, height: 1040, position: "32% 50%" };
+const hero = { ...poster, sizes: "(max-width: 900px) 100vw, 75vw" };
+const heroVideo = film ? { carre: homeVideoUrl(film.desktop), large: homeVideoUrl(film.mobile) } : { carre: videoCarre, large: videoLarge };
 
 const l = fr
   ? {
@@ -109,9 +116,11 @@ const l = fr
       final: "A project in mind?",
       finalText: "Describe it in a few minutes. A reference is issued as soon as you send it.",
     };
+const heroAlt = film ? film.alt[lang] : l.heroAlt;
+const heroCaption = film ? film.caption[lang] : l.heroCaption;
 ---
 
-<BaseLayout lang={lang} description={l.description} image={hero.src} imageAlt={l.heroAlt} lcpImage={{ src: hero.src, width: hero.width, sizes: hero.sizes }} footerLetter={false}>
+<BaseLayout lang={lang} description={l.description} image={hero.src} imageAlt={heroAlt} lcpImage={{ src: hero.src, width: hero.width, sizes: hero.sizes }} footerLetter={false}>
   <section class="hero" data-surface="noir" data-section="promesse">
     <div class="promesse">
       <h1 class="t-titre-1">{insecable(l.h1)}</h1>
@@ -121,16 +130,16 @@ const l = fr
         <Button href={path("/candidater")} variant="contour">{l.apply}</Button>
       </div>
     </div>
-    <figure>
-      <RemoteImage src={hero.src} alt={l.heroAlt} width={hero.width} height={hero.height} sizes={hero.sizes} loading="eager" fetchpriority="high" />
-      <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-hero-video data-carre={videoCarre} data-large={videoLarge}></video>
+    <figure style={`--cadrage: ${hero.position}`}>
+      <RemoteImage src={hero.src} alt={heroAlt} width={hero.width} height={hero.height} sizes={hero.sizes} loading="eager" fetchpriority="high" />
+      <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-hero-video data-carre={heroVideo.carre} data-large={heroVideo.large}></video>
       <button type="button" hidden data-hero-toggle data-pause={l.videoPause} data-play={l.videoPlay} aria-label={l.videoPlay}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
           <path class="lire" d="M7 4.5v15l12-7.5z"></path>
           <path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>
         </svg>
       </button>
-      <figcaption>{l.heroCaption}</figcaption>
+      {heroCaption && <figcaption>{heroCaption}</figcaption>}
     </figure>
   </section>
 
@@ -321,7 +330,7 @@ const l = fr
     height: 100%;
     object-fit: cover;
     /* Cale la photo sur le cadrage du premier plan du film. */
-    object-position: 32% 50%;
+    object-position: var(--cadrage);
   }
   .hero video {
     position: absolute;
