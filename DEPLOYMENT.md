@@ -119,6 +119,23 @@ npm run preview  # prévisualiser le build de production
 
 Node.js 22+ est requis (`engines.node` dans `package.json`).
 
+## Contrôles avant mise en ligne
+
+| Commande | Ce qu'elle vérifie |
+|---|---|
+| `npx astro check` | Types |
+| `npm test` | Tests unitaires |
+| `npm run build` | Construction et contrôle des pages publiques |
+| `npm run audit:site` | Liens et ancres, titres, metas, canonicals, hreflang, sitemap, redirections, sur `dist/` |
+
+**Domaine canonique** : `https://weblack.fr`. `www` est renvoyé en 301 par `functions/_middleware.ts`.
+
+**Redirections** (`public/_redirects`) : règles fixes d'abord, règles à variable (`:slug`, `*`) ensuite. Cloudflare compte comme dynamique tout ce qui suit la première règle à variable et ignore le reste au-delà de 100 ; `audit:site` le contrôle.
+
+**Données d'agence** : coordonnées et données en attente dans `src/lib/contact.ts` ; voir `DONNEES-A-FOURNIR.md`.
+
+**Images** : variantes locales en AVIF 76 / WebP 82 (AVIF 62 jusqu'à 800 px), pour rester sous 300 Ko par image et sous 2,5 s d'affichage sur mobile.
+
 ## Contenu du projet
 
 - `src/content/` — tous les textes éditoriaux (pôles, actualités, événements, talents, études de cas), au format Markdown avec front-matter.

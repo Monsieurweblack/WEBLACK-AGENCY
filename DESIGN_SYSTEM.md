@@ -37,6 +37,12 @@ Fraunces (graisse 300) pour ce qui se regarde, Manrope pour ce qui se lit.
 
 Pas de capitales espacées au-dessus des titres, pas de mot isolé en or ou en italique, pas de flèche ajoutée aux liens.
 
+Corps secondaire : 16 px au moins (`--text-sm`). Légendes : 13 px au moins (`--text-xs`).
+
+## En-tête
+
+Deux variantes, claire et sombre, choisies selon la surface qui passe dessous. Contraste mesuré : 18,3:1 sur les gabarits contrôlés.
+
 ## Espaces
 
 `densite="vide"` pour une phrase, `"lecture"` pour un contenu, `"plein"` pour une image bord à bord. Deux sections voisines n'ont jamais la même composition.
@@ -52,7 +58,9 @@ Pas de capitales espacées au-dessus des titres, pas de mot isolé en or ou en i
 | `MediaFrame` | Photo, légende, crédit | Texte alternatif obligatoire |
 | `ProjectRoom` | Un projet, un écran | |
 | `DivisionHero` | Ouverture d'une division | Un cadrage par format, texte du côté libre |
-| `DivisionNext` | Fin d'une page de division | Invitation, brief présélectionné, trois étapes |
+| `PageHead` | Ouverture d'une page | Fil d'Ariane, un seul H1 |
+| `Breadcrumb` | Pages profondes | |
+| `MomentRow` | Ligne d'« En ce moment » | Étiquette « Organisé » ou « Repéré par WEBLACK » |
 | `PerspectiveLine` | Méthode en cinq étapes | Seule méthode affichée |
 
 Le composant `Eyebrow` prévu dans l'architecture n'est pas créé : la direction rend ces petits labels exceptionnels, un composant les aurait rendus automatiques.
