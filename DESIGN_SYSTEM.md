@@ -83,8 +83,8 @@ Mesures du 26 décembre 2026, sur un ordinateur à puce Intel UHD 630 :
 | Fluidité, 1440 et 1920 px, mobile émulé | 60 images/s en médiane | 60 / 30 |
 | JavaScript de la scène, gzip | 144 Ko | 220 Ko |
 | LCP mobile, page isolée | 2,2 s (5 passages) | 2,5 s |
-| LCP mobile, accueil | 2,41 s (médiane de 5 ; ancien accueil : 4,2 s) | 2,5 s |
-| TBT mobile, accueil | **336 ms** (médiane de 5, de 322 à 749), surtout l'ouverture du contexte WebGL | 200 ms |
+| LCP mobile, accueil | 2,34 s (médiane de 5 ; ancien accueil : 4,2 s) | 2,5 s |
+| TBT mobile, accueil | **352 ms** (médiane de 5, de 322 à 749), surtout l'ouverture du contexte WebGL | 200 ms |
 | Images, ordinateur / mobile | 236 / 224 Ko | 400 / 200 Ko |
 | Appels de dessin, au plus | 61 / 18 | 40 / 20 |
 
