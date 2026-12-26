@@ -14,7 +14,7 @@
     "astro": "astro",
     "integrity": "node --experimental-strip-types scripts/content-integrity.mjs",
     "check:public": "node scripts/check-public-pages.mjs",
-    "test": "node --experimental-strip-types --test \"src/lib/*.test.ts\" \"scripts/lib/*.test.mjs\" \"functions/lib/*.test.ts\"",
+    "test": "node --experimental-strip-types --test \"src/lib/*.test.ts\" \"scripts/lib/*.test.mjs\" \"functions/lib/*.test.ts\" \"src/scripts/core/*.test.ts\"",
     "editorial:run": "node --experimental-strip-types editorial-engine/cli.ts run",
     "editorial:dry-run": "node --experimental-strip-types editorial-engine/cli.ts run --dry-run",
     "editorial:source": "node --experimental-strip-types editorial-engine/cli.ts source",
@@ -45,10 +45,12 @@
     "gsap": "^3.15.0",
     "openai": "^5.11.0",
     "rss-parser": "^3.13.0",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@types/three": "0.188.0",
     "pdf-lib": "^1.17.1",
     "playwright": "^1.63.0",
     "postcss": "^8.5.33",

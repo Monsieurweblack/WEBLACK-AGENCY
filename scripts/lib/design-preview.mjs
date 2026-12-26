@@ -22,7 +22,9 @@ export function designPreview() {
     hooks: {
       "astro:config:setup": ({ command, injectRoute }) => {
         if (designPreviewEnabled(process.env, command === "dev")) {
-          injectRoute({ pattern: "/apercu/systeme", entrypoint: "./src/apercu/systeme.astro", prerender: true });
+          for (const page of ["systeme", "core"]) {
+            injectRoute({ pattern: `/apercu/${page}`, entrypoint: `./src/apercu/${page}.astro`, prerender: true });
+          }
         }
       },
     },

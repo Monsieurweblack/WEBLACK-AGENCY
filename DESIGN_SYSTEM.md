@@ -56,6 +56,24 @@ Pas de capitales espacées au-dessus des titres, pas de mot isolé en or ou en i
 
 Le composant `Eyebrow` prévu dans l'architecture n'est pas créé : la direction rend ces petits labels exceptionnels, un composant les aurait rendus automatiques.
 
+## Le Core en 3D (prototype)
+
+Page interne `/apercu/core/`, absente de la production. Paliers : `?rendu=gris`, `?rendu=lumiere`, puis les matières par défaut ; `?mesures` affiche la fluidité.
+
+| Fichier | Rôle |
+|---|---|
+| `components/core/WeblackCore.astro` | Page complète sans la scène : titres, liens, image par chapitre |
+| `scripts/core/gate.ts` | Scène complète, légère ou image fixe |
+| `scripts/core/director.ts` | Partition des chapitres et cadrages |
+| `scripts/core/quality.ts` | Définition adaptée au temps de trame |
+| `scripts/core/geometry.ts`, `materials.ts`, `scene.ts` | Volumes, matières, lumière et rendu |
+| `scripts/core/mount.ts` | Défilement, curseur, pause, libération |
+
+- En mouvement, l'image est rendue une fois, éventuellement réduite. À l'arrêt, elle s'affine en 28 passes (16 sur mobile), puis la carte graphique se repose.
+- Aucune rotation automatique : rien ne bouge sans un geste, donc pas de bouton pause à prévoir.
+- Mobile : la scène joue l'assemblage et la séparation ; les trois divisions sont des images.
+- Une animation liée au défilement ne s'écrit jamais avec le raccourci `animation` et `animation-timeline` dans la même règle : le compresseur les fusionne et Chrome rejette le résultat.
+
 ## Site actuel
 
 - `.on-light-panel` redéfinissait la palette à l'intérieur d'un panneau et a produit le bouton illisible. Il est remplacé par `.surface-inverse`, qui ne change que les rôles `--text` et `--accent`.
