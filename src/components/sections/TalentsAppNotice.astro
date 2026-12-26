@@ -1,5 +1,4 @@
 ---
-import Section from "../system/Section.astro";
 import TextLink from "../system/TextLink.astro";
 import { localizedPath, type Lang } from "../../i18n/utils";
 /**
@@ -9,7 +8,7 @@ import { localizedPath, type Lang } from "../../i18n/utils";
  * l'application et mène à sa politique de confidentialité, sans connexion
  * (contrôlé à chaque build, scripts/lib/publicPages.mjs). Sans animation : un
  * contrôle automatique qui ne fait pas défiler la page voit tout. Chaque
- * affirmation correspond au fonctionnement réel (voir /talent/plateforme/).
+ * affirmation correspond au fonctionnement réel (voir /candidater/donnees/).
  */
 interface Props {
   lang: Lang;
@@ -18,9 +17,8 @@ const { lang } = Astro.props;
 const fr = lang === "fr";
 ---
 
-<Section surface="obsidienne">
   <div class="encart">
-    <h2 class="t-titre-3">{fr ? "La plateforme de candidature de la division Talent" : "The Talent division's application platform"}</h2>
+    <h3 class="t-titre-5">{fr ? "La plateforme de candidature de la division Talent" : "The Talent division's application platform"}</h3>
     <div>
       <p class="t-texte">
         {
@@ -30,21 +28,23 @@ const fr = lang === "fr";
         }
       </p>
       <p class="liens">
-        <TextLink href={localizedPath(lang, "/talent/candidature")}>{fr ? "Déposer une candidature" : "Apply"}</TextLink>
-        <TextLink href={localizedPath(lang, "/talent/plateforme")}>{fr ? "Fonctionnement de la plateforme" : "How the platform works"}</TextLink>
+        <TextLink href={localizedPath(lang, "/candidater")}>{fr ? "Déposer une candidature" : "Apply"}</TextLink>
+        <TextLink href={localizedPath(lang, "/candidater/donnees")}>{fr ? "Fonctionnement de la plateforme" : "How the platform works"}</TextLink>
         <TextLink href={localizedPath(lang, "/politique-de-confidentialite")}>{fr ? "Politique de confidentialité" : "Privacy policy"}</TextLink>
       </p>
     </div>
   </div>
-</Section>
 
 <style>
   .encart {
     display: grid;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
     grid-template-columns: 5fr 7fr;
     gap: 2rem 3rem;
   }
-  h2 {
+  h3 {
     max-width: 12em;
   }
   p {

@@ -1,6 +1,7 @@
 ---
 import { useTranslations, localizedPath, type Lang, type UiKey } from "../../i18n/utils";
 import { intlTagFor } from "../../i18n/locales";
+import Breadcrumb from "../system/Breadcrumb.astro";
 import RemoteImage from "../media/RemoteImage.astro";
 import type { LivePublicData } from "../../lib/live-public";
 
@@ -24,9 +25,9 @@ const publicState = live.state;
 // CANCELLED, n'a besoin d'aucun recalcul : l'affichage reste statique.
 const isTimeSensitive = (publicState === "SCHEDULED" || publicState === "PRELIVE" || publicState === "ON_AIR" || publicState === "ENDING") && live.controlMode !== "EDITORIAL";
 
-const detailHref = localizedPath(lang, `/live/${live.slug}/`);
-const eventHref = live.eventSlug ? localizedPath(lang, `/agenda/${live.eventSlug}/`) : undefined;
-const icsHref = `${localizedPath(lang, `/live/${live.slug}/`)}calendar.ics`;
+const detailHref = localizedPath(lang, `/moment/replays/${live.slug}/`);
+const eventHref = live.eventSlug ? localizedPath(lang, `/moment/rendez-vous/${live.eventSlug}/`) : undefined;
+const icsHref = `${localizedPath(lang, `/moment/replays/${live.slug}/`)}calendar.ics`;
 
 const playerUrl = `https://www.youtube-nocookie.com/embed/${live.youtubeVideoId}?enablejsapi=1`;
 const embedDomain = Astro.site ? new URL(Astro.site).hostname : Astro.url.hostname;
@@ -58,7 +59,7 @@ const renderPlayerBlock = showPlayer || isTimeSensitive;
 const stateLabel = t(`live.status.${publicState}` as UiKey);
 ---
 
-<section class="bg-(--color-ink) px-6 pb-24 pt-40 md:px-10 md:pb-32" data-reveal>
+<section class="bg-(--color-ink) px-6 pb-24 pt-28 md:px-10 md:pb-32" data-reveal>
   <div
     class="mx-auto max-w-(--container-content)"
     data-live-key={live.slug}
@@ -86,7 +87,7 @@ const stateLabel = t(`live.status.${publicState}` as UiKey);
     <p class="sr-only" role="status" aria-live="polite" data-live-announce></p>
 
     <div>
-      <p class="label-tracked label-tracked-dot text-(--color-gold)">{t("live.hero.eyebrow")}</p>
+      <Breadcrumb lang={lang} title={live.title} />
       <div class="mt-4 flex flex-wrap items-center gap-4">
         <span
           class:list={["label-tracked border border-(--color-line) px-3 py-1.5 text-(--color-paper)", publicState === "ON_AIR" && "live-on-air-badge"]}
@@ -112,12 +113,12 @@ const stateLabel = t(`live.status.${publicState}` as UiKey);
       {live.description && <p class="mt-4 max-w-2xl text-(--color-paper)/70">{live.description}</p>}
       {
         live.location && (
-          <p class="mt-2 text-sm text-(--color-paper)/50">{live.location}</p>
+          <p class="mt-2 text-sm text-(--color-paper)/70">{live.location}</p>
         )
       }
       {
         (eventHref || live.eventName) && (
-          <p class="mt-2 text-sm text-(--color-paper)/50">
+          <p class="mt-2 text-sm text-(--color-paper)/70">
             {eventHref ? (
               <a href={eventHref} class="border-b border-(--color-line) text-(--color-paper)/70 transition-colors hover:border-(--color-gold) hover:text-(--color-gold)">
                 {live.eventName}
@@ -193,7 +194,7 @@ const stateLabel = t(`live.status.${publicState}` as UiKey);
               <iframe src={chatUrl} title={t("live.chat.title")} class="h-full min-h-[480px] w-full" loading="lazy" />
             </div>
           ) : (publicState === "ON_AIR" || publicState === "ENDING") && !live.chatEnabled ? (
-            <p class="text-sm text-(--color-paper)/50">{t("live.chat.unavailable")}</p>
+            <p class="text-sm text-(--color-paper)/70">{t("live.chat.unavailable")}</p>
           ) : null}
         </div>
       )

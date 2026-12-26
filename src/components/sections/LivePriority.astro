@@ -39,7 +39,7 @@ const shouldRender = isEditorialOnAir || isTimeSensitive;
 const premountPlayer = isTimeSensitive && live!.state === "PRELIVE";
 const showNow = isEditorialOnAir || (isTimeSensitive && (live!.state === "ON_AIR" || live!.state === "ENDING"));
 
-const detailHref = live ? localizedPath(lang, `/live/${live.slug}/`) : undefined;
+const detailHref = live ? localizedPath(lang, `/moment/replays/${live.slug}/`) : undefined;
 const playerUrl = live ? `https://www.youtube-nocookie.com/embed/${live.youtubeVideoId}?enablejsapi=1` : undefined;
 ---
 
@@ -87,12 +87,12 @@ const playerUrl = live ? `https://www.youtube-nocookie.com/embed/${live.youtubeV
             <span class="live-priority-dot" aria-hidden="true" />
             {t("live.priority.eyebrow")}
           </span>
-          {live.eventName && <span class="text-sm text-(--color-paper)/50">{live.eventName}</span>}
+          {live.eventName && <span class="text-sm text-(--color-paper)/70">{live.eventName}</span>}
         </div>
 
         <h2 class="font-display mt-4 max-w-3xl text-3xl text-(--color-paper) sm:text-4xl lg:text-5xl">{live.title}</h2>
         {live.description && <p class="mt-4 max-w-2xl text-(--color-paper)/70">{live.description}</p>}
-        {live.location && <p class="mt-2 text-sm text-(--color-paper)/50">{live.location}</p>}
+        {live.location && <p class="mt-2 text-sm text-(--color-paper)/70">{live.location}</p>}
 
         <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-10">
           <div class="aspect-video w-full overflow-hidden bg-(--color-ink-soft)">

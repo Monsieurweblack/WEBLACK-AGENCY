@@ -1,0 +1,173 @@
+---
+import "../../styles/system.css";
+/**
+ * Une étude de cas en grand : photographie, rôle, livrables et résultats
+ * qualitatifs publiés dans Sanity. Chiffres et témoignages n'apparaissent
+ * que renseignés dans contact.ts (PENDING), avec l'autorisation du client.
+ */
+import RemoteImage from "../media/RemoteImage.astro";
+import Cartel from "../system/Cartel.astro";
+import TextLink from "../system/TextLink.astro";
+import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
+import type { WorkEntry } from "../../lib/content";
+import { disciplineLabels, projectPhoto, projectKey } from "../../lib/projects";
+import { PENDING } from "../../lib/contact";
+import { insecable } from "../../lib/offers";
+
+interface Props {
+  lang: Lang;
+  work: WorkEntry;
+  niveau?: "h2" | "h3";
+  inverse?: boolean;
+  /** Photographie déjà montrée ailleurs dans la page : la suivante du même projet prend sa place. */
+  sauf?: string;
+}
+const { lang, work, niveau: Titre = "h3", inverse = false, sauf } = Astro.props;
+const t = useTranslations(lang);
+const d = work.data;
+const href = localizedPath(lang, `/projets/${d.slug}`);
+const photo = projectPhoto(work, sauf);
+const place = `${d.location.city}, ${d.location.country}`;
+const key = projectKey(d.slug);
+const figures = (key && PENDING.projectFigures[key]) || [];
+const quote = key ? PENDING.projectQuotes[key]?.[0] : undefined;
+---
+
+<article class:list={["cas", { inverse }]}>
+  <figure>
+    <a class="cadre" href={href} tabindex="-1" aria-hidden="true">
+      <RemoteImage src={photo.url} alt="" width={photo.width ?? 1440} height={photo.height ?? 960} sizes="(max-width: 860px) 100vw, 56vw" />
+    </a>
+    <figcaption>{`${d.title}, ${place}`}</figcaption>
+  </figure>
+  <div>
+    <Titre class="t-titre-3"><a href={href}>{d.title}</a></Titre>
+    <p class="lieu">{`${place} · ${d.year}`}</p>
+    <p class="t-doux">{insecable(d.context)}</p>
+    <Cartel
+      items={[
+        { label: t("selectedwork.detail.role"), value: d.role },
+        { label: t("selectedwork.detail.disciplines"), value: disciplineLabels(d.disciplines, lang).join(", ") },
+      ]}
+    />
+    {
+      d.results && d.results.length > 0 && (
+        <ul>
+          {d.results.map((result) => <li>{result.trim()}</li>)}
+        </ul>
+      )
+    }
+    {
+      figures.length > 0 && (
+        <dl class="chiffres">
+          {figures.map((item) => (
+            <div>
+              <dt>{item.label[lang]}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+    {
+      quote && (
+        <blockquote>
+          <p>{insecable(quote.text[lang])}</p>
+          <footer>{`${quote.author}, ${quote.role[lang]}`}</footer>
+        </blockquote>
+      )
+    }
+    <TextLink href={href} aria-label={`${t("home.work.readCase")}, ${d.title}`}>{t("home.work.readCase")}</TextLink>
+  </div>
+</article>
+
+<style>
+  .cas {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .inverse {
+    grid-template-columns: 5fr 7fr;
+  }
+  .inverse figure {
+    order: 2;
+  }
+  figure {
+    margin: 0;
+  }
+  .cadre {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--rule);
+  }
+  .cadre :global(figure),
+  .cadre :global(picture) {
+    display: block;
+    height: 100%;
+    margin: 0;
+  }
+  figcaption {
+    padding-top: 0.75rem;
+    color: var(--text-soft);
+    font-size: var(--t-legende);
+  }
+  h2 a,
+  h3 a {
+    text-decoration: none;
+  }
+  h2 a:hover,
+  h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+  h2 a:focus-visible,
+  h3 a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .lieu {
+    margin: 0.6rem 0 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .cas :global(.cartel) {
+    margin-top: 1.5rem;
+  }
+  ul {
+    margin: 1.25rem 0 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .chiffres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+  }
+  .chiffres dd {
+    margin: 0;
+    font: 300 var(--t-titre-3) / 1.1 var(--font-display);
+  }
+  blockquote {
+    margin: 1.5rem 0;
+    padding-inline-start: 1.25rem;
+    border-inline-start: 2px solid var(--accent);
+  }
+  @media (max-width: 860px) {
+    .cas,
+    .inverse {
+      grid-template-columns: 1fr;
+    }
+    .inverse figure {
+      order: 0;
+    }
+  }
+</style>

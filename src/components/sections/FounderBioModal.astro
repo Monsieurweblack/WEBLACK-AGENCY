@@ -55,7 +55,7 @@ const [openQuote, closeQuote]: [string, string] = bioLang === "fr" ? ["Â« ", " Â
       <h2 id="founder-bio-heading" class="font-display mt-4 text-4xl text-(--color-paper) sm:text-5xl">
         {name}
       </h2>
-      <p class="label-tracked mt-3 text-(--color-paper)/50">{role}</p>
+      <p class="label-tracked mt-3 text-(--color-paper)/70">{role}</p>
 
       {hasSanityBio ? (
         <div class="prose-weblack prose-weblack--ink mt-10 max-w-none" set:html={member!.bioHtml} />
@@ -70,7 +70,7 @@ const [openQuote, closeQuote]: [string, string] = bioLang === "fr" ? ["Â« ", " Â
           {member!.gallery.map((photo) => (
             <figure class="overflow-hidden">
               <img src={photo.url} alt={photo.alt} loading="lazy" class="aspect-[3/4] w-full object-cover" />
-              {photo.caption && <figcaption class="label-tracked mt-2 text-xs text-(--color-paper)/50">{photo.caption}</figcaption>}
+              {photo.caption && <figcaption class="label-tracked mt-2 text-xs text-(--color-paper)/70">{photo.caption}</figcaption>}
             </figure>
           ))}
         </div>
@@ -87,7 +87,7 @@ const [openQuote, closeQuote]: [string, string] = bioLang === "fr" ? ["Â« ", " Â
                 decoding="async"
                 class:list={["w-full object-cover", photo.wide ? "aspect-[16/10]" : "aspect-[3/4]"]}
               />
-              <figcaption class="label-tracked mt-2 text-xs text-(--color-paper)/50">{photo.caption}</figcaption>
+              <figcaption class="label-tracked mt-2 text-xs text-(--color-paper)/70">{photo.caption}</figcaption>
             </figure>
           ))}
         </div>
