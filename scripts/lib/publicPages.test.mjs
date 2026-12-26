@@ -33,12 +33,12 @@ test("un site conforme passe le contrôle", () => {
 });
 
 test("page publique absente, noindex, mauvais canonical ou contenu trop court : signalés", () => {
-  const plateforme = REQUIRED_PAGES.find((p) => p.path === "/talent/plateforme/");
+  const plateforme = REQUIRED_PAGES.find((p) => p.path === "/candidater/protection-des-donnees/");
   assert.ok(checkPage(pageHtml(plateforme, { noindex: true }), plateforme).some((p) => p.includes("noindex")));
-  assert.ok(checkPage(pageHtml(plateforme, { canonical: "https://www.weblack.fr/talent/plateforme/" }), plateforme).some((p) => p.includes("canonical")));
+  assert.ok(checkPage(pageHtml(plateforme, { canonical: "https://www.weblack.fr/candidater/protection-des-donnees/" }), plateforme).some((p) => p.includes("canonical")));
   assert.ok(checkPage(`<html lang="fr"><h1>x</h1></html>`, plateforme).some((p) => p.includes("contenu trop court")));
-  const missing = checkPublicPages(buildSite((page) => (page.path === "/en/politique-de-confidentialite/" ? "" : undefined)));
-  assert.ok(missing.some((p) => p.startsWith("/en/politique-de-confidentialite/")));
+  const missing = checkPublicPages(buildSite((page) => (page.path === "/en/privacy-policy/" ? "" : undefined)));
+  assert.ok(missing.some((p) => p.startsWith("/en/privacy-policy/")));
 });
 
 test("page derrière une connexion (champ mot de passe ou redirection) : signalée", () => {
@@ -48,7 +48,7 @@ test("page derrière une connexion (champ mot de passe ou redirection) : signal�
 });
 
 test("lien vers la politique de confidentialité et déclaration Limited Use exigés", () => {
-  const plateforme = REQUIRED_PAGES.find((p) => p.path === "/talent/plateforme/");
+  const plateforme = REQUIRED_PAGES.find((p) => p.path === "/candidater/protection-des-donnees/");
   const html = pageHtml(plateforme).replace(`href="${plateforme.privacyLink}"`, 'href="/ailleurs"').replace("Limited Use", "usage");
   const problems = checkPage(html, plateforme);
   assert.ok(problems.some((p) => p.includes("aucun lien vers /politique-de-confidentialite")));
@@ -79,15 +79,15 @@ test("secret publié ou raison sociale hors mentions légales : bloquant", () =>
 
 test("accueil sans lien vers la page de l'application WEBLACK TALENTS : signalé", () => {
   const home = REQUIRED_PAGES[0];
-  const html = pageHtml(home).replace('href="/talent/plateforme"', 'href="/ailleurs"');
-  assert.ok(checkPage(html, home).some((p) => p.includes("/talent/plateforme")));
+  const html = pageHtml(home).replace('href="/candidater/protection-des-donnees"', 'href="/ailleurs"');
+  assert.ok(checkPage(html, home).some((p) => p.includes("/candidater/protection-des-donnees")));
 });
 
 test("accueil sans présentation de WEBLACK TALENTS, ou politique sans section Google ancrée : signalés", () => {
   const home = REQUIRED_PAGES[0];
   assert.ok(checkPage(pageHtml(home).replace(/WEBLACK TALENTS/g, "WEBLACK"), home).some((p) => p.includes("WEBLACK TALENTS")));
-  assert.ok(checkPage(pageHtml(home).replace('href="/talent/candidature"', 'href="/x"'), home).some((p) => p.includes("/talent/candidature")));
-  const policy = REQUIRED_PAGES.find((p) => p.path === "/en/politique-de-confidentialite/");
+  assert.ok(checkPage(pageHtml(home).replace('href="/candidater"', 'href="/x"'), home).some((p) => p.includes("/candidater")));
+  const policy = REQUIRED_PAGES.find((p) => p.path === "/en/privacy-policy/");
   assert.ok(checkPage(pageHtml(policy).replace('id="google-user-data"', 'id="x"'), policy).some((p) => p.includes("#google-user-data")));
 });
 

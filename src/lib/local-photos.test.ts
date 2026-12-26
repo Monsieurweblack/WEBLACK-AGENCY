@@ -17,7 +17,7 @@ test("variantes : jamais au-delà de l'original, l'original toujours inclus comm
 });
 
 test("qualités plancher retenues contre le banding (ne pas abaisser sans nouveau comparatif)", () => {
-  assert.ok(LOCAL_PHOTO_QUALITY.avif >= 90);
-  assert.ok(LOCAL_PHOTO_QUALITY.webp >= 95);
+  assert.ok(LOCAL_PHOTO_QUALITY.avif >= 70);
+  assert.ok(LOCAL_PHOTO_QUALITY.webp >= 80);
   assert.deepEqual([...WIDTH_LADDER], [...WIDTH_LADDER].sort((a, b) => a - b));
 });

@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "integrity": "node --experimental-strip-types scripts/content-integrity.mjs",
+    "audit:site": "node scripts/site-audit.mjs",
     "check:public": "node scripts/check-public-pages.mjs",
     "test": "node --experimental-strip-types --test \"src/lib/*.test.ts\" \"scripts/lib/*.test.mjs\" \"functions/lib/*.test.ts\" \"src/scripts/core/*.test.ts\"",
     "editorial:run": "node --experimental-strip-types editorial-engine/cli.ts run",

@@ -10,23 +10,23 @@ import { join, relative, sep } from "node:path";
 
 export const SITE = "https://weblack.fr";
 const PRIVACY_FR = "/politique-de-confidentialite";
-const PRIVACY_EN = "/en/politique-de-confidentialite";
+const PRIVACY_EN = "/en/privacy-policy";
 const LIMITED_USE = /Limited Use/;
 
 /** Pages publiques requises : chemin, langue, longueur minimale de texte, exigences propres. */
 export const REQUIRED_PAGES = [
   // Accueil : présentation explicite de l'application (exigence Google Auth Platform), liens vers sa page,
   // le parcours de candidature et la politique.
-  { path: "/", lang: "fr", minText: 1500, privacyLink: PRIVACY_FR, links: ["/talent/plateforme", "/talent/candidature"], mentions: ["WEBLACK TALENTS", "La plateforme de candidature", "Google Drive"] },
-  { path: "/en/", lang: "en", minText: 1500, privacyLink: PRIVACY_EN, links: ["/en/talent/plateforme", "/en/talent/candidature"], mentions: ["WEBLACK TALENTS", "application platform", "Google Drive"] },
-  { path: "/talent/plateforme/", lang: "fr", minText: 3000, privacyLink: PRIVACY_FR, limitedUse: true, mentions: ["Google Drive", "drive.file", "18 ans"] },
-  { path: "/en/talent/plateforme/", lang: "en", minText: 3000, privacyLink: PRIVACY_EN, limitedUse: true, mentions: ["Google Drive", "drive.file", "18"] },
-  { path: "/politique-de-confidentialite/", lang: "fr", minText: 8000, limitedUse: true, links: ["/en/politique-de-confidentialite"], ids: ["donnees-google"], mentions: ["Google Drive", "Resend", "Cloudflare", "Durées de conservation", "CNIL", "drive.file", "Conservation et suppression"] },
-  { path: "/en/politique-de-confidentialite/", lang: "en", minText: 8000, limitedUse: true, links: ["/politique-de-confidentialite"], ids: ["google-user-data"], mentions: ["Google Drive", "Resend", "Cloudflare", "Retention periods", "CNIL", "drive.file", "Retention and deletion"] },
+  { path: "/", lang: "fr", minText: 1500, privacyLink: PRIVACY_FR, links: ["/candidater/protection-des-donnees", "/candidater"], mentions: ["WEBLACK TALENTS", "La plateforme de candidature", "Google Drive"] },
+  { path: "/en/", lang: "en", minText: 1500, privacyLink: PRIVACY_EN, links: ["/en/apply/data-protection", "/en/apply"], mentions: ["WEBLACK TALENTS", "application platform", "Google Drive"] },
+  { path: "/candidater/protection-des-donnees/", lang: "fr", minText: 3000, privacyLink: PRIVACY_FR, limitedUse: true, mentions: ["Google Drive", "drive.file", "18 ans"] },
+  { path: "/en/apply/data-protection/", lang: "en", minText: 3000, privacyLink: PRIVACY_EN, limitedUse: true, mentions: ["Google Drive", "drive.file", "18"] },
+  { path: "/politique-de-confidentialite/", lang: "fr", minText: 8000, limitedUse: true, links: ["/en/privacy-policy"], ids: ["donnees-google"], mentions: ["Google Drive", "Resend", "Cloudflare", "Durées de conservation", "CNIL", "drive.file", "Conservation et suppression"] },
+  { path: "/en/privacy-policy/", lang: "en", minText: 8000, limitedUse: true, links: ["/politique-de-confidentialite"], ids: ["google-user-data"], mentions: ["Google Drive", "Resend", "Cloudflare", "Retention periods", "CNIL", "drive.file", "Retention and deletion"] },
   { path: "/mentions-legales/", lang: "fr", minText: 1000, privacyLink: PRIVACY_FR },
-  { path: "/en/mentions-legales/", lang: "en", minText: 1000, privacyLink: PRIVACY_EN },
-  { path: "/talent/candidature/", lang: "fr", minText: 1000 },
-  { path: "/en/talent/candidature/", lang: "en", minText: 1000 },
+  { path: "/en/legal-notice/", lang: "en", minText: 1000, privacyLink: PRIVACY_EN },
+  { path: "/candidater/", lang: "fr", minText: 1000 },
+  { path: "/en/apply/", lang: "en", minText: 1000 },
 ];
 
 /** Motifs de secrets qui ne doivent jamais apparaître dans un fichier publié. */
@@ -45,7 +45,10 @@ export const SECRET_PATTERNS = [
  */
 export const BRAND_EXCEPTIONS = [
   { path: "/mentions-legales/", reason: "mentions légales (règle CLAUDE.md)" },
-  { path: "/talent/candidature/", reason: "notice de confidentialité Sanity : identification légale du responsable du traitement" },
+  { path: "/en/legal-notice/", reason: "mentions légales, version anglaise" },
+  ...["/a-propos/", "/en/about/", "/contact/", "/en/contact/"].map((path) => ({ path, reason: "phrase marque / entité légale (demande du responsable, 26/12/2026)" })),
+  { path: "/en/apply/", reason: "notice de confidentialité Sanity, version anglaise" },
+  { path: "/candidater/", reason: "notice de confidentialité Sanity : identification légale du responsable du traitement" },
 ];
 
 function fileFor(dist, path) {

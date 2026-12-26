@@ -10,12 +10,9 @@
  */
 export const TALENT_HERO = { src: "/photos/ze-defile-2026-cover.jpg", width: 1600, height: 900, sizes: "100vw", portrait: "7/10" } as const;
 
-/** Bandeau des études de cas (WorkDetail) : la couverture est demandée à cette largeur. */
-export const WORK_HERO_WIDTH = 2400;
-export const WORK_HERO_PORTRAIT = "3/5";
 
 /**
- * Écran d'accueil de la candidature (/talent/candidature) : la même
+ * Écran d'accueil de la candidature (/candidater) : la même
  * photographie ZÉ DÉFILÉ que /talent, cadrée sur le mannequin (au centre de
  * l'image d'origine). Le cadre est plus haut que large rapporté au 16:9 de
  * la photo, qui est donc dimensionnée par sa hauteur : bandeau ≈ 0,9 × la
@@ -43,4 +40,38 @@ export const TALENT_APPLICATION_IMAGE = {
    */
   crop: { media: "(max-width: 767px) and (max-aspect-ratio: 1/1)", aspect: 5 / 4, widths: [480, 800], sizes: "55vh" },
   focus: "45% 30%",
+} as const;
+
+/** Photographie d'ouverture des pages (PageHead) : colonne de droite sur grand écran, bandeau 3:2 sur téléphone. */
+export const HEAD_IMAGE_SIZES = "(max-width: 860px) 100vw, 38vw";
+
+/**
+ * Une photographie de projet réel par division. Les légendes ne donnent pas
+ * de date : elle vient des fiches projet, pas d'un texte codé en dur.
+ */
+export const DIVISION_IMAGES = {
+  talent: {
+    src: "/photos/ze-defile-2026-cover.jpg",
+    width: 1600,
+    height: 900,
+    position: "46% 50%",
+    alt: { fr: "Mannequin en robe drapée sur le podium de ZÉ DÉFILÉ, devant le public.", en: "Model in a draped gown on the ZÉ DÉFILÉ runway, facing the audience." },
+    legende: { fr: "ZÉ DÉFILÉ by WAXFASHION, Paris", en: "ZÉ DÉFILÉ by WAXFASHION, Paris" },
+  },
+  creative: {
+    src: "/photos/ze-defile-by-waxfashion-gallery-1.jpg",
+    width: 1068,
+    height: 1068,
+    position: "50% 50%",
+    alt: { fr: "Prise de parole sur la scène de ZÉ DÉFILÉ by WAXFASHION, sous un plafond fleuri.", en: "Address on the ZÉ DÉFILÉ by WAXFASHION stage, beneath a floral ceiling." },
+    legende: { fr: "ZÉ DÉFILÉ by WAXFASHION, Paris", en: "ZÉ DÉFILÉ by WAXFASHION, Paris" },
+  },
+  consulting: {
+    src: "/photos/nta-prise-de-parole.jpg",
+    width: 1600,
+    height: 1067,
+    position: "42% 50%",
+    alt: { fr: "Deux personnes au pupitre de la Nuit du Textile Africain, à Bamako.", en: "Two people at the podium of the Nuit du Textile Africain in Bamako." },
+    legende: { fr: "Nuit du Textile Africain, Bamako", en: "Nuit du Textile Africain, Bamako" },
+  },
 } as const;

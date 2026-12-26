@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import RemoteImage from "../../components/media/RemoteImage.astro";
 import CardJournal from "../../components/cards/CardJournal.astro";
 import ViewToggle from "../../components/layout/ViewToggle.astro";
-import AgendaPreview from "../../components/sections/AgendaPreview.astro";
+import PageHead from "../../components/system/PageHead.astro";
 import CtaContact from "../../components/sections/CtaContact.astro";
 import JsonLd from "../../components/layout/JsonLd.astro";
 import { collectionSchema } from "../../lib/structured-data";
@@ -18,6 +18,8 @@ const articles = sortByDateDesc(await getEntriesByLang("journal", lang));
 const featuredFirst = articles.find((a) => a.data.featured) ?? articles[0];
 const rest = articles.filter((a) => a !== featuredFirst);
 
+/** Sous ce nombre d'articles, la liste se lit d'un regard : pas de filtre. */
+const FILTERS_FROM = 9;
 const categories = JOURNAL_CATEGORY_ORDER.filter((category) =>
   rest.some((article) => article.data.category === category),
 );
@@ -39,14 +41,7 @@ const collection = collectionSchema({
 
 <BaseLayout lang={lang} title={t("journal.seo.title")} description={t("journal.seo.description")}>
   <JsonLd data={collection} />
-  <section class="bg-(--color-ink) px-6 pb-12 pt-40 md:px-10">
-    <div class="mx-auto max-w-(--container-content)" data-reveal>
-      <p class="label-tracked label-tracked-dot text-(--color-gold)">{t("journal.hero.eyebrow")}</p>
-      <h1 class="font-display mt-4 max-w-3xl text-4xl text-(--color-paper) sm:text-5xl">
-        {t("journal.hero.title")}
-      </h1>
-    </div>
-  </section>
+  <PageHead lang={lang} titre={t("journal.hero.title")} />
 
   {
     featuredFirst && (
@@ -71,14 +66,14 @@ const collection = collectionSchema({
             </div>
             <div>
               <p class="label-tracked label-tracked-dot text-(--color-gold)">{t("journal.featured.eyebrow")}</p>
-              <p class="label-tracked mt-4 text-(--color-paper)/50">
+              <p class="label-tracked mt-4 text-(--color-paper)/70">
                 {leadCategoryLabel} · {leadDate}
               </p>
               <h2 class="font-display mt-4 text-3xl text-(--color-paper) transition-colors group-hover:text-(--color-gold) sm:text-4xl lg:text-5xl">
                 {featuredFirst.data.title}
               </h2>
               <p class="mt-5 max-w-xl text-lg text-(--color-paper)/70">{featuredFirst.data.excerpt}</p>
-              <span class="label-tracked mt-6 inline-flex items-center gap-2 text-(--color-paper)/60 transition-colors group-hover:text-(--color-gold)">
+              <span class="label-tracked mt-6 inline-flex items-center gap-2 text-(--color-paper)/75 transition-colors group-hover:text-(--color-gold)">
                 {t("journal.readMore")} &rarr;
               </span>
             </div>
@@ -88,18 +83,16 @@ const collection = collectionSchema({
     )
   }
 
-  <AgendaPreview lang={lang} />
-
   <section class="bg-(--color-ink) px-6 pb-24 md:px-10 md:pb-32">
     <div class="mx-auto max-w-(--container-content)">
       {rest.length > 0 && (
-        <h2 class="label-tracked border-t border-(--color-line) pt-8 text-(--color-paper)/60" data-reveal>
+        <h2 class="label-tracked border-t border-(--color-line) pt-8 text-(--color-paper)/75" data-reveal>
           {t("journal.latest.title")}
         </h2>
       )}
 
       {
-        categories.length > 0 && (
+        categories.length > 0 && rest.length >= FILTERS_FROM && (
           <div
             id="journal-filter"
             class="mt-8 flex gap-x-8 gap-y-2 overflow-x-auto border-b border-(--color-line)"
@@ -118,7 +111,7 @@ const collection = collectionSchema({
                 type="button"
                 data-filter={category}
                 aria-current="false"
-                class="label-tracked shrink-0 border-b-2 border-transparent pb-4 text-(--color-paper)/50"
+                class="label-tracked shrink-0 border-b-2 border-transparent pb-4 text-(--color-paper)/70"
               >
                 {t(`journal.category.${category}` as UiKey) ?? category}
               </button>
@@ -144,13 +137,16 @@ const collection = collectionSchema({
             </div>
           </>
         ) : !featuredFirst ? (
-          <p class="text-(--color-paper)/60">{t("journal.empty")}</p>
+          <p class="text-(--color-paper)/75">{t("journal.empty")}</p>
         ) : null
       }
+      <p class="mt-14 border-t border-(--color-line) pt-6">
+        <a href={localizedPath(lang, "/journal/rss.xml")} class="inline-flex min-h-11 items-center text-(--color-paper)/75 underline underline-offset-4 hover:text-(--color-gold)">{t("footer.rss")}</a>
+      </p>
     </div>
   </section>
 
-  <CtaContact lang={lang} />
+  <CtaContact lang={lang} from="journal" />
 </BaseLayout>
 
 <script>

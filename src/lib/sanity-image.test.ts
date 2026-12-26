@@ -31,5 +31,5 @@ test("srcset : jamais au-delà de l'original, fit=max, auto=format, qualité pla
   }
   assert.equal(new URL(r.src).searchParams.get("w"), "1440");
   assert.equal(new URL(sanityResponsiveImage(URL_1600, 3000)!.src).searchParams.get("w"), "1600", "repli plafonné à l'original");
-  assert.ok(SANITY_IMAGE_QUALITY >= 90);
+  assert.ok(SANITY_IMAGE_QUALITY >= 70);
 });

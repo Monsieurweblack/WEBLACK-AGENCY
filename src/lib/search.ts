@@ -10,31 +10,35 @@ export interface SearchEntry {
 
 const STATIC_PAGES: Partial<Record<Lang, { path: string; title: string; description: string }[]>> = {
   fr: [
-    { path: "/", title: "Accueil", description: "WEBLACK — Creative Industries Ecosystem" },
-    { path: "/about", title: "À propos", description: "L'agence, sa méthode, son équipe" },
+    { path: "/", title: "Accueil", description: "Agence créative indépendante, de l'Afrique vers le monde" },
+    { path: "/a-propos", title: "À propos", description: "L'agence, sa méthode, son équipe" },
     { path: "/talent", title: "Talent", description: "Management, représentation et développement de talents" },
     { path: "/creative", title: "Créatif", description: "Direction créative, campagnes, production de contenu" },
     { path: "/consulting", title: "Consulting", description: "Stratégie de marque et intelligence culturelle" },
-    { path: "/selected-work", title: "Projets", description: "Les réalisations WEBLACK" },
+    { path: "/projets", title: "Projets", description: "Les réalisations WEBLACK" },
     { path: "/journal", title: "Journal", description: "Actualités, analyses et reportages" },
-    { path: "/responsibility", title: "Engagements", description: "La responsabilité de WEBLACK" },
-    { path: "/partners", title: "Partenaires", description: "Les collaborations WEBLACK" },
-    { path: "/live", title: "Live", description: "Les directs WEBLACK" },
-    { path: "/opportunities", title: "Opportunities", description: "Appels à candidatures transmis par WEBLACK" },
+    { path: "/a-propos#engagements", title: "Engagements", description: "La responsabilité de WEBLACK" },
+    { path: "/a-propos#partenaires", title: "Partenaires", description: "Les collaborations WEBLACK" },
+    { path: "/showroom", title: "Showroom", description: "Des pièces de créateurs, sur demande" },
+    { path: "/moment", title: "En ce moment", description: "Rendez-vous, opportunités et replays" },
+    { path: "/candidater", title: "Candidater", description: "Déposer une candidature de talent" },
+    { path: "/brief", title: "Démarrer un brief", description: "Présenter un projet à WEBLACK" },
     { path: "/contact", title: "Contact", description: "Nous écrire" },
   ],
   en: [
-    { path: "/", title: "Home", description: "WEBLACK — Creative Industries Ecosystem" },
-    { path: "/about", title: "About", description: "The agency, its method, its team" },
+    { path: "/", title: "Home", description: "Independent creative agency, from Africa to the world" },
+    { path: "/a-propos", title: "About", description: "The agency, its method, its team" },
     { path: "/talent", title: "Talent", description: "Talent management, representation and development" },
     { path: "/creative", title: "Creative", description: "Creative direction, campaigns, content production" },
     { path: "/consulting", title: "Consulting", description: "Brand strategy and cultural intelligence" },
-    { path: "/selected-work", title: "Selected Work", description: "WEBLACK's work" },
+    { path: "/projets", title: "Projects", description: "WEBLACK case studies" },
     { path: "/journal", title: "Journal", description: "News, analysis and reports" },
-    { path: "/responsibility", title: "Responsibility", description: "WEBLACK's responsibility" },
-    { path: "/partners", title: "Partners", description: "WEBLACK's collaborations" },
-    { path: "/live", title: "Live", description: "WEBLACK's live broadcasts" },
-    { path: "/opportunities", title: "Opportunities", description: "Calls for applications shared by WEBLACK" },
+    { path: "/a-propos#engagements", title: "Responsibility", description: "WEBLACK's responsibility" },
+    { path: "/a-propos#partenaires", title: "Partners", description: "WEBLACK's collaborations" },
+    { path: "/showroom", title: "Showroom", description: "Designers' pieces, on request" },
+    { path: "/moment", title: "What's on", description: "Events, opportunities and replays" },
+    { path: "/candidater", title: "Apply", description: "Submit a talent application" },
+    { path: "/brief", title: "Start a brief", description: "Introduce a project to WEBLACK" },
     { path: "/contact", title: "Contact", description: "Get in touch" },
   ],
 };
@@ -49,7 +53,7 @@ export async function buildSearchIndex(lang: Lang): Promise<SearchEntry[]> {
   const pages: SearchEntry[] = (STATIC_PAGES[lang] ?? STATIC_PAGES[defaultLang]!).map((page) => ({
     title: page.title,
     description: page.description,
-    url: page.path,
+    url: localizedPath(lang, page.path),
     type: "page",
   }));
 
@@ -63,7 +67,7 @@ export async function buildSearchIndex(lang: Lang): Promise<SearchEntry[]> {
   const workEntries: SearchEntry[] = work.map((entry) => ({
     title: entry.data.title,
     description: `${entry.data.client} — ${entry.data.year}`,
-    url: localizedPath(lang, `/selected-work/${entry.data.slug}`),
+    url: localizedPath(lang, `/projets/${entry.data.slug}`),
     type: "work",
   }));
 

@@ -81,7 +81,7 @@ export interface ContentIdAlias {
  * documents: same client, year, city, country, title and cover image, one
  * document per language. Without them the project pages fell back to the
  * naive same-slug swap and their language switcher and hreflang pointed at
- * 404s (e.g. /selected-work/nuit-du-textile-africain-bamako/).
+ * 404s (e.g. /projets/nuit-du-textile-africain-bamako/).
  */
 export const CONTENT_ID_ALIASES: ContentIdAlias[] = [
   { type: "work", slugs: { fr: "nuit-du-textile-africain-nta", en: "nuit-du-textile-africain-bamako" } },

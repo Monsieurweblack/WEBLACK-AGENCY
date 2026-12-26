@@ -17,7 +17,7 @@
  * C'est pour cela qu'elles construisent l'objet par ajouts conditionnels
  * plutôt que par un littéral complet.
  */
-import type { Lang } from "../i18n/utils";
+import { localizedPath, type Lang } from "../i18n/utils";
 import { LOCALES } from "../i18n/locales";
 import type { TalentEntry, WorkEntry, TalentFaqItem } from "./content";
 import type { Opportunity } from "./opportunities";
@@ -122,7 +122,7 @@ export function workCreativeWorkSchema(work: WorkEntry, lang: Lang, canonical: s
       : {}),
     isPartOf: {
       "@type": "CollectionPage",
-      "@id": `${SITE}${lang === "fr" ? "" : `/${lang}`}/selected-work/`,
+      "@id": `${SITE}${localizedPath(lang, "/projets")}`,
     },
   };
 }

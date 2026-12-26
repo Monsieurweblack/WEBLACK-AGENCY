@@ -19,18 +19,19 @@
  * fait déjà publié ailleurs sur le site, soit un titre et une URL lus dans
  * le CMS.
  */
-import { getEntriesByLang, sortByDateDesc, getAllPublicAgendaEvents, getOpportunities } from "../lib/content";
+import { getEntriesByLang, sortByDateDesc, getAllPublicAgendaEvents, getMoment, getOpportunities } from "../lib/content";
 import { isClosed } from "../lib/opportunities";
 
 const SITE = "https://weblack.fr";
 
 export async function GET() {
-  const [journalFr, workFr, talentFr, agendaFr, opportunities] = await Promise.all([
+  const [journalFr, workFr, talentFr, agendaFr, opportunities, moment] = await Promise.all([
     getEntriesByLang("journal", "fr"),
     getEntriesByLang("work", "fr"),
     getEntriesByLang("talent", "fr"),
     getAllPublicAgendaEvents("fr"),
     getOpportunities(),
+    getMoment("fr"),
   ]);
 
   const section = (heading: string, lines: string[]) =>
@@ -45,7 +46,7 @@ export async function GET() {
 
   const workLines = sortByDateDesc(workFr).map(
     (e) =>
-      `- [${e.data.title}](${SITE}/selected-work/${e.data.slug}/) — ${e.data.client}, ${e.data.year}, ${e.data.location.city} (${e.data.location.country}). ${e.data.context}`,
+      `- [${e.data.title}](${SITE}/projets/${e.data.slug}/) — ${e.data.client}, ${e.data.year}, ${e.data.location.city} (${e.data.location.country}). ${e.data.context}`,
   );
 
   const talentLines = talentFr
@@ -54,12 +55,12 @@ export async function GET() {
 
   const agendaLines = agendaFr
     .slice(0, 30)
-    .map((e) => `- [${e.eventName}](${SITE}/agenda/${e.slug}/) — ${e.startDate}, ${e.city}${e.country ? ` (${e.country})` : ""}.`);
+    .map((e) => `- [${e.eventName}](${SITE}/en-ce-moment/rendez-vous/${e.slug}/) — ${e.startDate}, ${e.city}${e.country ? ` (${e.country})` : ""}.`);
 
   // Un appel clos garde sa page, mais ne doit jamais être annoncé « en cours ».
   const opportunityLines = opportunities.filter((o) => !isClosed(o)).map(
     (o) =>
-      `- [${o.text.fr.title}](${SITE}/opportunities/${o.slug}/) — ${o.text.fr.category}, ${o.text.fr.location}. Dépôt jusqu'au ${o.deadline.slice(0, 10)}. Organisateur : ${o.organizer.name}.`,
+      `- [${o.text.fr.title}](${SITE}/en-ce-moment/opportunites/${o.slug}/) — ${o.text.fr.category}, ${o.text.fr.location}. Dépôt jusqu'au ${o.deadline.slice(0, 10)}. Organisateur : ${o.organizer.name}.`,
   );
 
   const body = `# WEBLACK
@@ -75,14 +76,14 @@ et un point de vue créatif, non une restriction de marché — l'agence
 travaille avec des marques, des institutions et des talents partout.
 
 Site bilingue : français à la racine (${SITE}/), anglais sous ${SITE}/en/.
-Les deux versions partagent les mêmes identifiants de page.
+Les adresses sont en français sur le site français, en anglais sur le site anglais.
 
 ## Les trois divisions
 
 - [Talent](${SITE}/talent/) — management, représentation et développement de
   talents : mannequins, créateurs, artistes, photographes, stylistes.
-  Candidature ouverte : [${SITE}/talent/candidature/](${SITE}/talent/candidature/)
-- [Creative](${SITE}/creative/) — direction créative, campagnes, production
+  Candidature ouverte : [${SITE}/candidater/](${SITE}/candidater/)
+- [Créatif](${SITE}/creatif/) — direction créative, campagnes, production
   de contenu, mode, événements.
 - [Consulting](${SITE}/consulting/) — stratégie de marque, positionnement,
   intelligence culturelle.
@@ -96,15 +97,14 @@ l'agence revendique.
 
 ## Pages principales
 
-- [À propos](${SITE}/about/) — l'agence, son histoire, sa méthode.
+- [À propos](${SITE}/a-propos/) — l'agence, sa méthode, ses engagements, ses partenaires.
 - [Deo-Gratias Kpodo](${SITE}/deo-gratias-kpodo/) — fondateur et directeur de création.
-- [Selected Work](${SITE}/selected-work/) — études de cas des projets menés.
+- [Projets](${SITE}/projets/) — études de cas des projets menés.
+- [Showroom](${SITE}/showroom/) — pièces de créateurs, sur demande.
 - [Journal](${SITE}/journal/) — récits, entretiens et analyses. Flux RSS : ${SITE}/journal/rss.xml
-- [Agenda](${SITE}/agenda/) — événements de la mode et des industries créatives.
-- [Opportunities](${SITE}/opportunities/) — appels à candidatures vérifiés.
-- [Engagements](${SITE}/responsibility/) — responsabilité et pratiques de l'agence.
-- [Partenaires](${SITE}/partners/)
-- [Contact](${SITE}/contact/) — entrée segmentée : talent, marque, créatif, partenaire, média, autre.
+${moment.isFresh ? `- [En ce moment](${SITE}/en-ce-moment/) — rendez-vous, opportunités et replays à jour.\n` : ""}- [Démarrer un brief](${SITE}/brief/) — marques, institutions, partenaires, médias, créateurs.
+- [Candidater](${SITE}/candidater/) — candidature des talents, dès 18 ans.
+- [Contact](${SITE}/contact/) — e-mail, téléphone, WhatsApp.
 - [Mentions légales](${SITE}/mentions-legales/)
 
 ## Collaborations réelles et vérifiées
@@ -116,7 +116,7 @@ l'agence revendique.
 ${section("Appels à candidatures en cours", opportunityLines)}
 ${section("Projets documentés", workLines)}
 ${section("Articles du Journal", journalLines)}
-${section("Agenda", agendaLines)}
+${section("Rendez-vous", agendaLines)}
 ${section("Talents représentés", talentLines)}
 ## Notes
 

@@ -1,3 +1,4 @@
+import { buildMoment, type Moment } from "./moment.ts";
 import { createClient, type SanityClient } from "@sanity/client";
 import { normalizeOpportunity, OPPORTUNITY_PROJECTION, type Opportunity } from "./opportunities";
 import { toHTML } from "@portabletext/to-html";
@@ -800,7 +801,7 @@ const AGENDA_PROJECTION = `{
   _id, slug, eventName, eventType, discipline, artistOrCreator, institution,
   startDate, endDate, time, venue, city, country, organizer,
   disciplineEn, countryEn, descriptionFr, descriptionEn, officialUrl, sourceUrls,
-  status, verificationStatus, lastVerifiedAt, editorialRelevance, geographicPriority
+  status, verificationStatus, lastVerifiedAt, editorialRelevance, geographicPriority, organizedByWeblack
 }`;
 
 /**
@@ -1218,7 +1219,7 @@ export async function getBoutiqueCategories(lang: Lang): Promise<BoutiqueCategor
   return (docs as any[]).map((doc) => toPublicBoutiqueCategory(doc, lang)).filter((c): c is BoutiqueCategoryData => Boolean(c));
 }
 
-/** Seules les collections actives génèrent une page publique (getStaticPaths de /boutique/collection/[slug] s'appuie directement sur cette fonction). */
+/** Seules les collections actives génèrent une page publique (getStaticPaths de /showroom/collection/[slug] s'appuie directement sur cette fonction). */
 export async function getBoutiqueCollections(lang: Lang): Promise<BoutiqueCollectionData[]> {
   const docs = await sanityClient.fetch(
     `*[_type == "boutiqueCollection" && active == true] | order(order asc) ${BOUTIQUE_COLLECTION_PROJECTION}`,
@@ -1298,7 +1299,7 @@ export interface TalentApplicationSettingsData {
   minorsAllowed: boolean;
   navigationLabel: string;
   internalNotificationEmail?: string;
-  /** Écran d'accueil de /talent/candidature — vides : textes i18n et photographie par défaut. */
+  /** Écran d'accueil de /candidater — vides : textes i18n et photographie par défaut. */
   welcomeTitle?: string;
   welcomeSubtitle?: string;
   welcomeImage?: EditorialImageData;
@@ -1393,4 +1394,19 @@ export function getOpportunities(): Promise<Opportunity[]> {
     return out;
   })();
   return opportunitiesPromise;
+}
+
+// ── En ce moment ─────────────────────────────────────────────────────────
+// Une lecture par langue et par build : l'en-tête, le pied de page et l'accueil la partagent.
+const momentPromises = new Map<Lang, Promise<Moment>>();
+
+export function getMoment(lang: Lang): Promise<Moment> {
+  let promise = momentPromises.get(lang);
+  if (!promise) {
+    promise = Promise.all([getAllPublicAgendaEvents(lang), getOpportunities(), getLiveEntries(lang)]).then(([events, opportunities, lives]) =>
+      buildMoment({ events, opportunities, lives }, new Date()),
+    );
+    momentPromises.set(lang, promise);
+  }
+  return promise;
 }

@@ -1,6 +1,6 @@
 import { getImage } from "astro:assets";
 import { isValidImageSrc, isRemoteImageSrc } from "./image-src";
-import { localVariantWidths, LOCAL_PHOTO_QUALITY } from "./local-photos";
+import { localVariantWidths, localPhotoQuality } from "./local-photos";
 import { sanityResponsiveImage } from "./sanity-image";
 
 /**
@@ -99,7 +99,7 @@ export async function responsiveImage(src: string, width: number, portrait?: str
             const squares = await Promise.all(
               localVariantWidths(photo.width).map((w) => {
                 const side = Math.round(w / ratio);
-                return getImage({ src: photo, width: side, height: side, fit: "cover", position: "center", format, quality: LOCAL_PHOTO_QUALITY[format] });
+                return getImage({ src: photo, width: side, height: side, fit: "cover", position: "center", format, quality: localPhotoQuality(format, side) });
               }),
             );
             return {
@@ -119,7 +119,7 @@ export async function responsiveImage(src: string, width: number, portrait?: str
             const widths = [...new Set([...crop.widths.filter((w) => w < maxWidth), maxWidth])];
             const variants = await Promise.all(
               widths.map((w) =>
-                getImage({ src: photo, width: w, height: Math.round(w / crop.aspect), fit: "cover", position: "center", format, quality: LOCAL_PHOTO_QUALITY[format] }),
+                getImage({ src: photo, width: w, height: Math.round(w / crop.aspect), fit: "cover", position: "center", format, quality: localPhotoQuality(format, w) }),
               ),
             );
             return {
@@ -134,7 +134,7 @@ export async function responsiveImage(src: string, width: number, portrait?: str
   const sources = await Promise.all(
     (["avif", "webp"] as const).map(async (format) => {
       const variants = await Promise.all(
-        localVariantWidths(photo.width).map((w) => getImage({ src: photo, width: w, format, quality: LOCAL_PHOTO_QUALITY[format] })),
+        localVariantWidths(photo.width).map((w) => getImage({ src: photo, width: w, format, quality: localPhotoQuality(format, w) })),
       );
       return { type: `image/${format}`, srcset: variants.map((v) => `${v.src} ${v.attributes.width}w`).join(", ") };
     }),
