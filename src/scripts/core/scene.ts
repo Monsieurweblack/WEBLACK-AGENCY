@@ -1,7 +1,7 @@
 import {
-  AgXToneMapping, AddEquation, Color, CustomBlending, FloatType, Fog, HalfFloatType, HemisphereLight,
-  Mesh, NearestFilter, NoBlending, OneFactor, OneMinusSrcAlphaFactor, OrthographicCamera, PCFShadowMap,
-  PerspectiveCamera, PlaneGeometry, PointLight, Scene, ShaderMaterial, SpotLight, SrcAlphaFactor,
+  AgXToneMapping, AddEquation, Color, CustomBlending, FloatType, Fog, Group, HalfFloatType, HemisphereLight,
+  Mesh, NearestFilter, NoBlending, OneFactor, OneMinusSrcAlphaFactor, Object3D, OrthographicCamera, PCFShadowMap,
+  PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, SpotLight, SrcAlphaFactor,
   Vector2, WebGLRenderer, WebGLRenderTarget,
 } from "three";
 import { construireBloc } from "./geometry";
@@ -18,13 +18,15 @@ import type { Pose } from "./director";
 export interface Options {
   mode: "complete" | "legere";
   rendu: Rendu;
+  /** Passages d’affinage ; davantage pour les images fixes (scripts/core-stills.mjs). */
+  passes?: number;
 }
 
 const VERTEX = "varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}";
 
-export async function creerScene(gl: WebGL2RenderingContext, { mode, rendu }: Options) {
+export async function creerScene(gl: WebGL2RenderingContext, { mode, rendu, passes }: Options) {
   const complete = mode === "complete";
-  const PASSES = complete ? 28 : 16;
+  const PASSES = passes ?? (complete ? 28 : 16);
   const renderer = new WebGLRenderer({ canvas: gl.canvas as HTMLCanvasElement, context: gl, antialias: false, alpha: false, powerPreference: "default" });
   renderer.toneMapping = AgXToneMapping;
   renderer.toneMappingExposure = 1.2;
@@ -34,13 +36,25 @@ export async function creerScene(gl: WebGL2RenderingContext, { mode, rendu }: Op
 
   const scene = new Scene();
   scene.background = new Color(0x050505);
-  scene.fog = new Fog(0x0a0a0a, 16, 34);
+  scene.fog = new Fog(0x0a0a0a, 30, 62);
   const camera = new PerspectiveCamera(28, 1, 0.5, 60);
   await souffle();
   const mat = await matieres(rendu, complete ? 1024 : 512);
   await souffle();
   const bloc = await construireBloc(mat.pierre, mat.or, complete);
   scene.add(bloc.racine);
+  // Reflet dans le sol noir : le même objet, retourné sous un sol à peine transparent.
+  const reflet = new Group();
+  reflet.scale.y = -1;
+  reflet.add(bloc.racine.clone());
+  reflet.traverse((o) => (o.castShadow = false));
+  const paires: [Object3D, Object3D][] = [];
+  const apparier = (a: Object3D, b: Object3D) => {
+    paires.push([a, b]);
+    a.children.forEach((c, i) => apparier(c, b.children[i]!));
+  };
+  apparier(bloc.racine, reflet.children[0]!);
+  scene.add(reflet);
   await souffle();
 
   const plan = new PlaneGeometry(80, 80);
@@ -50,7 +64,7 @@ export async function creerScene(gl: WebGL2RenderingContext, { mode, rendu }: Op
   sol.renderOrder = 1; // après le bloc : ce qu'il cache n'est pas calculé
 
   const mur = new Mesh(plan, mat.mur);
-  mur.position.set(0, 38, -9);
+  mur.position.set(0, 40, -9); // s’arrête au sol, que l’on voit à peine au travers
   mur.renderOrder = 2;
   scene.add(sol, mur);
 
@@ -66,6 +80,8 @@ export async function creerScene(gl: WebGL2RenderingContext, { mode, rendu }: Op
   // Reflets : un studio neutre de quatre panneaux, précalculé (scripts/bake-core-env.mjs).
   const env = rendu === "matiere" ? await reflets() : null;
   scene.environment = env;
+  // Reflets propres aux flancs : seule façon de les atténuer, pour garder un vrai noir.
+  if (env) mat.pierre.envMap = env;
   for (const t of env ? [...mat.textures, env] : mat.textures) {
     await souffle();
     renderer.initTexture(t);
@@ -90,15 +106,12 @@ export async function creerScene(gl: WebGL2RenderingContext, { mode, rendu }: Op
   const key = spot(0xffeeda, 0.42, complete ? 1024 : 512);
   const rim = spot(0xf3ece2, 0.4, complete ? 1024 : 0);
   const top = spot(0xffffff, 0.5, 0);
-  const wash = new SpotLight(0xffe9d2, 95, 0, 1.15, 1, 1);
-  wash.position.set(-6, 0.6, -5);
-  wash.target.position.set(2.5, 3.5, -9);
+  const wash = new SpotLight(0xffeedd, 13, 0, 1.25, 1, 1);
+  wash.position.set(0.4, 2.6, -3.6);
+  wash.target.position.set(0.4, 3, -9);
   scene.add(wash, wash.target);
-  // La lumière qui naît dans la fente : deux points qui glissent le long de la coupe.
-  const interieur = [0, 1].map(() => new PointLight(0xffc58a, 0, 6, 1.7));
-  scene.children.find((c) => c === bloc.racine)!.add(...interieur);
   if (rendu === "gris") {
-    for (const l of [key, rim, top, wash, ...interieur]) l.visible = false;
+    for (const l of [key, rim, top, wash]) l.visible = false;
     const ciel = new HemisphereLight(0xffffff, 0x303030, 2.2);
     ciel.position.set(-6, 5, 3);
     scene.add(ciel);
@@ -177,6 +190,11 @@ export async function creerScene(gl: WebGL2RenderingContext, { mode, rendu }: Op
       lumiere.x = curseurX;
       lumiere.y = curseurY;
       bloc.poser(p);
+      for (const [a, b] of paires) {
+        b.position.copy(a.position);
+        b.quaternion.copy(a.quaternion);
+        b.visible = a.visible;
+      }
       camera.fov = p.fov;
       camera.position.set(p.cam[0] + curseurX * 0.22, p.cam[1] - curseurY * 0.1, p.cam[2]);
       camera.lookAt(p.look[0], p.look[1], p.look[2]);
@@ -203,11 +221,6 @@ export async function creerScene(gl: WebGL2RenderingContext, { mode, rendu }: Op
       place(key, pose.key, pose.keyPower, 2.4);
       place(rim, pose.rim, pose.rimPower, 2);
       place(top, pose.top, pose.topPower, 6);
-      interieur.forEach((l, n) => {
-        const t = (n + 0.5 + a * j) / 2;
-        l.intensity = pose!.talent * 36 * (1 - n * 0.3);
-        l.position.set(-0.98 + t * 1.12 - pose!.split * 0.1, 1.2 + t * 3.8 + pose!.cons, -0.75);
-      });
       camera.setViewOffset(taille.x, taille.y, a * j, b * j, taille.x, taille.y);
       const vive = i === 0;
       if (vive) mobile.setSize(Math.max(1, Math.round(taille.x * echelle)), Math.max(1, Math.round(taille.y * echelle)));

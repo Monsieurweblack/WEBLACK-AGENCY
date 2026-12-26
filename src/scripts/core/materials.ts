@@ -1,4 +1,4 @@
-import { CanvasTexture, CubeTexture, DataTexture, DataUtils, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, LinearSRGBColorSpace, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, RepeatWrapping } from "three";
+import { CanvasTexture, CubeTexture, DataTexture, DataUtils, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, LinearSRGBColorSpace, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, MirroredRepeatWrapping } from "three";
 import type { Material, Texture } from "three";
 import envImage from "../../assets/core/env.webp";
 
@@ -8,46 +8,27 @@ export const souffle = () => new Promise<void>((ok) => setTimeout(ok, 0));
 /** Paliers du prototype : la forme seule, puis la lumière, puis les matières. */
 export type Rendu = "gris" | "lumiere" | "matiere";
 
-/** Tirage pseudo-aléatoire fixe : la même pierre à chaque visite. */
+/** Tirage pseudo-aléatoire fixe : la même matière à chaque visite. */
 function tirage() {
   let s = 77;
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
 
-function texture(kind: "pierre" | "brosse", n: number) {
+/** Or satiné : un brossage à peine visible, qui étire les reflets. */
+function brossage(n: number) {
   const rnd = tirage();
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = n;
   const g = canvas.getContext("2d")!;
-  g.fillStyle = "#808080";
-  g.fillRect(0, 0, n, n);
-  if (kind === "pierre") {
-    // Bruit à cinq échelles, du grand nuage au grain.
-    for (const [cell, alpha] of [[6, 0.32], [17, 0.22], [52, 0.18], [190, 0.22], [n / 2, 0.14]] as const) {
-      const t = document.createElement("canvas");
-      t.width = t.height = cell;
-      const q = t.getContext("2d")!;
-      const d = q.createImageData(cell, cell);
-      const px = new Uint32Array(d.data.buffer);
-      for (let i = 0; i < px.length; i++) {
-        const v = (rnd() * 255) | 0;
-        px[i] = 0xff000000 | (v << 16) | (v << 8) | v;
-      }
-      q.putImageData(d, 0, 0);
-      g.globalAlpha = alpha;
-      g.imageSmoothingQuality = "high";
-      g.drawImage(t, 0, 0, n, n);
-    }
-    g.globalAlpha = 1;
-  } else {
-    for (let y = 0; y < n; y++) {
-      const v = (110 + rnd() * 50) | 0;
-      g.fillStyle = `rgb(${v},${v},${v})`;
-      g.fillRect(0, y, n, 1);
-    }
+  for (let y = 0; y < n; y++) {
+    const v = (126 + rnd() * 5) | 0;
+    g.fillStyle = `rgb(${v},${v},${v})`;
+    g.fillRect(0, y, n, 1);
   }
   const t = new CanvasTexture(canvas);
-  t.wrapS = t.wrapT = RepeatWrapping;
+  // En miroir : aucune couture sur les pièces plus hautes que la texture.
+  t.wrapS = t.wrapT = MirroredRepeatWrapping;
+  t.repeat.set(3, 3);
   t.anisotropy = 4;
   return t;
 }
@@ -99,7 +80,7 @@ export async function reflets(): Promise<CubeTexture> {
 
 export interface Matieres {
   textures: readonly Texture[];
-  pierre: Material;
+  pierre: Material & { envMap?: Texture | null };
   or: Material;
   sol: Material;
   mur: Material;
@@ -120,15 +101,13 @@ export async function matieres(rendu: Rendu, taille: number): Promise<Matieres> 
     const plein = (color: number) => new MeshStandardMaterial({ color, roughness: 0.85 });
     set = { pierre: plein(0x3a3a3a), or: plein(0x8a8a8a), sol: plein(0x161616), mur: plein(0x363636) };
   } else {
-    const pierre = texture("pierre", taille);
-    await souffle();
-    const brosse = texture("brosse", taille / 2);
-    textures.push(pierre, brosse);
+    const brosse = brossage(taille / 2);
+    textures.push(brosse);
     set = {
-      pierre: new MeshStandardMaterial({ color: 0x171615, roughness: 0.7, roughnessMap: pierre, bumpMap: pierre, bumpScale: 0.55 }),
-      or: new MeshStandardMaterial({ color: 0xa9824a, roughness: 0.62, roughnessMap: brosse, metalness: 1, envMapIntensity: 0.8 }),
-      sol: new MeshStandardMaterial({ color: 0x12110f, roughness: 0.62, envMapIntensity: 0.25 }),
-      mur: new MeshStandardMaterial({ color: 0x3a3733, roughness: 1, envMapIntensity: 0.2 }),
+      pierre: new MeshStandardMaterial({ color: 0x050505, roughness: 0.2, envMapIntensity: 0.22 }),
+      or: new MeshStandardMaterial({ color: 0xc99a55, roughness: 0.78, roughnessMap: brosse, metalness: 1 }),
+      sol: new MeshStandardMaterial({ color: 0x0b0a0a, roughness: 0.6, transparent: true, opacity: 0.9 }),
+      mur: new MeshStandardMaterial({ color: 0x2b2927, roughness: 1 }),
     };
   }
   return {

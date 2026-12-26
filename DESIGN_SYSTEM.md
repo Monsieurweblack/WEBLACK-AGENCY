@@ -1,6 +1,6 @@
 # DESIGN_SYSTEM — WEBLACK 2027
 
-Direction validée le 26 décembre 2026 : **un bloc, trois ouvertures**. Ce document dit comment l'appliquer. Les valeurs font foi dans le code : `src/styles/system.css`.
+Direction validée le 26 décembre 2026 : **une forme, trois ouvertures** (depuis le même jour : le W du logo, à la demande du fondateur, à la place du bloc). Ce document dit comment l'appliquer. Les valeurs font foi dans le code : `src/styles/system.css`.
 
 ## Voir le système
 
@@ -66,10 +66,13 @@ Page interne `/apercu/core/`, absente de la production. Paliers : `?rendu=gris`,
 | `scripts/core/gate.ts` | Scène complète, légère ou image fixe |
 | `scripts/core/director.ts` | Partition des chapitres et cadrages |
 | `scripts/core/quality.ts` | Définition adaptée au temps de trame |
-| `scripts/core/geometry.ts`, `materials.ts`, `scene.ts` | Volumes, matières, lumière et rendu |
+| `scripts/core/trace.ts` | Contour du W, relevé au pixel sur le logo ; un test vérifie le recouvrement. Ne pas retoucher |
+| `scripts/core/geometry.ts`, `materials.ts`, `scene.ts` | Volumes, matières (or satiné, laque noire), lumière et rendu |
 | `scripts/core/mount.ts` | Défilement, curseur, pause, libération |
 
 - En mouvement, l'image est rendue une fois, éventuellement réduite. À l'arrêt, elle s'affine en 28 passes (16 sur mobile), puis la carte graphique se repose.
+- Les images fixes (`src/assets/core/core-*.jpg`) sortent de la vraie scène. Après tout changement de forme, matière, lumière ou cadrage : `node scripts/core-stills.mjs`.
+- Le W reste reconnaissable dans toutes les poses : Talent s'approche, Créatif ouvre l'oblique en cinq lames, Consulting laisse voir des joints alignés.
 - Les reflets sont précalculés dans `src/assets/core/env.webp`. Si le studio change : `node scripts/bake-core-env.mjs`. Leur format suit Three.js 0.188 : revérifier le rendu à chaque mise à jour de cette bibliothèque.
 - L'installation est découpée en tranches (`souffle()`) et les programmes graphiques se compilent avant la première image.
 - Aucune rotation automatique : rien ne bouge sans un geste, donc pas de bouton pause à prévoir.

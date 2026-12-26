@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chooseMode, type Signals } from "./gate.ts";
 import { fitAspect, hold, PAYSAGE, PORTRAIT, poseAt } from "./director.ts";
+import { TRACE, type Point } from "./trace.ts";
 import { ECHELLES, median, nextQuality } from "./quality.ts";
 
 const bureau: Signals = {
@@ -51,4 +52,26 @@ test("la définition baisse par paliers, puis la scène renonce si le mouvement 
   const dernier = ECHELLES.length - 1;
   assert.equal(nextQuality({ level: dernier, bad: 1 }, 60, "complete").level, -1);
   assert.equal(nextQuality({ level: dernier, bad: 1 }, 30, "complete").level, dernier);
+});
+
+test("vu de face, le volume recouvre le W du logo", async () => {
+  const { default: sharp } = await import("sharp");
+  const { data, info } = await sharp("src/assets/logo/weblack-icon-gold-1024.png").ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const dedans = (P: Point[], x: number, y: number) =>
+    P.reduce((ok, [ax, ay], i) => {
+      const [bx, by] = P[(i + 1) % P.length]!;
+      return ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax ? !ok : ok;
+    }, false);
+  let commun = 0;
+  let total = 0;
+  for (let y = 0; y < info.height; y += 2) {
+    for (let x = 0; x < info.width; x += 2) {
+      const i = (y * info.width + x) * 4;
+      const or = data[i + 3]! > 128 && data[i]! > 150 && data[i]! - data[i + 2]! > 40;
+      const trace = Object.values(TRACE).some((P) => dedans(P, x + 0.5, y + 0.5));
+      if (or || trace) total++;
+      if (or && trace) commun++;
+    }
+  }
+  assert.ok(commun / total > 0.95, `recouvrement ${(commun / total).toFixed(3)}`);
 });

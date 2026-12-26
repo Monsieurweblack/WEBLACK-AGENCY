@@ -189,6 +189,27 @@ export const OFFERS: Record<Lang, Record<OfferDivision, OfferCopy>> = {
   },
 };
 
+interface Pillar {
+  verbe: string;
+  /** Ce que le client obtient. */
+  apport: string;
+  services: readonly string[];
+}
+
+/** Consulting : les huit prestations publiées, rangées sous les trois verbes de `valueTitle`. */
+export const CONSULTING_PILLARS: Record<Lang, readonly Pillar[]> = {
+  fr: [
+    { verbe: "Clarifier", apport: "Une lecture claire de la situation de la marque et des priorités pour avancer.", services: ["strategy", "cultural"] },
+    { verbe: "Positionner", apport: "La stratégie et la création parlent le même langage : ce qui est décidé se voit.", services: ["positioning", "creativestrategy", "communication"] },
+    { verbe: "Développer", apport: "Les codes, les publics et les marchés lus avec précision, au service des décisions.", services: ["development", "partnerships", "market"] },
+  ],
+  en: [
+    { verbe: "Clarify", apport: "A clear reading of where the brand stands and what to prioritise next.", services: ["strategy", "cultural"] },
+    { verbe: "Position", apport: "Strategy and creative speak the same language: what is decided becomes visible.", services: ["positioning", "creativestrategy", "communication"] },
+    { verbe: "Grow", apport: "Codes, audiences and markets read precisely, in service of decisions.", services: ["development", "partnerships", "market"] },
+  ],
+};
+
 /** Collaboration professionnelle Talent : libellés des prestations propres à cette division. */
 export const TALENT_SERVICES: Record<Lang, Record<string, { name: string; desc: string }>> = {
   fr: {

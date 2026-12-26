@@ -1,0 +1,318 @@
+---
+/**
+ * Consulting 2027 — sujet : la décision. Grille stricte, texte dominant.
+ * Quatre temps : l'ouverture, la structure de l'offre, une étude de cas
+ * argumentée, comment avancer.
+ *
+ * Les huit prestations sont celles déjà publiées (consulting.offer.*) ; elles
+ * se rangent sous les trois verbes de la proposition de valeur (OFFERS). Les
+ * projets et leurs résultats viennent de Sanity, sans reformulation.
+ */
+import DivisionHero from "../system/DivisionHero.astro";
+import Section from "../system/Section.astro";
+import MediaFrame from "../system/MediaFrame.astro";
+import Cartel from "../system/Cartel.astro";
+import Button from "../system/Button.astro";
+import TextLink from "../system/TextLink.astro";
+import paysage from "../../assets/core/core-cons-d.jpg";
+import portrait from "../../assets/core/core-cons-m.jpg";
+import { useTranslations, localizedPath, type Lang, type UiKey } from "../../i18n/utils";
+import { getEntriesByLang, type WorkEntry } from "../../lib/content";
+import { CONSULTING_PILLARS, OFFERS, PROOF_SLUGS, SHARED, briefPath } from "../../lib/offers";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const fr = lang === "fr";
+const offer = OFFERS[lang].consulting;
+const shared = SHARED[lang];
+const nom = (service: string) => t(`consulting.offer.${service}.name` as UiKey);
+const desc = (service: string) => t(`consulting.offer.${service}.desc` as UiKey);
+
+const work = await getEntriesByLang("work", lang);
+const [cas, ...autres] = PROOF_SLUGS.consulting
+  .map((fragment) => work.find((entry) => entry.data.slug.includes(fragment)))
+  .filter((entry): entry is WorkEntry => Boolean(entry));
+/** Une prise de parole illustre mieux un travail de communication que la couverture du projet. */
+const PHOTO = "/photos/nta-prise-de-parole.jpg";
+const photo = cas && (cas.data.galleryImages?.find((image) => image.url === PHOTO) ?? cas.data.coverImage);
+
+const cartel = ({ data }: WorkEntry) => [
+  { label: fr ? "Lieu" : "Location", value: `${data.location.city}, ${data.location.country}` },
+  { label: fr ? "Année" : "Year", value: data.year },
+  { label: "Client", value: data.client === data.title ? undefined : data.client },
+  { label: fr ? "Rôle" : "Role", value: data.role },
+];
+const lire = (entry: WorkEntry) => localizedPath(lang, `/selected-work/${entry.data.slug}`);
+const brief = briefPath(lang, { division: "consulting", from: "consulting" });
+---
+
+<DivisionHero titre={t("division.consulting.name")} texte={t("consulting.hero.lead")} paysage={paysage} portrait={portrait} niveau="h1" prioritaire>
+  <Button href={brief} data-cta-division="consulting" data-cta-location="hero">{shared.briefCta}</Button>
+</DivisionHero>
+
+<Section surface="ivoire">
+  <div class="these">
+    <h2 class="t-titre-1">{offer.valueTitle}</h2>
+    <p class="t-appel">{offer.value}</p>
+  </div>
+  <div class="structure">
+    {
+      CONSULTING_PILLARS[lang].map((pilier) => (
+        <div class="pilier">
+          <h3 class="t-titre-3">{pilier.verbe}</h3>
+          <p class="t-doux">{pilier.apport}</p>
+          <ul>
+            {pilier.services.map((service) => (
+              <li>
+                <a
+                  href={briefPath(lang, { division: "consulting", service, from: "consulting" })}
+                  data-cta-division="consulting"
+                  data-cta-location="service"
+                >
+                  <b>{nom(service)}</b>
+                  <span class="t-doux">{desc(service)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <p class="t-doux aide">
+    {fr ? "Chaque prestation ouvre un brief déjà orienté vers elle." : "Each service opens a brief already set to it."}
+  </p>
+</Section>
+
+{
+  cas && photo && (
+    <Section surface="obsidienne" id="realisations">
+      <div class="cas-tete">
+        <h2 class="t-titre-2">{cas.data.title}</h2>
+        <Cartel items={cartel(cas)} />
+      </div>
+      <div class="cas">
+        <MediaFrame
+          src={photo.url}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          ratio="4 / 5"
+          sizes="(max-width: 820px) 100vw, 40vw"
+          legende={photo.url === PHOTO ? (fr ? "Prise de parole, édition 2025" : "On stage, 2025 edition") : undefined}
+        />
+        <div class="argument">
+          <h3>{fr ? "La situation" : "The situation"}</h3>
+          <p>{cas.data.context}</p>
+          <h3>{fr ? "L’intervention" : "What WEBLACK did"}</h3>
+          <p>{cas.data.creativeResponse}</p>
+          {cas.data.results && cas.data.results.length > 0 && (
+            <>
+              <h3>{fr ? "Ce qui a été mené" : "What was delivered"}</h3>
+              <ul>
+                {cas.data.results.map((resultat) => (
+                  <li>{resultat}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          <TextLink href={lire(cas)}>{t("home.work.readCase")}</TextLink>
+        </div>
+      </div>
+      {autres.map((entry) => (
+        <div class="autre">
+          <h3 class="t-titre-3">{entry.data.title}</h3>
+          <div>
+            <Cartel items={cartel(entry)} />
+            <TextLink href={lire(entry)}>{t("home.work.readCase")}</TextLink>
+          </div>
+        </div>
+      ))}
+    </Section>
+  )
+}
+
+<Section surface="graphite">
+  <div class="publics">
+    <h2>{offer.audiencesTitle}</h2>
+    <ul>
+      {offer.audiences.map((audience) => (
+        <li>{audience}</li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<Section surface="noir" densite="vide">
+  <div class="avancer">
+    <div>
+      <h2 class="t-titre-1">{offer.ctaTitle}</h2>
+      <p class="t-appel">{offer.ctaBody}</p>
+      <Button href={brief} data-cta-division="consulting" data-cta-location="final">{offer.cta}</Button>
+    </div>
+    <div>
+      <h3>{shared.processTitle}</h3>
+      <ol>
+        {shared.process.map((etape) => (
+          <li>
+            <b>{etape.title}</b>
+            <span class="t-doux">{etape.body}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</Section>
+
+<script>
+  import { initServiceCtaTracking } from "../../scripts/analytics";
+  initServiceCtaTracking();
+</script>
+
+<style>
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .these {
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    gap: 2rem var(--gouttiere);
+    align-items: end;
+  }
+  .these h2 {
+    max-width: 8em;
+  }
+  /* La poutre, puis les trois piliers : la structure du volume 03, en typographie. */
+  .structure {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem clamp(2rem, 5vw, 5.5rem);
+    margin-top: clamp(3.5rem, 6vw, 6rem);
+    padding-top: 2.2rem;
+    border-top: 0.75rem solid var(--text);
+  }
+  .pilier > p {
+    min-height: 5.2em;
+    margin: 1rem 0 2.2rem;
+  }
+  .pilier a {
+    display: block;
+    padding: 1.1rem 0;
+    text-decoration: none;
+  }
+  .pilier b {
+    display: block;
+    font: 600 1.2rem / 1.35 var(--font-sans);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+  .pilier a:hover b {
+    text-decoration-thickness: 2px;
+  }
+  .pilier a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .pilier span {
+    display: block;
+    margin-top: 0.35rem;
+  }
+  .aide {
+    margin: 2.5rem 0 0;
+    font-size: var(--t-cartel);
+  }
+  .cas-tete,
+  .autre {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 2rem var(--gouttiere);
+    align-items: end;
+  }
+  .cas {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(2.5rem, 7vw, 8rem);
+    align-items: end;
+    margin-top: 3.5rem;
+  }
+  .argument h3,
+  .publics h2,
+  .avancer h3 {
+    margin: 0;
+    font: 400 1rem / 1.5 var(--font-sans);
+    color: var(--text-soft);
+  }
+  .argument p,
+  .argument ul {
+    max-width: 24em;
+    margin: 0.5rem 0 2.4rem;
+    font: 300 clamp(1.45rem, 2vw, 2.15rem) / 1.28 var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+  .argument li + li {
+    margin-top: 0.7rem;
+  }
+  .autre {
+    margin-top: var(--e-lecture);
+    align-items: start;
+  }
+  .publics {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: 2rem var(--gouttiere);
+  }
+  .publics ul {
+    font: 300 clamp(1.8rem, 3.4vw, 3.7rem) / 1.24 var(--font-display);
+    letter-spacing: -0.025em;
+  }
+  .avancer {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 4rem clamp(2rem, 6vw, 7rem);
+    align-items: end;
+  }
+  .avancer .t-appel {
+    max-width: 30rem;
+    margin: 1.8rem 0;
+  }
+  .avancer li {
+    margin-top: 1.6rem;
+  }
+  .avancer li b {
+    display: block;
+    font: 300 1.7rem / 1.2 var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  .avancer li span {
+    display: block;
+    max-width: 30rem;
+    margin-top: 0.3rem;
+  }
+  @media (max-width: 820px) {
+    .these,
+    .structure,
+    .cas-tete,
+    .cas,
+    .autre,
+    .publics,
+    .avancer {
+      grid-template-columns: 1fr;
+    }
+    .pilier > p {
+      min-height: 0;
+      margin-bottom: 1rem;
+    }
+    .cas {
+      margin-top: 2.5rem;
+    }
+  }
+</style>

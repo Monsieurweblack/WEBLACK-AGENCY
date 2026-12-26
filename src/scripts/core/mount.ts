@@ -19,7 +19,7 @@ export interface Mesures {
 export async function monter(racine: HTMLElement, mode: "complete" | "legere", gl: WebGL2RenderingContext, rendu: Rendu = "matiere") {
   const scenePlace = racine.querySelector<HTMLElement>("[data-core-stage]")!;
   const chapitres = [...racine.querySelectorAll<HTMLElement>("[data-core-chapter]")];
-  const partition = mode === "legere" ? PORTRAIT : PAYSAGE;
+  const partition = mode === "legere" ? PORTRAIT.slice(0, 2) : PAYSAGE;
   const canvas = gl.canvas as HTMLCanvasElement;
   canvas.setAttribute("aria-hidden", "true");
   scenePlace.append(canvas);

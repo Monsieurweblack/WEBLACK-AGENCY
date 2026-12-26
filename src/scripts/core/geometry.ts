@@ -1,23 +1,18 @@
 import { BufferAttribute, BufferGeometry, Group, Mesh, Vector3 } from "three";
 import type { Material } from "three";
 import { ConvexGeometry } from "three/addons/geometries/ConvexGeometry.js";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Pose } from "./director";
 import { souffle } from "./materials";
+import { TRACE, type Point } from "./trace";
 
-/**
- * Les Trois Masses, construites par code. Un seul profil est tracé, puis
- * coupé : les morceaux se referment donc exactement. Les coupes suivent les
- * angles du monogramme (24,3° et 34,2° depuis la verticale).
- */
-type Point = [number, number];
+/** Le W du logo, en volume : quatre pièces, qui s’ouvrent selon la division. Tracé : trace.ts. */
+const ECHELLE = 0.0071;
+/** Pixels du logo → scène : centré, l'oblique posée au sol. */
+const contour = (P: Point[]): Point[] => P.map(([x, y]) => [(x - 543) * ECHELLE, (912 - y) * ECHELLE]);
 
 const V = (x: number, y: number, z: number) => new Vector3(x, y, z);
-const N = (x: number, y: number, z: number) => V(x, y, z).normalize();
-const A1 = Math.tan((24.3 * Math.PI) / 180);
-const A2 = Math.tan((34.2 * Math.PI) / 180);
-const PROFONDEUR = 1.12;
-const FRUIT = 0.045;
+const PROFONDEUR = 0.24;
+const FACE = V(0, 0, 1);
 
 /** Garde la part du polygone convexe où a·x + b·y ≤ c. */
 function clip(poly: Point[], a: number, b: number, c: number): Point[] {
@@ -34,17 +29,14 @@ function clip(poly: Point[], a: number, b: number, c: number): Point[] {
   });
   return out;
 }
-const gauche = (P: Point[], x: number, y: number, k: number) => clip(P, 1, -k, x - k * y);
-const droite = (P: Point[], x: number, y: number, k: number) => clip(P, -1, k, -(x - k * y));
-const dessous = (P: Point[], y: number, k: number) => clip(P, -k, 1, y);
-const dessus = (P: Point[], y: number, k: number) => clip(P, k, -1, -y);
+const dessous = (P: Point[], y: number) => clip(P, 0, 1, y);
+const dessus = (P: Point[], y: number) => clip(P, 0, -1, -y);
 
-/** Profil → prisme, légèrement resserré vers le haut. */
-const extrude = (poly: Point[], z0: number, z1: number) =>
-  poly.flatMap(([x, y]) => [V(x, y, z0 * (1 - FRUIT * y)), V(x, y, z1 * (1 - FRUIT * y))]);
+/** Profil → prisme droit. */
+const extrude = (poly: Point[], z0: number, z1: number) => poly.flatMap(([x, y]) => [V(x, y, z0), V(x, y, z1)]);
 
 /** Prisme convexe aux arêtes abattues. Les faces de normale `coupes` forment le groupe 1 (or). */
-function prisme(points: Vector3[], coupes: Vector3[] = [], chanfrein = 0.018): BufferGeometry {
+function prisme(points: Vector3[], coupes: Vector3[] = [], chanfrein = 0.011): BufferGeometry {
   const brut = new ConvexGeometry(points);
   const pos = brut.getAttribute("position");
   const faces: { n: Vector3; k: number }[] = [];
@@ -105,8 +97,8 @@ export interface Bloc {
   dispose(): void;
 }
 
-/** `lamelles` : faux pour la scène légère, dont le Créatif ne s'ouvre jamais. */
-export async function construireBloc(pierre: Material, or: Material, lamelles: boolean): Promise<Bloc> {
+/** `complet` : faux pour la scène légère, dont le Créatif et le Consulting ne s'ouvrent jamais. */
+export async function construireBloc(pierre: Material, or: Material, complet: boolean): Promise<Bloc> {
   const D = PROFONDEUR;
   const geos: BufferGeometry[] = [];
   const mesh = (geo: BufferGeometry) => {
@@ -115,101 +107,86 @@ export async function construireBloc(pierre: Material, or: Material, lamelles: b
     m.castShadow = m.receiveShadow = true;
     return m;
   };
-
-  const sommet: Point = [0.42, 6.15];
-  const profil: Point[] = [
-    [-2.15, 0],
-    [2.62, 0],
-    [2, sommet[1] - (2 - sommet[0]) / A2],
-    sommet,
-    [-1.86, sommet[1] - ((sommet[0] + 1.86) / Math.tan((66 * Math.PI) / 180)) * 1.15],
-  ];
-  const LIT = 0.055; // l'assise est très légèrement oblique
-  const HAUT_BASE = 1.22;
-  const X_COUPE = 0.62; // Talent | Créatif
-  const K_COUPE = -0.085;
-  const K_FENTE = A1 * 0.62;
-
-  const base = dessous(profil, HAUT_BASE, LIT);
-  const corps = dessus(profil, HAUT_BASE, LIT);
-  const partTalent = gauche(corps, X_COUPE, HAUT_BASE, K_COUPE);
-  const partCrea = droite(corps, X_COUPE, HAUT_BASE, K_COUPE);
-  const nCoupe = N(1, -K_COUPE, 0);
-  const nFente = N(1, -K_FENTE, 0);
-  const nLit = N(-LIT, 1, 0);
-
-  // Consulting : semelle, sommier, et la structure que leur écart révèle.
-  const plein = mesh(prisme(extrude(base, -D, D)));
-  const semelle = mesh(prisme(extrude(dessous(base, 0.42, LIT), -D, D), [nLit]));
-  const sommier = mesh(prisme(extrude(dessus(base, 0.84, LIT), -D, D), [nLit.clone().negate()]));
-  const H = 1.5;
-  const voiles = [-1.86, -1.28, -0.3, 0.18, 1.12, 2.02].map((x, i) => {
-    const w = [0.2, 0.09, 0.09, 0.3, 0.09, 0.2][i]!;
-    const d = H * A1 * (i % 2 ? -0.55 : 0.8) * 0.6;
-    const p: Point[] = [[x, 0], [x + w, 0], [x + w + d, H], [x + d, H]];
-    return prisme(p.flatMap(([a, b]) => [V(a, b, -D * 0.86), V(a, b, D * 0.86)]), [], 0.01);
-  });
-  const structure = mesh(mergeGeometries(voiles, false));
-  for (const v of voiles) v.dispose();
-  structure.position.y = 0.4;
-
-  await souffle();
-  // Talent : un fût fendu.
-  const talent = new Group();
-  const fenteG = mesh(prisme(extrude(gauche(partTalent, -0.98, HAUT_BASE, K_FENTE), -D, D), [nFente]));
-  const fenteD = mesh(prisme(extrude(droite(partTalent, -0.98, HAUT_BASE, K_FENTE), -D, D), [nFente.clone().negate(), nCoupe]));
-  talent.add(fenteG, fenteD);
-
-  await souffle();
-  // Créatif : la même masse débitée en cinq lames, articulées sur la coupe.
-  const crea = new Group();
-  const LAMES = 5;
-  // Tant que les lames sont serrées, un seul volume les remplace : dix appels de moins.
-  const creaPlein = mesh(prisme(extrude(partCrea, -D, D), [nCoupe.clone().negate()]));
-  crea.add(creaPlein);
-  const lames: { axe: Group; zc: number }[] = [];
-  for (let i = 0; i < (lamelles ? LAMES : 0); i++) {
-    await souffle();
-    const z0 = -D + (2 * D * i) / LAMES;
-    const z1 = -D + (2 * D * (i + 1)) / LAMES;
-    const zc = (z0 + z1) / 2;
-    const coupes = [nCoupe.clone().negate()];
-    if (i < LAMES - 1) coupes.push(V(0, 0, 1), N(0, FRUIT * z1, 1));
-    const m = mesh(prisme(extrude(partCrea, z0, z1), coupes, 0.01));
-    m.position.set(-X_COUPE, 0, -zc);
-    const axe = new Group();
-    axe.position.set(X_COUPE, 0, zc);
-    axe.add(m);
-    crea.add(axe);
-    lames.push({ axe, zc });
-  }
-
   const racine = new Group();
-  racine.add(plein, semelle, sommier, structure, talent, crea);
+  const piece = () => {
+    const g = new Group();
+    racine.add(g);
+    return g;
+  };
+  // Face dorée, flancs de pierre noire : l'or du logo, l'épaisseur en plus.
+  const volume = (P: Point[]) => mesh(prisme(extrude(P, -D, D), [FACE]));
+
+  const barre = piece();
+  const grande = piece();
+  const triangle = piece();
+  const oblique = piece();
+  const plein = {
+    barre: volume(contour(TRACE.barre)),
+    grande: volume(contour(TRACE.grande)),
+    oblique: volume(contour(TRACE.oblique)),
+  };
+  barre.add(plein.barre);
+  grande.add(plein.grande);
+  triangle.add(volume(contour(TRACE.triangle)));
+  oblique.add(plein.oblique);
+  await souffle();
+
+  // Consulting : des joints fins, au même niveau sur les deux barres ; le dernier s'aligne sur la tête de la petite.
+  const JOINTS = [1.6, 2.72, 3.841];
+  const assises: { m: Mesh; rang: number }[] = [];
+  // Créatif : l'oblique tranchée en cinq lames, qui s'ouvrent en éventail depuis le sol.
+  const LAMES = 5;
+  const lames: { axe: Group; i: number }[] = [];
+  if (complet) {
+    for (const [groupe, trace] of [[barre, TRACE.barre], [grande, TRACE.grande]] as const) {
+      const P = contour([...trace]);
+      const niveaux = [0, ...JOINTS, 9];
+      for (let rang = 0; rang < niveaux.length - 1; rang++) {
+        const Q = dessus(dessous(P, niveaux[rang + 1]!), niveaux[rang]!);
+        if (Q.length < 3) continue;
+        const m = mesh(prisme(extrude(Q, -D, D), [FACE], 0.008));
+        groupe.add(m);
+        assises.push({ m, rang });
+      }
+      await souffle();
+    }
+    const P = contour(TRACE.oblique);
+    const pied = (P[2]![0] + P[3]![0]) / 2;
+    for (let i = 0; i < LAMES; i++) {
+      const z0 = -D + (2 * D * i) / LAMES;
+      const m = mesh(prisme(extrude(P, z0, z0 + (2 * D) / LAMES), [FACE], 0.005));
+      m.position.x = -pied;
+      const axe = new Group();
+      axe.position.x = pied;
+      axe.add(m);
+      oblique.add(axe);
+      lames.push({ axe, i });
+    }
+  }
 
   return {
     racine,
     poser(p) {
-      const ouvert = p.cons > 0.004;
-      const eventail = lamelles && p.crea > 0.004;
-      creaPlein.visible = !eventail;
-      plein.visible = !ouvert;
-      semelle.visible = sommier.visible = structure.visible = ouvert;
-      sommier.position.y = p.cons;
-      structure.scale.y = (0.48 + p.cons) / H;
+      const eventail = complet && p.crea > 0.004;
+      const rangs = complet && p.cons > 0.004;
+      plein.oblique.visible = !eventail;
+      plein.barre.visible = plein.grande.visible = !rangs;
       racine.rotation.y = p.rot;
-      talent.position.set(-p.split * 0.1, p.cons + p.split * 0.13, 0);
-      crea.position.set(p.split * 0.16, p.cons + p.split * 0.13, 0);
-      fenteG.position.x = -p.talent * 0.5;
-      fenteG.rotation.z = p.talent * 0.02;
-      fenteD.position.x = p.talent * 0.12;
-      lames.forEach(({ axe, zc }, i) => {
+      // Les pièces glissent dans la profondeur : de face, le W reste entier.
+      barre.position.z = -p.split * 0.9;
+      grande.position.z = p.talent * 0.5;
+      triangle.position.z = p.split * 0.45;
+      oblique.position.z = p.split * 1;
+      for (const { m, rang } of assises) {
+        m.visible = rangs;
+        m.position.y = p.cons * 0.05 * rang;
+      }
+      triangle.position.y = p.cons * 0.05 * 3;
+      for (const { axe, i } of lames) {
         axe.visible = eventail;
-        const k = LAMES - 1 - i;
-        axe.rotation.y = p.crea * (k * 0.25 - 0.06);
-        axe.position.z = zc - p.crea * 0.05 * k;
-        axe.position.x = X_COUPE + p.crea * (0.12 + k * 0.02);
-      });
+        axe.rotation.z = p.crea * (LAMES - 1 - i) * 0.075;
+        axe.position.z = p.crea * (i - 2) * 0.1;
+      }
     },
     dispose() {
       for (const g of geos) g.dispose();

@@ -24,25 +24,28 @@ export interface Pose {
 
 const base: Pose = {
   split: 0, talent: 0, crea: 0, cons: 0,
-  rot: 0.5, cam: [-0.4, 1, 16.5], look: [-2.6, 3.05, 0], fov: 28,
-  key: [-10, 8, -3.5], keyPower: 520,
-  rim: [9, 9, -6], rimPower: 420,
-  top: [2, 12, 6], topPower: 26,
+  rot: 0.4, cam: [-0.6, 1.5, 24.5], look: [-3.2, 2.7, 0], fov: 20,
+  key: [-10, 8, -3.5], keyPower: 150,
+  rim: [9, 9, -6], rimPower: 260,
+  top: [-5, 7, 9], topPower: 340,
 };
 
-/** Fermé, ouvert, Talent, Créatif, Consulting : les cadrages validés à l'étape 2. */
+/** Fermé, ouvert, Talent, Créatif, Consulting. */
 export const PAYSAGE: readonly Pose[] = [
   base,
-  { ...base, split: 1, talent: 0.34 },
-  { ...base, split: 0.7, talent: 1, rot: 0.62, cam: [-1.6, 1.55, 9.2], look: [1.7, 3.35, 0], fov: 32 },
-  { ...base, split: 0.7, crea: 1, rot: -0.95, cam: [1, 1.6, 13], look: [-1.9, 3.3, 0], fov: 30, key: [-9, 9, 1], keyPower: 120, rim: [10, 7, -1.5], rimPower: 300 },
-  { ...base, split: 0.5, cons: 1, rot: 0.36, cam: [0.6, 0.75, 11.5], look: [-2, 2.05, 0], fov: 31, top: [-7, 8, 2], topPower: 60 },
+  { ...base, split: 1, rot: 0.5 },
+  { ...base, split: 0.7, talent: 1, rot: 0.6, cam: [-1.6, 1.5, 15], look: [2.25, 3, 0], fov: 21 },
+  { ...base, split: -0.6, crea: 1, rot: -0.42, cam: [1, 1.6, 24.5], look: [-3.2, 2.7, 0], fov: 20, rimPower: 130, topPower: 40 },
+  { ...base, split: 0.25, cons: 1, rot: 0.4, cam: [-0.2, 1.5, 24.5], look: [-3.2, 2.7, 0], fov: 20 },
 ];
 
-/** Mobile : la scène ne joue que l'assemblage puis la séparation ; les divisions sont des images. */
+/** Cadrages en hauteur. La scène mobile joue les deux premiers ; les suivants servent aux images fixes. */
 export const PORTRAIT: readonly Pose[] = [
-  { ...base, cam: [0, 1, 19], look: [0.15, 2.1, 0] },
-  { ...base, split: 1, talent: 0.34, cam: [0, 1, 19], look: [0.15, 2.1, 0] },
+  { ...base, cam: [0, 1.5, 44], look: [0, 1.2, 0] },
+  { ...base, split: 0.8, rot: 0.42, cam: [0, 1.5, 45], look: [0.1, 1.1, 0] },
+  { ...PAYSAGE[2]!, cam: [-1.2, 1.5, 24], look: [-0.3, 1.6, 0], fov: 22 },
+  { ...PAYSAGE[3]!, cam: [1, 1.6, 44], look: [0, 1.2, 0] },
+  { ...PAYSAGE[4]!, cam: [0, 1.5, 44], look: [0, 1.2, 0] },
 ];
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
