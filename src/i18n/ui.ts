@@ -35,8 +35,6 @@ const translations = {
 
     "common.language": "Langue",
 
-    "theme.toggle.toLight": "Activer le mode clair",
-    "theme.toggle.toDark": "Activer le mode sombre",
     "season.snow.off": "Désactiver la neige",
     "season.snow.on": "Activer la neige",
 
@@ -61,15 +59,8 @@ const translations = {
     "contact.form.mailto.budget": "Budget",
     "contact.form.mailto.message": "Message",
 
-    "home.hero.tagline": "Creative Industries Ecosystem",
-    "home.hero.pillars": "Talent. Créativité. Culture.",
-    "home.hero.cta.explore": "Découvrir WEBLACK",
-    "home.hero.scroll": "Défiler",
 
-    "home.manifesto":
-      "WEBLACK relie talents, vision créative et pertinence culturelle pour construire des opportunités qui comptent, pour les marques comme pour les personnes.",
 
-    "home.divisions.eyebrow": "Ce que nous faisons",
     "home.divisions.title": "Trois expertises, une vision.",
     "division.talent.name": "Talent",
     "division.talent.tagline": "Management, représentation et développement de talents.",
@@ -78,19 +69,14 @@ const translations = {
     "division.consulting.name": "Consulting",
     "division.consulting.tagline": "Stratégie de marque, positionnement et intelligence culturelle.",
 
-    "home.work.eyebrow": "Réalisations",
     "home.work.title": "Ce que nous avons déjà construit.",
     "home.work.lead":
       "De Paris à Bamako, chaque collaboration WEBLACK est pensée comme un projet à part entière — jamais comme une simple prestation.",
     "home.work.cta": "Voir tous les projets",
     "home.work.featured": "Projet phare",
     "home.work.readCase": "Lire l'étude de cas",
-    "home.work.practiceLink": "Comment nous intervenons",
 
-    "home.partners.eyebrow": "Nos partenaires",
     "home.partners.title": "Des collaborations qui accompagnent notre trajectoire.",
-    "home.partners.lead":
-      "WEBLACK collabore avec des marques, des maisons, des événements, des institutions et des acteurs de la création à travers des projets de mode, de communication, de production et de développement culturel.",
     "partners.category.fashion": "Mode",
     "partners.category.event": "Événement",
     "partners.category.institution": "Institution",
@@ -101,7 +87,6 @@ const translations = {
     "partners.status.current": "En cours",
     "partners.status.past": "Collaboration passée",
 
-    "home.perspective.eyebrow": "WEBLACK Perspective",
     "home.perspective.title": "Du potentiel à l’impact durable.",
     "perspective.step1.name": "Potentiel",
     "perspective.step1.desc": "Identifier.",
@@ -120,12 +105,7 @@ const translations = {
       "WEBLACK ne publie pas un catalogue de profils. Chaque talent rejoint le réseau après une sélection exigeante, au fil des projets et des collaborations en cours. Mannequins, créateurs, artistes, photographes ou stylistes : si votre travail a sa place chez WEBLACK, nous voulons le découvrir.",
     "home.talentnetwork.cta": "Découvrir nos talents",
 
-    "home.team.eyebrow": "L’équipe",
-    "home.team.title": "Les personnes derrière WEBLACK.",
-    "home.team.cta": "Découvrir l’équipe",
 
-    "home.journal.eyebrow": "À la une",
-    "home.journal.title": "Ce qui se passe chez WEBLACK.",
     "home.journal.cta": "Lire le Journal",
 
     "home.contact.title": "Un projet, un talent ou une collaboration en tête ?",
@@ -803,8 +783,6 @@ const translations = {
     "footer.tagline": "Talent. Créativité. Culture.",
     "nav.opportunities": "Opportunités",
     "nav.group.divisions": "Divisions",
-    "nav.group.work": "Travaux & culture",
-    "nav.group.house": "La maison",
     "footer.publications": "Publications",
     "footer.rss": "Flux RSS du Journal",
     "footer.explore": "Explorer",
@@ -877,8 +855,6 @@ const translations = {
 
     "common.language": "Language",
 
-    "theme.toggle.toLight": "Switch to light mode",
-    "theme.toggle.toDark": "Switch to dark mode",
     "season.snow.off": "Turn off the snow",
     "season.snow.on": "Turn on the snow",
 
@@ -903,15 +879,8 @@ const translations = {
     "contact.form.mailto.budget": "Budget",
     "contact.form.mailto.message": "Message",
 
-    "home.hero.tagline": "Creative Industries Ecosystem",
-    "home.hero.pillars": "Talent. Creativity. Culture.",
-    "home.hero.cta.explore": "Explore WEBLACK",
-    "home.hero.scroll": "Scroll",
 
-    "home.manifesto":
-      "WEBLACK connects talent, creative vision and cultural relevance to build meaningful opportunities for brands and people.",
 
-    "home.divisions.eyebrow": "What we do",
     "home.divisions.title": "Three disciplines, one vision.",
     "division.talent.name": "Talent",
     "division.talent.tagline": "Management, representation and talent development.",
@@ -920,19 +889,14 @@ const translations = {
     "division.consulting.name": "Consulting",
     "division.consulting.tagline": "Brand strategy, positioning and cultural intelligence.",
 
-    "home.work.eyebrow": "Selected Work",
     "home.work.title": "What we've already built.",
     "home.work.lead":
       "From Paris to Bamako, every WEBLACK collaboration is treated as a project in its own right — never as a simple service.",
     "home.work.cta": "View all work",
     "home.work.featured": "Featured project",
     "home.work.readCase": "Read the case study",
-    "home.work.practiceLink": "How we work",
 
-    "home.partners.eyebrow": "Our partners",
     "home.partners.title": "Collaborations that shape our journey.",
-    "home.partners.lead":
-      "WEBLACK works with brands, fashion houses, events, institutions and creative organisations across fashion, communication, production and cultural development.",
     "partners.category.fashion": "Fashion",
     "partners.category.event": "Event",
     "partners.category.institution": "Institution",
@@ -943,7 +907,6 @@ const translations = {
     "partners.status.current": "Current",
     "partners.status.past": "Past collaboration",
 
-    "home.perspective.eyebrow": "WEBLACK Perspective",
     "home.perspective.title": "From potential to lasting impact.",
     "perspective.step1.name": "Potential",
     "perspective.step1.desc": "Identify.",
@@ -962,12 +925,7 @@ const translations = {
       "WEBLACK doesn't publish a catalogue of profiles. Every talent joins the network through a deliberate selection process, shaped by current projects and collaborations. Models, designers, artists, photographers or stylists: if your work belongs at WEBLACK, we want to see it.",
     "home.talentnetwork.cta": "Meet our talent",
 
-    "home.team.eyebrow": "The Team",
-    "home.team.title": "The people behind WEBLACK.",
-    "home.team.cta": "Meet the team",
 
-    "home.journal.eyebrow": "Featured",
-    "home.journal.title": "What's happening at WEBLACK.",
     "home.journal.cta": "Read the Journal",
 
     "home.contact.title": "Have a project, a talent or a collaboration in mind?",
@@ -1639,8 +1597,6 @@ const translations = {
     "footer.tagline": "Talent. Creativity. Culture.",
     "nav.opportunities": "Opportunities",
     "nav.group.divisions": "Divisions",
-    "nav.group.work": "Work & Culture",
-    "nav.group.house": "The House",
     "footer.publications": "Publications",
     "footer.rss": "Journal RSS feed",
     "footer.explore": "Explore",

@@ -11,13 +11,6 @@ export function initNav() {
   const barTop = trigger?.querySelector<HTMLElement>("[data-menu-bar-top]");
   const barBottom = trigger?.querySelector<HTMLElement>("[data-menu-bar-bottom]");
   const links = panel?.querySelectorAll<HTMLAnchorElement>(".menu-link");
-  /**
-   * Ce qui apparaît à l'ouverture : les entrées ET les intitulés de groupe.
-   * `links` reste strictement les liens — c'est lui qui reçoit le focus
-   * initial et les écouteurs de clic, et un titre de groupe n'est ni
-   * focalisable ni cliquable.
-   */
-  const revealed = panel?.querySelectorAll<HTMLElement>(".menu-link, .menu-group-title");
   if (!header || !trigger || !panel) return;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,7 +19,7 @@ export function initNav() {
   /**
    * The fullscreen menu's content must start exactly where the real header
    * ends, on every device — not at a guessed pixel value (see the comment
-   * on `.menu-content` in Header.astro for what a guess broke). Measuring
+   * on `.menu` in Header.astro for what a guess broke). Measuring
    * the header's actual rendered height and re-measuring on resize covers
    * font-swap reflows, orientation changes, and breakpoint changes without
    * any hardcoded number.
@@ -96,7 +89,7 @@ export function initNav() {
 
     if (prefersReducedMotion) {
       panel!.style.opacity = "1";
-      revealed?.forEach((element) => {
+      links?.forEach((element) => {
         element.style.opacity = "1";
         element.style.transform = "none";
       });
@@ -105,12 +98,12 @@ export function initNav() {
 
     const { gsap } = await import("gsap");
     gsap.to(panel, { opacity: 1, duration: 0.4, ease: "power2.out" });
-    if (revealed?.length) {
-      gsap.to(revealed, {
+    if (links?.length) {
+      gsap.to(links, {
         opacity: 1,
         y: 0,
         duration: 0.6,
-        stagger: 0.05,
+        stagger: 0.03,
         ease: "power3.out",
         delay: 0.1,
       });

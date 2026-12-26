@@ -147,15 +147,6 @@ const lcpPreload = lcpPreloads.length > 0;
         </>
       )
     }
-    <script is:inline>
-      (function () {
-        try {
-          var stored = localStorage.getItem("weblack-theme");
-          var theme = stored === "light" ? "light" : "dark";
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (e) {}
-      })();
-    </script>
     {/*
       Basic Consent Mode: gtag.js itself is never requested — no script, no
       cookie, no request to googletagmanager.com — until the visitor grants
@@ -196,7 +187,8 @@ const lcpPreload = lcpPreloads.length > 0;
 
       try {
         var storedConsent = localStorage.getItem("weblack-consent");
-        if (storedConsent) {
+        if (!storedConsent) document.documentElement.classList.add("consent-pending");
+        else {
           var parsedConsent = JSON.parse(storedConsent);
           if (parsedConsent && parsedConsent.analytics === true) weblackLoadGA4();
         }
@@ -247,8 +239,7 @@ const lcpPreload = lcpPreloads.length > 0;
         });
       })();
     </script>
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" />
     <link rel="icon" type="image/png" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Seo

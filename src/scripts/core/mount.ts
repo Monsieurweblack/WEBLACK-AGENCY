@@ -16,11 +16,11 @@ export interface Mesures {
   repos: boolean;
 }
 
-export async function monter(racine: HTMLElement, mode: "complete" | "legere", rendu: Rendu = "matiere") {
+export async function monter(racine: HTMLElement, mode: "complete" | "legere", gl: WebGL2RenderingContext, rendu: Rendu = "matiere") {
   const scenePlace = racine.querySelector<HTMLElement>("[data-core-stage]")!;
   const chapitres = [...racine.querySelectorAll<HTMLElement>("[data-core-chapter]")];
   const partition = mode === "legere" ? PORTRAIT : PAYSAGE;
-  const canvas = document.createElement("canvas");
+  const canvas = gl.canvas as HTMLCanvasElement;
   canvas.setAttribute("aria-hidden", "true");
   scenePlace.append(canvas);
 
@@ -28,7 +28,7 @@ export async function monter(racine: HTMLElement, mode: "complete" | "legere", r
   const { signal } = stop;
   let scene: Awaited<ReturnType<typeof creerScene>>;
   try {
-    scene = await creerScene(canvas, { mode, rendu });
+    scene = await creerScene(gl, { mode, rendu });
   } catch {
     canvas.remove();
     return null;

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isSnowSeason, seasonDay, SNOW_SEASONS } from "./seasonal.ts";
+import { SEASON_TIME_ZONE, isSnowSeason, seasonDay, SNOW_SEASONS } from "./seasonal.ts";
 
 test("la neige couvre du 24 décembre 2026 au 3 janvier 2027 inclus, heure de Paris", () => {
   assert.equal(isSnowSeason(new Date("2026-12-23T23:59:59+01:00")), false);
@@ -24,4 +24,12 @@ test("les saisons déclarées sont bien formées", () => {
     assert.ok(from <= to);
   }
   assert.equal(seasonDay(new Date("2026-12-23T23:30:00Z")), "2026-12-24");
+});
+
+test("le calcul rapide donne le jour de Paris à chaque heure de l'année, changements d'heure compris", () => {
+  const paris = new Intl.DateTimeFormat("sv-SE", { timeZone: SEASON_TIME_ZONE });
+  for (let t = Date.UTC(2026, 11, 1, 0, 30); t < Date.UTC(2028, 0, 5); t += 3_600_000) {
+    const now = new Date(t);
+    assert.equal(seasonDay(now), paris.format(now), now.toISOString());
+  }
 });

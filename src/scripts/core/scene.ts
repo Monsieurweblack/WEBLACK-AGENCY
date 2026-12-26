@@ -1,6 +1,6 @@
 import {
   AgXToneMapping, AddEquation, Color, CustomBlending, FloatType, Fog, HalfFloatType, HemisphereLight,
-  Mesh, MeshBasicMaterial, NearestFilter, NoBlending, OneFactor, OneMinusSrcAlphaFactor, OrthographicCamera, PCFShadowMap,
+  Mesh, NearestFilter, NoBlending, OneFactor, OneMinusSrcAlphaFactor, OrthographicCamera, PCFShadowMap,
   PerspectiveCamera, PlaneGeometry, PointLight, Scene, ShaderMaterial, SpotLight, SrcAlphaFactor,
   Vector2, WebGLRenderer, WebGLRenderTarget,
 } from "three";
@@ -22,10 +22,10 @@ export interface Options {
 
 const VERTEX = "varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}";
 
-export async function creerScene(canvas: HTMLCanvasElement, { mode, rendu }: Options) {
+export async function creerScene(gl: WebGL2RenderingContext, { mode, rendu }: Options) {
   const complete = mode === "complete";
   const PASSES = complete ? 28 : 16;
-  const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "default" });
+  const renderer = new WebGLRenderer({ canvas: gl.canvas as HTMLCanvasElement, context: gl, antialias: false, alpha: false, powerPreference: "default" });
   renderer.toneMapping = AgXToneMapping;
   renderer.toneMappingExposure = 1.2;
   renderer.shadowMap.enabled = rendu !== "gris";

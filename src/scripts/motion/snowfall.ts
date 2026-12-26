@@ -60,11 +60,10 @@ function makeSprite(rgb: string, stops: [number, number][]): HTMLCanvasElement {
   return sprite;
 }
 
-/** Blanc froid et argent sur fond noir ; argent plus soutenu sur le thème clair, où le blanc disparaîtrait. */
+/** Blanc froid et argent sur fond noir. */
 function makeSprites() {
-  const light = document.documentElement.getAttribute("data-theme") === "light";
-  const cold = light ? "138 150 164" : "240 245 250";
-  const silver = light ? "158 168 180" : "202 210 219";
+  const cold = "240 245 250";
+  const silver = "202 210 219";
   const crisp: [number, number][] = [[0, 1], [0.45, 0.85], [1, 0]];
   return {
     far: makeSprite(silver, crisp),
@@ -82,7 +81,7 @@ export function startSnowfall(canvas: HTMLCanvasElement, button: HTMLButtonEleme
   const calm = matchMedia(CALM_QUERY);
   const immersive = canvas.dataset.density === "immersive";
 
-  let sprites = makeSprites();
+  const sprites = makeSprites();
   let width = 0;
   let height = 0;
   let count = 0;
@@ -199,7 +198,6 @@ export function startSnowfall(canvas: HTMLCanvasElement, button: HTMLButtonEleme
   function destroy() {
     pause();
     teardown.abort();
-    themeObserver.disconnect();
     bannerObserver.disconnect();
     canvas.remove();
     button.remove();
@@ -207,11 +205,6 @@ export function startSnowfall(canvas: HTMLCanvasElement, button: HTMLButtonEleme
 
   const isField = (target: EventTarget | null) =>
     target instanceof HTMLElement && target.matches("input, textarea, select, [contenteditable]");
-
-  const themeObserver = new MutationObserver(() => {
-    sprites = makeSprites();
-  });
-  themeObserver.observe(document.documentElement, { attributeFilter: ["data-theme"] });
 
   // Le bandeau de consentement occupe le bas de l'écran : le bouton se pose au-dessus, jamais dessous.
   const banner = document.getElementById("consent-banner");

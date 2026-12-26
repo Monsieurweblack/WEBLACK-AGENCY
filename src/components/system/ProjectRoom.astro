@@ -16,7 +16,7 @@ const { titre, href, lien, image, cartel } = Astro.props;
 
 <article class="salle" data-surface="noir">
   <div class="image" style={`--position:${image.position ?? "50% 50%"}`}>
-    <RemoteImage src={image.src} alt={image.alt} width={image.width} height={image.height} />
+    <RemoteImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 820px) 150vw, 100vw" />
   </div>
   <div class="texte">
     <h3 class="t-titre-1">{titre}</h3>

@@ -118,7 +118,25 @@ const isHome = trim(Astro.url.pathname) === trim(localizedPath(lang, "/"));
   if (canvas && button && isSnowSeason()) {
     // Après le chargement complet : la neige ne dispute rien au premier affichage.
     const start = () => void import("../../scripts/motion/snowfall").then((m) => m.startSnowfall(canvas, button));
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    // Sur l'accueil, elle attend aussi que la scène 3D soit posée : deux démarrages à la fois figeraient un téléphone lent.
+    const core = document.querySelector<HTMLElement>("[data-core]");
+    const plan = () => {
+      if (!core) return start();
+      let done = false;
+      const once = () => {
+        if (done) return;
+        done = true;
+        watcher.disconnect();
+        start();
+      };
+      const watcher = new MutationObserver(() => {
+        if (core.dataset.mode === "affiche") once();
+        else if (core.dataset.live) setTimeout(once, 1500);
+      });
+      watcher.observe(core, { attributes: true, attributeFilter: ["data-mode", "data-live"] });
+      setTimeout(once, 7000); // scène absente ou en échec : la neige vient quand même
+    };
+    if (document.readyState === "complete") plan();
+    else window.addEventListener("load", plan, { once: true });
   }
 </script>

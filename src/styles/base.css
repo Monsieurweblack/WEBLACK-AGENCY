@@ -56,10 +56,8 @@
  */
 
 @theme {
-  /* Palette — noir / blanc / or subtil. Dark mode is the default/signature
-     expression of WEBLACK; these are the dark-mode values. Light mode
-     redefines the same variable names below — components never reference
-     a light/dark variant directly, only these semantic tokens. */
+  /* Palette — noir, blanc cassé, or. Un seul thème, sombre : le mode clair a été retiré
+     (décision 7 de la refonte 2027). Les sections claires passent par leur surface. */
   --color-ink: #0a0a0a;
   --color-ink-soft: #141412;
   --color-paper: #f8f6f1;
@@ -70,19 +68,10 @@
   --color-line: rgb(248 246 241 / 14%);
   --color-line-on-paper: rgb(10 10 10 / 12%);
 
-  /* Text sitting on a solid gold surface (CTA buttons). Verified against
-     both themes' actual gold value: ink-on-gold is 7.07:1 in dark mode and
-     5.32:1 in light mode (gold itself is darkened for light mode below, for
-     its own contrast reasons) — --color-ink already tracks the right tone
-     in both cases, so this is a semantic alias, not an independent color. */
+  /* Texte posé sur un aplat or : 7,07:1. */
   --color-on-gold: var(--color-ink);
 
-  /* Gold tuned for the *other* theme's tone — for the handful of accent
-     panels (Perspective, About method, Journal/Work preview) that render
-     bg-(--color-paper) intentionally inverted from the page: in dark mode
-     that panel is light-surfaced, in light mode it inverts to dark-surfaced.
-     Their eyebrow label needs whichever gold is safe for that surface, i.e.
-     always the opposite of the page-level --color-gold. */
+  /* Or foncé, pour les panneaux clairs : l’or courant n’y passe pas AA. */
   --color-gold-inverse: #7d5f34;
 
   /* Type */
@@ -97,47 +86,22 @@
   --breakpoint-3xl: 1920px;
 }
 
-/*
- * Light mode overrides. Dark mode (the @theme block above) is the
- * unconditional default — the bare :root values apply unless the user has
- * explicitly chosen light via the header toggle ([data-theme="light"]).
- * The OS prefers-color-scheme is deliberately NOT consulted here: WEBLACK
- * defaults to dark regardless of system preference, on every first visit.
- *
- * --color-ink/--color-paper keep their names but swap which physical tone
- * they hold per theme (ink = dominant background, paper = dominant text) so
- * that every existing bg-(--color-ink)/text-(--color-paper) usage across the
- * site becomes theme-aware for free, with zero component changes.
- *
- * Sections that intentionally use the paper/ink pair inverted (bg-(--color-paper)
- * with text-(--color-ink) — the Perspective/Manifesto/Journal-preview "light
- * panel on the dark page" accent) invert coherently along with everything
- * else: in light mode they become a dark panel on the light page. Same
- * rhythm, same identity, mirrored — not a bug.
- */
-:root[data-theme="light"] {
-  --color-ink: #f5f3ee;
-  --color-ink-soft: #ece8e0;
-  --color-paper: #111111;
-  --color-paper-dim: #2b2b2b;
-  --color-gold: #7d5f34;
-  --color-gold-bright: #96773f;
-  --color-gold-dim: #5c4526;
-  --color-line: rgb(17 17 17 / 12%);
-  --color-line-on-paper: rgb(248 246 241 / 14%);
-  --color-gold-inverse: #b8955f;
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
-
 @layer base {
   /* Rôles par défaut, sur la surface de la page — voir .surface-inverse. */
   :root {
     --text: var(--color-paper);
     --accent: var(--color-gold);
+    /*
+     * Hauteur de l'en-tête, connue d'avance : la mesurer pendant le chargement
+     * forçait une mise en page complète (164 ms, processeur ralenti 4 fois).
+     * nav.ts la remplace ensuite par la mesure réelle.
+     */
+    --header-h: calc(68px + env(safe-area-inset-top, 0px));
+  }
+  @media (min-width: 768px) {
+    :root {
+      --header-h: calc(84px + env(safe-area-inset-top, 0px));
+    }
   }
 
   html {

@@ -83,9 +83,19 @@ Mesures du 26 décembre 2026, sur un ordinateur à puce Intel UHD 630 :
 | Fluidité, 1440 et 1920 px, mobile émulé | 60 images/s en médiane | 60 / 30 |
 | JavaScript de la scène, gzip | 144 Ko | 220 Ko |
 | LCP mobile, page isolée | 2,2 s (5 passages) | 2,5 s |
-| TBT mobile, scène comprise | 149 ms (médiane de 5, de 114 à 588) | 200 ms |
+| LCP mobile, accueil | 2,41 s (médiane de 5 ; ancien accueil : 4,2 s) | 2,5 s |
+| TBT mobile, accueil | **336 ms** (médiane de 5, de 322 à 749), surtout l'ouverture du contexte WebGL | 200 ms |
 | Images, ordinateur / mobile | 236 / 224 Ko | 400 / 200 Ko |
 | Appels de dessin, au plus | 61 / 18 | 40 / 20 |
+
+## Accueil, menu, pied de page (étape 6)
+
+- `HomePage.astro` sert les deux langues. Un seul thème, sombre : chaque section choisit sa surface (`data-surface`), l'ivoire est réservé à WEBLACK Perspective.
+- La scène vit dans `.piste`, haute comme les chapitres : elle ne doit jamais recouvrir la suite de la page.
+- L'encart WEBLACK TALENTS reste sur l'accueil : `scripts/lib/publicPages.mjs` l'exige (vérification Google).
+- `ROOM_PHOTOS` associe une photo à une fiche projet ; si l'année de la photo diffère de celle de la fiche, la légende le dit.
+- Menu : l'image d'une division n'est téléchargée qu'au survol ou au focus.
+- Première visite : `consent-pending` sur `<html>` réserve la place du bandeau sous l'accroche.
 
 ## Site actuel
 
@@ -94,5 +104,4 @@ Mesures du 26 décembre 2026, sur un ordinateur à puce Intel UHD 630 :
 
 ## En attente
 
-- **Thème clair** (décision 7) : les surfaces 2027 ne suivent pas encore le bouton clair/sombre.
 - **Safari réel** : typographie à contrôler sur un iPhone et un Mac.

@@ -72,12 +72,13 @@ export function poseAt(partition: readonly Pose[], progress: number): Pose {
 }
 
 /**
- * Cadre plus étroit que le 16:9 de référence : le bloc, à droite ou à gauche
- * du texte, sortirait de l'image. On recule et on recentre d'autant.
+ * Cadre nettement plus étroit que le 16:9 de référence : le bloc, à droite ou à gauche
+ * du texte, sortirait de l’image. On recule et on recentre d’autant. Jusqu’à 3:2
+ * rien ne bouge : la scène recouvre l’image fixe au pixel près.
  */
 export function fitAspect(pose: Pose, aspect: number): Pose {
-  if (aspect >= 1.7) return pose;
-  const k = Math.max(0.55, aspect / 1.7);
+  if (aspect >= 1.5) return pose;
+  const k = Math.max(0.55, aspect / 1.5);
   const recul = 1 + (1 - k) * 0.55;
   const cam = pose.look.map((l, i) => l + (pose.cam[i]! - l) * recul) as unknown as Vec3;
   return { ...pose, look: [pose.look[0] * k, pose.look[1], pose.look[2]], cam: [cam[0], pose.cam[1], cam[2]] };

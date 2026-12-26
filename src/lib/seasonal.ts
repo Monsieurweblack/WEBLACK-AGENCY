@@ -21,6 +21,10 @@ export const SEASON_TIME_ZONE = "Europe/Paris";
 
 /** Date du jour à Paris, au format AAAA-MM-JJ (comparable comme du texte). */
 export function seasonDay(now: Date): string {
+  // Paris est à UTC+1 ou UTC+2 : quand les deux donnent le même jour, soit 23 h sur 24, la réponse est là.
+  // Charger les fuseaux du navigateur (ci-dessous) fige un téléphone lent plus de 100 ms, sur chaque page.
+  const dayAt = (hours: number) => new Date(now.getTime() + hours * 3_600_000).toISOString().slice(0, 10);
+  if (dayAt(1) === dayAt(2)) return dayAt(1);
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: SEASON_TIME_ZONE,
     calendar: "gregory",

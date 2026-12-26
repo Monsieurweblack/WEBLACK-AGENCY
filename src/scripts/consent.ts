@@ -80,6 +80,7 @@ export function initConsent() {
   }
   function hideBanner() {
     dom.banner.classList.add("hidden");
+    document.documentElement.classList.remove("consent-pending");
   }
 
   function openPanel() {

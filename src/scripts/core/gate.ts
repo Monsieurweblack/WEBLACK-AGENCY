@@ -27,29 +27,41 @@ export function chooseMode(s: Signals): Mode {
   return "complete";
 }
 
-export function readSignals(): Signals {
+/** Signaux gratuits : aucun contexte graphique n'est ouvert pour les lire. */
+function lireAppareil(): Signals {
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-  let webgl2 = false;
-  let renderer = "";
-  try {
-    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
-    if (gl) {
-      webgl2 = true;
-      const info = gl.getExtension("WEBGL_debug_renderer_info");
-      renderer = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "");
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
-    }
-  } catch {
-    webgl2 = false;
-  }
   return {
     reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
     saveData: nav.connection?.saveData === true,
-    webgl2,
-    renderer,
+    webgl2: "WebGL2RenderingContext" in window,
+    renderer: "",
     coarsePointer: matchMedia("(pointer: coarse)").matches,
     width: innerWidth,
     memory: nav.deviceMemory,
     cores: nav.hardwareConcurrency,
   };
+}
+
+/**
+ * Choisit le mode et, s'il y a une scène, rend le contexte qui a servi à lire
+ * le nom du moteur graphique : la scène dessine dedans. En ouvrir un second
+ * coûterait plusieurs centaines de millisecondes sur un téléphone lent.
+ */
+export function preparer(): { mode: Mode; gl?: WebGL2RenderingContext } {
+  const signaux = lireAppareil();
+  if (chooseMode(signaux) === "affiche") return { mode: "affiche" };
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2", {
+      alpha: true, depth: true, stencil: false, antialias: false, powerPreference: "default", failIfMajorPerformanceCaveat: true,
+    });
+    if (!gl) return { mode: "affiche" };
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "");
+    const mode = chooseMode({ ...signaux, renderer });
+    if (mode !== "affiche") return { mode, gl };
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+  } catch {
+    // Contexte refusé : l'image fixe reste.
+  }
+  return { mode: "affiche" };
 }

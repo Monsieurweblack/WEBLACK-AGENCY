@@ -4,12 +4,6 @@ Chaque entrée : où, constat mesuré, pourquoi elle n'est pas soldée, quand la
 
 ## PR 0 — assainissement
 
-- **Contraste AA, thème clair.** Le thème sombre (défaut) passe AA après PR 0
-  (`text-(--color-paper)/50` : 5,02:1). Dans le thème clair (bascule
-  ThemeToggle), `/50` donne 3,46:1 et `/55` 4,05:1 sur `#f5f3ee` ; il faut
-  ≥ `/60` (4,78:1). Un seul niveau Tailwind ne peut pas satisfaire les deux
-  thèmes sans éclaircir fortement la hiérarchie du thème sombre : demande un
-  token de texte secondaire par thème. À reprendre en PR 1 (socle, tokens).
 - **Contraste, candidature talents.** `TalentApplicationForm.astro` (9
   occurrences `/40`) et `TalentApplicationPdfLinks.astro` (1, « · PDF
   REMPLISSABLE », 3,55:1) laissés tels quels : D-5 n'autorise dans ces
@@ -76,3 +70,8 @@ Chaque entrée : où, constat mesuré, pourquoi elle n'est pas soldée, quand la
 - **Nommage des branches.** `immersive/pr-N-slug` est impossible à côté
   d'une branche `immersive` (Git ne peut pas avoir `refs/heads/immersive` à
   la fois fichier et dossier) : repli `immersive-pr-N-slug`.
+
+## Refonte 2027, étape 6
+
+- **Ordre des titres, /boutique/.** Le `h1` est suivi d'un `h3` (axe `heading-order`), déjà le cas avant l'étape 6. À reprendre avec les pages secondaires.
+- **Champs Sanity sans effet sur l'accueil** : hero, manifeste, équipe, expertises et « Afficher sur l'accueil » de la Boutique. À retirer du Studio une fois l'accueil en ligne.

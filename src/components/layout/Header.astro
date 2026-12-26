@@ -1,12 +1,17 @@
 ---
-import { Image } from "astro:assets";
+import "../../styles/system.css";
+import { Image, getImage } from "astro:assets";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import WorkWithPicker from "./WorkWithPicker.astro";
-import ThemeToggle from "./ThemeToggle.astro";
 import SocialLinks from "./SocialLinks.astro";
 import SearchOverlay from "./SearchOverlay.astro";
+import talentVolume from "../../assets/core/core-talent-d.jpg";
+import creativeVolume from "../../assets/core/core-crea-d.jpg";
+import consultingVolume from "../../assets/core/core-cons-d.jpg";
 import weblackIcon from "../../assets/logo/weblack-icon-gold-180.png";
-import { useTranslations, localizedPath, type Lang, type TranslationMap } from "../../i18n/utils";
+import type { ImageMetadata } from "astro";
+import { useTranslations, localizedPath, resolveTranslations, type Lang, type TranslationMap } from "../../i18n/utils";
+import { LOCALES } from "../../i18n/locales";
 import { getLiveEntries, primaryLive, getBoutiqueSettings, type SiteSettingsData } from "../../lib/content";
 
 interface Props {
@@ -45,70 +50,41 @@ const dynamicLiveHref = activeLive ? localizedPath(lang, `/live/${activeLive.slu
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
-// La Boutique n'apparaît dans la navigation que si elle est explicitement
-// activée dans Sanity (boutiqueSettings.active) — jamais un lien vers un
-// catalogue vide ou une fonctionnalité non encore voulue.
-
 /**
- * Le menu, en trois groupes nommés plutôt qu'en une liste plate.
- *
- * Neuf entrées à plat — Talent, Créatif, Consulting, Projets, Journal,
- * Agenda, Engagements, À propos — demandaient au visiteur de deviner que
- * les trois premières sont les métiers de l'agence, que les trois
- * suivantes sont ce qu'elle publie, et que les deux dernières parlent
- * d'elle. Rien ne le disait. Les groupes le disent, et ils le disent aussi
- * à un moteur : trois ensembles thématiques explicites valent mieux, pour
- * comprendre de quoi traite un site, qu'une énumération dont l'ordre est
- * la seule indication.
- *
- * Opportunities entre ici. La rubrique existe, elle porte du contenu réel
- * et daté (appels à candidatures vérifiés) — c'est exactement ce qu'un
- * candidat cherche, et ce qu'un assistant est susceptible de citer — et
- * elle n'était atteignable que par un lien du pied de page. Une page que
- * la navigation principale ignore est une page que les moteurs traitent
- * comme secondaire.
+ * Le menu : les trois divisions en très grand, puis tout le reste en liste.
+ * Deux listes nommées, pour qu'un lecteur d'écran et un moteur distinguent les
+ * métiers de l'agence de ce qu'elle publie et de ce qu'elle est.
  */
-const navGroups = [
-  {
-    title: t("nav.group.divisions"),
-    items: [
-      { label: t("nav.talent"), href: "/talent" },
-      { label: t("nav.creative"), href: "/creative" },
-      { label: t("nav.consulting"), href: "/consulting" },
-    ],
-  },
-  {
-    title: t("nav.group.work"),
-    items: [
-      { label: t("nav.selectedwork"), href: "/selected-work" },
-      { label: t("nav.journal"), href: "/journal" },
-      { label: t("nav.agenda"), href: "/agenda" },
-      { label: t("nav.opportunities"), href: "/opportunities" },
-      ...(boutiqueSettings.active ? [{ label: boutiqueSettings.navigationLabel, href: "/boutique" }] : []),
-    ],
-  },
-  {
-    title: t("nav.group.house"),
-    items: [
-      { label: t("nav.about"), href: "/about" },
-      { label: t("nav.responsibility"), href: "/responsibility" },
-      { label: t("nav.partners"), href: "/partners" },
-    ],
-  },
-].map((group) => ({
-  ...group,
-  items: group.items.map((item) => {
-    const href = localizedPath(lang, item.href);
-    return { ...item, href, isActive: href.replace(/\/$/, "") === currentPath };
-  }),
-}));
+const link = (label: string, route: string) => {
+  const href = localizedPath(lang, route);
+  return { label, href, isActive: href.replace(/\/$/, "") === currentPath };
+};
+// Le volume de chaque division apparaît au survol ou au focus de son nom ; l'image n'est demandée qu'à ce moment.
+const volume = async (src: ImageMetadata) => (await getImage({ src, width: 1600, format: "webp", quality: 76 })).src;
+const divisions = [
+  { ...link(t("nav.talent"), "/talent"), id: "talent", image: await volume(talentVolume) },
+  { ...link(t("nav.creative"), "/creative"), id: "creatif", image: await volume(creativeVolume) },
+  { ...link(t("nav.consulting"), "/consulting"), id: "consulting", image: await volume(consultingVolume) },
+];
+const pages = [
+  link(t("nav.selectedwork"), "/selected-work"),
+  link(t("nav.journal"), "/journal"),
+  link(t("nav.agenda"), "/agenda"),
+  link(t("nav.opportunities"), "/opportunities"),
+  ...(boutiqueSettings.active ? [link(boutiqueSettings.navigationLabel, "/boutique")] : []),
+  link(t("nav.about"), "/about"),
+  link(t("nav.responsibility"), "/responsibility"),
+  link(t("nav.partners"), "/partners"),
+  link(t("nav.live"), "/live"),
+  link(t("nav.contact"), "/contact"),
+];
+// Liste à plat, pour la navigation sans JavaScript : les mêmes entrées, jamais une seconde définition.
+const navItems = [...divisions, ...pages];
 
-// Liste à plat, pour la navigation sans JavaScript : un seul endroit
-// définit les entrées, aucune ne peut exister dans une vue et pas l'autre.
-const navItems = navGroups.flatMap((group) => group.items);
+// Sur téléphone, la langue quitte la barre pour le pied du menu : une ligne d'en-tête au lieu de deux.
+const otherLanguages = resolveTranslations(lang, Astro.url.pathname, translations).filter((entry) => entry.lang !== lang);
 
 const homeHref = localizedPath(lang, "/");
-const contactHref = localizedPath(lang, "/contact");
 const liveHref = localizedPath(lang, "/live");
 ---
 
@@ -139,7 +115,7 @@ const liveHref = localizedPath(lang, "/live");
         data-label-onair={t("live.header.onair")}
         data-label-default={t("nav.live")}
         class:list={[
-          "label-tracked inline-flex items-center gap-2 transition-[color,transform] duration-300 hover:-translate-y-px",
+          "entete-live label-tracked inline-flex items-center gap-2 transition-[color,transform] duration-300 hover:-translate-y-px",
           showNow ? "live-on-air" : "text-(--color-paper) hover:text-(--color-gold)",
         ]}
         {...(isTimeSensitive
@@ -159,7 +135,7 @@ const liveHref = localizedPath(lang, "/live");
         <span data-live-indicator-label>{showNow ? t("live.header.onair") : t("nav.live")}</span>
       </a>
       <WorkWithPicker lang={lang} />
-      <LanguageSwitcher lang={lang} translations={translations} />
+      <LanguageSwitcher lang={lang} translations={translations} class="max-md:hidden" />
       <button
         type="button"
         id="menu-trigger"
@@ -186,122 +162,77 @@ const liveHref = localizedPath(lang, "/live");
       class="border-t border-(--color-line) bg-(--color-ink) px-6 py-4 md:px-10"
       aria-label={t("nav.ariaLabel")}
     >
-      <ul class="flex flex-wrap gap-2">
+      <ul class="flex flex-wrap gap-x-6 gap-y-1">
         {
           navItems.map((item) => (
             <li>
-              <a href={item.href} class="nav-tab nav-tab-compact" aria-current={item.isActive ? "page" : undefined}>
+              <a href={item.href} class="inline-flex min-h-11 items-center underline" aria-current={item.isActive ? "page" : undefined}>
                 {item.label}
               </a>
             </li>
           ))
         }
-        <li>
-          <a href={contactHref} class="nav-tab nav-tab-compact">
-            {t("nav.contact")}
-          </a>
-        </li>
       </ul>
     </nav>
   </noscript>
 </header>
-{/*
-  Première mesure de --header-h, synchrone, dès que l'en-tête est analysé :
-  avant la première peinture. nav.ts (module différé, chargé avec GSAP)
-  n'arrivait qu'après ~3 s en 4G lente ; d'ici là le padding du hero,
-  calculé sur cette variable, était invalide, puis tout le bloc sautait —
-  CLS 0,353 mesuré sur l'accueil mobile. nav.ts reprend ensuite la même
-  mesure et la tient à jour (resize, ResizeObserver).
-*/}
-<script is:inline>
-  document.documentElement.style.setProperty("--header-h", document.getElementById("site-header").getBoundingClientRect().height + "px");
-</script>
-
 <div
   id="site-menu"
-  class="menu-overlay fixed inset-0 z-[75] flex flex-col bg-(--color-ink) opacity-0 pointer-events-none"
+  role="region"
+  aria-label="Menu"
+  class="menu fixed inset-0 z-[75] flex flex-col opacity-0 pointer-events-none"
   data-menu-panel
+  data-surface="noir"
   aria-hidden="true"
   inert
 >
-  <div class="menu-content flex min-h-0 flex-1 flex-col overflow-y-auto">
-    <div class="menu-spacer-top shrink" aria-hidden="true"></div>
-    <nav
-      class="menu-nav mx-auto grid w-full shrink-0 max-w-(--container-content) px-6 md:px-10"
-      aria-label={t("nav.ariaLabel")}
-    >
+  {divisions.map((division) => <div class:list={["volume", division.id]} style={`--volume:url(${division.image})`} aria-hidden="true" />)}
+  <nav class="menu-nav" aria-label={t("nav.ariaLabel")}>
+    <ul class="divisions" aria-label={t("nav.group.divisions")}>
       {
-        navGroups.map((group) => (
-          <section class="menu-group" aria-labelledby={`menu-group-${group.title.replace(/[^a-zA-Z]/g, "").toLowerCase()}`}>
-            <h2
-              id={`menu-group-${group.title.replace(/[^a-zA-Z]/g, "").toLowerCase()}`}
-              class="menu-group-title label-tracked translate-y-4 opacity-0 text-(--color-gold)"
-            >
-              {group.title}
-            </h2>
-            <div class="menu-group-items">
-              {group.items.map((item) => (
-                <a href={item.href} class="menu-link nav-tab translate-y-4 opacity-0" aria-current={item.isActive ? "page" : undefined}>
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </section>
+        divisions.map((division) => (
+          <li>
+            <a href={division.href} class:list={["menu-link", "menu-in", `vers-${division.id}`]} aria-current={division.isActive ? "page" : undefined}>
+              {division.label}
+            </a>
+          </li>
         ))
       }
-    </nav>
-    <div class="menu-spacer-bottom shrink" aria-hidden="true"></div>
-  </div>
-  <div
-    class="menu-footer mx-auto flex w-full max-w-(--container-content) shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-(--color-line) px-6 py-5 md:px-10"
-  >
-    <a href={contactHref} class="nav-tab nav-tab-compact" aria-current={currentPath === contactHref.replace(/\/$/, "") ? "page" : undefined}>
-      {t("nav.contact")}
-    </a>
+    </ul>
+    <ul class="pages">
+      {
+        pages.map((page) => (
+          <li>
+            <a href={page.href} class="menu-link menu-in" aria-current={page.isActive ? "page" : undefined}>
+              {page.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="menu-pied">
+    <SocialLinks siteSettings={siteSettings} />
     <div class="flex items-center gap-4">
-      <SocialLinks siteSettings={siteSettings} />
+      {
+        otherLanguages.map((entry) => (
+          <a href={entry.path} hreflang={LOCALES[entry.lang].htmlLang} lang={LOCALES[entry.lang].htmlLang} class="menu-langue md:hidden">
+            {LOCALES[entry.lang].nativeName}
+          </a>
+        ))
+      }
       <SearchOverlay lang={lang} class="inline-flex" />
-      <ThemeToggle lang={lang} class="inline-flex" />
     </div>
   </div>
 </div>
 
 <style>
   /*
-   * Centralized here (rather than as stacked Tailwind text-[…]/lg:/3xl:
-   * utilities) because Tailwind v4 orders a custom breakpoint's generated
-   * CSS by registration order, not by the pixel value in --breakpoint-3xl
-   * (global.css) — at 1920px both the lg: (1024px) and 3xl: (1920px) media
-   * queries match simultaneously, and lg: happened to be emitted *after*
-   * 3xl: in the bundle, so it silently won every time. A single, explicitly
-   * mobile-first block removes that ambiguity and is also the one place to
-   * tune the whole scale. Four tiers, one per requested screen class
-   * (mobile / tablet / desktop / very large) — deliberately not a naive
-   * uniform cut of the previous text-4xl/6xl/7xl scale: each step is tuned
-   * so the menu stays large and editorial without dominating the viewport,
-   * with denser leading and tighter vertical gaps at every tier.
-   */
-  /*
-   * Inert today (the viewport meta has no viewport-fit=cover, so the
-   * browser already keeps fixed content clear of a notch/dynamic island on
-   * its own and env() resolves to 0) — kept ready rather than added later
-   * as an afterthought, at zero cost while inactive.
-   */
-
-  /*
-   * Ordre d'empilement, et pourquoi ces valeurs précises.
-   *
-   * Le bandeau de consentement est en z-[70] et couvrait le bas du menu :
-   * en paysage, la dernière entrée disparaissait derrière lui. Le menu est
-   * une navigation modale — tant qu'il est ouvert, il doit passer devant
-   * tout ce qui est décoratif ou informatif.
-   *
-   *   80  fenêtre de préférences (reste au-dessus de tout : c'est un choix
-   *       que le visiteur doit pouvoir faire sans obstacle)
-   *   78  fenêtre d'inscription à la lettre
-   *   77  sélecteur de profil du header (WorkWithPicker) — au-dessus de
-   *       l'en-tête qui le porte, jamais devant une fenêtre modale
-   *   76  en-tête      (le bouton FERMER doit rester atteignable)
+   * Ordre d'empilement :
+   *   80  fenêtre de préférences (un choix que rien ne doit masquer)
+   *   78  inscription à la lettre
+   *   77  sélecteur de profil de l'en-tête
+   *   76  en-tête (le bouton Fermer reste atteignable)
    *   75  menu
    *   70  bandeau de consentement
    */
@@ -310,303 +241,194 @@ const liveHref = localizedPath(lang, "/live");
   }
 
   /*
-   * Quatre commandes persistantes (Live, le sélecteur de profil, la langue,
-   * le menu) plus le logo ne tiennent pas sur une ligne en dessous du
-   * palier md: (768px) — y compris entre 640 et 767px, où le sélecteur de
-   * profil affiche déjà son texte complet (son propre seuil sm: à 640px) :
-   * mesuré, "Menu" y sortait du cadre à droite, ou son bouton se
-   * compressait au point de faire passer son propre texte à la ligne.
-   * Plutôt que de réduire chaque bouton sous une taille tactile confortable
-   * pour gagner quelques pixels, le groupe bascule sur sa propre ligne,
-   * aligné à droite sous le logo — chaque commande garde sa taille
-   * normale, et le ResizeObserver de nav.ts absorbe automatiquement la
-   * hauteur d'en-tête supplémentaire dans le calcul du menu.
+   * Sous 768 px, l'en-tête tient sur une ligne : logo, projet, menu. La langue
+   * et le Live passent dans le menu ; le Live revient dans la barre dès qu'un
+   * direct a réellement lieu (classe posée au build ou par live-experience.ts).
    */
   @media (max-width: 767px) {
     .site-header-row {
       flex-wrap: wrap;
-      row-gap: 0.625rem;
+      padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 1rem 0.75rem;
+      gap: 0.5rem;
     }
 
     .header-cluster {
-      flex: 1 1 100%;
-      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-inline-start: auto;
+    }
+
+    .entete-live:not(.live-on-air) {
+      display: none;
+    }
+  }
+
+  /* 320 px : tout reste sur une ligne, la hauteur de l'en-tête (--header-h) ne change pas. */
+  @media (max-width: 359px) {
+    .site-header-row {
+      padding-inline: 0.625rem;
+      column-gap: 0.25rem;
+    }
+
+    .header-cluster .label-tracked {
+      letter-spacing: 0.08em;
+    }
+
+    .header-cluster #menu-trigger {
+      padding-inline: 0.6rem;
+    }
+  }
+
+  @media (min-width: 821px) {
+    :global(:root:has([data-core][data-live="complete"])) #site-header[data-sur-scene]:not(:has([aria-expanded="true"])) {
+      border-color: transparent;
+      background: linear-gradient(rgb(10 10 10 / 88%), rgb(10 10 10 / 0%));
+      backdrop-filter: none;
     }
   }
 
   /*
-   * --header-h is measured live off the real header (see nav.ts) rather
-   * than guessed as a fixed padding value — a hardcoded guess is exactly
-   * what let the first item render partly behind the header whenever the
-   * real header's rendered height didn't match the guess (different font
-   * metrics while webfonts are still loading, a wrapped Live label, etc).
-   * The fallback here only matters for the instant before that first
-   * measurement lands, which happens synchronously on init, before the
-   * menu can possibly be opened.
-   *
-   * The nav sits between two spacers rather than being centered or
-   * top-locked. The top one is a *fixed* size (header clearance plus a
-   * breathing amount that itself scales with svh, so a tall screen gets
-   * more top margin than a short one) — not a flex-grow share, because a
-   * grow ratio here loses the fight to the min-height floor the instant
-   * that floor exceeds the ratio's natural share (which it does on most
-   * phone heights), collapsing back to "everything ends up below." The
-   * bottom spacer absorbs whatever's actually left via flex-grow. Net
-   * effect: the group reads as "slightly toward the top" — proportionally
-   * more so on tall screens — never mathematically centered (explicitly
-   * ruled out) and never a tiny island stranded in one huge bottom void.
-   * On short viewports the bottom spacer shrinks to its floor and
-   * .menu-content's own scroll takes over — no item is ever pushed
-   * off-screen to make this "work."
+   * --header-h : constante dans base.css, puis mesure réelle par nav.ts.
+   * Les corps suivent la largeur ET la hauteur : un téléphone couché fait
+   * 844 px de large et 390 px de haut. Quand rien ne tient, le panneau défile.
    */
-  .menu-spacer-top {
-    flex: 0 0 auto;
-    height: calc(var(--header-h, 80px) + clamp(1.5rem, 6svh, 4rem));
+  .menu {
+    overflow-y: auto;
+    padding-top: calc(var(--header-h, 80px) + clamp(0.5rem, 4svh, 3rem));
   }
 
-  .menu-spacer-bottom {
-    flex: 1 1 0;
-    /*
-      Le plancher suit la hauteur disponible : sur un écran court, les
-      derniers pixels doivent aller aux entrées du menu, pas à une marge
-      décorative sous la dernière.
-    */
-    min-height: clamp(0rem, 2svh, 1.5rem);
-  }
-
-  .menu-footer {
-    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  /*
-   * Two viewports can share a width and differ hugely in height (a 390px
-   * phone is 844px tall in portrait, 667px in some Android landscape
-   * modes) — sizing the nav purely off width means either overflow on
-   * short screens or a tiny island of text in a tall one. clamp()'s
-   * preferred value reads from svh (the *small* viewport height, already
-   * accounting for mobile browser chrome) so the link size and rhythm
-   * scale with genuinely available vertical space, within bounds that
-   * never overflow and never shrink past readable.
-   */
-  /*
-   * Onglets du menu : un bouton rectangulaire doré par entrée — fond or,
-   * texte et filet noirs (--color-on-gold : noir dans le thème sombre par
-   * défaut ; dans le thème clair, l'or y est plus sombre et le jeton passe
-   * au clair pour garder un contraste AA). Le filet noir est doublé d'un
-   * second filet en retrait (box-shadow) : sur le fond noir du panneau, une
-   * bordure extérieure seule se confondrait avec le fond.
-   *
-   * Une seule colonne sur téléphone (libellés entiers, cible tactile pleine
-   * largeur), deux sur tablette, trois sur ordinateur. Seuls la couleur et
-   * le filet transitent : GSAP anime opacity/transform à l'ouverture
-   * (nav.ts), rien ici ne lui dispute ces propriétés.
-   */
-  .nav-tab {
-    --tab-bg: var(--color-gold);
-    --tab-ring: 4px;
-    display: flex;
-    min-height: 3rem;
-    align-items: center;
-    gap: 0.625rem;
-    border: 1px solid var(--color-on-gold);
-    background-color: var(--tab-bg);
-    box-shadow: inset 0 0 0 3px var(--tab-bg), inset 0 0 0 var(--tab-ring) var(--color-on-gold);
-    padding: 0.625rem 1.25rem;
-    color: var(--color-on-gold);
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-    transition:
-      background-color 300ms var(--ease-signature),
-      box-shadow 300ms var(--ease-signature);
-  }
-
-  /* Flèche décorative en pseudo-élément : aucun balisage en plus sur chaque page. */
-  .nav-tab::after {
-    content: "\2192";
-    margin-inline-start: auto;
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-  }
-
-  .nav-tab:hover {
-    --tab-bg: var(--color-gold-bright);
-  }
-
-  /* Thème clair : l'or y est sombre et porte un texte clair — le survol
-     l'assombrit d'un cran au lieu de l'éclaircir, pour garder le contraste AA. */
-  :global(:root[data-theme="light"]) .nav-tab:hover {
-    --tab-bg: var(--color-gold-dim);
-  }
-
-  .nav-tab:focus-visible {
-    outline: 2px solid var(--color-paper);
-    outline-offset: 3px;
-  }
-
-  /* Page en cours : même bouton, filet intérieur épaissi et repère carré —
-     lisible sans couleur, distinct du survol (qui ne change que la nuance). */
-  .nav-tab[aria-current="page"] {
-    --tab-ring: 6px;
-  }
-
-  .nav-tab[aria-current="page"]::before {
-    content: "";
-    width: 0.375rem;
-    height: 0.375rem;
-    flex-shrink: 0;
-    background-color: currentColor;
-  }
-
-  /* Contact (pied du panneau) et navigation sans JavaScript : même langage, format réduit. */
-  .nav-tab-compact {
-    min-height: 2.75rem;
-    padding: 0.5rem 1rem;
-    font-size: 1rem;
-  }
-
-  /*
-   * Le menu porte désormais trois groupes nommés, non plus une liste
-   * plate. La grille s'applique donc aux GROUPES : une colonne sur
-   * téléphone (on fait défiler les trois sections l'une après l'autre),
-   * trois côte à côte dès qu'il y a la largeur — chaque colonne est alors
-   * une division, ce que le regard lit immédiatement. Les entrées, elles,
-   * s'empilent toujours verticalement à l'intérieur de leur groupe : une
-   * entrée ne doit jamais se retrouver dans la colonne d'un autre groupe
-   * que le sien.
-   */
   .menu-nav {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-  }
-
-  .menu-group-items {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
-    margin-top: 0.625rem;
+    flex: 1 0 auto;
+    grid-template-columns: 1fr max-content;
+    gap: 2rem 4rem;
+    align-items: end;
+    padding: 0 var(--marge) clamp(0.5rem, 3svh, 2rem);
   }
 
-  .menu-group-title {
-    /* Un intitulé de groupe n'est pas un onglet : il nomme, il ne mène
-       nulle part. Filet sous le texte plutôt que le bouton doré des
-       entrées, pour qu'aucun visiteur n'essaie de cliquer dessus. */
-    display: block;
-    border-bottom: 1px solid var(--color-line);
-    padding-bottom: 0.5rem;
+  .menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  @media (min-width: 640px) {
-    .menu-content {
-      /*
-        La hauteur de l'en-tête était comptée DEUX fois : ici, et dans
-        .menu-spacer-top juste au-dessus. Quatre-vingts pixels perdus en
-        haut du panneau — invisible tant que la liste comptait sept
-        entrées, fatal à la huitième : « À propos » passait sous la ligne
-        de flottaison dès que la fenêtre descendait sous 844 px de haut,
-        ce qui couvre la plupart des portables et l'Android en paysage.
-        Le dégagement sous l'en-tête reste assuré par le spacer, qui est
-        le seul à devoir s'en charger.
-      */
-      padding-top: 2rem;
+  .menu-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .divisions .menu-link {
+    font: 300 clamp(2.75rem, min(11vw, 17.5svh), 12rem) / 1.08 var(--font-display);
+    letter-spacing: -0.045em;
+  }
+
+  .pages .menu-link {
+    font-size: 1.125rem;
+  }
+
+  .menu-link:hover,
+  .menu-link[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
+  .divisions .menu-link:hover,
+  .divisions .menu-link[aria-current="page"] {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+
+  .menu-langue {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .menu-link:focus-visible,
+  .menu-langue:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  /* État de départ de l'ouverture ; nav.ts l'amène en place, d'un coup en mouvement réduit. */
+  .menu-in {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  .menu-pied {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem var(--marge) calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .volume {
+    position: fixed;
+    inset: 0;
+    background: center / cover no-repeat;
+    opacity: 0;
+    transition: opacity var(--duree-geste) var(--ease-signature);
+  }
+
+  @media (min-width: 821px) and (min-height: 500px) {
+    .menu:has(.vers-talent:is(:hover, :focus-visible)) .talent,
+    .menu:has(.vers-creatif:is(:hover, :focus-visible)) .creatif,
+    .menu:has(.vers-consulting:is(:hover, :focus-visible)) .consulting {
+      background-image: var(--volume);
+      opacity: 0.34;
     }
+  }
 
+  @media (max-width: 820px) {
     .menu-nav {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem 1.25rem;
+      grid-template-columns: 1fr;
+      align-content: space-between;
     }
 
-    .menu-group-items {
-      gap: 0.625rem;
+    .divisions .menu-link {
+      font-size: clamp(2.5rem, min(17vw, 11svh), 7rem);
     }
 
-    .menu-link {
-      min-height: 3.5rem;
-      font-size: 1.25rem;
+    .pages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 1rem;
     }
   }
 
-  @media (min-width: 1024px) {
+  /* Téléphone couché : les deux listes côte à côte. */
+  @media (max-height: 499px) and (min-width: 600px) {
     .menu-nav {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2rem;
+      grid-template-columns: max-content 1fr;
       align-items: start;
     }
 
-    .menu-group-items {
-      gap: 0.75rem;
+    .divisions .menu-link {
+      font-size: 2.5rem;
     }
 
-    .menu-link {
-      min-height: clamp(3.5rem, 8svh, 5rem);
-      padding-inline: 1.5rem;
-      font-size: clamp(1.25rem, 2.6svh, 1.625rem);
-    }
-  }
-
-  @media (min-width: 1920px) {
-    .menu-nav {
-      gap: 2.5rem;
-    }
-
-    .menu-group-items {
-      gap: 1rem;
-    }
-
-    .menu-link {
-      min-height: 5.5rem;
-      padding-inline: 1.75rem;
-      font-size: 1.875rem;
+    .pages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 1rem;
     }
   }
 
   .live-on-air {
     color: #e11d2e;
   }
-
-  /*
-   * Écran court, quelle que soit sa largeur.
-   *
-   * Les tailles ci-dessus se déclenchent sur la LARGEUR : un téléphone
-   * couché fait 844 px de large et 390 px de haut, donc il hérite du
-   * corps « grand écran » — dont le plancher de clamp() ignore la
-   * hauteur. Résultat mesuré : cinq entrées sur huit hors de l'écran en
-   * paysage. Cette règle passe après les précédentes et reprend la main
-   * sur la seule dimension qui manque, en réduisant aussi les marges qui
-   * coûtent le plus cher quand la hauteur est rare — le dégagement sous
-   * l'en-tête en premier.
-   */
-  @media (max-height: 680px) {
-    .menu-spacer-top {
-      height: calc(var(--header-h, 80px) + 0.5rem);
-    }
-
-    .menu-content {
-      padding-top: 0.75rem;
-    }
-
-    .menu-nav {
-      gap: 0.75rem;
-    }
-
-    .menu-group-items {
-      gap: 0.375rem;
-      margin-top: 0.375rem;
-    }
-
-    .menu-group-title {
-      padding-bottom: 0.25rem;
-    }
-
-    /* Cible tactile maintenue à 44 px même sur écran court (téléphone couché). */
-    .menu-link {
-      min-height: 2.75rem;
-      padding-block: 0.375rem;
-      font-size: 1rem;
-    }
-  }
-
 
   .live-on-air-dot {
     display: inline-block;
@@ -668,12 +490,10 @@ const liveHref = localizedPath(lang, "/live");
 
 <script>
   import { initNav } from "../../scripts/gsap/nav";
-  import { initTheme } from "../../scripts/theme";
   import { initLiveExperience } from "../../scripts/video/live-experience";
   // Idempotent (voir `initialized` dans live-experience.ts) : sans effet
   // sur les pages qui montent déjà le même module (LivePlayer/LivePriority)
   // depuis le Header, qui est présent sur tout le site.
   initLiveExperience();
   initNav();
-  initTheme();
 </script>

@@ -37,7 +37,7 @@ const chapitres = await Promise.all(
 ---
 
 <div class="core" data-core data-surface="noir">
-  <div class="scene" data-core-stage aria-hidden="true"></div>
+  <div class="piste" aria-hidden="true"><div class="scene" data-core-stage></div></div>
   {
     chapitres.map((c, i) => (
       <section class:list={["chapitre", c.id]} data-core-chapter>
@@ -67,21 +67,25 @@ const chapitres = await Promise.all(
 </div>
 
 <script>
-  import { chooseMode, readSignals } from "../../scripts/core/gate";
+  import { preparer } from "../../scripts/core/gate";
 
   const racine = document.querySelector<HTMLElement>("[data-core]");
+  // Tant que la scène passe sous l'en-tête, celui-ci s'efface en dégradé au lieu de la couper d'une barre.
+  const entete = document.getElementById("site-header");
+  if (racine && entete) {
+    new IntersectionObserver(([e]) => entete.toggleAttribute("data-sur-scene", e.isIntersecting), { rootMargin: "-84px 0px -80% 0px" }).observe(racine);
+  }
   const lancer = async () => {
     if (!racine) return;
     const params = new URLSearchParams(location.search);
     const essai = racine.hasAttribute("data-core-essai");
-    const signaux = readSignals();
-    const mode = chooseMode(signaux);
+    const { mode, gl } = preparer();
     racine.dataset.mode = mode;
-    if (mode === "affiche") return;
+    if (mode === "affiche" || !gl) return;
     const rendu = essai ? params.get("rendu") : null;
     try {
       const { monter } = await import("../../scripts/core/mount");
-      const scene = await monter(racine, mode, rendu === "gris" || rendu === "lumiere" ? rendu : "matiere");
+      const scene = await monter(racine, mode, gl, rendu === "gris" || rendu === "lumiere" ? rendu : "matiere");
       if (essai) racine.dispatchEvent(new CustomEvent("core:pret", { bubbles: true, detail: scene }));
     } catch {
       // Téléchargement ou initialisation en échec : l'image fixe est déjà là.
@@ -96,16 +100,20 @@ const chapitres = await Promise.all(
   .core {
     position: relative;
   }
+  /* La piste a la hauteur des chapitres : la scène s'arrête avec le dernier, elle ne recouvre pas la suite. */
+  .piste {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
   .scene {
     position: sticky;
     top: 0;
-    z-index: 1;
     height: 100svh;
-    margin-bottom: -100svh;
     overflow: hidden;
     opacity: 0;
     transition: opacity var(--duree-geste) ease;
-    pointer-events: none;
   }
   .scene :global(canvas) {
     display: block;
@@ -191,6 +199,10 @@ const chapitres = await Promise.all(
   .talent .texte {
     width: min(100%, 36vw);
   }
+  /* Première visite : l'accroche se pose au-dessus du bandeau de consentement, dès la première image. */
+  :global(.consent-pending) .ouverture {
+    padding-bottom: 9rem;
+  }
   /* Le texte d'un chapitre s'efface avant que le volume ne passe derrière lui. */
   @supports (animation-timeline: view()) {
     @media (min-width: 821px) and (prefers-reduced-motion: no-preference) {
@@ -233,10 +245,16 @@ const chapitres = await Promise.all(
       z-index: 2;
       background: linear-gradient(0deg, var(--noir) 30%, transparent);
     }
+    :global(.consent-pending) .ouverture {
+      padding-bottom: 12rem;
+    }
     .texte,
     .fracture .texte,
     .talent .texte {
       width: 100%;
+    }
+    .t-monument {
+      font-size: clamp(2.6rem, 14vw, 4.6rem);
     }
     .t-division {
       font-size: 17.5vw;
@@ -249,6 +267,23 @@ const chapitres = await Promise.all(
     .creatif,
     .consulting {
       z-index: 2;
+    }
+  }
+  /* Téléphone couché : tout le chapitre tient dans la hauteur. */
+  @media (max-height: 500px) {
+    .chapitre {
+      min-height: 0;
+      padding: 5rem var(--marge) 1.5rem;
+    }
+    .t-monument,
+    .t-division {
+      font-size: 13svh;
+    }
+    .texte p {
+      margin-top: 0.8rem;
+    }
+    :global(.consent-pending) .ouverture {
+      padding-bottom: 8rem;
     }
   }
 </style>

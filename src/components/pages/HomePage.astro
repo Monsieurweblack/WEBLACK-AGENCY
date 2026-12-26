@@ -1,0 +1,377 @@
+---
+/**
+ * Accueil 2027, en huit temps : Core et positionnement, trois divisions,
+ * réalisations, WEBLACK Perspective, Journal, Agenda, partenaires, invitation.
+ * Le direct passe devant quand il a réellement lieu.
+ *
+ * Contenu lu dans Sanity : projets, articles, dates, partenaires et invitation.
+ * Le positionnement est écrit ici : c'est la définition unique de l'agence.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LivePriority from "../sections/LivePriority.astro";
+import TalentsAppNotice from "../sections/TalentsAppNotice.astro";
+import WeblackCore from "../core/WeblackCore.astro";
+import Section from "../system/Section.astro";
+import ProjectRoom from "../system/ProjectRoom.astro";
+import PerspectiveLine from "../system/PerspectiveLine.astro";
+import MediaFrame from "../system/MediaFrame.astro";
+import TextLink from "../system/TextLink.astro";
+import Button from "../system/Button.astro";
+import closedD from "../../assets/core/core-closed-d.jpg";
+import closedM from "../../assets/core/core-closed-m.jpg";
+import openD from "../../assets/core/core-open-d.jpg";
+import openM from "../../assets/core/core-open-m.jpg";
+import talentD from "../../assets/core/core-talent-d.jpg";
+import talentM from "../../assets/core/core-talent-m.jpg";
+import creaD from "../../assets/core/core-crea-d.jpg";
+import creaM from "../../assets/core/core-crea-m.jpg";
+import consD from "../../assets/core/core-cons-d.jpg";
+import consM from "../../assets/core/core-cons-m.jpg";
+import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
+import { intlTagFor } from "../../i18n/locales";
+import {
+  getEntriesByLang,
+  getFeatured,
+  getHomepage,
+  getPartnerLogos,
+  getLiveEntries,
+  getAgendaEvents,
+  primaryLive,
+  type AgendaEventData,
+  type WorkEntry,
+} from "../../lib/content";
+import { selectBySlug } from "../../lib/home-selection";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const fr = lang === "fr";
+const path = (href: string) => localizedPath(lang, href);
+
+const [homepage, allWork, featuredWork, allJournal, featuredJournal, partners, liveEntries, agenda] = await Promise.all([
+  getHomepage(lang),
+  getEntriesByLang("work", lang),
+  getFeatured("work", lang),
+  getEntriesByLang("journal", lang),
+  getFeatured("journal", lang),
+  getPartnerLogos(lang),
+  getLiveEntries(lang),
+  getAgendaEvents(lang),
+]);
+const live = primaryLive(liveEntries, new Date());
+const projects = selectBySlug(allWork, featuredWork, homepage?.projectsSection, homepage?.projectsSection.projectCount ?? 3);
+const [lead, ...others] = selectBySlug(allJournal, featuredJournal, homepage?.journalSection, homepage?.journalSection.articleCount ?? 3);
+const events = agenda.slice(0, 3);
+const partnerNames = partners.slice(0, homepage?.partnersSection.logoCount ?? partners.length);
+
+/**
+ * Un projet occupe un écran : il lui faut une photographie, pas un logo ni une
+ * vue de détail. Quand la couverture publiée ne s'y prête pas, une autre image
+ * déjà publiée du même projet la remplace, avec son année si elle diffère.
+ */
+const ROOM_PHOTOS: Record<string, { url: string; position: string; note: string }> = {
+  "/photos/nta-exposition-textiles.jpg": {
+    url: "/photos/nta-scene-invites.jpg",
+    position: "50% 30%",
+    note: fr ? "Édition 2025" : "2025 edition",
+  },
+  "/photos/ze-defile-by-waxfashion-logo.jpg": {
+    url: "/photos/ze-defile-2026-cover.jpg",
+    position: "55% 40%",
+    note: fr ? "Édition 2026, photo ZE DÉFILÉ" : "2026 edition, photo ZE DÉFILÉ",
+  },
+};
+const published = [...allWork.flatMap((w) => w.data.galleryImages ?? []), ...allJournal.map((a) => a.data.coverImage)];
+function roomImage({ data }: WorkEntry) {
+  const choice = ROOM_PHOTOS[data.coverImage.url];
+  const photo = choice && published.find((image) => image.url === choice.url);
+  return photo ? { image: { ...photo, src: photo.url, position: choice.position }, note: choice.note } : { image: { ...data.coverImage, src: data.coverImage.url }, note: undefined };
+}
+
+/** Espace insécable avant « : ; ? ! » : un signe ne commence jamais une ligne. */
+const typo = (text: string) => text.replace(/ (?=[:;?!»])/g, "\u00a0");
+const day = (date: Date) => date.toLocaleDateString(intlTagFor(lang), { day: "numeric", month: "long", year: "numeric" });
+const range = new Intl.DateTimeFormat(intlTagFor(lang), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const when = (event: AgendaEventData) =>
+  event.endDate && event.endDate !== event.startDate
+    ? range.formatRange(new Date(event.startDate), new Date(event.endDate))
+    : range.format(new Date(event.startDate));
+
+const definition = fr
+  ? "WEBLACK est une agence créative indépendante et internationale, fondée en 2010."
+  : "WEBLACK is an independent, international creative agency, founded in 2010.";
+const discover = (division: string) => (fr ? `Découvrir la division ${division}` : `Discover the ${division} division`);
+const steps = ([1, 2, 3, 4, 5] as const).map((i) => ({ nom: t(`perspective.step${i}.name`), geste: t(`perspective.step${i}.desc`) }));
+
+const description =
+  lang === "fr"
+    ? "WEBLACK, agence créative indépendante et internationale : talents, création et conseil de marque, d'une vision africaine et afro-descendante vers le monde."
+    : "WEBLACK, independent international creative agency: talent, creative direction and brand consulting, from an African and Afro-descendant vision to the world.";
+---
+
+<BaseLayout lang={lang} description={description}>
+  <LivePriority lang={lang} live={live} />
+
+  <WeblackCore
+    chapitres={[
+      { id: "ouverture", niveau: "h1", titre: fr ? "De l’Afrique vers le monde." : "From Africa to the world.", texte: definition, paysage: closedD, portrait: closedM },
+      { id: "fracture", niveau: "h2", titre: t("home.divisions.title"), paysage: openD, portrait: openM },
+      { id: "talent", niveau: "h2", titre: t("division.talent.name"), texte: t("division.talent.tagline"), lien: { href: path("/talent"), label: discover(t("division.talent.name")) }, paysage: talentD, portrait: talentM },
+      { id: "creatif", niveau: "h2", titre: t("division.creative.name"), texte: t("division.creative.tagline"), lien: { href: path("/creative"), label: discover(t("division.creative.name")) }, paysage: creaD, portrait: creaM },
+      { id: "consulting", niveau: "h2", titre: t("division.consulting.name"), texte: t("division.consulting.tagline"), lien: { href: path("/consulting"), label: discover(t("division.consulting.name")) }, paysage: consD, portrait: consM },
+    ]}
+  />
+
+  {
+    projects.length > 0 && (
+      <div class="defer-render" id="work">
+        <section class="intro" data-surface="noir">
+          <h2 class="t-titre-1">{homepage?.projectsSection.title ?? t("home.work.title")}</h2>
+          <div>
+            <p class="t-doux">{homepage?.projectsSection.intro ?? t("home.work.lead")}</p>
+            <TextLink href={path("/selected-work")}>{t("home.work.cta")}</TextLink>
+          </div>
+        </section>
+        {projects.map((work) => {
+          const { image, note } = roomImage(work);
+          return (
+            <ProjectRoom
+              titre={work.data.title}
+              href={path(`/selected-work/${work.data.slug}`)}
+              lien={t("home.work.readCase")}
+              image={image}
+              cartel={[
+                { label: fr ? "Lieu" : "Location", value: `${work.data.location.city}, ${work.data.location.country}` },
+                { label: fr ? "Année" : "Year", value: work.data.year },
+                { label: "Client", value: work.data.client === work.data.title ? undefined : work.data.client },
+                { label: fr ? "Rôle" : "Role", value: work.data.role },
+                { label: "Image", value: note },
+              ]}
+            />
+          );
+        })}
+      </div>
+    )
+  }
+
+  <div class="defer-render">
+    <Section surface="ivoire">
+      <h2 class="t-titre-2 perspective">{t("home.perspective.title")}</h2>
+      <p class="t-texte t-doux methode">
+        {fr ? "WEBLACK Perspective, la méthode commune aux trois divisions." : "WEBLACK Perspective, the method shared by all three divisions."}
+      </p>
+      <PerspectiveLine etapes={steps} />
+    </Section>
+
+    {
+      lead && (
+        <Section surface="obsidienne">
+          <div class="tete">
+            <h2 class="t-titre-2">{fr ? "Dans le Journal" : "In the Journal"}</h2>
+            <TextLink href={path("/journal")}>{t("home.journal.cta")}</TextLink>
+          </div>
+          <div class="journal">
+            <a class="une" href={path(`/journal/${lead.data.slug}`)}>
+              <MediaFrame
+                src={lead.data.coverImage.url}
+                alt={lead.data.coverImage.alt}
+                width={1600}
+                height={900}
+                ratio="16 / 9"
+                credit={lead.data.coverImage.credit?.photographer}
+                sizes="(max-width: 820px) 100vw, 62vw"
+              />
+              <h3 class="t-titre-3">{typo(lead.data.title)}</h3>
+              <p class="t-texte t-doux">{typo(lead.data.excerpt)}</p>
+              <time class="t-doux" datetime={lead.data.publishDate.toISOString().slice(0, 10)}>{day(lead.data.publishDate)}</time>
+            </a>
+            <div class="suite">
+              {others.map((article) => (
+                <a href={path(`/journal/${article.data.slug}`)}>
+                  <h3>{typo(article.data.title)}</h3>
+                  <time class="t-doux" datetime={article.data.publishDate.toISOString().slice(0, 10)}>{day(article.data.publishDate)}</time>
+                </a>
+              ))}
+            </div>
+          </div>
+        </Section>
+      )
+    }
+  </div>
+
+  <div class="defer-render">
+    {
+      events.length > 0 && (
+        <Section surface="noir">
+          <div class="tete">
+            <h2 class="t-titre-2">{fr ? "Prochains rendez-vous" : "Coming up"}</h2>
+            <TextLink href={path("/agenda")}>{t("agenda.fromJournal")}</TextLink>
+          </div>
+          <ul class="dates">
+            {events.map((event) => (
+              <li>
+                <a href={path(`/agenda/${event.slug}`)}>
+                  <span class="t-doux">{when(event)}</span>
+                  <b>{event.eventName}</b>
+                  <span class="t-doux">{event.city}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )
+    }
+    {
+      partnerNames.length > 0 && (
+        <Section surface="graphite">
+          <div class="partenaires">
+            <div>
+              <h2>{homepage?.partnersSection.title ?? t("home.partners.title")}</h2>
+              <TextLink href={path("/partners")}>{t("nav.partners")}</TextLink>
+            </div>
+            <ul>
+              {partnerNames.map((partner) => (
+                <li>{partner.name}</li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+      )
+    }
+    <TalentsAppNotice lang={lang} />
+    <section class="invitation" data-surface="noir">
+      <h2 class="t-titre-1">{homepage?.contactSection.title ?? t("home.contact.title")}</h2>
+      <div>
+        <p class="t-appel">{homepage?.contactSection.text ?? t("home.contact.lead")}</p>
+        <Button href={path("/brief/?from=home")}>{fr ? "Confier un projet" : "Start a project"}</Button>
+        <TextLink href={path("/contact")}>{homepage?.contactSection.ctaLabel ?? t("home.contact.cta")}</TextLink>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro,
+  .invitation {
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    gap: 2rem;
+    align-items: end;
+    padding: var(--e-vide) var(--marge) 3.5rem;
+  }
+  .invitation {
+    padding-bottom: var(--e-vide);
+  }
+  .invitation > div {
+    display: grid;
+    justify-items: start;
+    gap: 1.2rem;
+  }
+  .perspective {
+    max-width: 9em;
+  }
+  .methode {
+    max-width: 28rem;
+    margin-top: 1.4rem;
+  }
+  .tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-bottom: 3rem;
+  }
+  .journal {
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    gap: 3.5rem;
+  }
+  .journal a {
+    display: block;
+    text-decoration: none;
+  }
+  .une h3 {
+    max-width: 17em;
+    margin: 1.6rem 0 0.8rem;
+  }
+  time {
+    display: block;
+    margin-top: 0.8rem;
+    font-size: var(--t-cartel);
+  }
+  .suite {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 3rem;
+  }
+  .suite h3 {
+    margin: 0;
+    font: 300 1.7rem / 1.18 var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+  .journal a:hover h3,
+  .dates a:hover b {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .journal a:focus-visible,
+  .dates a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 6px;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dates a {
+    display: grid;
+    grid-template-columns: 15rem 1fr auto;
+    gap: 2rem;
+    align-items: baseline;
+    padding: 1.2rem 0;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .dates b {
+    font: 300 clamp(2rem, 4.6vw, 5rem) / 1.05 var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .partenaires {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: 3rem;
+  }
+  .partenaires h2 {
+    max-width: 22rem;
+    margin: 0 0 0.6rem;
+    font: 400 var(--t-appel) / 1.5 var(--font-sans);
+  }
+  .partenaires ul {
+    font: 300 clamp(1.7rem, 3vw, 3.2rem) / 1.25 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  @media (max-width: 820px) {
+    .intro,
+    .invitation,
+    .journal,
+    .partenaires,
+    .dates a {
+      grid-template-columns: 1fr;
+    }
+    .dates a {
+      gap: 0.2rem;
+    }
+    .partenaires {
+      gap: 2rem;
+    }
+  }
+</style>
