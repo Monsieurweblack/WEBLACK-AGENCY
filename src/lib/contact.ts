@@ -8,12 +8,6 @@ export const CONTACT_EMAIL = "weblackconsulting@gmail.com";
 export const CONTACT_PHONE = { label: "+33 7 43 70 00 63", href: "tel:+33743700063" } as const;
 export const WHATSAPP_URL = "https://wa.me/33743700063";
 
-/** Marque et entité : la même phrase sur À propos et Contact. */
-export const LEGAL_NOTE: Record<Lang, string> = {
-  fr: "WEBLACK est la marque ; WEBLACK AFRICA est l'entité légale qui la porte, une entreprise individuelle établie à Paris.",
-  en: "WEBLACK is the brand; WEBLACK AFRICA is the legal entity behind it, a sole proprietorship established in Paris.",
-};
-
 /**
  * Données que l'agence n'a pas encore fournies (voir DONNEES-A-FOURNIR.md).
  * Vide = le bloc correspondant n'est pas rendu, sans trou ni mention « à

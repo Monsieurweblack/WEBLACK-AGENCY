@@ -11,7 +11,6 @@ import TextLink from "../system/TextLink.astro";
 import { localizedPath, useTranslations, type Lang, type UiKey } from "../../i18n/utils";
 import { getEntriesByLang, getTeamMembers } from "../../lib/content";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
-import { LEGAL_NOTE } from "../../lib/contact";
 import { insecable } from "../../lib/offers";
 
 interface Props {
@@ -112,7 +111,6 @@ const k = (key: string) => insecable(t(key as UiKey));
         ))
       }
     </ul>
-    <p class="t-doux entite">{insecable(LEGAL_NOTE[lang])}</p>
   </Section>
 
   {
@@ -203,10 +201,6 @@ const k = (key: string) => insecable(t(key as UiKey));
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
     gap: 2rem;
-  }
-  .entite {
-    max-width: 46rem;
-    margin: 3rem 0 0;
   }
   @media (max-width: 960px) {
     .etapes {

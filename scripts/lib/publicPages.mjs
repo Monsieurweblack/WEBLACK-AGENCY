@@ -46,7 +46,6 @@ export const SECRET_PATTERNS = [
 export const BRAND_EXCEPTIONS = [
   { path: "/mentions-legales/", reason: "mentions légales (règle CLAUDE.md)" },
   { path: "/en/legal-notice/", reason: "mentions légales, version anglaise" },
-  ...["/a-propos/", "/en/about/", "/contact/", "/en/contact/"].map((path) => ({ path, reason: "phrase marque / entité légale (demande du responsable, 26/12/2026)" })),
   { path: "/en/apply/", reason: "notice de confidentialité Sanity, version anglaise" },
   { path: "/candidater/", reason: "notice de confidentialité Sanity : identification légale du responsable du traitement" },
 ];
