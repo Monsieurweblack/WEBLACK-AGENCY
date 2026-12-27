@@ -6,15 +6,20 @@
  */
 :root {
   /* Matières. Seul endroit où une couleur s'écrit en clair. */
-  --galerie: #fafaf8;
-  --brume: #eceff2;
-  --blanc: #ffffff;
-  --nuit: #0b111c; /* Polar Night */
-  --clair: #f3f6f9;
-  --or: #f0a800; /* or du logo */
-  --bleu: #2b4c70;
-  --gris-clair: #b6c2cf;
-  --gris-sombre: #465260;
+  --fond: #0a0a0a;
+  --voisin: #141412;
+  --bandeau: #242321;
+  --lecture: #f8f6f1;
+  --nuit: #0a0a0a;
+  --encre: #0a0a0a;
+  --clair: #f8f6f1;
+  --gris-clair: #c4c0b8;
+  --gris-sombre: #4b4843;
+  --or: #b8955f;
+  --accent-clair: #7d5f34; /* accent lisible sur fond clair */
+  --filet-fond: #3a3835;
+  --filet-voisin: #3f3d39;
+  --filet-bandeau: #4b4843;
 
   /* Échelle typographique */
   --t-monument: clamp(3.6rem, 8.6vw, 9.5rem);
@@ -36,10 +41,10 @@
   --e-lecture: clamp(5rem, 10vw, 9rem);
   --gouttiere: 2rem;
 
-  /* Bouton principal : or du logo, texte bleu nuit (9,3:1), le même sur toutes les surfaces. */
+  /* Bouton principal : aplat or, texte sombre, le même sur toutes les surfaces. */
   --bouton-fond: var(--or);
-  --bouton-fond-survol: #ffc64d;
-  --bouton-texte: var(--nuit);
+  --bouton-fond-survol: #d9bc86;
+  --bouton-texte: var(--encre);
 
   --duree-reponse: 200ms;
   --duree-geste: 700ms;
@@ -51,33 +56,67 @@
   color: var(--text);
   font: 400 var(--t-texte) / 1.65 var(--font-sans);
 }
-[data-surface="galerie"] {
-  --surface: var(--galerie);
-  --text: var(--nuit);
-  --text-soft: var(--gris-sombre);
-  --accent: var(--bleu);
-  --rule: #cdd3da;
+[data-surface="fond"] {
+  --surface: var(--fond);
+  --text: var(--clair);
+  --text-soft: var(--gris-clair);
+  --accent: var(--or);
+  --rule: var(--filet-fond);
 }
-[data-surface="brume"] {
-  --surface: var(--brume);
-  --text: var(--nuit);
-  --text-soft: var(--gris-sombre);
-  --accent: var(--bleu);
-  --rule: #c0c8d1;
+[data-surface="voisin"] {
+  --surface: var(--voisin);
+  --text: var(--clair);
+  --text-soft: var(--gris-clair);
+  --accent: var(--or);
+  --rule: var(--filet-voisin);
+}
+[data-surface="bandeau"] {
+  --surface: var(--bandeau);
+  --text: var(--clair);
+  --text-soft: var(--gris-clair);
+  --accent: var(--or);
+  --rule: var(--filet-bandeau);
 }
 [data-surface="nuit"] {
   --surface: var(--nuit);
   --text: var(--clair);
   --text-soft: var(--gris-clair);
   --accent: var(--or);
-  --rule: #354155;
+  --rule: var(--filet-fond);
 }
-[data-surface="blanc"] {
-  --surface: var(--blanc);
-  --text: var(--nuit);
+[data-surface="lecture"] {
+  --surface: var(--lecture);
+  --text: var(--encre);
   --text-soft: var(--gris-sombre);
-  --accent: var(--bleu);
-  --rule: var(--nuit);
+  --accent: var(--accent-clair);
+  --rule: var(--encre);
+}
+
+/* Palette claire, choisie par le visiteur : autres matières, et le texte des deux fonds courants s'inverse. */
+:root[data-palette="claire"] {
+  --fond: #fafaf8;
+  --voisin: #eceff2;
+  --bandeau: #0b111c; /* Polar Night */
+  --lecture: #ffffff;
+  --nuit: #0b111c;
+  --encre: #0b111c;
+  --clair: #f3f6f9;
+  --gris-clair: #b6c2cf;
+  --gris-sombre: #465260;
+  --or: #f0a800; /* or du logo */
+  --accent-clair: #2b4c70;
+  --filet-fond: #cdd3da;
+  --filet-voisin: #c0c8d1;
+  --filet-bandeau: #354155;
+  --bouton-fond-survol: #ffc64d;
+}
+[data-palette="claire"] :is([data-surface="fond"], [data-surface="voisin"]) {
+  --text: var(--encre);
+  --text-soft: var(--gris-sombre);
+  --accent: var(--accent-clair);
+}
+[data-palette="claire"] [data-surface="nuit"] {
+  --rule: var(--filet-bandeau);
 }
 
 .t-monument,

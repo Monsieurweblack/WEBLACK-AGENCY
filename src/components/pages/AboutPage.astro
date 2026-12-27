@@ -54,7 +54,7 @@ const k = (key: string) => insecable(t(key as UiKey));
 <BaseLayout lang={lang} title={l.title} description={l.description} image={stage.src} imageAlt={stage.alt} lcpImage={{ src: stage.src, width: stage.width, sizes: HEAD_IMAGE_SIZES }}>
   <PageHead lang={lang} titre={t("about.hero.title")} texte={t("about.intro")} image={stage} />
 
-  <Section surface="brume">
+  <Section surface="voisin">
     <div class="duo">
       <div class="recit t-texte">
         <p>{k("about.body1")}</p>
@@ -68,7 +68,7 @@ const k = (key: string) => insecable(t(key as UiKey));
     </div>
   </Section>
 
-  <Section surface="blanc" id="methode">
+  <Section surface="lecture" id="methode">
     <h2 class="t-titre-2">{insecable(l.method)}</h2>
     <ol class="etapes">
       {
@@ -82,7 +82,7 @@ const k = (key: string) => insecable(t(key as UiKey));
     </ol>
   </Section>
 
-  <Section surface="galerie" id="equipe">
+  <Section surface="fond" id="equipe">
     <div class="fondateur">
       <RemoteImage src={founder?.photo?.url ?? "/photos/founder-deo-gratias-kpodo.png"} alt={founder?.photo?.alt || founderName} width={950} height={1266} sizes="(max-width: 860px) 100vw, 30vw" />
       <div>
@@ -98,7 +98,7 @@ const k = (key: string) => insecable(t(key as UiKey));
   </Section>
   <FounderBioModal lang={lang} member={founder} />
 
-  <Section surface="brume" id="engagements">
+  <Section surface="voisin" id="engagements">
     <h2 class="t-titre-2">{l.commitments}</h2>
     <p class="t-appel t-doux chapeau">{k("responsibility.hero.lead")}</p>
     <ul class="engagements">
@@ -115,7 +115,7 @@ const k = (key: string) => insecable(t(key as UiKey));
 
   {
     partners.length > 0 && (
-      <Section surface="galerie" id="partenaires">
+      <Section surface="fond" id="partenaires">
         <h2 class="t-titre-2">{l.partners}</h2>
         <ul class="partenaires">
           {partners.map(({ data }) => (

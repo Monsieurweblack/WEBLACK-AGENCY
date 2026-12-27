@@ -57,24 +57,21 @@
 
 @theme {
   /*
-   * Palette « galerie claire ». Les noms sont des RÔLES : ink = fond de page,
-   * paper = texte, gold = accent (liens, filets actifs). Sur fond clair
-   * l'accent est bleu nuit : l'or du logo n'y serait pas lisible en texte.
-   * L'or reste celui des actions (--color-action). Dans .nuit et sur la
-   * surface « nuit », les mêmes rôles prennent leurs valeurs sombres.
+   * Deux palettes. Celle-ci, sombre, est la palette par défaut ; la claire
+   * est choisie par le visiteur (html[data-palette="claire"], voir plus bas).
+   * Les noms sont des RÔLES : ink = fond, paper = texte, gold = accent,
+   * action = aplat des boutons.
    */
-  --color-ink: #fafaf8;
-  --color-ink-soft: #eceff2;
-  --color-paper: #0b111c;
-  --color-gold: #2b4c70;
-  --color-gold-bright: #0b111c;
-  --color-line: rgb(11 17 28 / 18%);
-  --color-erreur: #a3271f;
-
-  /* Aplat d'action : or du logo, texte bleu nuit (9,3:1), identique partout. */
-  --color-action: #f0a800;
-  --color-action-hover: #ffc64d;
-  --color-on-gold: #0b111c;
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #141412;
+  --color-paper: #f8f6f1;
+  --color-gold: #b8955f;
+  --color-gold-bright: #d9bc86;
+  --color-line: rgb(248 246 241 / 14%);
+  --color-erreur: #fca5a5;
+  --color-action: #b8955f;
+  --color-action-hover: #d9bc86;
+  --color-on-gold: #0a0a0a;
 
   /* Type */
   --font-display: "Fraunces Variable", "Fraunces", "Fraunces Fallback Georgia", "Fraunces Fallback Times", ui-serif, Georgia, serif;
@@ -106,8 +103,37 @@
     }
   }
 
-  .nuit,
-  [data-surface="nuit"] {
+  /* Panneau de lecture (pages légales) : clair dans les deux palettes. */
+  .panneau-clair {
+    --color-ink: #f8f6f1;
+    --color-ink-soft: #efece4;
+    --color-paper: #0a0a0a;
+    --color-gold: #7d5f34;
+    --color-gold-bright: #0a0a0a;
+    --color-line: rgb(10 10 10 / 14%);
+    --text: var(--color-paper);
+    --accent: var(--color-gold);
+    color: var(--color-paper);
+  }
+
+  /* Palette claire « galerie » : fonds clairs, accent bleu nuit, or du logo en action. */
+  :root[data-palette="claire"],
+  [data-palette="claire"] .panneau-clair {
+    --color-ink: #fafaf8;
+    --color-ink-soft: #eceff2;
+    --color-paper: #0b111c;
+    --color-gold: #2b4c70;
+    --color-gold-bright: #0b111c;
+    --color-line: rgb(11 17 28 / 18%);
+    --color-erreur: #a3271f;
+    --color-action: #f0a800;
+    --color-action-hover: #ffc64d;
+    --color-on-gold: #0b111c;
+  }
+  /* Zones qui restent sombres dans la palette claire (cartes photo, visionneuse, recherche). */
+  [data-palette="claire"] .nuit,
+  [data-palette="claire"] [data-surface="bandeau"],
+  [data-palette="claire"] [data-surface="nuit"] {
     --color-ink: #0b111c;
     --color-ink-soft: #121b2b;
     --color-paper: #f3f6f9;
@@ -122,7 +148,7 @@
   }
 
   html {
-    color-scheme: light;
+    color-scheme: dark;
     scroll-behavior: smooth;
     /* Le menu plein écran verrouille le défilement du body à l'ouverture
        (nav.ts) ; sans cette réserve, la disparition de la barre de
@@ -144,6 +170,10 @@
        négative ou une chaîne insécable peut décaler toute la page sur un
        téléphone, mieux vaut que le symptôme soit impossible. */
     overflow-x: clip;
+  }
+  html[data-palette="claire"],
+  .panneau-clair {
+    color-scheme: light;
   }
 
   @media (prefers-reduced-motion: no-preference) {

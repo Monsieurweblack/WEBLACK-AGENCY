@@ -2,8 +2,9 @@
 /**
  * En-tête : six rubriques, une action (« Démarrer un brief »), la langue.
  *
- * Toujours sur un fond plein bleu nuit, quelle que soit la page : le
- * monogramme doré y garde son contraste.
+ * Toujours sur un fond plein. Palette sombre : noir, ou ivoire quand la
+ * barre passe sur une surface claire (nav.ts suit la surface). Palette
+ * claire : toujours bleu nuit.
  * Sous 1080 px, les mêmes rubriques passent dans une liste simple.
  */
 import "../../styles/system.css";
@@ -45,7 +46,7 @@ const [other] = resolveTranslations(lang, currentPath, translations);
 const { onAir } = await getMoment(lang);
 ---
 
-<header id="site-header" class="nuit" data-header>
+<header id="site-header" class="nuit" data-header data-tone="sombre">
   <div class="barre">
     <a href={localizedPath(lang, "/")} class="marque" aria-label={`WEBLACK, ${t("nav.home").toLowerCase()}`}>
       <Image src={weblackIcon} alt="" width={36} height={36} loading="eager" />
@@ -67,6 +68,9 @@ const { onAir } = await getMoment(lang);
       {other && (
         <a class="langue" href={other.path} hreflang={LOCALES[other.lang].htmlLang} aria-label={`${other.lang.toUpperCase()}, ${t("nav.language").toLowerCase()}`}>{other.lang.toUpperCase()}</a>
       )}
+      <button type="button" class="palette" data-palette-toggle aria-pressed="false" aria-label={t("nav.palette")} title={t("nav.palette")}>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" /></svg>
+      </button>
       <a class="brief" href={brief}>{t("nav.brief")}</a>
       <button type="button" id="menu-trigger" aria-expanded="false" aria-controls="site-menu" data-close-label={t("nav.close")}>
         <span data-menu-label>{t("nav.menu")}</span>
@@ -108,7 +112,7 @@ const { onAir } = await getMoment(lang);
   #site-header {
     --fond: var(--nuit);
     --encre: var(--clair);
-    --filet: #354155;
+    --filet: var(--filet-fond);
     --trait: var(--or);
     position: fixed;
     inset: 0 0 auto;
@@ -117,6 +121,15 @@ const { onAir } = await getMoment(lang);
     background-color: var(--fond);
     color: var(--encre);
     font-family: var(--font-sans);
+  }
+  :global(:root:not([data-palette="claire"])) #site-header[data-tone="clair"] {
+    --fond: var(--lecture);
+    --encre: #0a0a0a;
+    --filet: #d5d0c5;
+    --trait: var(--accent-clair);
+  }
+  :global([data-palette="claire"]) #site-header {
+    --filet: var(--filet-bandeau);
   }
   .barre {
     display: flex;
@@ -175,6 +188,29 @@ const { onAir } = await getMoment(lang);
   .langue {
     justify-content: center;
     min-width: 2.75rem;
+  }
+  .palette {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: inherit;
+    cursor: pointer;
+  }
+  .palette svg {
+    transition: rotate var(--duree-reponse) ease;
+  }
+  .palette:hover {
+    color: var(--trait);
+  }
+  .palette[aria-pressed="true"] svg {
+    rotate: 180deg;
+  }
+  @media (scripting: none) {
+    .palette {
+      display: none;
+    }
   }
   .direct::before {
     content: "";
@@ -309,6 +345,16 @@ const { onAir } = await getMoment(lang);
     text-underline-offset: 0.3em;
   }
 
+  @media (max-width: 359px) {
+    .barre,
+    .actions {
+      gap: 0.25rem;
+    }
+    .marque {
+      gap: 0.4rem;
+      font-size: 1rem;
+    }
+  }
   @media (max-width: 1079px) {
     .rubriques,
     .brief,
@@ -331,5 +377,7 @@ const { onAir } = await getMoment(lang);
 
 <script>
   import { initNav } from "../../scripts/nav";
+  import { initPalette } from "../../scripts/palette";
   initNav();
+  initPalette();
 </script>

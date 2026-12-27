@@ -7,11 +7,13 @@ const { lang } = Astro.props;
 const c = malyaCopy(lang);
 ---
 <button type="button" id="malya-launcher" data-lang={lang} aria-haspopup="dialog" aria-label={c.launcher}
-  class="fixed bottom-4 right-4 z-40 inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-full border border-[#f0a800] bg-[#fafaf8] px-3 text-[#2b4c70] shadow-[0_10px_26px_-12px_rgba(11,17,28,.6)] transition-colors hover:bg-[#eceff2] motion-safe:animate-[mly-in_.5s_ease-out_.8s_both] sm:bottom-6 sm:right-6 sm:px-4">
+  class="fixed bottom-4 right-4 z-40 inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-full border border-(--ml-bord) bg-(--ml-fond) px-3 text-(--ml-encre) shadow-[0_10px_26px_-12px_rgba(27,23,18,.6)] transition-colors hover:bg-(--ml-survol) motion-safe:animate-[mly-in_.5s_ease-out_.8s_both] sm:bottom-6 sm:right-6 sm:px-4">
   <span class="block h-[30px] w-[14px] [&>svg]:h-full [&>svg]:w-full" aria-hidden="true" set:html={SILHOUETTE_ICON} />
-  <span class="label-tracked hidden text-[#2b4c70] sm:inline" aria-hidden="true">MALYA</span>
+  <span class="label-tracked hidden text-(--ml-encre) sm:inline" aria-hidden="true">MALYA</span>
 </button>
 <style is:global>
+  #malya-launcher{--ml-bord:#a9834c;--ml-fond:#faf6ec;--ml-encre:#7a5b2b;--ml-survol:#f3ecdd}
+  [data-palette="claire"] #malya-launcher{--ml-bord:#f0a800;--ml-fond:#fff;--ml-encre:#2b4c70;--ml-survol:#eceff2}
   @keyframes mly-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 <script>

@@ -84,6 +84,23 @@ const lcpPreload = lcpPreloads.length > 0;
 <html lang={LOCALES[lang].htmlLang}>
   <head>
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#0a0a0a" />
+    {/* Palette choisie par le visiteur, posée avant le premier affichage : aucun éclair de l'autre palette. */}
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        window.weblackPalette = function (value) {
+          var light = value === "claire";
+          if (light) root.dataset.palette = "claire";
+          else delete root.dataset.palette;
+          document.querySelector('meta[name="theme-color"]').content = light ? "#0b111c" : "#0a0a0a";
+          return light;
+        };
+        try {
+          window.weblackPalette(localStorage.getItem("weblack-palette"));
+        } catch (e) {}
+      })();
+    </script>
     {/*
       Doit rester le tout premier élément après charset — avant tout script,
       même inline. Un navigateur qui n'a pas encore rencontré cette balise
@@ -241,7 +258,6 @@ const lcpPreload = lcpPreloads.length > 0;
         });
       })();
     </script>
-    <meta name="theme-color" content="#0b111c" />
     <link rel="icon" type="image/png" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Seo

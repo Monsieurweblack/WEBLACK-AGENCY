@@ -17,7 +17,7 @@ import creaM from "../assets/core/core-crea-m.jpg";
 import consD from "../assets/core/core-cons-d.jpg";
 import consM from "../assets/core/core-cons-m.jpg";
 
-const surfaces = ["galerie", "brume", "nuit", "blanc"] as const;
+const surfaces = ["fond", "voisin", "bandeau", "lecture"] as const;
 const nta = [
   { label: "Lieu", value: "Bamako, Mali" },
   { label: "Client", value: "Maison de Couture Marie Kaba" },
@@ -36,7 +36,7 @@ const nta = [
   </head>
   <body>
     <main>
-      <Section surface="galerie" densite="vide">
+      <Section surface="fond" densite="vide">
         <h1 class="t-monument">Le système WEBLACK</h1>
         <p class="t-appel t-texte t-doux" style="margin-top:2rem">
           Quatre surfaces, une échelle, huit composants. Page interne, absente du site public.
@@ -66,7 +66,7 @@ const nta = [
         ))
       }
 
-      <Section surface="galerie" densite="lecture" label="Échelle typographique">
+      <Section surface="fond" densite="lecture" label="Échelle typographique">
         <div class="echelle">
           <p class="t-monument">Monument</p>
           <p class="t-titre-1">Titre 1, sections et projets</p>
@@ -95,7 +95,7 @@ const nta = [
         cartel={nta}
       />
 
-      <Section surface="blanc" label="WEBLACK Perspective">
+      <Section surface="lecture" label="WEBLACK Perspective">
         <h2 class="t-titre-2">Du potentiel à l’impact durable.</h2>
         <PerspectiveLine
           etapes={[
@@ -108,7 +108,7 @@ const nta = [
         />
       </Section>
 
-      <Section surface="brume" label="Photographie">
+      <Section surface="voisin" label="Photographie">
         <div class="photos">
           <MediaFrame src="/photos/nta-prise-de-parole.jpg" alt="Prise de parole au pupitre de la Nuit du Textile Africain." width={1600} height={1067} ratio="16 / 9" sizes="60vw" legende="Nuit du Textile Africain, Bamako" />
           <MediaFrame src="/photos/ze-defile-2026-cover.jpg" alt="Mannequin en robe noire et or sur le podium de ZE DÉFILÉ." width={1600} height={900} ratio="4 / 5" position="56% 50%" sizes="30vw" legende="ZE DÉFILÉ, Paris, édition 2026" />

@@ -10,18 +10,21 @@ Page interne `/apercu/systeme/`. Elle existe en développement (`npm run dev`), 
 
 Une section choisit une surface ; la surface fixe cinq rôles. Un composant emploie les rôles, jamais une couleur.
 
-| Surface | Usage | Texte doux | Accent |
+Deux palettes : **sombre** (par défaut) et **claire** (« galerie », Polar Night et or du logo), choisie par le visiteur avec le bouton de l'en-tête et mémorisée (`localStorage`, `weblack-palette`). La palette active est posée sur `html[data-palette="claire"]` avant le premier affichage (`BaseLayout.astro`), le bouton est géré par `src/scripts/palette.ts`.
+
+| Surface | Usage | Palette sombre | Palette claire |
 |---|---|---|---|
-| `galerie` `#fafaf8` | Fond courant, ouverture de page | gris sombre | bleu |
-| `brume` `#eceff2` | Section voisine d'une galerie | gris sombre | bleu |
-| `nuit` `#0b111c` (Polar Night) | En-tête, menu, bandeaux, barre légale | gris clair | or |
-| `blanc` `#ffffff` | Méthode, lecture, offres | gris sombre | bleu |
+| `fond` | Fond courant, ouverture de page | `#0a0a0a` | `#fafaf8` |
+| `voisin` | Section voisine d'un fond | `#141412` | `#eceff2` |
+| `bandeau` | Bandeaux, barre légale | `#242321` | `#0b111c` |
+| `lecture` | Méthode, lecture, offres (toujours claire) | `#f8f6f1` | `#ffffff` |
+| `nuit` | Menu, images plein écran (toujours sombre) | `#0a0a0a` | `#0b111c` |
 
 Rôles : `--surface`, `--text`, `--text-soft`, `--accent`, `--rule`. Un test calcule les contrastes depuis le fichier et échoue sous 4,5:1.
 
 - Texte secondaire : couleur pleine, pas de transparence.
-- Or du logo `#f0a800` : aplat des actions (texte bleu nuit), et accent sur `nuit`. Jamais en texte sur fond clair (illisible) : l'accent y est le bleu `#2b4c70`.
-- Hors système (utilitaires), les `--color-*` de `base.css` sont des rôles : `ink` = fond, `paper` = texte, `gold` = accent, `action` = aplat or. La classe `.nuit` les bascule en version sombre (cartes photo, visionneuse, recherche, administration).
+- Or : un usage majeur par écran. Palette sombre `#b8955f` ; palette claire, or du logo `#f0a800` en aplat, jamais en texte sur fond clair (l'accent y est le bleu `#2b4c70`).
+- Hors système (utilitaires), les `--color-*` de `base.css` sont des rôles : `ink` = fond, `paper` = texte, `gold` = accent, `action` = aplat des boutons. `.nuit` garde une zone sombre dans la palette claire, `.panneau-clair` une zone claire dans la palette sombre. Ne jamais écrire une couleur en dur dans un composant.
 - Dark Earth `#2a211b` : réservé aux matières 3D, absent de l'interface.
 
 ## Typographie
@@ -42,7 +45,7 @@ Corps secondaire : 16 px au moins (`--text-sm`). Légendes : 13 px au moins (`--
 
 ## En-tête
 
-Toujours `nuit`, quelle que soit la page : le monogramme doré y garde son contraste.
+Palette sombre : noir, ou ivoire quand la barre passe sur une surface claire. Palette claire : toujours bleu nuit.
 
 ## Espaces
 
@@ -103,7 +106,7 @@ Mesures du 26 décembre 2026, sur un ordinateur à puce Intel UHD 630 :
 
 ## Accueil, menu, pied de page (étape 6)
 
-- `HomePage.astro` sert les deux langues. Un seul thème, clair : chaque section choisit sa surface (`data-surface`), la nuit est réservée à l'en-tête et aux temps forts.
+- `HomePage.astro` sert les deux langues. Chaque section choisit sa surface (`data-surface`) ; les deux palettes en découlent.
 - La scène vit dans `.piste`, haute comme les chapitres : elle ne doit jamais recouvrir la suite de la page.
 - L'encart WEBLACK TALENTS reste sur l'accueil : `scripts/lib/publicPages.mjs` l'exige (vérification Google).
 - `ROOM_PHOTOS` associe une photo à une fiche projet ; si l'année de la photo diffère de celle de la fiche, la légende le dit.

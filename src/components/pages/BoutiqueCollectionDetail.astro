@@ -17,7 +17,7 @@ const t = useTranslations(lang);
 ---
 
 <PageHead lang={lang} titre={collection.name} texte={collection.description} fil={collection.name} />
-<Section surface="brume">
+<Section surface="voisin">
   <BoutiqueCatalogue lang={lang} products={products} categories={categories} collections={[]} lockedCollectionSlug={collection.slug} />
   <p class="retour"><TextLink href={localizedPath(lang, "/showroom")}>{t("boutique.collection.viewCatalogue")}</TextLink></p>
 </Section>

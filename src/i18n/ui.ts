@@ -33,6 +33,7 @@ const translations = {
     "nav.contact": "Contact",
     "nav.menu": "Menu",
     "nav.close": "Fermer",
+    "nav.palette": "Affichage clair",
     "nav.ariaLabel": "Navigation principale",
 
 
@@ -568,6 +569,7 @@ const translations = {
     "nav.contact": "Contact",
     "nav.menu": "Menu",
     "nav.close": "Close",
+    "nav.palette": "Light display",
     "nav.ariaLabel": "Main navigation",
 
 

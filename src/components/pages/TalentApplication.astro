@@ -96,7 +96,7 @@ const l = fr
 ---
 
 <BaseLayout lang={lang} title={l.title} description={l.description} image={image.src}>
-  <header class="tete" data-surface="galerie">
+  <header class="tete" data-surface="fond">
     <Breadcrumb lang={lang} />
     <h1 class="t-titre-3">{l.h1}</h1>
     <p class="t-doux">{insecable(l.lead)}</p>
@@ -115,7 +115,7 @@ const l = fr
     }
   </section>
 
-  <Section surface="brume">
+  <Section surface="voisin">
     <div class="duo">
       <figure>
         <RemoteImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 860px) 100vw, 42vw" />
@@ -129,7 +129,7 @@ const l = fr
     </div>
   </Section>
 
-  <Section surface="blanc" id="parcours">
+  <Section surface="lecture" id="parcours">
     <h2 class="t-titre-2">{l.process}</h2>
     <ol>
       {
@@ -143,7 +143,7 @@ const l = fr
     </ol>
   </Section>
 
-  <Section surface="galerie" id="protection">
+  <Section surface="fond" id="protection">
     <div class="duo">
       <div>
         <h2 class="t-titre-3">{l.protection}</h2>
@@ -160,7 +160,7 @@ const l = fr
 
   {
     settings.faqItems.length > 0 && (
-      <Section surface="brume" id="questions">
+      <Section surface="voisin" id="questions">
         <JsonLd data={faqSchema(settings.faqItems, new URL(Astro.url.pathname, Astro.site).toString(), lang)} />
         <h2 class="t-titre-3">{fr ? "Questions fréquentes" : "Frequent questions"}</h2>
         <dl>
@@ -175,7 +175,7 @@ const l = fr
     )
   }
 
-  <Section surface="nuit" id="conformite">
+  <Section surface="bandeau" id="conformite">
     <h2 class="t-titre-4">{l.legal}</h2>
     <p class="t-doux">{insecable(l.legalText)}</p>
     <p class="liens">
