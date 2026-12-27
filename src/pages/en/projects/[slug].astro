@@ -1,10 +1,10 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import WorkDetail from "../../../components/pages/WorkDetail.astro";
-import { useTranslations, localizedPath, type TranslationMap } from "../../../i18n/utils";
+import { localizedPath, type TranslationMap } from "../../../i18n/utils";
 import { getEntriesByLang } from "../../../lib/content";
 import { resolveContentId } from "../../../lib/content-graph";
-import { projectPhoto } from "../../../lib/projects";
+import { projectDescription, projectPhoto, projectTitle } from "../../../lib/projects";
 import { HEAD_IMAGE_SIZES } from "../../../lib/hero-images";
 
 /**
@@ -25,14 +25,13 @@ export async function getStaticPaths() {
 
 const { work, translations } = Astro.props;
 const lang = "en" as const;
-const t = useTranslations(lang);
 const photo = projectPhoto(work);
 ---
 
 <BaseLayout
   lang={lang}
-  title={`${work.data.title}, ${work.data.location.city} ${work.data.year} — ${t("nav.selectedwork")}`}
-  description={work.data.context}
+  title={`${projectTitle(work)}, ${work.data.location.city} ${work.data.year}`}
+  description={projectDescription(work, lang)}
   image={photo.url}
   imageAlt={photo.alt}
   translations={translations}

@@ -9,7 +9,12 @@ import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
 import { getEntriesByLang, type WorkEntry } from "../../lib/content";
 import { getRelatedProjects } from "../../lib/content-graph";
 import { DIVISION_COPY, PROOF } from "../../lib/divisions";
-import { disciplineLabels, projectPhoto } from "../../lib/projects";
+import { disciplineLabels, projectKey, projectPhoto, projectTitle } from "../../lib/projects";
+import { PROJECT_COPY } from "../../lib/project-copy";
+import { PENDING } from "../../lib/contact";
+import { insecable } from "../../lib/offers";
+import Section from "../system/Section.astro";
+import TextLink from "../system/TextLink.astro";
 
 interface Props {
   lang: Lang;
@@ -24,13 +29,16 @@ const related = getRelatedProjects(work, await getEntriesByLang("work", lang));
 /** L'ouverture montre une photographie du projet, jamais son logo ; la galerie ne la répète pas. */
 const photo = projectPhoto(work);
 const gallery = (work.data.galleryImages ?? []).filter((image) => image.url !== photo.url);
-const place = `${work.data.location.city}, ${work.data.location.country}`;
-/** Le Studio saisit parfois l'enjeu avec des lignes « * » : elles deviennent une vraie liste. */
-const challengeLines = work.data.challenge.split(/\n+/).map((line) => line.trim()).filter(Boolean);
-const challengeText = challengeLines.filter((line) => !line.startsWith("*"));
-const challengeList = challengeLines.filter((line) => line.startsWith("*")).map((line) => line.replace(/^\*\s*/, ""));
+const title = projectTitle(work);
+const { city, country } = work.data.location;
+const key = projectKey(work.data.slug);
+const copy = key ? PROJECT_COPY[key]?.[lang] : undefined;
+const results = copy?.results ?? work.data.results ?? [];
+const figures = (key && PENDING.projectFigures[key]) || [];
+const quote = key ? PENDING.projectQuotes[key]?.[0] : undefined;
 /** Division qui a porté le projet : elle préremplit le brief et relie la fiche à ses offres. */
 const division = work.data.slug.includes(PROOF.consulting) ? "consulting" : "creative";
+const fr = lang === "fr";
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 ---
@@ -40,68 +48,41 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 <article class="bg-(--color-ink)">
   <PageHead
     lang={lang}
-    titre={work.data.title}
-    texte={`${place} · ${work.data.year}`}
-    fil={work.data.title}
-    image={{ src: photo.url, alt: photo.alt, width: photo.width ?? 1440, height: photo.height ?? 960, legende: `${work.data.title}, ${place}` }}
+    surtitre={`${city}, ${work.data.year}`}
+    titre={title}
+    texte={copy?.summary ?? work.data.context}
+    fil={title}
+    image={{ src: photo.url, alt: photo.alt, width: photo.width ?? 1440, height: photo.height ?? 960, legende: `${title}, ${city}, ${work.data.year}` }}
   />
 
-  <div class="mx-auto max-w-(--container-content) px-6 py-16 md:px-10 md:py-24">
-    <div class="grid grid-cols-1 gap-16 lg:grid-cols-[1.4fr_1fr]">
-      <div class="space-y-10">
-        <div>
-          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.context")}</h2>
-          <p class="mt-3 text-(--color-paper)/80">{work.data.context}</p>
-        </div>
-        <div>
-          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.challenge")}</h2>
-          {challengeText.map((line) => <p class="mt-3 text-(--color-paper)/80">{line}</p>)}
-          {challengeList.length > 0 && (
-            <ul class="mt-4 text-(--color-paper)/80">
-              {challengeList.map((line) => <li class="border-t border-(--color-line) py-3">{line}</li>)}
-            </ul>
-          )}
-        </div>
-        <div>
-          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.response")}</h2>
-          <p class="mt-3 text-(--color-paper)/80">{work.data.creativeResponse}</p>
-        </div>
+  <Section surface="obsidienne">
+    <div class="fiche">
+      <h2 class="t-titre-2">{t("selectedwork.detail.context")}</h2>
+      <p>{insecable(copy?.context ?? work.data.challenge)}</p>
+      <h2 class="t-titre-2">{t("selectedwork.detail.role")}</h2>
+      <div>
+        <p>{insecable(copy?.role ?? work.data.role)}</p>
+        <p class="t-doux">
+          {disciplineLabels(work.data.disciplines, lang).join(", ")}{" · "}{country}
+        </p>
+        <TextLink href={localizedPath(lang, `/${division}`)}>{fr ? `Découvrir ${DIVISION_COPY[lang][division].name}` : `Discover ${DIVISION_COPY[lang][division].name}`}</TextLink>
       </div>
-      <aside class="space-y-8 lg:pl-8">
-        <div class="border-t border-(--color-line) pt-5">
-          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.role")}</h2>
-          <p class="mt-2 text-(--color-paper)/80">{work.data.role}</p>
-        </div>
-        <div class="border-t border-(--color-line) pt-5">
-          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.disciplines")}</h2>
-          <p class="mt-2 text-(--color-paper)/80">{disciplineLabels(work.data.disciplines, lang).join(", ")}</p>
-        </div>
-        {
-          work.data.results && work.data.results.length > 0 && (
-            <div class="border-t border-(--color-line) pt-5">
-              <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.results")}</h2>
-              <ul class="mt-3 space-y-3">
-                {work.data.results.map((result) => (
-                  <li class="flex items-start gap-3 text-(--color-paper)/80">
-                    <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-gold)" />
-                    {result}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )
-        }
-        <div class="border-t border-(--color-line) pt-5">
-          <h2 class="label-tracked text-(--color-gold)">Division</h2>
-          <p class="mt-2">
-            <a href={localizedPath(lang, `/${division}`)} class="text-(--color-paper) underline decoration-(--color-gold) underline-offset-4 hover:text-(--color-gold)">
-              {DIVISION_COPY[lang][division].name}{lang === "fr" ? "\u00a0: " : ": "}{DIVISION_COPY[lang][division].verb.toLowerCase()}
-            </a>
-          </p>
-        </div>
-      </aside>
+      <h2 class="t-titre-2">{t("selectedwork.detail.deliverables")}</h2>
+      {copy ? <ul>{copy.deliverables.map((item) => <li>{item}</li>)}</ul> : <p>{insecable(work.data.creativeResponse)}</p>}
+      {results.length > 0 && <h2 class="t-titre-2">{t("selectedwork.detail.results")}</h2>}
+      {results.length > 0 && <ul>{results.map((item) => <li>{item.trim()}</li>)}{figures.map((item) => <li><strong>{item.value}</strong> {item.label[lang]}</li>)}</ul>}
     </div>
+    {
+      quote && (
+        <blockquote>
+          <p>{insecable(quote.text[lang])}</p>
+          <footer>{`${quote.author}, ${quote.role[lang]}`}</footer>
+        </blockquote>
+      )
+    }
+  </Section>
 
+  <div class="mx-auto max-w-(--container-content) px-6 pb-16 md:px-10 md:pb-24">
     {/*
       data-after-lcp — la galerie attend l'image du bandeau (voir global.css,
       .defer-media). Sans cela, ses images, pourtant « lazy », tombaient dans
@@ -114,7 +95,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
       gallery.length > 0 && (
         <div class="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2" data-after-lcp>
           {gallery.map((image) => (
-            <div class="aspect-[4/3] overflow-hidden bg-(--color-ink-soft)" data-reveal data-unveil>
+            <div class="aspect-[4/3] overflow-hidden bg-(--attente)" data-reveal data-unveil>
               <RemoteImage src={image.url} alt={image.alt} width={900} height={675} credit={image.credit} class="h-full w-full" />
             </div>
           ))}
@@ -127,7 +108,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
     related.length > 0 && (
       <section class="border-t border-(--color-line) bg-(--color-ink) py-20 md:py-28">
         <div class="mx-auto max-w-(--container-content) px-6 md:px-10">
-          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.related")}</h2>
+          <h2 class="t-titre-2">{t("selectedwork.detail.related")}</h2>
           <div class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3" data-after-lcp>
             {related.map((w, i) => (
               <CardWork lang={lang} work={w} index={i} />
@@ -138,5 +119,41 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
     )
   }
 
-  <CtaContact lang={lang} division={division} from="work" />
+  <CtaContact lang={lang} title={fr ? "Un projet du même ordre ?" : "A similar project?"} division={division} from="work" />
 </article>
+
+<style>
+  .fiche {
+    display: grid;
+    grid-template-columns: 4fr 7fr;
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  }
+  .fiche p {
+    max-width: 42rem;
+    margin: 0;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  blockquote {
+    margin: 3rem 0 0;
+    padding-inline-start: 1.25rem;
+    border-inline-start: 1px solid var(--accent);
+    font: 300 var(--t-titre-4) / 1.4 var(--font-display);
+  }
+  @media (max-width: 760px) {
+    .fiche {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    .fiche h2:not(:first-child) {
+      margin-top: 1.75rem;
+    }
+  }
+</style>
