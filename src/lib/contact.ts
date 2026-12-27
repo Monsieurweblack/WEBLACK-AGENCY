@@ -14,10 +14,6 @@ export const WHATSAPP_URL = "https://wa.me/33743700063";
  * venir ». Ne jamais remplir par une estimation.
  */
 interface PendingData {
-  /** Ville(s) d'implantation, page Contact. */
-  officeCities: string[];
-  /** Villes d'intervention, bande de preuve de l'accueil. */
-  fieldCities: string[];
   /** Délai de réponse, ex. { fr: "sous deux jours ouvrés", en: "within two business days" }. */
   responseTime: Partial<Record<Lang, string>>;
   /** Quatorze chiffres, mentions légales. */
@@ -28,16 +24,17 @@ interface PendingData {
   projectQuotes: Record<string, { text: Record<Lang, string>; author: string; role: Record<Lang, string> }[]>;
   /** « À partir de », par offre (clé "division.service"), ex. { fr: "2 000 €", en: "€2,000" }. */
   startingPrices: Record<string, Record<Lang, string>>;
+  /** Ville d'atelier, par référence du Showroom, ex. { "WBL-DRESS-001": { fr: "…", en: "…" } }. */
+  workshopCities: Record<string, Record<Lang, string>>;
 }
 
 export const PENDING: PendingData = {
-  officeCities: [],
-  fieldCities: [],
   responseTime: {},
   siret: "",
   projectFigures: {},
   projectQuotes: {},
   startingPrices: {},
+  workshopCities: {},
 };
 
 /** Showroom : recherche, filtres et tri n'apparaissent qu'à partir de ce nombre de références. */

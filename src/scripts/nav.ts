@@ -41,6 +41,8 @@ export function initNav() {
     light.forEach((element) => toneObserver!.observe(element));
   };
   new ResizeObserver(([entry]) => {
+    // Barre réduite pendant la saisie : la page garde sa hauteur de référence, rien ne saute.
+    if (header.hasAttribute("data-saisie")) return;
     height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
     document.documentElement.style.setProperty("--header-h", `${height}px`);
     watchSurfaces();
@@ -50,6 +52,13 @@ export function initNav() {
     if (window.innerHeight === viewport) return;
     viewport = window.innerHeight;
     watchSurfaces();
+  });
+
+  // Pendant la saisie d'un formulaire, l'en-tête se réduit (style : Header.astro).
+  const FIELDS = "main form :is(input:not([type=checkbox], [type=radio], [type=file]), textarea, select)";
+  document.addEventListener("focusin", (event) => header.toggleAttribute("data-saisie", (event.target as Element).matches(FIELDS)));
+  document.addEventListener("focusout", (event) => {
+    if (!event.relatedTarget) header.removeAttribute("data-saisie");
   });
 
   const label = trigger.querySelector<HTMLElement>("[data-menu-label]");

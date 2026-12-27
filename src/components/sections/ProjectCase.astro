@@ -1,8 +1,7 @@
 ---
 import "../../styles/system.css";
 /**
- * Une étude de cas en grand : photographie, rôle, livrables et résultats
- * qualitatifs publiés dans Sanity. Chiffres et témoignages n'apparaissent
+ * Une étude de cas en grand : photographie, phrase, rôle (project-copy.ts). Chiffres et témoignages n'apparaissent
  * que renseignés dans contact.ts (PENDING), avec l'autorisation du client.
  */
 import RemoteImage from "../media/RemoteImage.astro";
@@ -10,9 +9,10 @@ import Cartel from "../system/Cartel.astro";
 import TextLink from "../system/TextLink.astro";
 import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
 import type { WorkEntry } from "../../lib/content";
-import { disciplineLabels, projectPhoto, projectKey } from "../../lib/projects";
+import { disciplineLabels, projectPhoto, projectKey, projectTitle } from "../../lib/projects";
 import { PENDING } from "../../lib/contact";
 import { insecable } from "../../lib/offers";
+import { PROJECT_COPY } from "../../lib/project-copy";
 
 interface Props {
   lang: Lang;
@@ -25,10 +25,12 @@ interface Props {
 const { lang, work, niveau: Titre = "h3", inverse = false, sauf } = Astro.props;
 const t = useTranslations(lang);
 const d = work.data;
+const title = projectTitle(work);
 const href = localizedPath(lang, `/projets/${d.slug}`);
 const photo = projectPhoto(work, sauf);
 const place = `${d.location.city}, ${d.location.country}`;
 const key = projectKey(d.slug);
+const copy = key ? PROJECT_COPY[key]?.[lang] : undefined;
 const figures = (key && PENDING.projectFigures[key]) || [];
 const quote = key ? PENDING.projectQuotes[key]?.[0] : undefined;
 ---
@@ -38,25 +40,18 @@ const quote = key ? PENDING.projectQuotes[key]?.[0] : undefined;
     <a class="cadre" href={href} tabindex="-1" aria-hidden="true">
       <RemoteImage src={photo.url} alt="" width={photo.width ?? 1440} height={photo.height ?? 960} sizes="(max-width: 860px) 100vw, 56vw" />
     </a>
-    <figcaption>{`${d.title}, ${place}`}</figcaption>
+    <figcaption>{`${title}, ${place}, ${d.year}`}</figcaption>
   </figure>
   <div>
-    <Titre class="t-titre-3"><a href={href}>{d.title}</a></Titre>
+    <Titre class="t-titre-3"><a href={href}>{title}</a></Titre>
     <p class="lieu">{`${place} · ${d.year}`}</p>
-    <p class="t-doux">{insecable(d.context)}</p>
+    <p class="t-doux">{insecable(copy?.summary ?? d.context)}</p>
     <Cartel
       items={[
-        { label: t("selectedwork.detail.role"), value: d.role },
+        { label: t("selectedwork.detail.role"), value: copy?.role ?? d.role },
         { label: t("selectedwork.detail.disciplines"), value: disciplineLabels(d.disciplines, lang).join(", ") },
       ]}
     />
-    {
-      d.results && d.results.length > 0 && (
-        <ul>
-          {d.results.map((result) => <li>{result.trim()}</li>)}
-        </ul>
-      )
-    }
     {
       figures.length > 0 && (
         <dl class="chiffres">
@@ -77,7 +72,7 @@ const quote = key ? PENDING.projectQuotes[key]?.[0] : undefined;
         </blockquote>
       )
     }
-    <TextLink href={href} aria-label={`${t("home.work.readCase")}, ${d.title}`}>{t("home.work.readCase")}</TextLink>
+    <TextLink href={href} aria-label={`${t("home.work.readCase")}, ${title}`}>{t("home.work.readCase")}</TextLink>
   </div>
 </article>
 
@@ -101,7 +96,7 @@ const quote = key ? PENDING.projectQuotes[key]?.[0] : undefined;
     display: block;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    background: var(--rule);
+    background: var(--attente);
   }
   .cadre :global(figure),
   .cadre :global(picture) {
@@ -137,15 +132,6 @@ const quote = key ? PENDING.projectQuotes[key]?.[0] : undefined;
   }
   .cas :global(.cartel) {
     margin-top: 1.5rem;
-  }
-  ul {
-    margin: 1.25rem 0 0.75rem;
-    padding: 0;
-    list-style: none;
-  }
-  li {
-    padding: 0.6rem 0;
-    border-top: 1px solid var(--rule);
   }
   .chiffres {
     display: flex;

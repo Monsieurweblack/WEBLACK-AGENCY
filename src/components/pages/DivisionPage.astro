@@ -1,7 +1,7 @@
 ---
 /**
- * Gabarit unique des trois divisions : pour qui, problèmes traités, offres,
- * projet preuve, livrables, processus, questions, une seule action principale.
+ * Gabarit unique des trois divisions : promesse, action, ce qui vous amène,
+ * projet, offres, cadre (livrables, budget, méthode), questions, appel final.
  * Textes : src/lib/divisions.ts. Prix « à partir de » : contact.ts, masqués
  * tant qu'ils ne sont pas fournis.
  */
@@ -13,10 +13,11 @@ import Section from "../system/Section.astro";
 import Button from "../system/Button.astro";
 import TextLink from "../system/TextLink.astro";
 import ProjectCase from "../sections/ProjectCase.astro";
+import CtaContact from "../sections/CtaContact.astro";
 import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
 import { getEntriesByLang } from "../../lib/content";
 import { DIVISION_COPY, DIVISION_ORDER, PROOF, type OfferDivision } from "../../lib/divisions";
-import { PROCESS, TALENT_TERMS, briefPath, insecable } from "../../lib/offers";
+import { PROCESS_LINK, TALENT_TERMS, briefPath, insecable } from "../../lib/offers";
 import { INQUIRY_COPY } from "../../lib/inquiry-copy";
 import { DIVISION_IMAGES, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { PENDING } from "../../lib/contact";
@@ -47,44 +48,38 @@ const rosterSchema = collectionSchema({
   items: roster.map((entry) => ({ url: localizedPath(lang, `/talent/${entry.data.slug}`), name: entry.data.name, image: entry.data.portraitImage.url })),
 });
 const brief = (service?: string) => briefPath(lang, { division, profile: "brand", service, from: division });
+/** « Être représenté » s'adresse au talent lui-même : le lien mène à la candidature, pas au brief. */
+const offerHref = (service: string) => (isTalent && service === "representation" ? localizedPath(lang, "/candidater") : brief(service));
 const l = fr
   ? {
-      audiences: "Pour qui",
-      problems: "Ce qui amène à nous écrire",
-      offers: "Nos offres",
-      offerLink: "Demander cette offre",
+      problems: "Ce qui vous amène.",
+      offers: "Nos offres.",
       from: "À partir de",
-      proof: "Un projet mené",
-      deliverables: "Ce que vous recevez",
-      process: "Comment ça se passe",
-      budget: "Repères de budget",
-      budgetText: "Le brief propose ces fourchettes. Elles servent à préparer l'échange, pas à écarter une demande ; ce ne sont pas des tarifs.",
-      faq: "Questions fréquentes",
+      proof: "Un projet de l’agence",
+      frame: "Le cadre",
+      deliverables: "Ce que vous recevez.",
+      budget: "Repères de budget.",
+      budgetText: "Ces fourchettes préparent l’échange, elles n’écartent aucune demande.",
+      faq: "Questions fréquentes.",
       others: "Les autres divisions",
       apply: "Candidater",
-      applyTitle: "Vous êtes un talent ?",
-      applyText: "Mannequin, créateur, artiste, photographe ou styliste : la candidature se fait en ligne, sans créer de compte.",
-      terms: "Avant de vous engager",
-      roster: "Talents publiés avec leur accord",
+      terms: "Avant de vous engager.",
+      roster: "Talents publiés avec leur accord.",
     }
   : {
-      audiences: "Who it is for",
-      problems: "What brings people to us",
-      offers: "What we offer",
-      offerLink: "Request this offer",
+      problems: "What brings you here.",
+      offers: "What we offer.",
       from: "From",
-      proof: "A project we delivered",
-      deliverables: "What you receive",
-      process: "How it works",
-      budget: "Budget reference points",
-      budgetText: "The brief offers these ranges. They help prepare the conversation and never rule a request out; they are not prices.",
-      faq: "Frequent questions",
+      proof: "A project by the agency",
+      frame: "The framework",
+      deliverables: "What you receive.",
+      budget: "Budget reference points.",
+      budgetText: "These ranges help prepare the conversation; they rule no request out.",
+      faq: "Frequent questions.",
       others: "The other divisions",
       apply: "Apply",
-      applyTitle: "Are you a talent?",
-      applyText: "Model, designer, artist, photographer or stylist: you apply online, without creating an account.",
-      terms: "Before you commit",
-      roster: "Talent published with their consent",
+      terms: "Before you commit.",
+      roster: "Talent published with their consent.",
     };
 ---
 
@@ -99,8 +94,7 @@ const l = fr
   <JsonLd data={faqSchema(copy.faq, canonical, lang)} />
   {rosterSchema && <JsonLd data={rosterSchema} />}
 
-  <PageHead lang={lang} titre={copy.h1} texte={copy.lead} image={image}>
-    <p class="t-surtitre verbe">{copy.verb}</p>
+  <PageHead lang={lang} surtitre={copy.verb} titre={copy.h1} texte={copy.lead} image={image}>
     <div class="actions-page">
       <Button href={brief()} data-cta-division={division} data-cta-location="hero">{copy.cta}</Button>
       {isTalent && <Button href={localizedPath(lang, "/candidater")} variant="contour">{l.apply}</Button>}
@@ -108,19 +102,28 @@ const l = fr
   </PageHead>
 
   <Section surface="obsidienne">
-    <div class="duo">
-      <div>
-        <h2 class="t-titre-3">{l.audiences}</h2>
-        <ul class="traits">{copy.audiences.map((item) => <li>{item}</li>)}</ul>
-      </div>
-      <div>
-        <h2 class="t-titre-3">{l.problems}</h2>
-        <ul class="traits">{copy.problems.map((item) => <li>{insecable(item)}</li>)}</ul>
-      </div>
-    </div>
+    <h2 class="t-titre-2">{l.problems}</h2>
+    <ul class="traits trois">{copy.problems.map((item) => <li>{insecable(item)}</li>)}</ul>
   </Section>
 
-  <Section surface="ivoire" id="offres">
+  {
+    proof && (
+      <Section surface="noir" surtitre={l.proof}>
+        <ProjectCase lang={lang} work={proof} niveau="h2" />
+      </Section>
+    )
+  }
+
+  {
+    roster.length > 0 && (
+      <Section surface="noir">
+        <h2 class="t-titre-2">{l.roster}</h2>
+        <div class="roster">{roster.map((person, index) => <CardTalent lang={lang} talent={person} index={index} />)}</div>
+      </Section>
+    )
+  }
+
+  <Section surface="ivoire" surtitre={copy.name} id="offres">
     <h2 class="t-titre-2">{l.offers}</h2>
     <ul class="offres">
       {
@@ -132,9 +135,7 @@ const l = fr
               <p>{insecable(offer.body)}</p>
               <p class="suite">
                 {price && <span>{l.from} {price}</span>}
-                <TextLink href={brief(offer.service)} aria-label={fr ? `${l.offerLink} : ${offer.name}` : `${l.offerLink}: ${offer.name}`} data-cta-division={division} data-cta-location="offer">
-                  {l.offerLink}
-                </TextLink>
+                <TextLink href={offerHref(offer.service)} data-cta-division={division} data-cta-location="offer">{offer.cta}</TextLink>
               </p>
             </li>
           );
@@ -143,59 +144,31 @@ const l = fr
     </ul>
   </Section>
 
-  {
-    proof && (
-      <Section surface="noir">
-        <p class="t-surtitre">{l.proof}</p>
-        <ProjectCase lang={lang} work={proof} niveau="h2" />
-      </Section>
-    )
-  }
-
-  {
-    roster.length > 0 && (
-      <Section surface="noir">
-        <h2 class="t-titre-3">{l.roster}</h2>
-        <div class="roster">{roster.map((person, index) => <CardTalent lang={lang} talent={person} index={index} />)}</div>
-      </Section>
-    )
-  }
-
-  <Section surface="obsidienne">
+  <Section surface="obsidienne" surtitre={l.frame}>
     <div class="duo">
       <div>
-        <h2 class="t-titre-3">{l.deliverables}</h2>
+        <h2 class="t-titre-2">{l.deliverables}</h2>
         <ul class="traits">{copy.deliverables.map((item) => <li>{insecable(item)}</li>)}</ul>
-        <h2 class="t-titre-5 repere">{l.budget}</h2>
-        <p class="t-doux">{insecable(l.budgetText)}</p>
-        <ul class="fourchettes">{budgets.map((item) => <li>{item}</li>)}</ul>
       </div>
       <div>
-        <h2 class="t-titre-3">{l.process}</h2>
-        <ol class="etapes">
-          {PROCESS[lang].map((step) => (
-            <li>
-              <h3 class="t-titre-5">{step.title}</h3>
-              <p class="t-doux">{insecable(step.body)}</p>
-            </li>
-          ))}
-        </ol>
+        <h2 class="t-titre-2">{l.budget}</h2>
+        <p class="t-doux intro">{insecable(l.budgetText)}</p>
+        <ul class="traits">{budgets.map((item) => <li>{item}</li>)}</ul>
       </div>
     </div>
+    <p class="methode">
+      {PROCESS_LINK[lang].text} <TextLink href={`${localizedPath(lang, "/")}#methode`}>{PROCESS_LINK[lang].link}</TextLink>
+    </p>
   </Section>
 
   {
     isTalent && (
       <Section surface="graphite">
         <div class="duo">
+          <h2 class="t-titre-2">{l.terms}</h2>
           <div>
-            <h2 class="t-titre-3">{l.applyTitle}</h2>
-            <p class="t-texte">{insecable(l.applyText)}</p>
+            <p class="t-texte engagement">{insecable(TALENT_TERMS[lang])}</p>
             <Button href={localizedPath(lang, "/candidater")} variant="contour">{l.apply}</Button>
-          </div>
-          <div>
-            <h2 class="t-titre-5">{l.terms}</h2>
-            <p class="t-texte">{TALENT_TERMS[lang]}</p>
           </div>
         </div>
       </Section>
@@ -204,7 +177,7 @@ const l = fr
 
   <Section surface="noir">
     <div class="duo faq">
-      <h2 class="t-titre-3">{l.faq}</h2>
+      <h2 class="t-titre-2">{l.faq}</h2>
       <dl>
         {copy.faq.map((item) => (
           <div>
@@ -214,15 +187,14 @@ const l = fr
         ))}
       </dl>
     </div>
-    <div class="fin">
-      <Button href={brief()} data-cta-division={division} data-cta-location="final">{copy.cta}</Button>
-      <p class="t-doux">
-        {l.others}{fr ? " : " : ": "}
-        {DIVISION_ORDER.filter((key) => key !== division).map((key) => <TextLink href={localizedPath(lang, `/${key}`)}>{DIVISION_COPY[lang][key].name}</TextLink>)}
-        {division === "creative" && <TextLink href={localizedPath(lang, "/showroom")}>{t("nav.showroom")}</TextLink>}
-      </p>
-    </div>
+    <p class="autres t-doux">
+      {l.others}{fr ? " : " : ": "}
+      {DIVISION_ORDER.filter((key) => key !== division).map((key) => <TextLink href={localizedPath(lang, `/${key}`)}>{DIVISION_COPY[lang][key].name}</TextLink>)}
+      {division === "creative" && <TextLink href={localizedPath(lang, "/showroom")}>{t("nav.showroom")}</TextLink>}
+    </p>
   </Section>
+
+  <CtaContact lang={lang} division={division} from={division} />
 </BaseLayout>
 
 <script>
@@ -231,16 +203,12 @@ const l = fr
 </script>
 
 <style>
-  .verbe {
-    margin: 1.75rem 0 0;
-  }
   .duo {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 3.5rem clamp(2rem, 6vw, 6rem);
   }
   ul,
-  ol,
   dl {
     margin: 0;
     padding: 0;
@@ -278,35 +246,26 @@ const l = fr
     margin-top: auto;
     padding-top: 0.5rem;
   }
-  .repere {
-    margin-top: 3rem;
-  }
-  .fourchettes {
-    margin-top: 1rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    font-variant-numeric: tabular-nums;
-  }
-  .etapes {
-    margin-top: 1.75rem;
-    counter-reset: etape;
-  }
-  .etapes li {
+  .trois {
     display: grid;
-    grid-template-columns: 2.5rem 1fr;
-    padding: 1rem 0;
-    border-top: 1px solid var(--rule);
-    counter-increment: etape;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 0 3rem;
   }
-  .etapes li::before {
-    content: counter(etape);
-    grid-row: 1 / 3;
-    color: var(--accent);
-    font: 300 1.5rem / 1.1 var(--font-display);
+  .intro {
+    margin: 1rem 0 0;
   }
-  .etapes p {
-    margin: 0.35rem 0 0;
+  .intro + .traits {
+    margin-top: 1.25rem;
+  }
+  .intro + .traits li {
+    padding: 0.6rem 0;
+  }
+  .methode {
+    margin: 3rem 0 0;
+  }
+  .engagement {
+    max-width: 40rem;
+    margin: 0 0 1.75rem;
   }
   .roster {
     display: grid;
@@ -323,19 +282,12 @@ const l = fr
     max-width: 42rem;
     text-wrap: pretty;
   }
-  .fin {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 2.5rem;
-    margin-top: 4rem;
-  }
-  .fin p {
+  .autres {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0 1.25rem;
-    margin: 0;
+    margin: 3rem 0 0;
   }
   @media (max-width: 860px) {
     .duo {

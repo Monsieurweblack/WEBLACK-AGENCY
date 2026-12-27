@@ -1,6 +1,6 @@
 ---
 /**
- * En-tête : six rubriques, une action (« Démarrer un brief »), la langue.
+ * En-tête : six rubriques (chacune avec sa phrase), une action (« Démarrer un brief »), la langue.
  *
  * Toujours sur un fond plein, donc toujours lisible : noir sur les pages
  * sombres, ivoire avec texte noir sur les surfaces claires. La page choisit
@@ -15,6 +15,7 @@ import { LOCALES } from "../../i18n/locales";
 import { getMoment } from "../../lib/content";
 import { CONTACT_PHONE } from "../../lib/contact";
 import { briefPath } from "../../lib/offers";
+import { DIVISION_COPY } from "../../lib/divisions";
 
 interface Props {
   lang: Lang;
@@ -25,20 +26,21 @@ interface Props {
 const { lang, translations, tone = "sombre" } = Astro.props;
 const t = useTranslations(lang);
 const currentPath = Astro.url.pathname;
+const fr = lang === "fr";
 const items = (
   [
-    ["nav.talent", "/talent"],
-    ["nav.creative", "/creative"],
-    ["nav.consulting", "/consulting"],
-    ["nav.selectedwork", "/projets"],
-    ["nav.journal", "/journal"],
-    ["nav.about", "/a-propos"],
+    ["nav.talent", "/talent", DIVISION_COPY[lang].talent.verb],
+    ["nav.creative", "/creative", DIVISION_COPY[lang].creative.verb],
+    ["nav.consulting", "/consulting", DIVISION_COPY[lang].consulting.verb],
+    ["nav.selectedwork", "/projets", fr ? "Ce que nous avons mené" : "What we have delivered"],
+    ["nav.journal", "/journal", fr ? "Lire les scènes créatives" : "Reading the creative scenes"],
+    ["nav.about", "/a-propos", fr ? "L’agence et son fondateur" : "The agency and its founder"],
   ] as const
-).map(([label, route]) => {
+).map(([label, route, desc]) => {
   const href = localizedPath(lang, route);
   // « page » sur la rubrique elle-même, « true » sur ses pages filles : l'état actif reste visible en profondeur.
   const current = currentPath === href ? ("page" as const) : currentPath.startsWith(href) ? ("true" as const) : undefined;
-  return { label: t(label), href, current };
+  return { label: t(label), desc, href, current };
 });
 const brief = briefPath(lang, { from: "header" });
 const contact = localizedPath(lang, "/contact");
@@ -58,7 +60,7 @@ const { onAir } = await getMoment(lang);
       <ul>
         {items.map((item) => (
           <li>
-            <a href={item.href} aria-current={item.current}>{item.label}</a>
+            <a href={item.href} aria-current={item.current}>{item.label}<small>{item.desc}</small></a>
           </li>
         ))}
       </ul>
@@ -89,7 +91,7 @@ const { onAir } = await getMoment(lang);
     <ul>
       {items.map((item) => (
         <li>
-          <a href={item.href} aria-current={item.current}>{item.label}</a>
+          <a href={item.href} aria-current={item.current}>{item.label}<small>{item.desc}</small></a>
         </li>
       ))}
     </ul>
@@ -174,6 +176,34 @@ const { onAir } = await getMoment(lang);
     text-decoration-color: var(--trait);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.5em;
+  }
+  /* Une phrase par rubrique : au survol ou au clavier sur grand écran, toujours visible dans le menu mobile. */
+  .rubriques a {
+    position: relative;
+  }
+  .rubriques small {
+    position: absolute;
+    top: calc(100% + 0.9rem);
+    left: -0.75rem;
+    padding: 0.4rem 0.75rem;
+    background: var(--fond);
+    border: 1px solid var(--filet);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duree-reponse) ease;
+  }
+  .rubriques a:hover small,
+  .rubriques a:focus-visible small {
+    opacity: 1;
+  }
+  /* Saisie d'un formulaire : la barre se réduit et laisse la place au champ. */
+  #site-header[data-saisie] .barre {
+    min-height: 2.75rem;
+  }
+  #site-header[data-saisie] .brief {
+    display: none;
   }
   .actions {
     display: flex;
@@ -276,9 +306,15 @@ const { onAir } = await getMoment(lang);
   }
   #site-menu li a {
     display: flex;
-    align-items: center;
-    min-height: 3.25rem;
-    font: 300 1.625rem / 1.2 var(--font-display);
+    flex-direction: column;
+    justify-content: center;
+    min-height: 3.5rem;
+    padding: 0.4rem 0;
+    font: 300 1.5rem / 1.2 var(--font-display);
+  }
+  #site-menu small {
+    color: var(--text-soft);
+    font: 400 0.875rem / 1.4 var(--font-sans);
   }
   #site-menu li a[aria-current] {
     text-decoration: underline;
