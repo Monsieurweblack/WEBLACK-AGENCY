@@ -2,26 +2,20 @@
 import type { Lang } from "../i18n/utils";
 import type { Division, Profile } from "../../functions/lib/inquiryOptions.ts";
 
-/** Quatre étapes, sans délai. Publiées sur l'accueil seulement ; les autres pages y renvoient (PROCESS_LINK). */
+/** Quatre étapes, sans délai : un engagement chiffré ne s'écrit que fourni par l'agence. */
 export const PROCESS: Record<Lang, { title: string; body: string }[]> = {
   fr: [
-    { title: "Brief", body: "Vous décrivez votre projet ; une référence lui est attribuée." },
-    { title: "Qualification", body: "Nous étudions la demande et cadrons le besoin, ensemble." },
-    { title: "Proposition", body: "Périmètre, calendrier, conditions : tout est écrit avant l’engagement." },
-    { title: "Réalisation", body: "La même équipe, du premier échange au dernier livrable." },
+    { title: "Brief", body: "Vous décrivez le projet en quelques minutes. Une référence vous est attribuée dès que la demande est enregistrée." },
+    { title: "Qualification", body: "L'équipe étudie la demande et revient vers vous pour en préciser le cadre, les attentes et le calendrier." },
+    { title: "Proposition", body: "Un périmètre, un calendrier et des conditions construits pour votre projet, avant tout engagement." },
+    { title: "Réalisation", body: "Une même équipe conduit le projet, de la direction au dernier livrable." },
   ],
   en: [
-    { title: "Brief", body: "You describe your project; it is given a reference." },
-    { title: "Qualification", body: "We study the request and frame the need, together." },
-    { title: "Proposal", body: "Scope, timeline, terms: everything is in writing before you commit." },
-    { title: "Delivery", body: "The same team, from the first conversation to the final deliverable." },
+    { title: "Brief", body: "You describe the project in a few minutes. A reference is issued as soon as the request is recorded." },
+    { title: "Qualification", body: "The team reviews the request and comes back to you to clarify scope, expectations and timing." },
+    { title: "Proposal", body: "A scope, timeline and terms built for your project, before any commitment." },
+    { title: "Delivery", body: "One team leads the project, from direction to the final deliverable." },
   ],
-};
-
-/** Une ligne et un lien, à la place du détail des étapes. */
-export const PROCESS_LINK: Record<Lang, { text: string; link: string }> = {
-  fr: { text: "Du brief à la réalisation, chaque projet avance en quatre temps.", link: "Voir la méthode" },
-  en: { text: "From brief to delivery, every project moves in four stages.", link: "See how we work" },
 };
 
 export const OTHER_SERVICE: Record<Lang, string> = {
@@ -29,14 +23,10 @@ export const OTHER_SERVICE: Record<Lang, string> = {
   en: "Another need, to be specified",
 };
 
-/** Avertissement Talent : une fois sur la page Talent, une fois (autrement dit) avant l'envoi d'une candidature. */
+/** Avertissement Talent — jamais de financement, de frais cachés ni de représentation garantie. */
 export const TALENT_TERMS: Record<Lang, string> = {
-  fr: "WEBLACK ne finance pas la participation des talents et ne garantit ni représentation ni sélection. Ce que nous garantissons : un dossier examiné, une réponse, et aucun profil publié sans accord écrit.",
-  en: "WEBLACK does not fund talent participation and guarantees neither representation nor selection. What we do guarantee: an application reviewed, an answer, and no profile published without written consent.",
-};
-export const APPLICATION_TERMS: Record<Lang, string> = {
-  fr: "Une candidature ouvre un examen, pas un engagement. WEBLACK ne prend pas en charge la participation aux événements ; toute collaboration se décide ensuite, au cas par cas, et s’écrit.",
-  en: "An application opens a review, not a commitment. WEBLACK does not cover the cost of taking part in events; any collaboration is decided afterwards, case by case, and put in writing.",
+  fr: "WEBLACK ne finance pas la participation des talents aux événements et ne garantit ni représentation ni engagement. Chaque collaboration est étudiée, puis proposée et contractualisée au cas par cas, selon les prestations effectivement fournies par WEBLACK.",
+  en: "WEBLACK does not fund talent participation in events and guarantees neither representation nor bookings. Each collaboration is reviewed, then proposed and contracted case by case, based on the services WEBLACK actually provides.",
 };
 
 /**

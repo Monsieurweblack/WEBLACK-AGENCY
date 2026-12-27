@@ -1,5 +1,4 @@
 ---
-import { ponctuation } from "../../lib/typography";
 import { useTranslations, type Lang } from "../../i18n/utils";
 
 interface Props {
@@ -15,7 +14,7 @@ const { lang, url, title, label, class: className, iconClass = "h-5 w-5" } = Ast
 const t = useTranslations(lang);
 
 const encodedUrl = encodeURIComponent(url);
-const encodedTitle = encodeURIComponent(ponctuation(title, lang));
+const encodedTitle = encodeURIComponent(title);
 
 const links = [
   { name: "whatsapp", label: t("share.whatsapp"), href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}` },

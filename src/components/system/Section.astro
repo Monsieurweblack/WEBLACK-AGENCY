@@ -1,25 +1,17 @@
 ---
 import "../../styles/system.css";
-/**
- * Section : une surface et une densité. `surtitre` ouvre la section par un
- * filet doré et une ligne en capitales : obligatoire quand le fond passe du
- * noir au crème, ou l'inverse.
- */
+/** Section : une surface et une densité. Deux voisines ne partagent jamais la même composition. */
 interface Props {
   [attr: string]: unknown;
   surface: "noir" | "obsidienne" | "graphite" | "ivoire";
   densite?: "vide" | "lecture" | "plein";
   id?: string;
   label?: string;
-  surtitre?: string;
 }
-const { surface, densite = "lecture", id, label, surtitre, ...rest } = Astro.props;
+const { surface, densite = "lecture", id, label, ...rest } = Astro.props;
 ---
 
-<section class:list={["section", densite]} data-surface={surface} id={id} aria-label={label} {...rest}>
-  {surtitre && <p class="t-surtitre filet">{surtitre}</p>}
-  <slot />
-</section>
+<section class:list={["section", densite]} data-surface={surface} id={id} aria-label={label} {...rest}><slot /></section>
 
 <style>
   .vide {

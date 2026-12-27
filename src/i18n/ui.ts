@@ -21,7 +21,7 @@ const translations = {
     "nav.moment": "En ce moment",
     "nav.showroom": "Showroom",
     "nav.language": "Voir cette page en anglais",
-    "nav.breadcrumb": "Fil d’Ariane",
+    "nav.breadcrumb": "Fil d'Ariane",
     "nav.home": "Accueil",
     "common.newTab": "nouvel onglet",
     "nav.about": "À propos",
@@ -35,6 +35,8 @@ const translations = {
     "nav.close": "Fermer",
     "nav.ariaLabel": "Navigation principale",
 
+
+
     "search.trigger": "Rechercher",
     "search.placeholder": "Rechercher sur WEBLACK…",
     "search.close": "Fermer la recherche",
@@ -45,10 +47,46 @@ const translations = {
     "search.type.work": "Projet",
     "search.type.talent": "Talent",
 
-    "home.work.readCase": "Lire l’étude de cas",
 
+
+
+
+    "home.work.readCase": "Lire l'étude de cas",
+
+
+    "perspective.step1.name": "Potentiel",
+    "perspective.step1.desc": "Identifier.",
+    "perspective.step2.name": "Talent",
+    "perspective.step2.desc": "Développer.",
+    "perspective.step3.name": "Valeur",
+    "perspective.step3.desc": "Structurer.",
+    "perspective.step4.name": "Opportunité",
+    "perspective.step4.desc": "Connecter.",
+    "perspective.step5.name": "Impact",
+    "perspective.step5.desc": "Construire une pertinence durable.",
+
+
+
+
+
+    "about.hero.title": "Une agence créative indépendante, de l'Afrique vers le monde.",
+    "about.intro":
+      "Fondée en 2010, WEBLACK est une structure indépendante qui évolue à l’intersection du talent, de la création et de la stratégie.",
+    "about.body1":
+      "WEBLACK accompagne talents, créateurs et marques dans la construction de leur identité, leur développement et leur rayonnement, de la conception à la mise en œuvre des projets.",
+    "about.body2":
+      "Son approche repose sur une conviction simple : le potentiel ne prend de la valeur que lorsqu’il est accompagné d’une vision, d’une exigence et d’un véritable savoir-faire.",
+    "about.body3":
+      "Portée par une vision africaine et afro-descendante, WEBLACK développe des collaborations et des projets à dimension internationale, en connectant talents, industries créatives et marchés — de l’Afrique vers le monde.",
+    "about.vision.title": "Notre ambition",
+    "about.vision.body":
+      "Construire une référence indépendante dans le management des talents et les industries créatives, en faisant émerger des personnalités, des marques et des projets qui comptent. Chaque collaboration est pensée comme un projet à part entière : une vision claire, une exécution exigeante, et une valeur culturelle qui dépasse le temps d’une campagne.",
+    "about.founder.eyebrow": "Fondateur",
     "about.founder.name": "Deo-Gratias Kpodo",
     "about.founder.role": "Fondateur & Directeur créatif",
+    "about.founder.bio.short":
+      "Entrepreneur et stratège, Deo-Gratias Kpodo fonde WEBLACK en 2010. Depuis, il accompagne maisons de mode, institutions et talents dans leur stratégie de marque et leur rayonnement international.",
+    "about.founder.bio.cta": "Lire la biographie",
 
     "talent.category.models": "Mannequins",
     "talent.category.creatives": "Créatifs",
@@ -61,12 +99,20 @@ const translations = {
     "talent.back": "Tous les talents",
     "talent.highlights": "Parcours",
 
+
+
+
+
+
+
+
+
     "talentApplication.seo.title": "Candidature Talent",
     "talentApplication.closed.title": "Candidatures temporairement fermées",
     "talentApplication.minors.title": "Les candidatures sont réservées aux personnes de 18 ans et plus.",
     "talentApplication.back": "Retour à Talent",
     "talentApplication.progress": "Étape {n} sur 5",
-    "talentApplication.requiredNote": "Les champs marqués * sont obligatoires ; les autres sont facultatifs. Vos réponses restent disponibles d’une étape à l’autre tant que cette page reste ouverte.",
+    "talentApplication.requiredNote": "Les champs marqués * sont obligatoires ; les autres sont facultatifs. Vos réponses restent disponibles d'une étape à l'autre tant que cette page reste ouverte.",
     "talentApplication.step.1.title": "Identité et coordonnées",
     "talentApplication.step.2.title": "Profil et expérience",
     "talentApplication.step.3.title": "Profil et mensurations",
@@ -76,14 +122,14 @@ const translations = {
     "talentApplication.nav.continue": "Continuer",
     "talentApplication.nav.submit": "Envoyer ma candidature",
     "talentApplication.nav.submitting": "Envoi en cours…",
-    "talentApplication.nav.retry": "Réessayer l’envoi",
+    "talentApplication.nav.retry": "Réessayer l'envoi",
     "talentApplication.selectPlaceholder": "Choisir…",
     "talentApplication.optional": "facultatif",
 
     "talentApplication.field.firstName": "Prénom",
     "talentApplication.field.lastName": "Nom",
     "talentApplication.field.birthDate": "Date de naissance",
-    "talentApplication.help.birthDate": "Format jour / mois / année. L’âge est vérifié dans votre navigateur puis par notre serveur.",
+    "talentApplication.help.birthDate": "Format jour / mois / année. L'âge est vérifié dans votre navigateur puis par notre serveur.",
     "talentApplication.field.city": "Ville",
     "talentApplication.field.country": "Pays",
     "talentApplication.help.country": "Commencez à saisir, puis choisissez dans la liste.",
@@ -106,13 +152,13 @@ const translations = {
     "talentApplication.option.level.some_experience": "Intermédiaire",
     "talentApplication.option.level.experienced": "Expérimenté·e",
     "talentApplication.option.level.professional": "Professionnel·le",
-    "talentApplication.field.experienceDuration": "Durée d’expérience",
+    "talentApplication.field.experienceDuration": "Durée d'expérience",
     "talentApplication.option.duration.none": "Aucune expérience",
-    "talentApplication.option.duration.lt1": "Moins d’un an",
+    "talentApplication.option.duration.lt1": "Moins d'un an",
     "talentApplication.option.duration.1to3": "1 à 3 ans",
     "talentApplication.option.duration.3to5": "3 à 5 ans",
     "talentApplication.option.duration.gt5": "Plus de 5 ans",
-    "talentApplication.help.experience": "Le niveau décrit votre pratique ; la durée, depuis combien de temps vous l’exercez.",
+    "talentApplication.help.experience": "Le niveau décrit votre pratique ; la durée, depuis combien de temps vous l'exercez.",
     "talentApplication.field.portfolioLinks": "Liens portfolio, vidéo ou profil professionnel",
     "talentApplication.help.portfolioLinks": "Une adresse par ligne, 5 maximum, commençant par https://",
     "talentApplication.field.instagram": "Instagram",
@@ -120,7 +166,7 @@ const translations = {
     "talentApplication.field.currentAgency": "Agence actuelle",
     "talentApplication.field.exclusivity": "Exclusivité éventuelle",
 
-    "talentApplication.field.measurementsNote": "Tout est facultatif et aucune mesure n’est éliminatoire. Ces informations aident l’équipe à proposer votre profil pour certains castings (défilés, essayages, campagnes). Laissez vide ce que vous ne connaissez pas.",
+    "talentApplication.field.measurementsNote": "Tout est facultatif et aucune mesure n'est éliminatoire. Ces informations aident l'équipe à proposer votre profil pour certains castings (défilés, essayages, campagnes). Laissez vide ce que vous ne connaissez pas.",
     "talentApplication.field.measurementsLimitedNote": "Pour ce profil, seules la taille, la couleur des yeux et des cheveux sont utiles.",
     "talentApplication.field.heightCm": "Taille (cm)",
     "talentApplication.field.chestCm": "Poitrine (cm)",
@@ -159,10 +205,10 @@ const translations = {
     "talentApplication.photo.uploading": "Envoi en cours…",
     "talentApplication.photo.uploaded": "Photo envoyée",
     "talentApplication.photo.retry": "Réessayer",
-    "talentApplication.photo.error": "Échec de l’envoi — vérifiez votre connexion puis réessayez.",
+    "talentApplication.photo.error": "Échec de l'envoi — vérifiez votre connexion puis réessayez.",
     "talentApplication.photo.invalidType": "Format non accepté — JPEG, PNG ou WebP uniquement.",
     "talentApplication.photo.tooLarge": "Fichier trop volumineux — 20 Mo maximum.",
-    "talentApplication.photo.formats": "Trois photos obligatoires (portrait, profil, en pied) et jusqu’à trois complémentaires. JPEG, PNG ou WebP, 20 Mo maximum par fichier. Les photos d’iPhone sont acceptées ; les données de localisation sont retirées. Aucune photo dénudée.",
+    "talentApplication.photo.formats": "Trois photos obligatoires (portrait, profil, en pied) et jusqu'à trois complémentaires. JPEG, PNG ou WebP, 20 Mo maximum par fichier. Les photos d'iPhone sont acceptées ; les données de localisation sont retirées. Aucune photo dénudée.",
 
     "talentApplication.field.languages": "Langues parlées",
     "talentApplication.field.languagesSearch": "Rechercher une langue",
@@ -174,7 +220,7 @@ const translations = {
     "talentApplication.option.mobility.international": "Internationale",
     "talentApplication.option.mobilityHint.local": "Ville ou région",
     "talentApplication.option.mobilityHint.national": "Déplacements dans le pays",
-    "talentApplication.option.mobilityHint.international": "Disponible pour des projets à l’étranger",
+    "talentApplication.option.mobilityHint.international": "Disponible pour des projets à l'étranger",
     "talentApplication.field.desiredProjects": "Types de projets recherchés",
     "talentApplication.option.project.runway": "Défilés de mode",
     "talentApplication.option.project.editorial": "Éditoriaux et magazines",
@@ -188,10 +234,10 @@ const translations = {
     "talentApplication.review.title": "Vérifiez votre candidature",
     "talentApplication.review.edit": "Modifier",
     "talentApplication.review.photos": "photo(s)",
-    "talentApplication.field.accuracyConfirmed": "Je confirme l’exactitude des informations fournies.",
-    "talentApplication.field.privacyNoticeAccepted": "J’ai pris connaissance de la notice de confidentialité.",
+    "talentApplication.field.accuracyConfirmed": "Je confirme l'exactitude des informations fournies.",
+    "talentApplication.field.privacyNoticeAccepted": "J'ai pris connaissance de la notice de confidentialité.",
     "talentApplication.privacyNotice.title": "Notice de confidentialité",
-    "talentApplication.privacyScope": "Cette prise de connaissance sert uniquement à l’examen de votre candidature. Elle n’autorise ni la publication de vos photos, ni leur utilisation commerciale.",
+    "talentApplication.privacyScope": "Cette prise de connaissance sert uniquement à l'examen de votre candidature. Elle n'autorise ni la publication de vos photos, ni leur utilisation commerciale.",
 
     "talentApplication.error.required": "Ce champ est obligatoire.",
     "talentApplication.error.email": "Adresse e-mail invalide.",
@@ -205,25 +251,25 @@ const translations = {
     "talentApplication.error.invalidChoice": "Choisissez une option proposée.",
     "talentApplication.error.languages": "Choisissez au moins une langue, ou précisez-en une.",
     "talentApplication.error.photoRequired": "Cette photo est obligatoire.",
-    "talentApplication.error.photoPending": "Attendez la fin de l’envoi des photos.",
-    "talentApplication.error.photoExpired": "Une photo a expiré avant l’envoi : renvoyez-la à l’étape 4.",
+    "talentApplication.error.photoPending": "Attendez la fin de l'envoi des photos.",
+    "talentApplication.error.photoExpired": "Une photo a expiré avant l'envoi : renvoyez-la à l'étape 4.",
     "talentApplication.error.shoeSystem": "Précisez le système de pointure.",
     "talentApplication.error.rateLimited": "Trop de tentatives — réessayez dans quelques minutes.",
-    "talentApplication.error.generic": "L’envoi n’a pas abouti. Vos réponses sont conservées — réessayez.",
+    "talentApplication.error.generic": "L'envoi n'a pas abouti. Vos réponses sont conservées — réessayez.",
     "talentApplication.error.validation": "Certains champs doivent être corrigés.",
     "talentApplication.error.closed": "Les candidatures ne sont plus ouvertes pour le moment.",
-    "talentApplication.success.title": "Votre candidature est bien reçue.",
-    "talentApplication.success.default": "Merci. Votre candidature est bien enregistrée ; elle sera examinée par notre équipe.",
+    "talentApplication.success.title": "Candidature envoyée",
+    "talentApplication.success.default": "Merci. Votre candidature a bien été enregistrée ; notre équipe l'examinera avec attention.",
     "talentApplication.success.reference": "Référence",
-    "talentApplication.success.emailSent": "Un e-mail de confirmation vient de vous être envoyé. S’il n’apparaît pas, vérifiez vos courriers indésirables.",
-    "talentApplication.success.emailPending": "Votre candidature est bien enregistrée. L’e-mail de confirmation peut arriver avec du retard : conservez votre référence ci-dessous.",
+    "talentApplication.success.emailSent": "Un e-mail de confirmation vient de vous être envoyé. S'il n'apparaît pas, vérifiez vos courriers indésirables.",
+    "talentApplication.success.emailPending": "Votre candidature est bien enregistrée. L'e-mail de confirmation peut arriver avec du retard : conservez votre référence ci-dessous.",
     "talentApplication.error.unavailable": "Le service est momentanément indisponible. Vos réponses sont conservées — réessayez dans quelques minutes.",
     "talentApplication.error.network": "La connexion a été interrompue. Vos réponses sont conservées : réessayez, aucune candidature en double ne sera créée.",
-    "talentApplication.error.photoReused": "Une photo est déjà associée à une autre candidature : envoyez-la de nouveau à l’étape 4.",
+    "talentApplication.error.photoReused": "Une photo est déjà associée à une autre candidature : envoyez-la de nouveau à l'étape 4.",
     "talentApplication.heading": "Candidature WEBLACK TALENTS",
     "talentApplication.pdf.title": "Préférez-vous un dossier PDF ?",
-    "talentApplication.pdf.text": "Le formulaire en ligne reste la voie recommandée : il enregistre votre dossier immédiatement et vous envoie une confirmation. Si vous ne pouvez pas l’utiliser, téléchargez le dossier PDF, remplissez-le, puis envoyez-le avec vos trois photos à {email}.",
-    "talentApplication.pdf.note": "Un dossier envoyé par e-mail ne déclenche pas de confirmation automatique. N’envoyez pas la même candidature par les deux voies.",
+    "talentApplication.pdf.text": "Le formulaire en ligne reste la voie recommandée : il enregistre votre dossier immédiatement et vous envoie une confirmation. Si vous ne pouvez pas l'utiliser, téléchargez le dossier PDF, remplissez-le, puis envoyez-le avec vos trois photos à {email}.",
+    "talentApplication.pdf.note": "Un dossier envoyé par e-mail ne déclenche pas de confirmation automatique. N'envoyez pas la même candidature par les deux voies.",
     "talentApplication.pdf.downloadFr": "Dossier PDF en français",
     "talentApplication.pdf.downloadEn": "PDF form in English",
     "talentApplication.pdf.size": "PDF remplissable",
@@ -231,11 +277,11 @@ const translations = {
     "talentApplication.welcome.eyebrow": "WEBLACK TALENTS · Candidature",
     "talentApplication.welcome.title": "Votre talent mérite une nouvelle perspective.",
     "talentApplication.welcome.subtitle": "Présentez votre univers, votre expérience et votre potentiel.",
-    "talentApplication.welcome.selection": "Chaque dossier est examiné par l’équipe WEBLACK habilitée. La candidature s’adresse aux mannequins, aux modèles et aux profils créatifs — débutant·e·s comme confirmé·e·s.",
+    "talentApplication.welcome.selection": "Chaque dossier est examiné par l'équipe WEBLACK habilitée. La candidature s'adresse aux mannequins, aux modèles et aux profils créatifs — débutant·e·s comme confirmé·e·s.",
     "talentApplication.welcome.audience": "Qui peut candidater",
-    "talentApplication.welcome.fact.age": "Les personnes de 18 ans et plus — l’âge est vérifié à l’envoi.",
+    "talentApplication.welcome.fact.age": "Les personnes de 18 ans et plus — l'âge est vérifié à l'envoi.",
     "talentApplication.welcome.fact.account": "Aucun compte à créer : un formulaire en cinq étapes, en français ou en anglais.",
-    "talentApplication.welcome.fact.privacy": "Vos informations servent uniquement à l’examen de votre dossier, conformément à la notice de confidentialité.",
+    "talentApplication.welcome.fact.privacy": "Vos informations servent uniquement à l'examen de votre dossier, conformément à la notice de confidentialité.",
     "talentApplication.welcome.prepare": "À préparer",
     "talentApplication.welcome.prepare.photos": "Trois photos récentes : portrait, profil et en pied, habillé·e. JPEG, PNG ou WebP, 20 Mo maximum chacune.",
     "talentApplication.welcome.prepare.links": "Vos liens portfolio ou réseaux, si vous en avez.",
@@ -263,52 +309,61 @@ const translations = {
     "talentApplication.stepper.done": "validée",
     "talentApplication.stepper.current": "en cours",
     "talentApplication.stepper.todo": "à compléter",
+    "talentApplication.progress.validated": "{n} étape(s) sur 5 validée(s)",
     "talentApplication.nav.review": "Vérifier mon dossier",
     "talentApplication.nav.backToReview": "Retour à la vérification",
     "talentApplication.errorSummary": "{n} point(s) à corriger dans cette étape :",
     "talentApplication.step1.ageNotice": "Candidatures réservées aux personnes de 18 ans et plus. Votre date de naissance est vérifiée dans votre navigateur puis par notre serveur : les candidatures de personnes mineures ne sont pas acceptées.",
     "talentApplication.beginnersWelcome": "Débutant·e sans book : bienvenue.",
-    "talentApplication.beginnersWelcome.text": "Votre niveau ne vous désavantage pas : il aide seulement l’équipe à vous proposer les bons projets.",
+    "talentApplication.beginnersWelcome.text": "Votre niveau ne vous désavantage pas : il aide seulement l'équipe à vous proposer les bons projets.",
     "talentApplication.option.unit.cm": "cm",
     "talentApplication.photo.guide.portrait": "Visage de face, cadré aux épaules, lumière naturelle, sans filtre.",
     "talentApplication.photo.guide.profile": "Visage de côté, cheveux dégagés si possible.",
     "talentApplication.photo.guide.full_length": "De la tête aux pieds, habillé·e, tenue simple et ajustée.",
     "talentApplication.photo.guide.extra": "Une image qui montre votre univers : défilé, éditorial, création.",
     "talentApplication.photo.drop": "Glissez une photo ici",
-    "talentApplication.photo.preparing": "Préparation de l’image…",
+    "talentApplication.photo.preparing": "Préparation de l'image…",
     "talentApplication.photo.remove": "Supprimer",
-    "talentApplication.photo.noFilters": "Aucun filtre ni retouche : chaque photo est seulement redimensionnée (1600 px au plus) et ses données de localisation sont retirées avant l’envoi.",
+    "talentApplication.photo.noFilters": "Aucun filtre ni retouche : chaque photo est seulement redimensionnée (1600 px au plus) et ses données de localisation sont retirées avant l'envoi.",
     "talentApplication.photo.dropInvalid": "Déposez un seul fichier image.",
     "talentApplication.languages.remove": "Retirer {name}",
     "talentApplication.languages.noMatch": "Aucune langue ne correspond : utilisez « Autre langue ».",
     "talentApplication.success.next.title": "Et maintenant ?",
-    "talentApplication.success.next.text": "L’équipe WEBLACK examine chaque dossier reçu. Si votre profil correspond à un projet, elle vous contactera par e-mail ou par téléphone. Conservez votre référence pour toute question.",
+    "talentApplication.success.next.text": "L'équipe WEBLACK examine chaque dossier reçu. Si votre profil correspond à un projet, elle vous contactera par e-mail ou par téléphone. Conservez votre référence pour toute question.",
     "talentApplication.success.backToTalent": "Découvrir WEBLACK Talent",
-    "talentApplication.success.home": "Retour à l’accueil",
+    "talentApplication.success.home": "Retour à l'accueil",
+
+
 
     "selectedwork.detail.context": "Contexte",
-    "selectedwork.detail.role": "Notre rôle",
+    "selectedwork.detail.challenge": "Enjeu",
+    "selectedwork.detail.role": "Rôle de WEBLACK",
     "selectedwork.detail.disciplines": "Disciplines",
-    "selectedwork.detail.deliverables": "Livrables",
-    "selectedwork.detail.results": "Retombées",
+    "selectedwork.detail.response": "Réponse créative",
+    "selectedwork.detail.results": "Résultats",
     "selectedwork.detail.related": "Projets liés",
     "selectedwork.empty": "Aucun projet publié pour le moment.",
 
+
+
+
+
+
     "newsletter.popup.eyebrow": "La lettre WEBLACK",
-    "newsletter.popup.title": "Recevez la lettre WEBLACK.",
-    "newsletter.popup.lead": "Les rendez-vous des scènes créatives, vérifiés à leur source, et les parutions du Journal. Sans bruit, sans revente de votre adresse.",
+    "newsletter.popup.title": "Les rendez-vous qu'on regrette d'avoir manqués.",
+    "newsletter.popup.lead": "Expositions, semaines de mode, rencontres : les rendez-vous des scènes créatives internationales, vérifiés un par un à leur source officielle — avec les parutions du Journal.",
     "newsletter.popup.close": "Fermer",
-    "newsletter.title": "La lettre WEBLACK.",
-    "newsletter.intro": "Les rendez-vous des scènes créatives, vérifiés à leur source, et les parutions du Journal. Sans bruit, sans revente de votre adresse.",
-    "newsletter.field": "E-mail",
+    "newsletter.title": "La lettre WEBLACK",
+    "newsletter.intro": "Les rendez-vous des scènes créatives internationales, vérifiés à leur source, et les parutions du Journal. Envoyée seulement quand il y a quelque chose à dire.",
+    "newsletter.field": "Adresse e-mail",
     "newsletter.submit": "Recevoir la lettre",
     "newsletter.sending": "Envoi…",
     "newsletter.success": "Inscription enregistrée. À bientôt.",
     "newsletter.already": "Cette adresse est déjà inscrite.",
     "newsletter.invalid": "Cette adresse ne semble pas valide.",
-    "newsletter.unconfigured": "Le service d’inscription n’est pas encore actif. Réessayez plus tard.",
-    "newsletter.error": "L’inscription n’a pas pu être enregistrée. Réessayez dans un instant.",
-    "newsletter.consent": "Votre adresse sert uniquement à l’envoi de cette lettre. Désinscription possible à tout moment.",
+    "newsletter.unconfigured": "Le service d'inscription n'est pas encore actif. Réessayez plus tard.",
+    "newsletter.error": "L'inscription n'a pas pu être enregistrée. Réessayez dans un instant.",
+    "newsletter.consent": "Votre adresse sert uniquement à l'envoi de cette lettre. Désinscription possible à tout moment.",
     "newsletter.privacy": "Politique de confidentialité",
     "agenda.status.UPCOMING": "À venir",
     "agenda.status.ONGOING": "En cours",
@@ -322,17 +377,14 @@ const translations = {
     "agenda.label.time": "Horaire",
     "agenda.official": "Page officielle",
     "agenda.archive.label": "Archive · Événement terminé",
-    "agenda.archive.notice": "Cet événement est terminé. Sa page est conservée en archive, telle qu’elle a été vérifiée sur la page officielle.",
+    "agenda.archive.notice": "Cet événement est terminé. Sa page est conservée en archive, telle qu'elle a été vérifiée sur la page officielle.",
     "agenda.verifiedOn": "Vérifié le",
     "agenda.sources": "Pages consultées",
     "agenda.dateTo": "au",
-    "journal.hero.eyebrow": "Le Journal",
-    "journal.readingTime": "min de lecture",
-    "journal.founderPortrait": "Portrait : Deo-Gratias Kpodo, fondateur de WEBLACK",
-    "journal.hero.title": "Les scènes créatives africaines et afro-descendantes, racontées de l’intérieur.",
-    "journal.seo.title": "Journal : scènes créatives africaines et afro-descendantes",
+    "journal.hero.title": "Projets, entretiens et regards sur la création.",
+    "journal.seo.title": "Journal — Récits, entretiens, analyses",
     "journal.seo.description":
-      "Créateurs, marques et institutions : récits de projets, entretiens et analyses des scènes créatives, de Paris à Bamako, par l’équipe WEBLACK.",
+      "Récits de projets, entretiens et regards sur la création, la mode et la culture par l’équipe WEBLACK.",
     "journal.filter.all": "Tous",
     "view.label": "Affichage des articles",
     "view.grid": "Grille",
@@ -356,7 +408,7 @@ const translations = {
     "journal.readMore": "Lire l’article",
     "journal.empty": "Aucun article publié pour le moment.",
     "journal.featured.eyebrow": "À la une",
-    "journal.latest.title": "Derniers articles.",
+    "journal.latest.title": "Dernières actualités",
     "journal.byline.by": "Par",
     "journal.related.title": "Articles associés",
 
@@ -393,14 +445,13 @@ const translations = {
     "live.header.onair": "En direct",
     "live.priority.eyebrow": "En direct",
 
-    "boutique.seo.title": "Showroom : pièces de créateurs africains, sur demande",
-    "boutique.creativeLink": "Découvrir la division Créatif",
-    "boutique.hero.eyebrow": "Pièces de créateurs",
-    "boutique.hero.title": "Des pièces à découvrir, sur demande.",
-    "boutique.hero.intro": "Une sélection courte de pièces de créateurs africains, présentées aux marques, aux médias et aux collectionneurs. Chaque pièce est disponible sur demande : écrivez-nous, nous organisons la suite.",
-    "boutique.seo.description": "Marques, médias et collectionneurs : des pièces de créateurs africains présentées sur demande par WEBLACK, agence créative à Paris et Bamako.",
+    "boutique.seo.title": "Showroom : pièces de créateurs africains",
+    "boutique.creativeLink": "Le Showroom prolonge la division Créatif",
+    "boutique.hero.title": "Showroom WEBLACK",
+    "boutique.hero.intro": "Des pièces, des éditions et des savoir-faire, présentés avec leur contexte.",
+    "boutique.seo.description": "Le Showroom WEBLACK présente des pièces de créateurs, dont la collection Bogolan Renaissance. Prix et disponibilité sur demande.",
     "boutique.search.label": "Rechercher",
-    "boutique.search.placeholder": "Rechercher une pièce, une collection…",
+    "boutique.search.placeholder": "Rechercher un produit, une collection...",
     "boutique.filter.legend": "Filtrer le catalogue",
     "boutique.filter.category": "Catégorie",
     "boutique.filter.collection": "Collection",
@@ -419,18 +470,34 @@ const translations = {
     "boutique.price.from": "À partir de",
     "boutique.price.request": "Sur demande",
     "boutique.empty": "Le catalogue est en préparation.",
-    "boutique.noResults": "Aucune pièce ne correspond à cette recherche.",
+    "boutique.noResults": "Aucun produit ne correspond à cette recherche.",
     "boutique.productCode": "Référence",
-    "boutique.cta.inquiry": "Demander cette pièce",
+    "boutique.cta.inquiry": "Demander des informations",
     "boutique.cta.externalShop": "Voir chez le créateur",
-    "boutique.related.title": "Pièces associées",
+    "boutique.related.title": "Produits associés",
     "boutique.downloads.title": "Téléchargements",
     "boutique.gallery.next": "Image suivante",
     "boutique.gallery.previous": "Image précédente",
     "boutique.gallery.close": "Fermer la galerie",
-    "boutique.gallery.open": "Agrandir l’image",
+    "boutique.gallery.open": "Agrandir l'image",
     "boutique.collection.viewCatalogue": "Voir tout le Showroom",
 
+    "responsibility.hero.eyebrow": "Responsabilité",
+    "responsibility.hero.title": "Une pratique documentée, pas une promesse.",
+    "responsibility.hero.lead":
+      "WEBLACK s’engage sur des principes concrets, sans allégation que nous ne pouvons pas justifier.",
+    "responsibility.people.name": "Personnes",
+    "responsibility.people.desc":
+      "Égalité des chances, développement des talents et représentation équitable dans chaque collaboration.",
+    "responsibility.culture.name": "Culture",
+    "responsibility.culture.desc":
+      "Échange culturel, représentation juste des créateurs et préservation des savoir-faire créatifs.",
+    "responsibility.practice.name": "Pratique",
+    "responsibility.practice.desc":
+      "Choix de production responsables lorsqu’ils sont applicables, et réduction du gaspillage dans nos productions.",
+
+
+    "contact.info.address.label": "Agence créative indépendante. Une vision africaine et afro-descendante, au rayonnement international.",
     "contact.info.email.label": "E-mail",
 
     "footer.tagline": "Talent. Créativité. Culture.",
@@ -446,7 +513,7 @@ const translations = {
     "footer.privacy": "Politique de confidentialité",
     "footer.privacyPreferences": "Préférences de confidentialité",
     "footer.rights": "Tous droits réservés.",
-    "footer.since": "Agence créative indépendante, fondée en 2010. Paris et Bamako.",
+    "footer.since": "Fondée en 2010",
 
     "consent.banner.text": "Nous utilisons Google Analytics pour mesurer l’audience du site. Ces données ne sont collectées qu’avec votre accord.",
     "consent.banner.learnMore": "En savoir plus",
@@ -472,9 +539,9 @@ const translations = {
     "share.copy": "Copier le lien",
     "share.copied": "Lien copié",
 
-    "seo.default.title": "WEBLACK — Agence créative, de l’Afrique vers le monde",
+    "seo.default.title": "WEBLACK — Agence créative, de l'Afrique vers le monde",
     "seo.default.description":
-      "WEBLACK, agence créative indépendante à Paris et Bamako : représentation de talents, direction créative et conseil en stratégie de marque.",
+      "WEBLACK, agence créative indépendante depuis 2010 : talents, direction créative et conseil de marque pour les industries créatives africaines et afro-diasporiques.",
     "seo.ogImage.alt": "WEBLACK, agence créative indépendante",
 
     "common.readMore": "En savoir plus",
@@ -486,7 +553,7 @@ const translations = {
   en: {
     "nav.brief": "Start a brief",
     "nav.apply": "Apply",
-    "nav.moment": "Now",
+    "nav.moment": "What's on",
     "nav.showroom": "Showroom",
     "nav.language": "View this page in French",
     "nav.breadcrumb": "Breadcrumb",
@@ -503,6 +570,8 @@ const translations = {
     "nav.close": "Close",
     "nav.ariaLabel": "Main navigation",
 
+
+
     "search.trigger": "Search",
     "search.placeholder": "Search WEBLACK…",
     "search.close": "Close search",
@@ -513,10 +582,46 @@ const translations = {
     "search.type.work": "Work",
     "search.type.talent": "Talent",
 
+
+
+
+
     "home.work.readCase": "Read the case study",
 
+
+    "perspective.step1.name": "Potential",
+    "perspective.step1.desc": "Identify.",
+    "perspective.step2.name": "Talent",
+    "perspective.step2.desc": "Develop.",
+    "perspective.step3.name": "Value",
+    "perspective.step3.desc": "Structure.",
+    "perspective.step4.name": "Opportunity",
+    "perspective.step4.desc": "Connect.",
+    "perspective.step5.name": "Impact",
+    "perspective.step5.desc": "Build lasting relevance.",
+
+
+
+
+
+    "about.hero.title": "An independent creative agency, from Africa to the world.",
+    "about.intro":
+      "Founded in 2010, WEBLACK is an independent structure operating at the intersection of talent, creativity and strategy.",
+    "about.body1":
+      "WEBLACK supports talents, creators and brands in building their identity, their development and their influence, from concept through to execution.",
+    "about.body2":
+      "Its approach rests on a simple conviction: potential only gains value when paired with vision, rigour and genuine expertise.",
+    "about.body3":
+      "Driven by an African and Afro-descendant vision, WEBLACK develops collaborations and projects with international reach, connecting talent, creative industries and markets — from Africa to the world.",
+    "about.vision.title": "Our ambition",
+    "about.vision.body":
+      "To build an independent reference in talent management and the creative industries, bringing forward personalities, brands and projects that matter. Every collaboration is treated as a project in its own right: a clear vision, rigorous execution, and cultural value that outlasts any single campaign.",
+    "about.founder.eyebrow": "Founder",
     "about.founder.name": "Deo-Gratias Kpodo",
     "about.founder.role": "Founder & Creative Director",
+    "about.founder.bio.short":
+      "Entrepreneur and strategist, Deo-Gratias Kpodo founded WEBLACK in 2010. Since then, he has guided fashion houses, institutions and talents through brand strategy and international growth.",
+    "about.founder.bio.cta": "Read the biography",
 
     "talent.category.models": "Models",
     "talent.category.creatives": "Creatives",
@@ -528,6 +633,14 @@ const translations = {
     "talent.cta.book": "Book / Collaborate",
     "talent.back": "All talent",
     "talent.highlights": "Track record",
+
+
+
+
+
+
+
+
 
     "talentApplication.seo.title": "Talent Application",
     "talentApplication.closed.title": "Applications temporarily closed",
@@ -588,7 +701,7 @@ const translations = {
     "talentApplication.field.currentAgency": "Current agency",
     "talentApplication.field.exclusivity": "Exclusivity, if any",
 
-    "talentApplication.field.measurementsNote": "Everything here is optional and no measurement is disqualifying. These details help the team put your profile forward for certain castings (runway, fittings, campaigns). Leave blank anything you don’t know.",
+    "talentApplication.field.measurementsNote": "Everything here is optional and no measurement is disqualifying. These details help the team put your profile forward for certain castings (runway, fittings, campaigns). Leave blank anything you don't know.",
     "talentApplication.field.measurementsLimitedNote": "For this profile, only height, eye colour and hair colour are useful.",
     "talentApplication.field.heightCm": "Height (cm)",
     "talentApplication.field.chestCm": "Chest (cm)",
@@ -731,6 +844,7 @@ const translations = {
     "talentApplication.stepper.done": "validated",
     "talentApplication.stepper.current": "current",
     "talentApplication.stepper.todo": "to complete",
+    "talentApplication.progress.validated": "{n} of 5 steps validated",
     "talentApplication.nav.review": "Review my application",
     "talentApplication.nav.backToReview": "Back to review",
     "talentApplication.errorSummary": "{n} item(s) to fix on this step:",
@@ -754,21 +868,29 @@ const translations = {
     "talentApplication.success.backToTalent": "Discover WEBLACK Talent",
     "talentApplication.success.home": "Back to home",
 
+
+
     "selectedwork.detail.context": "Context",
-    "selectedwork.detail.role": "Our role",
+    "selectedwork.detail.challenge": "Challenge",
+    "selectedwork.detail.role": "WEBLACK's role",
     "selectedwork.detail.disciplines": "Disciplines",
-    "selectedwork.detail.deliverables": "Deliverables",
-    "selectedwork.detail.results": "Impact",
-    "selectedwork.detail.related": "Related projects",
+    "selectedwork.detail.response": "Creative response",
+    "selectedwork.detail.results": "Results",
+    "selectedwork.detail.related": "Related work",
     "selectedwork.empty": "No work published yet.",
 
+
+
+
+
+
     "newsletter.popup.eyebrow": "The WEBLACK letter",
-    "newsletter.popup.title": "Get the WEBLACK letter.",
-    "newsletter.popup.lead": "Dates from the creative scenes, checked at the source, and new pieces from the Journal. No noise, and your address is never sold.",
+    "newsletter.popup.title": "The dates you’d regret missing.",
+    "newsletter.popup.lead": "Exhibitions, fashion weeks, gatherings: dates from international creative scenes, each one verified against its official source — alongside new Journal pieces.",
     "newsletter.popup.close": "Close",
-    "newsletter.title": "The WEBLACK letter.",
-    "newsletter.intro": "Dates from the creative scenes, checked at the source, and new pieces from the Journal. No noise, and your address is never sold.",
-    "newsletter.field": "Email",
+    "newsletter.title": "The WEBLACK letter",
+    "newsletter.intro": "Dates from international creative scenes, verified at source, and new Journal pieces. Sent only when there is something worth saying.",
+    "newsletter.field": "Email address",
     "newsletter.submit": "Get the letter",
     "newsletter.sending": "Sending…",
     "newsletter.success": "You’re subscribed. See you soon.",
@@ -794,13 +916,10 @@ const translations = {
     "agenda.verifiedOn": "Verified on",
     "agenda.sources": "Pages consulted",
     "agenda.dateTo": "to",
-    "journal.hero.eyebrow": "The Journal",
-    "journal.readingTime": "min read",
-    "journal.founderPortrait": "Portrait: Deo-Gratias Kpodo, founder of WEBLACK",
-    "journal.hero.title": "African and Afro-descendant creative scenes, told from the inside.",
-    "journal.seo.title": "Journal: African and Afro-descendant creative scenes",
+    "journal.hero.title": "Projects, interviews and perspectives on creativity.",
+    "journal.seo.title": "Journal — Stories & Perspectives",
     "journal.seo.description":
-      "For designers, brands and institutions: project stories, interviews and analysis from the creative scenes, from Paris to Bamako, by WEBLACK.",
+      "Project stories, interviews and perspectives on creation, fashion and culture from the WEBLACK team.",
     "journal.filter.all": "All",
     "view.label": "Article layout",
     "view.grid": "Grid",
@@ -824,9 +943,9 @@ const translations = {
     "journal.readMore": "Read the article",
     "journal.empty": "No articles published yet.",
     "journal.featured.eyebrow": "Featured",
-    "journal.latest.title": "Latest articles.",
+    "journal.latest.title": "Latest News",
     "journal.byline.by": "By",
-    "journal.related.title": "Related articles",
+    "journal.related.title": "Related Articles",
 
     "comments.title": "Comments",
     "comments.empty": "No comments yet.",
@@ -852,7 +971,7 @@ const translations = {
     "live.countdown.minute": "min",
     "live.countdown.second": "s",
     "live.chat.title": "Live chat",
-    "live.chat.unavailable": "Chat isn’t available for this broadcast.",
+    "live.chat.unavailable": "Chat isn't available for this broadcast.",
     "live.cta.addToCalendar": "Add to calendar",
     "live.cta.share": "View page",
     "live.event.watchLive": "Watch live",
@@ -861,14 +980,13 @@ const translations = {
     "live.header.onair": "Live",
     "live.priority.eyebrow": "Live",
 
-    "boutique.seo.title": "Showroom: pieces by African designers, on request",
-    "boutique.creativeLink": "Discover the Creative division",
-    "boutique.hero.eyebrow": "Designers’ pieces",
-    "boutique.hero.title": "Pieces to discover, on request.",
-    "boutique.hero.intro": "A short selection of pieces by African designers, presented to brands, media and collectors. Each piece is available on request: write to us and we will arrange the rest.",
-    "boutique.seo.description": "For brands, media and collectors: pieces by African designers presented on request by WEBLACK, a creative agency in Paris and Bamako.",
+    "boutique.seo.title": "Showroom: pieces by African designers",
+    "boutique.creativeLink": "The Showroom extends the Creative division",
+    "boutique.hero.title": "WEBLACK Showroom",
+    "boutique.hero.intro": "Pieces, editions and craft, presented with their context.",
+    "boutique.seo.description": "The WEBLACK Showroom presents designers' pieces, including the Bogolan Renaissance collection. Price and availability on request.",
     "boutique.search.label": "Search",
-    "boutique.search.placeholder": "Search for a piece, a collection…",
+    "boutique.search.placeholder": "Search a product, a collection...",
     "boutique.filter.legend": "Filter the catalogue",
     "boutique.filter.category": "Category",
     "boutique.filter.collection": "Collection",
@@ -887,11 +1005,11 @@ const translations = {
     "boutique.price.from": "From",
     "boutique.price.request": "On request",
     "boutique.empty": "The catalogue is being prepared.",
-    "boutique.noResults": "No piece matches this search.",
+    "boutique.noResults": "No product matches this search.",
     "boutique.productCode": "Reference",
-    "boutique.cta.inquiry": "Request this piece",
-    "boutique.cta.externalShop": "View at the designer’s",
-    "boutique.related.title": "Related pieces",
+    "boutique.cta.inquiry": "Request information",
+    "boutique.cta.externalShop": "View at the designer's",
+    "boutique.related.title": "Related products",
     "boutique.downloads.title": "Downloads",
     "boutique.gallery.next": "Next image",
     "boutique.gallery.previous": "Previous image",
@@ -899,6 +1017,18 @@ const translations = {
     "boutique.gallery.open": "Enlarge image",
     "boutique.collection.viewCatalogue": "See the whole Showroom",
 
+    "responsibility.hero.eyebrow": "Responsibility",
+    "responsibility.hero.title": "A documented practice, not a promise.",
+    "responsibility.hero.lead": "WEBLACK commits to concrete principles, without claims we cannot substantiate.",
+    "responsibility.people.name": "People",
+    "responsibility.people.desc": "Fair opportunity, talent development and fair representation in every collaboration.",
+    "responsibility.culture.name": "Culture",
+    "responsibility.culture.desc": "Cultural exchange, fair representation of creators and preservation of creative craft.",
+    "responsibility.practice.name": "Practice",
+    "responsibility.practice.desc": "Responsible production choices where applicable, and reduced waste across our productions.",
+
+
+    "contact.info.address.label": "Independent creative agency. An African and Afro-descendant vision, with international reach.",
     "contact.info.email.label": "Email",
 
     "footer.tagline": "Talent. Creativity. Culture.",
@@ -910,11 +1040,11 @@ const translations = {
     "footer.mentions": "Legal notice",
     "mentions.seo.description": "Legal notice for WEBLACK, an independent creative agency.",
     "privacy.seo.description":
-      "WEBLACK’s privacy policy: what data is collected, why, and your rights as a user.",
+      "WEBLACK's privacy policy: what data is collected, why, and your rights as a user.",
     "footer.privacy": "Privacy policy",
     "footer.privacyPreferences": "Privacy preferences",
     "footer.rights": "All rights reserved.",
-    "footer.since": "Independent creative agency, founded in 2010. Paris and Bamako.",
+    "footer.since": "Founded in 2010",
 
     "consent.banner.text": "We use Google Analytics to measure site traffic. This data is only collected with your consent.",
     "consent.banner.learnMore": "Learn more",
@@ -942,13 +1072,13 @@ const translations = {
 
     "seo.default.title": "WEBLACK — Creative agency, from Africa to the world",
     "seo.default.description":
-      "WEBLACK, an independent creative agency in Paris and Bamako: talent representation, creative direction and brand strategy consulting.",
+      "WEBLACK, an independent creative agency since 2010: talent, creative direction and brand consulting for the African and Afro-diasporic creative industries.",
     "seo.ogImage.alt": "WEBLACK, independent creative agency",
 
     "common.readMore": "Learn more",
     "common.skipToContent": "Skip to content",
 
-    "notFound.title": "This page doesn’t exist.",
+    "notFound.title": "This page doesn't exist.",
     "notFound.cta": "Back to homepage",
   },
 } as const;

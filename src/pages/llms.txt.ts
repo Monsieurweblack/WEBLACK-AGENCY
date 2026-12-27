@@ -97,7 +97,7 @@ l'agence revendique.
 
 ## Pages principales
 
-- [À propos](${SITE}/a-propos/) — l'agence, sa méthode, ses engagements, ses projets menés.
+- [À propos](${SITE}/a-propos/) — l'agence, sa méthode, ses engagements, ses partenaires.
 - [Deo-Gratias Kpodo](${SITE}/deo-gratias-kpodo/) — fondateur et directeur de création.
 - [Projets](${SITE}/projets/) — études de cas des projets menés.
 - [Showroom](${SITE}/showroom/) — pièces de créateurs, sur demande.

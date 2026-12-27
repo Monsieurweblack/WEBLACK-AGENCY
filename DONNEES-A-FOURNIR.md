@@ -8,15 +8,12 @@ Sauf mention contraire, tout se remplit dans `src/lib/contact.ts`, objet `PENDIN
 
 | Donnée | Où l'insérer | Ce qui reste masqué |
 |---|---|---|
-| [délai de réponse] (recommandé : 48 h ouvrées) | `responseTime`, ex. `{ fr: "48 heures ouvrées", en: "48 working hours" }` | Délai sur Contact, sur la confirmation du Brief (« Nous revenons vers vous sous… ») et sur celle de Candidater |
-| [chiffres vérifiables : public, créateurs, presse] | `projectFigures`, par projet (`"ze-defile"`, `"nuit-du-textile"`) | Chiffres des retombées, fiches projet et accueil |
-| [témoignage autorisé] | `projectQuotes`, par projet | Citation des études de cas |
-| [ville d'atelier] | `workshopCities`, par référence, ex. `"WBL-DRESS-001"` | Ville sur la carte et la fiche du Showroom |
-| [matière confirmée par le créateur] | `src/lib/showroom-copy.ts` | Rien : « Bogolan » est affiché, d'après la description du Studio |
-| [crédit photo et année de chaque photographie] | `src/lib/hero-images.ts` et champ « crédit » des images dans Sanity | Crédit et année des légendes des divisions, d'À propos et du portrait |
-| [logos de partenaires autorisés] | Sanity, type `partners` | Aucune section « Partenaires » ; À propos montre « Projets menés » |
-| [talents ayant donné leur accord écrit, noms et photos] | Sanity, type `talent` | Le roster public de la page Talent |
-| [SIRET] | `siret` | Ligne SIRET des mentions légales |
+| [À FOURNIR : ville(s) d'implantation à afficher] | `officeCities`, ex. `["Paris"]` | Ligne « Ville » de la page Contact |
+| [À FOURNIR : délai de réponse] | `responseTime`, ex. `{ fr: "…", en: "…" }` | Délai sur la page Contact et sur la confirmation du brief |
+| [À FOURNIR : villes d'intervention à afficher] | `fieldCities` | Dernier élément de la bande de preuve de l'accueil |
+| [À FOURNIR : chiffres et témoignages autorisés] | `projectFigures` et `projectQuotes`, par projet (`"ze-defile"`, `"nuit-du-textile"`) | Chiffres et citation des études de cas |
+| [À FOURNIR : talents ayant donné leur accord écrit, noms/photos] | Sanity, type `talent` | Le roster public de la page Talent |
+| [À FOURNIR : SIRET] | `siret` | Ligne SIRET des mentions légales |
 
 ## À décider
 

@@ -18,24 +18,17 @@ const fr = lang === "fr";
 ---
 
   <div class="encart">
-    <h2 class="t-titre-2">{fr ? "Une plateforme qui respecte votre travail." : "A platform that respects your work."}</h2>
+    <h3 class="t-titre-5">{fr ? "La plateforme de candidature de la division Talent" : "The Talent division's application platform"}</h3>
     <div>
-      <p class="t-appel">
+      <p class="t-texte">
         {
           fr
-            ? "WEBLACK TALENTS réunit des profils vérifiés, consultables par les marques et les organisateurs. Aucun profil n’est publié sans l’accord écrit de la personne."
-            : "WEBLACK TALENTS brings together verified profiles that brands and organisers can consult. No profile is published without the person’s written consent."
-        }
-      </p>
-      <p class="t-doux detail">
-        {
-          fr
-            ? "La plateforme de candidature est ouverte aux profils créatifs de 18 ans et plus. Seule l’équipe WEBLACK habilitée examine les dossiers ; une copie d’archive est rangée dans le Google Drive de l’agence."
-            : "The application platform is open to creative profiles aged 18 and over. Only authorised WEBLACK staff review applications; an archive copy is filed in the agency’s Google Drive."
+            ? "WEBLACK TALENTS permet aux mannequins, modèles et profils créatifs de 18 ans et plus de déposer leur candidature en ligne, sans créer de compte. Seule l’équipe WEBLACK habilitée examine les dossiers. Une copie d’archive est rangée dans le Google Drive de l’agence ; les dossiers ne sont jamais publics."
+            : "WEBLACK TALENTS lets models and creative profiles aged 18 and over apply online, without creating an account. Only authorised WEBLACK staff review applications. An archive copy is filed in the agency's Google Drive; applications are never public."
         }
       </p>
       <p class="liens">
-        <TextLink href={localizedPath(lang, "/candidater")}>{fr ? "Candidater" : "Apply"}</TextLink>
+        <TextLink href={localizedPath(lang, "/candidater")}>{fr ? "Déposer une candidature" : "Apply"}</TextLink>
         <TextLink href={localizedPath(lang, "/candidater/donnees")}>{fr ? "Fonctionnement de la plateforme" : "How the platform works"}</TextLink>
         <TextLink href={localizedPath(lang, "/politique-de-confidentialite")}>{fr ? "Politique de confidentialité" : "Privacy policy"}</TextLink>
       </p>
@@ -51,8 +44,8 @@ const fr = lang === "fr";
     grid-template-columns: 5fr 7fr;
     gap: 2rem 3rem;
   }
-  .detail {
-    margin-top: 1rem;
+  h3 {
+    max-width: 12em;
   }
   p {
     margin: 0;

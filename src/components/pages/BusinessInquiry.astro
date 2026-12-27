@@ -1,12 +1,11 @@
 ---
-import "../../styles/system.css";
 import { localizedPath, type Lang } from "../../i18n/utils";
 import { intlTagFor } from "../../i18n/locales";
 import { CONTACT_EMAIL } from "../../lib/contact";
 import { INQUIRY_COPY } from "../../lib/inquiry-copy";
 import { PENDING } from "../../lib/contact";
 import { DIVISION_COPY, type OfferDivision } from "../../lib/divisions";
-import { OTHER_SERVICE, PROCESS_LINK } from "../../lib/offers";
+import { OTHER_SERVICE, PROCESS } from "../../lib/offers";
 import Breadcrumb from "../system/Breadcrumb.astro";
 import { COUNTRIES } from "../../../functions/lib/talentOptions.ts";
 import { BUDGETS, DIVISIONS, INQUIRY_LIMITS, PROFILES, TIMELINES } from "../../../functions/lib/inquiryOptions.ts";
@@ -67,9 +66,18 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
   <div class="mx-auto grid max-w-(--container-content) grid-cols-1 gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
     <aside class="lg:sticky lg:top-32 lg:self-start" data-reveal>
       <Breadcrumb lang={lang} />
-      <p class="t-surtitre mt-8!">{c.eyebrow}</p>
-      <h1 class="t-page">{c.title}</h1>
+      <h1 class="font-display mt-4 text-4xl text-(--color-paper) sm:text-5xl">{c.title}</h1>
       <p class="mt-6 max-w-md text-lg text-(--color-paper)/70">{c.lead}</p>
+      <ol class="mt-10 hidden border-t border-(--color-line) sm:block">
+        {
+          c.asideSteps.map((step, i) => (
+            <li class="flex items-baseline gap-5 border-b border-(--color-line) py-4 text-(--color-paper)/75">
+              <span class="label-tracked text-(--color-gold)">0{i + 1}</span>
+              {step}
+            </li>
+          ))
+        }
+      </ol>
       <div class="mt-10 space-y-4 text-(--color-paper)/75">
         <p>
           {c.talentApplyNote}{" "}
@@ -196,7 +204,7 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
 
           {/* Leurre anti-robot : hors écran, jamais vu ni atteint au clavier. */}
           <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-            <label for="website">{lang === "fr" ? "Site web" : "Website"}</label>
+            <label for="website">Website</label>
             <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
           </div>
         </fieldset>
@@ -232,13 +240,13 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
           <p class="font-display mt-2 text-3xl tracking-wide text-(--color-gold)" data-inquiry-reference></p>
         </div>
         <p class="mt-6 max-w-xl text-(--color-paper)/75">{c.successKeep}</p>
-        <p class="mt-6 max-w-xl text-(--color-paper)/75">
-          {PROCESS_LINK[lang].text}{" "}
-          <a href={`${localizedPath(lang, "/")}#methode`} class="text-(--color-paper) underline underline-offset-4 hover:text-(--color-gold)">{PROCESS_LINK[lang].link}</a>
-        </p>
+        <h3 class="font-display mt-10 text-2xl text-(--color-paper)">{c.successNext}</h3>
+        <ol class="mt-4 max-w-xl list-decimal space-y-2 pl-5 text-(--color-paper)/80">
+          {PROCESS[lang].slice(1).map((step) => <li><strong class="font-semibold">{step.title}.</strong> {step.body}</li>)}
+        </ol>
         {responseTime && <p class="mt-4 text-(--color-paper)/80">{c.responseTime} {responseTime}.</p>}
         <div class="mt-10 flex flex-wrap gap-x-8 gap-y-4">
-          <a href={localizedPath(lang, "/projets")} class="label-tracked text-(--color-paper) transition-colors hover:text-(--color-gold)">{c.successWork}</a>
+          <a href={localizedPath(lang, "/projets")} class="label-tracked text-(--color-paper) transition-colors hover:text-(--color-gold)">{c.successWork} &rarr;</a>
           <a href={localizedPath(lang, "/")} class="label-tracked text-(--color-paper)/75 transition-colors hover:text-(--color-gold)">{c.successBack}</a>
         </div>
       </div>

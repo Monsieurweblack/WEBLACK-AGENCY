@@ -4,12 +4,11 @@ import SocialLinks from "./SocialLinks.astro";
 import NewsletterForm from "../forms/NewsletterForm.astro";
 import SearchOverlay from "./SearchOverlay.astro";
 import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
-import { CONTACT_EMAIL, CONTACT_PHONE } from "../../lib/contact";
 import { getMoment, type SiteSettingsData } from "../../lib/content";
 
 interface Props {
   lang: Lang;
-  /** Réseaux sociaux (Sanity). Le slogan et la phrase d'agence, identiques partout, viennent de ui.ts. */
+  /** From the "siteSettings" Sanity singleton — falls back to i18n copy below when a field isn't set. */
   siteSettings?: SiteSettingsData;
   /** Faux quand la page porte déjà le formulaire de la lettre. */
   letter?: boolean;
@@ -17,6 +16,8 @@ interface Props {
 
 const { lang, siteSettings, letter = true } = Astro.props;
 const t = useTranslations(lang);
+const tagline = siteSettings?.baseline ?? t("footer.tagline");
+const sinceText = siteSettings?.footerText ?? t("footer.since");
 const year = new Date().getFullYear();
 
 /** Trois listes : ce que l'agence fait, ce qu'elle publie, qui elle est. Le légal a sa propre barre. */
@@ -51,12 +52,8 @@ const columns = [
 <footer class="pied" data-surface="noir">
   <div class="haut">
     <div class="lettre">
-      <p class="signature">{t("footer.tagline")}</p>
-      <p class="t-doux">{t("footer.since")}</p>
-      <p class="joindre">
-        <a href={CONTACT_PHONE.href}>{CONTACT_PHONE.label}</a>
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-      </p>
+      <p class="signature">{tagline}</p>
+      <p class="t-doux">{sinceText}</p>
       {letter && (
         <>
           <p class="titre-lettre">{t("newsletter.title")}</p>
@@ -89,7 +86,7 @@ const columns = [
   <div class="nom" aria-hidden="true"></div>
 
   <nav class="legal" data-surface="graphite" aria-label={t("footer.legal")}>
-    <p>&copy; {year} WEBLACK. {t("footer.rights")}</p>
+    <p>&copy; {year} WEBLACK. {t("footer.rights")} {t("contact.info.address.label")}</p>
     <a href={localizedPath(lang, "/mentions-legales")}>{t("footer.mentions")}</a>
     <a href={localizedPath(lang, "/politique-de-confidentialite")}>{t("footer.privacy")}</a>
     <button type="button" data-open-consent-preferences>{t("footer.privacyPreferences")}</button>
@@ -116,15 +113,6 @@ const columns = [
   .signature {
     font: 300 1.7rem / 1.2 var(--font-display);
     letter-spacing: -0.015em;
-  }
-  .joindre {
-    display: grid;
-    justify-items: start;
-    margin: 1rem 0 0;
-  }
-  .joindre a {
-    display: inline-flex;
-    align-items: center;
   }
   .haut .titre-lettre {
     margin: 2.5rem 0 0;

@@ -15,8 +15,8 @@ interface Props {
 }
 const { lang, division, from, ...copy } = Astro.props;
 const t = useTranslations(lang);
-const title = copy.title ?? (lang === "fr" ? "Un projet ? Parlons-en." : "A project? Let’s talk.");
-const lead = copy.lead ?? (lang === "fr" ? "Décrivez-le en quelques minutes. Nous revenons vers vous avec un cadre, pas avec des promesses." : "Describe it in a few minutes. We come back to you with a framework, not with promises.");
+const title = copy.title ?? (lang === "fr" ? "Un projet en tête ?" : "A project in mind?");
+const lead = copy.lead ?? (lang === "fr" ? "Décrivez-le en quelques minutes. Une référence vous est attribuée dès l'envoi." : "Describe it in a few minutes. A reference is issued as soon as you send it.");
 ---
 
 <Section surface="graphite">

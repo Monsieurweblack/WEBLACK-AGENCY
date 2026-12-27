@@ -7,8 +7,6 @@ import { DIVISION_COPY, DIVISION_ORDER } from "../../lib/divisions";
 import { SOCIAL_LINKS } from "../../lib/social";
 import type { SiteSettingsData } from "../../lib/content";
 
-import { extrait } from "../../lib/journal-format";
-
 interface Props {
   lang: Lang;
   title?: string;
@@ -53,7 +51,7 @@ const { lang, title, description, image, imageAlt, noindex = false, translations
 const t = useTranslations(lang);
 
 const pageTitle = title ? `${title} — WEBLACK` : t("seo.default.title");
-const pageDescription = extrait(description ?? t("seo.default.description"));
+const pageDescription = description ?? t("seo.default.description");
 const DEFAULT_OG_IMAGE = lang === "fr" ? "/photos/og-weblack-fr.jpg" : "/photos/og-weblack-en.jpg";
 const ogImage = new URL(image ?? siteSettings?.ogImage?.url ?? DEFAULT_OG_IMAGE, Astro.site);
 const isDefaultOgImage = !image;

@@ -16,7 +16,7 @@ import { faqSchema } from "../../lib/structured-data";
 import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
 import { getTalentApplicationSettings } from "../../lib/content";
 import { TALENT_APPLICATION_IMAGE } from "../../lib/hero-images";
-import { briefPath, insecable } from "../../lib/offers";
+import { TALENT_TERMS, briefPath, insecable } from "../../lib/offers";
 
 interface Props {
   lang: Lang;
@@ -32,57 +32,57 @@ const image = settings.welcomeImage
 
 const l = fr
   ? {
-      title: "Candidater : mannequins, créateurs, artistes, stylistes",
-      description: "Mannequin, créateur, artiste, photographe ou styliste : présentez votre travail à WEBLACK, à Paris et Bamako. Dossier en ligne, dès 18 ans, sans compte.",
-      h1: "Présentez votre travail.",
-      lead: "Un dossier en ligne, sans créer de compte. Chaque dossier est examiné ; aucun profil n’est publié sans votre accord écrit. Candidature ouverte aux personnes de 18 ans et plus.",
-      who: "Pour qui.",
-      criteria: "Ce que nous regardons.",
+      title: "Candidater : mannequins, créateurs, artistes",
+      description: "Mannequin, créateur, artiste, photographe ou styliste : candidatez en ligne auprès de WEBLACK, dès 18 ans, sans créer de compte.",
+      h1: "Candidatez auprès de WEBLACK.",
+      lead: "Mannequins, créateurs, artistes, photographes, stylistes, dès 18 ans. Cinq étapes, sans créer de compte.",
+      who: "Pour qui",
+      criteria: "Ce que nous regardons",
       criteriaItems: [
-        "Vous avez 18 ans ou plus : l’âge est vérifié à l’envoi.",
+        "Vous avez 18 ans ou plus : l'âge est vérifié à l'envoi.",
         "Trois photos récentes : portrait, profil et en pied, habillé·e.",
         "Des informations exactes, et vos liens portfolio si vous en avez.",
         "Votre niveau et vos mensurations ne sont jamais éliminatoires.",
       ],
-      process: "Le parcours.",
+      process: "Le parcours",
       steps: [
         { title: "Vous déposez votre dossier", body: "Une référence vous est attribuée et un e-mail de confirmation vous est adressé." },
-        { title: "L’équipe l’examine", body: "Chaque dossier est lu par les personnes habilitées de WEBLACK, jamais rendu public." },
+        { title: "L'équipe l'examine", body: "Chaque dossier est lu par les personnes habilitées de WEBLACK, jamais rendu public." },
         { title: "Vous suivez son avancement", body: "Dans votre espace, par un lien de connexion envoyé à votre adresse, sans mot de passe." },
         { title: "Nous vous proposons un projet", body: "Si votre profil correspond, les conditions sont fixées par contrat, au cas par cas." },
       ],
-      protection: "Ce qui vous protège.",
+      protection: "Ce qui vous protège",
       protections: [
         "Déposer une candidature ne donne lieu à aucun frais.",
         "Vos photos ne sont pas publiées sans votre autorisation.",
-        "Vous pouvez demander l’effacement de votre dossier à tout moment.",
+        "Vous pouvez demander l'effacement de votre dossier à tout moment.",
       ],
       space: "Suivre une candidature déjà déposée",
       casting: "Marque ou organisateur : confier un casting",
-      legal: "Données et conformité.",
-      legalText: "Le fonctionnement de la plateforme de candidature, l’archivage dans Google Drive et vos droits sont décrits en détail.",
+      legal: "Données et conformité",
+      legalText: "Le fonctionnement de la plateforme de candidature, l'archivage dans Google Drive et vos droits sont décrits en détail.",
     }
   : {
-      title: "Apply: models, designers, artists, stylists",
-      description: "Model, designer, artist, photographer or stylist: present your work to WEBLACK, in Paris and Bamako. Online application, 18 and over, no account needed.",
-      h1: "Present your work.",
-      lead: "An online application, without creating an account. Every application is reviewed; no profile is published without your written consent. Open to people aged 18 and over.",
-      who: "Who it is for.",
-      criteria: "What we look at.",
+      title: "Apply: models, designers, artists",
+      description: "Model, designer, artist, photographer or stylist: apply online to WEBLACK, from age 18, without creating an account.",
+      h1: "Apply to WEBLACK.",
+      lead: "Models, designers, artists, photographers, stylists, from age 18. Five steps, no account needed.",
+      who: "Who it is for",
+      criteria: "What we look at",
       criteriaItems: [
         "You are 18 or over: age is checked on submission.",
         "Three recent photos: portrait, profile and full length, dressed.",
         "Accurate information, and your portfolio links if you have any.",
         "Your level and your measurements never rule you out.",
       ],
-      process: "How it goes.",
+      process: "How it goes",
       steps: [
         { title: "You submit your application", body: "A reference is issued and a confirmation email is sent to you." },
         { title: "The team reviews it", body: "Every application is read by authorised WEBLACK staff and never made public." },
         { title: "You follow its progress", body: "In your own space, through a sign-in link sent to your address, without a password." },
         { title: "We offer you a project", body: "If your profile fits, terms are set by contract, case by case." },
       ],
-      protection: "What protects you.",
+      protection: "What protects you",
       protections: [
         "Submitting an application is free of charge.",
         "Your photos are not published without your permission.",
@@ -90,7 +90,7 @@ const l = fr
       ],
       space: "Follow an application already submitted",
       casting: "Brand or organiser: commission a casting",
-      legal: "Data and compliance.",
+      legal: "Data and compliance",
       legalText: "How the application platform works, archiving in Google Drive and your rights are described in detail.",
     };
 ---
@@ -98,8 +98,7 @@ const l = fr
 <BaseLayout lang={lang} title={l.title} description={l.description} image={image.src}>
   <header class="tete" data-surface="noir">
     <Breadcrumb lang={lang} />
-    <p class="t-surtitre">{t("nav.apply")}</p>
-    <h1 class="t-page">{l.h1}</h1>
+    <h1 class="t-titre-3">{l.h1}</h1>
     <p class="t-doux">{insecable(l.lead)}</p>
   </header>
 
@@ -130,7 +129,7 @@ const l = fr
     </div>
   </Section>
 
-  <Section surface="ivoire" surtitre={fr ? "Après l’envoi" : "After you send"} id="parcours">
+  <Section surface="ivoire" id="parcours">
     <h2 class="t-titre-2">{l.process}</h2>
     <ol>
       {
@@ -144,11 +143,12 @@ const l = fr
     </ol>
   </Section>
 
-  <Section surface="noir" surtitre={fr ? "Vos droits" : "Your rights"} id="protection">
+  <Section surface="noir" id="protection">
     <div class="duo">
       <div>
         <h2 class="t-titre-3">{l.protection}</h2>
         <ul class="traits">{l.protections.map((item) => <li>{insecable(item)}</li>)}</ul>
+        <p class="t-doux suite">{insecable(TALENT_TERMS[lang])}</p>
         <p class="liens">
           <TextLink href={localizedPath(lang, "/espace")}>{l.space}</TextLink>
           <TextLink href={briefPath(lang, { division: "talent", service: "event_partnership", from: "talent" })}>{l.casting}</TextLink>
@@ -192,12 +192,12 @@ const l = fr
   #candidature {
     padding-inline: var(--marge);
   }
+  h1 {
+    margin-top: 1rem;
+  }
   .tete p {
     max-width: 44rem;
     margin: 0.75rem 0 0;
-  }
-  .tete .t-surtitre {
-    margin: 1.5rem 0 0.9rem;
   }
   .duo {
     display: grid;

@@ -2,8 +2,6 @@
 import { useTranslations, type Lang, type UiKey } from "../../i18n/utils";
 import { intlTagFor } from "../../i18n/locales";
 import type { TalentApplicationSettingsData } from "../../lib/content";
-import { APPLICATION_TERMS, insecable } from "../../lib/offers";
-import { PENDING } from "../../lib/contact";
 import {
   COUNTRIES,
   DIAL_CODES,
@@ -63,7 +61,7 @@ const languages = LANGUAGES.map((code) => ({ code, name: capitalize(languageName
 );
 
 const fieldClass = "form-input";
-const labelClass = "block font-semibold text-(--color-paper)";
+const labelClass = "label-tracked block text-(--color-paper)/70";
 const helpClass = "mt-2 text-sm text-(--color-paper)/70";
 const required = `<span class="text-(--color-gold)" aria-hidden="true" data-label-extra>*</span>`;
 const optional = `<span class="normal-case tracking-normal text-(--color-paper)/70" data-label-extra>· ${k("talentApplication.optional")}</span>`;
@@ -72,6 +70,7 @@ const stepNumbers = [1, 2, 3, 4, 5] as const;
 
 const clientStrings = {
   progress: k("talentApplication.progress"),
+  progressValidated: k("talentApplication.progress.validated"),
   stepTitles: [...stepNumbers.map((n) => k(`talentApplication.step.${n}.title`)), k("talentApplication.review.stepTitle")],
   stepperDone: k("talentApplication.stepper.done"),
   stepperCurrent: k("talentApplication.stepper.current"),
@@ -204,6 +203,7 @@ const pictograms: Record<string, string> = {
             </li>
           ))}
         </ol>
+        <p class="mt-3 text-sm text-(--color-paper)/70 lg:mt-6" data-progress-validated aria-live="polite"></p>
       </div>
     </nav>
 
@@ -588,7 +588,6 @@ const pictograms: Record<string, string> = {
           }
 
           <div class="space-y-4">
-            <p class="notice">{insecable(APPLICATION_TERMS[lang])}</p>
             <p class={labelClass}>{k("talentApplication.review.confirmations")}</p>
             <label class="choice choice-tall">
               <input type="checkbox" name="accuracyConfirmed" class="choice-input" aria-describedby="accuracyConfirmed-error" />
@@ -628,22 +627,21 @@ const pictograms: Record<string, string> = {
         <div class="mt-12 max-w-xl border-t border-(--color-line) pt-8">
           <h3 class="label-tracked text-(--color-paper)/60">{k("talentApplication.success.next.title")}</h3>
           <p class="mt-3 text-(--color-paper)/80">{k("talentApplication.success.next.text")}</p>
-          {PENDING.responseTime[lang] && <p class="mt-3 text-(--color-paper)/80">{lang === "fr" ? "Délai de réponse :" : "Response time:"} {PENDING.responseTime[lang]}.</p>}
         </div>
       </div>
 
       <div data-nav-controls class="application-nav">
-        <button type="button" data-nav-back class="font-medium min-h-12 shrink-0 whitespace-nowrap text-(--color-paper)/60 transition-colors hover:text-(--color-gold)" hidden>
-          {k("talentApplication.nav.back")}
+        <button type="button" data-nav-back class="label-tracked min-h-12 shrink-0 whitespace-nowrap text-(--color-paper)/60 transition-colors hover:text-(--color-gold)" hidden>
+          &larr; {k("talentApplication.nav.back")}
         </button>
-        <button type="button" data-nav-to-review class="font-medium min-h-12 text-(--color-gold) underline underline-offset-4" hidden>
+        <button type="button" data-nav-to-review class="label-tracked min-h-12 text-(--color-gold) underline underline-offset-4" hidden>
           {k("talentApplication.nav.backToReview")}
         </button>
         <button
           type="button"
           data-nav-continue
           data-press
-          class="ml-auto inline-flex min-h-12 items-center justify-center bg-(--color-gold) px-8 py-4 text-base font-medium text-(--color-on-gold) transition-[background-color,opacity] duration-300 hover:bg-(--color-gold-bright) disabled:cursor-not-allowed disabled:opacity-60"
+          class="ml-auto inline-flex min-h-12 items-center justify-center bg-(--color-gold) px-8 py-4 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) transition-[background-color,opacity] duration-300 hover:bg-(--color-gold-bright) disabled:cursor-not-allowed disabled:opacity-60"
         >
           {k("talentApplication.nav.continue")}
         </button>
@@ -1005,14 +1003,26 @@ const pictograms: Record<string, string> = {
     color: color-mix(in srgb, var(--color-paper) 55%, transparent);
   }
 
-  /* — Navigation : à la suite des champs, elle n'en recouvre jamais aucun — */
+  /* — Navigation : toujours à portée de pouce sur téléphone — */
   .application-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
     margin-top: 3rem;
     display: flex;
     align-items: center;
     gap: 1.25rem;
     border-top: 1px solid var(--color-line);
-    padding-block: 2rem 0;
+    background: color-mix(in srgb, var(--color-ink) 94%, transparent);
+    padding-block: 1rem calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 1024px) {
+    .application-nav {
+      position: static;
+      padding-block: 2rem 0;
+      background: none;
+    }
   }
 
   .application-success {

@@ -72,6 +72,7 @@ type ReviewSectionKey = "identity" | "contact" | "professional" | "measurements"
 
 interface Strings {
   progress: string;
+  progressValidated: string;
   stepTitles: string[];
   stepperDone: string;
   stepperCurrent: string;
@@ -169,6 +170,7 @@ export function initTalentApplicationForm() {
   const summaryTitle = q<HTMLElement>("[data-error-summary-title]")!;
   const summaryList = q<HTMLElement>("[data-error-summary-list]")!;
   const stepperButtons = Array.from(form.querySelectorAll<HTMLButtonElement>("[data-stepper-go]"));
+  const validatedEl = q<HTMLElement>("[data-progress-validated]")!;
 
   let currentStep = 1;
   let dirty = false;
@@ -298,6 +300,8 @@ export function initTalentApplicationForm() {
       button.querySelector<HTMLElement>("[data-stepper-state]")!.textContent =
         state === "done" ? i18n.stepperDone : state === "current" ? i18n.stepperCurrent : i18n.stepperTodo;
     }
+    const count = Array.from({ length: TOTAL_STEPS }, (_, i) => i + 1).filter((n) => validated.has(n)).length;
+    validatedEl.textContent = i18n.progressValidated.replace("{n}", String(count));
   }
 
   function hideSummary() {

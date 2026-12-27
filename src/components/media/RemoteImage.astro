@@ -85,7 +85,7 @@ const srcset = image?.kind === "remote" ? image.srcset : undefined;
 const finalSrc = image?.src;
 ---
 
-<figure class:list={["relative m-0", { "bg-(--attente)": fit === "cover" }, className]}>
+<figure class:list={["relative m-0", className]}>
   {
     isValidUrl && localSources ? (
       <picture class="contents">

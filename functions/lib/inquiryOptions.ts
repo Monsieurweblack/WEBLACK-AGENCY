@@ -26,7 +26,6 @@ export const SERVICES_BY_DIVISION = {
     "cultural",
     "communication",
     "partnerships",
-    "events",
     "market",
     "other",
   ],

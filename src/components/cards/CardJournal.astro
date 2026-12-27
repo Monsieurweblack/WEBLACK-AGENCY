@@ -2,7 +2,6 @@
 import RemoteImage from "../media/RemoteImage.astro";
 import { localizedPath, useTranslations, type Lang, type UiKey } from "../../i18n/utils";
 import { intlTagFor } from "../../i18n/locales";
-import { firstSentence, readingMinutes } from "../../lib/journal-format";
 import type { JournalEntry } from "../../lib/content";
 
 interface Props {
@@ -29,7 +28,7 @@ const categoryLabel = t(`journal.category.${article.data.category}` as UiKey) ??
   data-reveal
   data-reveal-delay={String((index % 3) * 0.08)}
 >
-  <div class:list={["min-w-0 overflow-hidden bg-(--attente)", wide ? "aspect-[4/3] sm:aspect-[16/11]" : "aspect-[4/3]"]}>
+  <div class:list={["min-w-0 overflow-hidden bg-(--color-ink-soft)", wide ? "aspect-[4/3] sm:aspect-[16/11]" : "aspect-[4/3]"]}>
     <RemoteImage
       src={article.data.coverImage.url}
       alt={article.data.coverImage.alt}
@@ -50,7 +49,6 @@ const categoryLabel = t(`journal.category.${article.data.category}` as UiKey) ??
     >
       {article.data.title}
     </h3>
-    <p class="mt-2 text-(--text)/75">{firstSentence(article.data.excerpt)}</p>
-    <p class="t-legende mt-3 text-(--text)/75">{`${article.data.author ?? "WEBLACK"} · ${readingMinutes(article.data.bodyHtml)} ${t("journal.readingTime")}`}</p>
+    <p class="mt-2 text-sm text-(--text)/60">{article.data.excerpt}</p>
   </div>
 </a>

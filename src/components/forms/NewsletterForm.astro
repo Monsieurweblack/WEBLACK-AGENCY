@@ -56,7 +56,7 @@ const t = useTranslations(lang);
       qui disparaîtrait à la saisie et laisserait l'utilisateur sans repère.
     */}
     <span
-      class="pointer-events-none absolute left-0 top-5 text-(--color-paper)/75 transition-all duration-300 ease-(--ease-signature) peer-focus:top-0 peer-focus:text-sm peer-focus:text-(--color-gold) peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-sm"
+      class="label-tracked pointer-events-none absolute left-0 top-5 text-(--color-paper)/75 transition-all duration-300 ease-(--ease-signature) peer-focus:top-0 peer-focus:text-(--color-gold) peer-[:not(:placeholder-shown)]:top-0"
     >
       {t("newsletter.field")}
     </span>
@@ -68,7 +68,7 @@ const t = useTranslations(lang);
   */}
   <div class="absolute h-0 w-0 overflow-hidden" aria-hidden="true">
     <label>
-      {lang === "fr" ? "Société" : "Company"}
+      Société
       <input type="text" name="company" tabindex="-1" autocomplete="off" />
     </label>
   </div>
@@ -76,7 +76,7 @@ const t = useTranslations(lang);
   <button
     type="submit"
     data-press
-    class="mt-5 inline-flex min-h-11 items-center font-medium gap-2 border border-(--color-gold) px-5 py-3 text-(--color-gold) transition-colors hover:bg-(--color-gold) hover:text-(--color-on-gold) disabled:opacity-50"
+    class="label-tracked mt-5 inline-flex items-center gap-2 border border-(--color-gold) px-5 py-3 text-(--color-gold) transition-colors hover:bg-(--color-gold) hover:text-(--color-on-gold) disabled:opacity-50"
     data-newsletter-submit
   >
     <span data-newsletter-label>{t("newsletter.submit")}</span>
