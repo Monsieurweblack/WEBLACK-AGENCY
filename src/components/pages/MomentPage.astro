@@ -42,12 +42,12 @@ const noOpportunity = moment.opportunities.length === 0;
 const l = fr
   ? {
       title: "Rendez-vous et opportunités de la création africaine",
-      description: "Rendez-vous, opportunités et replays des industries créatives africaines et afro-diasporiques, organisés ou repérés par WEBLACK.",
-      h1: "En ce moment",
-      lead: "Ce que WEBLACK organise, et ce qu'elle repère pour vous. Chaque date est vérifiée à la source.",
-      empty: "Rien à annoncer aujourd'hui. Les prochains rendez-vous paraîtront ici.",
+      description: "Talents, créateurs et marques : les rendez-vous, opportunités et replays des scènes créatives africaines, vérifiés par WEBLACK, à Paris, Bamako et ailleurs.",
+      h1: "En ce moment.",
+      lead: "Ce que WEBLACK organise, et ce qu’elle repère pour vous. Chaque date est vérifiée à la source.",
+      empty: "Rien à annoncer aujourd’hui. Les prochains rendez-vous paraîtront ici.",
       live: "En direct maintenant",
-      alertClosed: "Aucune opportunité ouverte aujourd'hui.",
+      alertClosed: "Aucune opportunité ouverte aujourd’hui.",
       alertClosedText: "Laissez votre adresse : la prochaine annonce vous parviendra par e-mail.",
       alertOpen: "Ne manquez pas la prochaine.",
       alertOpenText: "Les nouvelles annonces et les rendez-vous vous parviennent par e-mail.",
@@ -58,13 +58,13 @@ const l = fr
   : {
       title: "Events and opportunities in African creative industries",
       description: "Events, opportunities and replays from the African and Afro-diasporic creative industries, organised or spotted by WEBLACK.",
-      h1: "What's on",
+      h1: "Now.",
       lead: "What WEBLACK organises, and what it spots for you. Every date is checked at the source.",
       empty: "Nothing to announce today. Upcoming events will appear here.",
       live: "Live now",
       alertClosed: "No open opportunity today.",
       alertClosedText: "Leave your address and the next call will reach you by email.",
-      alertOpen: "Don't miss the next one.",
+      alertOpen: "Don’t miss the next one.",
       alertOpenText: "New calls and events reach you by email.",
       apply: "Apply as a talent",
       brief: "Suggest an event",
@@ -73,12 +73,12 @@ const l = fr
 ---
 
 <BaseLayout lang={lang} title={l.title} description={l.description} footerLetter={false}>
-  <PageHead lang={lang} titre={l.h1} texte={l.lead} />
+  <PageHead lang={lang} surtitre={fr ? "Rendez-vous et opportunités" : "Events and opportunities"} titre={l.h1} texte={l.lead} />
 
   {
     moment.onAir && (
       <Section surface="graphite" id="direct">
-        <h2 class="t-titre-3">{l.live}</h2>
+        <h2 class="t-titre-2">{l.live}</h2>
         <ul><MomentRow {...liveItem(moment.onAir, lang, true)} /></ul>
       </Section>
     )
@@ -89,7 +89,7 @@ const l = fr
     <div data-tabs>
       {
         moment.tabs.length > 1 && (
-          <ul class="onglets" data-tablist aria-label={l.h1}>
+          <ul class="onglets" data-tablist aria-label={l.title}>
             {moment.tabs.map((tab) => (
               <li>
                 <a href={`#${ids[tab]}`} data-tab>{names[tab]}</a>
@@ -101,7 +101,7 @@ const l = fr
       {
         moment.tabs.map((tab) => (
           <section class="panneau" id={ids[tab]} data-panel data-moment-tab={tab} aria-labelledby={`${ids[tab]}-titre`}>
-            <h2 class="t-titre-3" id={`${ids[tab]}-titre`}>{names[tab]}</h2>
+            <h2 class="t-titre-2" id={`${ids[tab]}-titre`}>{names[tab]}</h2>
             <ul>{items[tab].map((item) => <MomentRow {...item} />)}</ul>
           </section>
         ))
@@ -112,7 +112,7 @@ const l = fr
   <Section surface="graphite" id="alerte">
     <div class="alerte">
       <div>
-        <h2 class="t-titre-3">{noOpportunity ? l.alertClosed : l.alertOpen}</h2>
+        <h2 class="t-titre-2">{noOpportunity ? l.alertClosed : l.alertOpen}</h2>
         <p class="t-texte t-doux">{insecable(noOpportunity ? l.alertClosedText : l.alertOpenText)}</p>
         <div class="actions">
           <Button href={localizedPath(lang, "/candidater")} variant="contour">{l.apply}</Button>
@@ -126,7 +126,7 @@ const l = fr
   {
     past.length > 0 && (
       <Section surface="noir" id="archives">
-        <h2 class="t-titre-3 archives">{l.past}</h2>
+        <h2 class="t-titre-2 archives">{l.past}</h2>
         <ul>{past.map((item) => <MomentRow {...item} opportunity={undefined} />)}</ul>
       </Section>
     )

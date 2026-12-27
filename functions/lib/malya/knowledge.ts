@@ -119,7 +119,7 @@ export const SEED: KnowledgeEntry[] = [
     title: { fr: "Opportunité ZEDEFILE 2027", en: "ZEDEFILE 2027 opportunity" },
     text: {
       fr: "Une annonce ZEDEFILE 2027 est publiée sur la page « En ce moment » de WEBLACK ; la date limite de candidature affichée est le 1er décembre 2026. L'organisateur n'a pas encore confirmé l'annonce et le mandat de diffusion : elle n'est donc pas présentée comme vérifiée par l'organisateur.",
-      en: "A ZEDEFILE 2027 listing is published on WEBLACK's What's on page; the application deadline shown is 1 December 2026. The organizer has not yet confirmed the listing or the broadcast mandate, so it is not presented as organizer-verified.",
+      en: "A ZEDEFILE 2027 listing is published on WEBLACK's Now page; the application deadline shown is 1 December 2026. The organizer has not yet confirmed the listing or the broadcast mandate, so it is not presented as organizer-verified.",
     },
     keywords: ["zedefile", "opportunite", "opportunities", "opportunity", "candidature", "deadline", "date", "limite", "2027", "appel", "call", "postuler", "apply"],
     source: { label: "Page Opportunités — weblack.fr", kind: "primary", url: "https://weblack.fr/en-ce-moment/opportunites/zedefile-2027/" },

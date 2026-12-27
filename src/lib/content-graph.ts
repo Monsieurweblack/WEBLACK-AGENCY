@@ -196,7 +196,7 @@ export const RELATION_REGISTRY: Record<RelationTypeCode, RelationTypeDefinition>
     reciprocal: false,
     active: false,
     description:
-      "Reserved for a future Event entity. Today's real events (ZE DÉFILÉ, NTA) are modeled as work entries themselves — see docs/content-graph.md.",
+      "Reserved for a future Event entity. Today’s real events (ZE DÉFILÉ, NTA) are modeled as work entries themselves — see docs/content-graph.md.",
   },
 };
 

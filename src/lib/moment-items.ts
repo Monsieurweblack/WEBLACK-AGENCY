@@ -19,7 +19,7 @@ export interface MomentItem {
 }
 
 const COPY = {
-  fr: { organized: "Organisé par WEBLACK", spotted: "Repéré par WEBLACK", to: "au", until: "Jusqu'au", closedOn: "Clôturée le", opportunity: "Opportunité", replay: "Replay", live: "En direct" },
+  fr: { organized: "Organisé par WEBLACK", spotted: "Repéré par WEBLACK", to: "au", until: "Jusqu’au", closedOn: "Clôturée le", opportunity: "Opportunité", replay: "Replay", live: "En direct" },
   en: { organized: "Organised by WEBLACK", spotted: "Spotted by WEBLACK", to: "to", until: "Until", closedOn: "Closed on", opportunity: "Opportunity", replay: "Replay", live: "Live now" },
 } as const satisfies Record<Lang, Record<string, string>>;
 
