@@ -214,7 +214,7 @@ const pictograms: Record<string, string> = {
         <p class="mt-4 max-w-2xl text-sm text-(--color-paper)/70" data-required-note>{k("talentApplication.requiredNote")}</p>
       </div>
 
-      <div hidden data-error-summary role="alert" class="error-summary mb-10 border-l-2 border-red-300 bg-(--color-ink-soft) px-5 py-4" tabindex="-1">
+      <div hidden data-error-summary role="alert" class="error-summary mb-10 border-l-2 border-(--color-erreur) bg-(--color-ink-soft) px-5 py-4" tabindex="-1">
         <p class="text-sm text-(--color-paper)" data-error-summary-title></p>
         <ul class="mt-2 list-none space-y-1 p-0 text-sm" data-error-summary-list></ul>
       </div>
@@ -314,7 +314,7 @@ const pictograms: Record<string, string> = {
 
           <div class="border-l border-(--color-gold) pl-5">
             <p class="font-display text-xl text-(--color-paper)">{k("talentApplication.beginnersWelcome")}</p>
-            <p class="mt-1 text-sm text-(--color-paper)/60">{k("talentApplication.beginnersWelcome.text")}</p>
+            <p class="mt-1 text-sm text-(--color-paper)/70">{k("talentApplication.beginnersWelcome.text")}</p>
           </div>
 
           <div role="radiogroup" aria-labelledby="experienceLevel-label" aria-describedby="experience-help experienceLevel-error">
@@ -620,18 +620,18 @@ const pictograms: Record<string, string> = {
         <h2 class="font-display mt-8 text-4xl text-(--color-paper) sm:text-5xl">{k("talentApplication.success.title")}</h2>
         <p class="mt-5 max-w-xl text-lg text-(--color-paper)/80" data-success-message></p>
         <div class="mt-10 inline-block border border-(--color-gold)/50 px-6 py-5">
-          <p class="label-tracked text-(--color-paper)/60">{k("talentApplication.success.reference")}</p>
+          <p class="label-tracked text-(--color-paper)/70">{k("talentApplication.success.reference")}</p>
           <p class="font-display mt-2 text-3xl tracking-wide text-(--color-gold)" data-success-reference></p>
         </div>
         <p class="mt-6 max-w-xl text-sm text-(--color-paper)/70" data-success-email></p>
         <div class="mt-12 max-w-xl border-t border-(--color-line) pt-8">
-          <h3 class="label-tracked text-(--color-paper)/60">{k("talentApplication.success.next.title")}</h3>
+          <h3 class="label-tracked text-(--color-paper)/70">{k("talentApplication.success.next.title")}</h3>
           <p class="mt-3 text-(--color-paper)/80">{k("talentApplication.success.next.text")}</p>
         </div>
       </div>
 
       <div data-nav-controls class="application-nav">
-        <button type="button" data-nav-back class="label-tracked min-h-12 shrink-0 whitespace-nowrap text-(--color-paper)/60 transition-colors hover:text-(--color-gold)" hidden>
+        <button type="button" data-nav-back class="label-tracked min-h-12 shrink-0 whitespace-nowrap text-(--color-paper)/70 transition-colors hover:text-(--color-gold)" hidden>
           &larr; {k("talentApplication.nav.back")}
         </button>
         <button type="button" data-nav-to-review class="label-tracked min-h-12 text-(--color-gold) underline underline-offset-4" hidden>
@@ -641,13 +641,13 @@ const pictograms: Record<string, string> = {
           type="button"
           data-nav-continue
           data-press
-          class="ml-auto inline-flex min-h-12 items-center justify-center bg-(--color-gold) px-8 py-4 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) transition-[background-color,opacity] duration-300 hover:bg-(--color-gold-bright) disabled:cursor-not-allowed disabled:opacity-60"
+          class="ml-auto inline-flex min-h-12 items-center justify-center bg-(--color-action) px-8 py-4 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) transition-[background-color,opacity] duration-300 hover:bg-(--color-action-hover) disabled:cursor-not-allowed disabled:opacity-60"
         >
           {k("talentApplication.nav.continue")}
         </button>
       </div>
 
-      <p role="alert" class="mt-4 min-h-[1.25em] text-sm text-red-300" data-form-status></p>
+      <p role="alert" class="mt-4 min-h-[1.25em] text-sm text-(--color-erreur)" data-form-status></p>
     </div>
   </div>
 </form>
@@ -678,7 +678,7 @@ const pictograms: Record<string, string> = {
     align-content: start;
     gap: 0.4rem;
     text-align: start;
-    color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+    color: color-mix(in srgb, var(--color-paper) 70%, transparent);
     transition: color 300ms var(--ease-signature);
   }
 
@@ -755,7 +755,7 @@ const pictograms: Record<string, string> = {
       display: block;
       margin-top: 0.25rem;
       font-size: 0.8rem;
-      color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+      color: color-mix(in srgb, var(--color-paper) 70%, transparent);
     }
 
     .stepper-item[data-state="current"] .stepper-num {
@@ -819,7 +819,7 @@ const pictograms: Record<string, string> = {
   }
 
   .choice:has(.choice-input[aria-invalid="true"]) {
-    border-color: #f87171;
+    border-color: var(--color-erreur);
   }
 
   .choice-mark {
@@ -868,7 +868,7 @@ const pictograms: Record<string, string> = {
     inset-inline-end: 0;
     bottom: 0.85rem;
     font-size: 0.85rem;
-    color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+    color: color-mix(in srgb, var(--color-paper) 70%, transparent);
   }
 
   /* — Photographies — */
@@ -904,7 +904,7 @@ const pictograms: Record<string, string> = {
     bottom: 1rem;
     text-align: center;
     font-size: 0.8rem;
-    color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+    color: color-mix(in srgb, var(--color-paper) 70%, transparent);
   }
 
   @media (hover: none) {
@@ -924,7 +924,7 @@ const pictograms: Record<string, string> = {
   }
 
   .photo-slot[data-state="error"] .photo-frame {
-    border-color: #f87171;
+    border-color: var(--color-erreur);
   }
 
   .photo-slot[data-state="done"] .photo-drop-hint,
@@ -946,7 +946,7 @@ const pictograms: Record<string, string> = {
   .photo-progress > span {
     display: block;
     height: 100%;
-    background: var(--color-gold);
+    background: var(--color-action);
     transform-origin: left center;
     transform: scaleX(var(--progress, 0));
     transition: transform 200ms linear;
@@ -966,7 +966,7 @@ const pictograms: Record<string, string> = {
     height: 1.75rem;
     place-items: center;
     border-radius: 9999px;
-    background: var(--color-gold);
+    background: var(--color-action);
     color: var(--color-on-gold);
     font-size: 0.85rem;
     opacity: 0;
@@ -1000,7 +1000,7 @@ const pictograms: Record<string, string> = {
 
   .photo-button-quiet {
     border-color: transparent;
-    color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+    color: color-mix(in srgb, var(--color-paper) 70%, transparent);
   }
 
   /* — Navigation : toujours à portée de pouce sur téléphone — */

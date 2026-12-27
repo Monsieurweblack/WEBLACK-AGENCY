@@ -8,9 +8,9 @@ const t = useTranslations(lang);
 ---
 
 <BaseLayout lang={lang} title={t("footer.mentions")} description={t("mentions.seo.description")}>
-  <section class="bg-(--color-paper) px-6 pb-24 pt-28 md:px-10 md:pb-32">
-    <div class="prose-weblack prose-weblack--ink mx-auto max-w-3xl">
-      <h1 class="font-display text-4xl text-(--color-ink) sm:text-5xl">{t("footer.mentions")}</h1>
+  <section class="bg-(--color-ink) px-6 pb-24 pt-28 md:px-10 md:pb-32">
+    <div class="prose-weblack mx-auto max-w-3xl">
+      <h1 class="font-display text-4xl text-(--color-paper) sm:text-5xl">{t("footer.mentions")}</h1>
 
       <h2>Site publisher</h2>
       <p>
@@ -95,7 +95,7 @@ const t = useTranslations(lang);
         <a href={localizedPath(lang, "/politique-de-confidentialite")}>Privacy Policy</a>.
       </p>
 
-      <p class="text-sm text-(--color-ink)/75">Last updated: 26 December 2026</p>
+      <p class="text-sm text-(--color-paper)/75">Last updated: 26 December 2026</p>
     </div>
   </section>
 </BaseLayout>

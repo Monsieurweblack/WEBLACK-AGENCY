@@ -121,7 +121,7 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
 ---
 
 <BaseLayout lang={lang} description={l.description} image={hero.src} imageAlt={heroAlt} lcpImage={{ src: hero.src, width: hero.width, sizes: hero.sizes }} footerLetter={false}>
-  <section class="hero" data-surface="noir" data-section="promesse">
+  <section class="hero" data-surface="galerie" data-section="promesse">
     <div class="promesse">
       <h1 class="t-titre-1">{insecable(l.h1)}</h1>
       <p class="t-appel">{insecable(l.lead)}</p>
@@ -143,7 +143,7 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
     </figure>
   </section>
 
-  <section class="preuve" data-surface="obsidienne" data-section="preuve" aria-label={fr ? "Repères" : "Key facts"}>
+  <section class="preuve" data-surface="brume" data-section="preuve" aria-label={fr ? "Repères" : "Key facts"}>
     <ul>
       <li>
         <b>{l.since}</b>
@@ -164,7 +164,7 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
     </ul>
   </section>
 
-  <Section surface="ivoire" data-section="expertises" id="expertises">
+  <Section surface="blanc" data-section="expertises" id="expertises">
     <h2 class="t-titre-2 titre">{l.expertises}</h2>
     <ul class="expertises">
       {DIVISION_ORDER.map((key) => {
@@ -193,7 +193,7 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
 
   {
     projects.length > 0 && (
-      <Section surface="noir" id="projets" data-after-lcp>
+      <Section surface="galerie" id="projets" data-after-lcp>
         <h2 class="t-titre-2 titre">{l.projects}</h2>
         <div class="projets">
           {projects.map((entry, index) => <ProjectCase lang={lang} work={entry} inverse={index % 2 === 1} sauf={hero.src} />)}
@@ -203,7 +203,7 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
     )
   }
 
-  <Section surface="graphite" id="vous-etes">
+  <Section surface="nuit" id="vous-etes">
     <h2 class="t-titre-2 titre">{l.you}</h2>
     <ul class="profils">
       {l.profiles.map((profile) => (
@@ -217,7 +217,7 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
     <TalentsAppNotice lang={lang} />
   </Section>
 
-  <Section surface="ivoire" id="methode">
+  <Section surface="blanc" id="methode">
     <h2 class="t-titre-2 titre">{l.method}</h2>
     <ol class="etapes">
       {PROCESS[lang].map((step) => (
@@ -229,7 +229,7 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
     </ol>
   </Section>
 
-  <Section surface="noir" id="fondateur" data-after-lcp>
+  <Section surface="galerie" id="fondateur" data-after-lcp>
     <div class="fondateur">
       <figure>
         <RemoteImage src={portrait.src} alt={portrait.alt} width={950} height={1266} sizes="(max-width: 900px) 70vw, 28vw" />
@@ -248,7 +248,7 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
 
   {
     moment.isFresh && (
-      <Section surface="obsidienne" id="en-ce-moment">
+      <Section surface="brume" id="en-ce-moment">
         <div class="tete">
           <h2 class="t-titre-2">{t("nav.moment")}</h2>
           <TextLink href={path("/moment")}>{l.momentAll}</TextLink>
@@ -258,7 +258,7 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
     )
   }
 
-  <Section surface="graphite" id="lettre">
+  <Section surface="nuit" id="lettre">
     <div class="fin">
       <div class="lettre">
         <h2 class="t-titre-3">{l.letter}</h2>
@@ -352,10 +352,10 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    border: 1px solid var(--ivoire);
+    border: 1px solid var(--clair);
     border-radius: 50%;
-    background: rgb(10 10 10 / 0.72);
-    color: var(--ivoire);
+    background: rgb(11 17 28 / 0.72);
+    color: var(--clair);
     cursor: pointer;
   }
   .hero button[hidden],
@@ -370,8 +370,8 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
     position: absolute;
     inset: auto 0 0 auto;
     padding: 0.4rem 0.8rem;
-    background: var(--noir);
-    color: var(--ivoire);
+    background: var(--nuit);
+    color: var(--clair);
     font-size: var(--t-legende);
   }
   .preuve {
@@ -478,7 +478,7 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
   .fondateur figure {
     aspect-ratio: 3 / 4;
     overflow: hidden;
-    background: var(--obsidienne);
+    background: var(--brume);
   }
   .fondateur p {
     margin: 0.5rem 0 0;

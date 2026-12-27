@@ -25,7 +25,7 @@ const [pa, pw, oa, ow] = await Promise.all([
 const mobile = "(max-width: 820px)";
 ---
 
-<section class:list={["division", place]} data-surface="noir">
+<section class:list={["division", place]} data-surface="nuit">
   <picture>
     <source media={mobile} type="image/avif" srcset={pa.srcSet.attribute} sizes="100vw" />
     <source media={mobile} type="image/webp" srcset={pw.srcSet.attribute} sizes="100vw" />
@@ -99,7 +99,7 @@ const mobile = "(max-width: 820px)";
       content: "";
       position: absolute;
       inset: 45% 0 0;
-      background: linear-gradient(0deg, var(--noir) 30%, transparent);
+      background: linear-gradient(0deg, var(--nuit) 30%, transparent);
     }
     .texte,
     .droite-haut .texte {

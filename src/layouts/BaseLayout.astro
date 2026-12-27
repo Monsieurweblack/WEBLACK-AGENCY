@@ -32,7 +32,6 @@ interface Props {
   section?: string;
   bodyClass?: string;
   /** Ton de l'en-tête au premier rendu : "clair" quand la page s'ouvre sur une surface claire. */
-  headerTone?: "sombre" | "clair";
   translations?: TranslationMap;
   /** Faux quand la page porte déjà le formulaire de la lettre (accueil, « En ce moment »). */
   footerLetter?: boolean;
@@ -49,7 +48,7 @@ interface Props {
 // et seulement là où son API répond : MALYA_ENABLED (wrangler.toml) commande à la fois les
 // fonctions et ce bouton. Sans elle, l'API renvoie 503 et le lanceur ouvrirait « Indisponible ».
 const showMalya = process.env.MALYA_ENABLED === "true" && !/^\/(en\/)?(malya|admin)(\/|$)/.test(Astro.url.pathname);
-const { lang, title, description, image, imageAlt, noindex, bodyClass, headerTone, translations, lcpImage, ogType, publishedTime, modifiedTime, author, section, footerLetter } = Astro.props;
+const { lang, title, description, image, imageAlt, noindex, bodyClass, translations, lcpImage, ogType, publishedTime, modifiedTime, author, section, footerLetter } = Astro.props;
 const t = useTranslations(lang);
 const siteSettings = await getSiteSettings(lang);
 // Variante locale : seules les sources AVIF sont préchargées, filtrées par
@@ -242,7 +241,7 @@ const lcpPreload = lcpPreloads.length > 0;
         });
       })();
     </script>
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#0b111c" />
     <link rel="icon" type="image/png" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Seo
@@ -264,11 +263,11 @@ const lcpPreload = lcpPreloads.length > 0;
   <body class:list={["bg-(--color-ink)", bodyClass]}>
     <a
       href="#main-content"
-      class="label-tracked fixed left-4 top-4 z-[100] -translate-y-24 bg-(--color-gold) px-4 py-2 text-(--color-on-gold) transition-transform focus-visible:translate-y-0"
+      class="label-tracked fixed left-4 top-4 z-[100] -translate-y-24 bg-(--color-action) px-4 py-2 text-(--color-on-gold) transition-transform focus-visible:translate-y-0"
     >
       {t("common.skipToContent")}
     </a>
-    <Header lang={lang} translations={translations} tone={headerTone} />
+    <Header lang={lang} translations={translations} />
     <main id="main-content">
       <slot />
     </main>

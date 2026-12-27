@@ -94,7 +94,7 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
       <p hidden data-inquiry-offline class="notice mb-10" role="status">{c.offline}{" "}<a href={`mailto:${CONTACT_EMAIL}`} class="underline underline-offset-4">{CONTACT_EMAIL}</a></p>
 
       <form id="inquiry-form" novalidate data-config={JSON.stringify(clientConfig)} data-services={JSON.stringify(servicesMap)} class="space-y-16">
-        <div hidden data-error-summary class="border border-red-400/50 p-5 text-(--color-paper)" role="alert" tabindex="-1">
+        <div hidden data-error-summary class="border border-(--color-erreur) p-5 text-(--color-paper)" role="alert" tabindex="-1">
           <p class="font-semibold">{c.errorSummary}</p>
           <ul class="mt-3 list-disc space-y-1 pl-5" data-error-list></ul>
         </div>
@@ -219,12 +219,12 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
               type="submit"
               data-press
               data-inquiry-submit
-              class="inline-flex min-h-12 items-center justify-center bg-(--color-gold) px-8 py-4 text-base font-semibold text-(--color-on-gold) transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-(--color-gold-bright) disabled:cursor-wait disabled:opacity-60"
+              class="inline-flex min-h-12 items-center justify-center bg-(--color-action) px-8 py-4 text-base font-semibold text-(--color-on-gold) transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-(--color-action-hover) disabled:cursor-wait disabled:opacity-60"
             >
               {c.submit}
             </button>
           </div>
-          <p data-inquiry-status role="status" aria-live="polite" class="min-h-[1.5em] max-w-xl text-red-300"></p>
+          <p data-inquiry-status role="status" aria-live="polite" class="min-h-[1.5em] max-w-xl text-(--color-erreur)"></p>
         </div>
       </form>
 
@@ -236,7 +236,7 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
         <h2 class="font-display mt-8 text-4xl text-(--color-paper) sm:text-5xl">{c.successTitle}</h2>
         <p class="mt-5 max-w-xl text-lg text-(--color-paper)/80">{c.successBody}</p>
         <div class="mt-10 inline-block border border-(--color-gold)/50 px-6 py-5">
-          <p class="label-tracked text-(--color-paper)/60">{c.successReference}</p>
+          <p class="label-tracked text-(--color-paper)/70">{c.successReference}</p>
           <p class="font-display mt-2 text-3xl tracking-wide text-(--color-gold)" data-inquiry-reference></p>
         </div>
         <p class="mt-6 max-w-xl text-(--color-paper)/75">{c.successKeep}</p>
@@ -341,7 +341,7 @@ const requiredTag = `<span class="text-(--color-gold)" aria-hidden="true">*</spa
     outline-offset: 3px;
   }
   [data-field][data-invalid] .choice {
-    border-color: #f87171;
+    border-color: var(--color-erreur);
   }
 
   .inquiry-success:focus {

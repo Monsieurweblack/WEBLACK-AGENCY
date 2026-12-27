@@ -1,18 +1,18 @@
 /*
- * MALYA — thème clair éditorial (ivoire, crème, champagne, or discret ; le noir ne sert qu'au texte).
+ * MALYA — thème clair « galerie » (blanc, gris bleuté, bleu nuit ; or du logo en signal).
  * Chargé uniquement avec MALYA (page /malya/ et fenêtre du lanceur) : aucune incidence sur le poids des autres pages.
- * Contrastes (mesurés au test navigateur) : --m-ink sur ivoire ≈ 16:1, --m-muted ≈ 6.9:1, --m-gold-ink ≈ 6.4:1.
+ * Contrastes (mesurés au test navigateur) : --m-ink sur fond clair ≈ 18:1, --m-muted ≈ 7.6:1, --m-gold-ink (bleu) ≈ 8.5:1.
  */
 .mly {
-  --m-ivory: #faf6ec;
-  --m-cream: #f3ecdd;
-  --m-paper: #fffdf8;
-  --m-champagne: #e9dcbc;
-  --m-line: #dccfae;
-  --m-gold: #a9834c;
-  --m-gold-ink: #7a5b2b;
-  --m-ink: #1b1712;
-  --m-muted: #5e5648;
+  --m-ivory: #fafaf8;
+  --m-cream: #eceff2;
+  --m-paper: #ffffff;
+  --m-champagne: #dde4ec;
+  --m-line: #cdd3da;
+  --m-gold: #f0a800;
+  --m-gold-ink: #2b4c70;
+  --m-ink: #0b111c;
+  --m-muted: #465260;
   --m-alert: #8a3b2e;
   font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
   color: var(--m-ink);
@@ -26,16 +26,16 @@
 
 /* ── Fenêtre (dialog) ─────────────────────────────────────────────── */
 dialog.mly-dialog {
-  --m-ivory: #faf6ec; --m-paper: #fffdf8; --m-ink: #1b1712;
+  --m-ivory: #fafaf8; --m-paper: #ffffff; --m-ink: #0b111c;
   margin: 0; padding: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0;
   background: var(--m-ivory); color: var(--m-ink); overflow: hidden;
 }
 dialog.mly-dialog[open] { display: flex; flex-direction: column; animation: mly-in .28s ease-out; }
-dialog.mly-dialog::backdrop { background: rgb(27 23 18 / .38); }
+dialog.mly-dialog::backdrop { background: rgb(11 17 28 / .38); }
 @media (min-width: 640px) {
   dialog.mly-dialog {
     width: 27rem; height: min(46rem, calc(100dvh - 2rem)); margin: auto 1.25rem 1.25rem auto;
-    border: 1px solid var(--m-line, #dccfae); border-radius: 20px; box-shadow: 0 24px 60px -18px rgb(60 45 20 / .4);
+    border: 1px solid var(--m-line, #cdd3da); border-radius: 20px; box-shadow: 0 24px 60px -18px rgb(11 17 28 / .4);
   }
 }
 
@@ -72,7 +72,7 @@ dialog.mly-dialog::backdrop { background: rgb(27 23 18 / .38); }
 .mly-msg__label { margin: 0 0 .25rem; font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--m-gold-ink); }
 .mly-msg--me .mly-msg__label { text-align: right; color: var(--m-muted); }
 .mly-msg__card { background: var(--m-paper); border: 1px solid var(--m-line); border-radius: 16px 16px 16px 4px; padding: .85rem 1rem; }
-.mly-msg--me .mly-msg__card { background: var(--m-champagne); border-color: #d9c79b; border-radius: 16px 16px 4px 16px; }
+.mly-msg--me .mly-msg__card { background: var(--m-champagne); border-color: #c0c8d1; border-radius: 16px 16px 4px 16px; }
 .mly-msg__card > :first-child { margin-top: 0; }
 .mly-msg__card > :last-child { margin-bottom: 0; }
 .mly-msg__card p { margin: 0 0 .7rem; font-size: .9375rem; }
@@ -108,12 +108,12 @@ dialog.mly-dialog::backdrop { background: rgb(27 23 18 / .38); }
 
 /* ── Saisie ───────────────────────────────────────────────────────── */
 .mly-composer { padding: .5rem 1rem 0; }
-.mly-field { display: flex; align-items: flex-end; gap: .5rem; padding: .5rem .5rem .5rem 1rem; background: #fff; border: 1px solid var(--m-line); border-radius: 22px; box-shadow: 0 1px 2px rgb(60 45 20 / .08), 0 6px 18px -10px rgb(60 45 20 / .25); }
-.mly-field:focus-within { border-color: var(--m-gold-ink); box-shadow: 0 0 0 3px rgb(122 91 43 / .3); }
+.mly-field { display: flex; align-items: flex-end; gap: .5rem; padding: .5rem .5rem .5rem 1rem; background: #fff; border: 1px solid var(--m-line); border-radius: 22px; box-shadow: 0 1px 2px rgb(11 17 28 / .08), 0 6px 18px -10px rgb(11 17 28 / .25); }
+.mly-field:focus-within { border-color: var(--m-gold-ink); box-shadow: 0 0 0 3px rgb(43 76 112 / .3); }
 .mly-field textarea { flex: 1; min-height: 2.5rem; max-height: 9rem; resize: none; border: 0; background: transparent; padding: .5rem 0; line-height: 1.45; font-size: 1rem; outline: none; }
-.mly-field textarea::placeholder { color: #6b6354; }
-.mly-send { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: var(--m-gold-ink); color: #fffdf8; display: grid; place-items: center; cursor: pointer; }
-.mly-send:hover { background: #5f4620; }
+.mly-field textarea::placeholder { color: #56616e; }
+.mly-send { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: var(--m-gold-ink); color: #ffffff; display: grid; place-items: center; cursor: pointer; }
+.mly-send:hover { background: #1d3650; }
 .mly-send:disabled { opacity: .55; cursor: progress; }
 .mly-send svg { width: 1.15rem; height: 1.15rem; }
 .mly-hint { margin: .35rem .25rem 0; font-size: .6875rem; color: var(--m-muted); min-height: 1rem; }
@@ -123,8 +123,8 @@ dialog.mly-dialog::backdrop { background: rgb(27 23 18 / .38); }
 .mly-consent input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--m-gold-ink); }
 .mly-consent label { color: var(--m-ink); }
 
-.mly-btn { min-height: 2.75rem; padding: .5rem 1.25rem; border-radius: 999px; border: 1px solid var(--m-gold-ink); background: var(--m-gold-ink); color: #fffdf8; cursor: pointer; font-size: .875rem; }
-.mly-btn:hover { background: #5f4620; }
+.mly-btn { min-height: 2.75rem; padding: .5rem 1.25rem; border-radius: 999px; border: 1px solid var(--m-gold-ink); background: var(--m-gold-ink); color: #ffffff; cursor: pointer; font-size: .875rem; }
+.mly-btn:hover { background: #1d3650; }
 .mly-btn--ghost { background: transparent; color: var(--m-gold-ink); }
 .mly-btn--ghost:hover { background: var(--m-cream); }
 .mly-btn:disabled { opacity: .55; }
@@ -138,7 +138,7 @@ dialog.mly-dialog::backdrop { background: rgb(27 23 18 / .38); }
 .mly-hero h1 { font-family: var(--font-display, Georgia, serif); font-weight: 400; font-size: clamp(2.5rem, 7vw, 4.25rem); line-height: 1; margin: .25rem 0 .5rem; letter-spacing: .02em; }
 .mly-hero__sig { margin: 0 0 .75rem; font-family: var(--font-display, Georgia, serif); font-style: italic; color: var(--m-gold-ink); }
 .mly-hero__lead { margin: 0; max-width: 34rem; color: var(--m-muted); }
-.mly-panel { background: var(--m-paper); border: 1px solid var(--m-line); border-radius: 22px; box-shadow: 0 24px 60px -30px rgb(60 45 20 / .35); display: flex; flex-direction: column; min-height: 36rem; overflow: hidden; }
+.mly-panel { background: var(--m-paper); border: 1px solid var(--m-line); border-radius: 22px; box-shadow: 0 24px 60px -30px rgb(11 17 28 / .35); display: flex; flex-direction: column; min-height: 36rem; overflow: hidden; }
 .mly-tabs { display: flex; gap: 1.5rem; padding: 0 1.25rem; border-bottom: 1px solid var(--m-line); background: var(--m-paper); }
 .mly-tab { min-height: 2.75rem; padding: 0; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--m-muted); cursor: pointer; font-size: .875rem; letter-spacing: .06em; }
 .mly-tab[aria-selected="true"] { color: var(--m-gold-ink); border-bottom-color: var(--m-gold-ink); }
@@ -172,10 +172,10 @@ dialog.mly-dialog::backdrop { background: rgb(27 23 18 / .38); }
 .mly .mly-field textarea:focus-visible { outline: none; }
 .mly-consent input { appearance: none; -webkit-appearance: none; display: grid; place-content: center; background: #fff; border: 1.5px solid var(--m-gold-ink); border-radius: 6px; cursor: pointer; }
 .mly-consent input:checked { background: var(--m-gold-ink); }
-.mly-consent input:checked::after { content: ""; width: .7rem; height: .4rem; border-left: 2px solid #fffdf8; border-bottom: 2px solid #fffdf8; transform: rotate(-45deg) translate(1px, -1px); }
+.mly-consent input:checked::after { content: ""; width: .7rem; height: .4rem; border-left: 2px solid #ffffff; border-bottom: 2px solid #ffffff; transform: rotate(-45deg) translate(1px, -1px); }
 .mly-page .mly-welcome .mly-figwrap { display: none; }
 .mly-page { position: relative; padding-top: 9rem; }
-.mly-page::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 7rem; background: #0a0a0a; }
+.mly-page::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 7rem; background: #0b111c; }
 @media (min-width: 960px) { .mly-page { padding-top: 8.5rem; } .mly-page::before { height: 5.5rem; } }
 
 /* Fenêtre : suggestions sur une seule ligne défilante, pied repliable (plus de place pour la conversation) */

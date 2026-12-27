@@ -536,7 +536,7 @@ export function initAdminCandidatures() {
         <label class="label-tracked mt-4 block text-(--color-paper)/70">Notes internes</label>
         <textarea id="detail-notes" rows="4" class="form-input resize-none">${escapeHtml(String(application.notes ?? ""))}</textarea>
         <div class="mt-4 flex flex-wrap items-center gap-4">
-          <button id="save-detail" class="bg-(--color-gold) px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) hover:bg-(--color-gold-bright)">Enregistrer</button>
+          <button id="save-detail" class="bg-(--color-action) px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) hover:bg-(--color-action-hover)">Enregistrer</button>
           <span id="save-status" class="text-sm text-(--color-paper)/60"></span>
           <button id="delete-detail" class="ml-auto text-sm text-red-400 hover:text-red-300">Supprimer définitivement</button>
         </div>

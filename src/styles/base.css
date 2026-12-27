@@ -56,23 +56,25 @@
  */
 
 @theme {
-  /* Palette — noir, blanc cassé, or. Un seul thème, sombre : le mode clair a été retiré
-     (décision 7 de la refonte 2027). Les sections claires passent par leur surface. */
-  --color-ink: #0a0a0a;
-  --color-ink-soft: #141412;
-  --color-paper: #f8f6f1;
-  --color-paper-dim: #efece4;
-  --color-gold: #b8955f;
-  --color-gold-bright: #d9bc86;
-  --color-gold-dim: #7a6544;
-  --color-line: rgb(248 246 241 / 14%);
-  --color-line-on-paper: rgb(10 10 10 / 12%);
+  /*
+   * Palette « galerie claire ». Les noms sont des RÔLES : ink = fond de page,
+   * paper = texte, gold = accent (liens, filets actifs). Sur fond clair
+   * l'accent est bleu nuit : l'or du logo n'y serait pas lisible en texte.
+   * L'or reste celui des actions (--color-action). Dans .nuit et sur la
+   * surface « nuit », les mêmes rôles prennent leurs valeurs sombres.
+   */
+  --color-ink: #fafaf8;
+  --color-ink-soft: #eceff2;
+  --color-paper: #0b111c;
+  --color-gold: #2b4c70;
+  --color-gold-bright: #0b111c;
+  --color-line: rgb(11 17 28 / 18%);
+  --color-erreur: #a3271f;
 
-  /* Texte posé sur un aplat or : 7,07:1. */
-  --color-on-gold: var(--color-ink);
-
-  /* Or foncé, pour les panneaux clairs : l’or courant n’y passe pas AA. */
-  --color-gold-inverse: #7d5f34;
+  /* Aplat d'action : or du logo, texte bleu nuit (9,3:1), identique partout. */
+  --color-action: #f0a800;
+  --color-action-hover: #ffc64d;
+  --color-on-gold: #0b111c;
 
   /* Type */
   --font-display: "Fraunces Variable", "Fraunces", "Fraunces Fallback Georgia", "Fraunces Fallback Times", ui-serif, Georgia, serif;
@@ -87,7 +89,7 @@
 }
 
 @layer base {
-  /* Rôles par défaut, sur la surface de la page — voir .surface-inverse. */
+  /* Rôles par défaut, sur la surface de la page — voir .nuit. */
   :root {
     --text: var(--color-paper);
     --accent: var(--color-gold);
@@ -104,8 +106,23 @@
     }
   }
 
-  html {
+  .nuit,
+  [data-surface="nuit"] {
+    --color-ink: #0b111c;
+    --color-ink-soft: #121b2b;
+    --color-paper: #f3f6f9;
+    --color-gold: #f0a800;
+    --color-gold-bright: #ffc64d;
+    --color-line: rgb(243 246 249 / 20%);
+    --color-erreur: #fca5a5;
+    --text: var(--color-paper);
+    --accent: var(--color-gold);
+    color: var(--color-paper);
     color-scheme: dark;
+  }
+
+  html {
+    color-scheme: light;
     scroll-behavior: smooth;
     /* Le menu plein écran verrouille le défilement du body à l'ouverture
        (nav.ts) ; sans cette réserve, la disparition de la barre de
@@ -165,8 +182,8 @@
   }
 
   ::selection {
-    background-color: var(--color-gold);
-    color: var(--color-ink);
+    background-color: var(--color-action);
+    color: var(--color-on-gold);
   }
 
   a {
@@ -245,7 +262,7 @@
     margin-top: 0.5rem;
     width: 100%;
     border: 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-paper) 55%, transparent);
     background-color: transparent;
     padding-block: 0.75rem;
     font-size: 1rem;
@@ -259,7 +276,7 @@
     border-color: var(--color-gold);
   }
   .form-input[aria-invalid="true"] {
-    border-color: #f87171;
+    border-color: var(--color-erreur);
   }
   /* Message d'erreur sous un champ — rendu par le formulaire dans la langue
      de la page, jamais par la bulle native du navigateur (qui suit la
@@ -268,7 +285,7 @@
     margin-top: 0.5rem;
     font-size: 0.875rem;
     line-height: 1.25rem;
-    color: #fca5a5;
+    color: var(--color-erreur);
   }
 
   /* Label institutionnel : trace le langage typographique du logo
@@ -311,7 +328,7 @@
     text-decoration: underline;
   }
   .prose-weblack em {
-    color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+    color: color-mix(in srgb, var(--color-paper) 70%, transparent);
   }
   .prose-weblack h2,
   .prose-weblack h3 {
@@ -351,38 +368,6 @@
     letter-spacing: 0.02em;
     color: color-mix(in srgb, var(--color-paper) 65%, transparent);
   }
-  .prose-weblack--ink figcaption {
-    color: color-mix(in srgb, var(--color-ink) 70%, transparent);
-  }
-
-  .prose-weblack--ink {
-    color: color-mix(in srgb, var(--color-ink) 78%, transparent);
-  }
-  .prose-weblack--ink h2,
-  .prose-weblack--ink h3 {
-    color: var(--color-ink);
-  }
-  .prose-weblack--ink em {
-    color: color-mix(in srgb, var(--color-ink) 70%, transparent);
-  }
-  .prose-weblack--ink a {
-    color: var(--color-gold-inverse);
-  }
-
-  /*
-   * Panneau inversé (Perspective, méthode, aperçu du Journal, offre Talent) :
-   * bg-(--color-paper) au milieu d'une page --color-ink.
-   *
-   * --text et --accent sont des RÔLES, résolus selon la surface qui les
-   * porte ; la palette (--color-*) ne change jamais de sens selon l'endroit.
-   * Un composant partagé (CardJournal) emploie donc les rôles, et reste
-   * lisible sur les deux surfaces sans rien savoir de son parent.
-   */
-  .surface-inverse {
-    --text: var(--color-ink);
-    --accent: var(--color-gold-inverse);
-  }
-
   /*
    * Un lecteur YouTube réel doit exister et décoder pour pouvoir un jour
    * rapporter "playing" de lui-même (WEBLACK Live, Live Priority, indicateur

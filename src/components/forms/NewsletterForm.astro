@@ -47,7 +47,7 @@ const t = useTranslations(lang);
       autocomplete="email"
       placeholder=" "
       aria-describedby={`${idPrefix}-status ${idPrefix}-consent`}
-      class="peer w-full border-b border-(--color-line) bg-transparent pb-2 pt-5 text-(--color-paper) outline-none transition-colors focus-visible:border-(--color-gold) aria-[invalid=true]:border-(--color-gold)"
+      class="peer w-full border-b border-(--color-paper)/55 bg-transparent pb-2 pt-5 text-(--color-paper) outline-none transition-colors focus-visible:border-(--color-gold) aria-[invalid=true]:border-(--color-gold)"
     />
     {/*
       Le libellé flotte au-dessus du champ dès qu'il est rempli ou survolé
@@ -76,7 +76,7 @@ const t = useTranslations(lang);
   <button
     type="submit"
     data-press
-    class="label-tracked mt-5 inline-flex items-center gap-2 border border-(--color-gold) px-5 py-3 text-(--color-gold) transition-colors hover:bg-(--color-gold) hover:text-(--color-on-gold) disabled:opacity-50"
+    class="label-tracked mt-5 inline-flex items-center gap-2 border border-(--color-gold) px-5 py-3 text-(--color-gold) transition-colors hover:bg-(--color-action) hover:text-(--color-on-gold) disabled:opacity-50"
     data-newsletter-submit
   >
     <span data-newsletter-label>{t("newsletter.submit")}</span>

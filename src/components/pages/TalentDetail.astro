@@ -23,7 +23,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
   <div class="mx-auto max-w-(--container-content) px-6 pb-20 pt-40 md:px-10">
     <a
       href={localizedPath(lang, "/talent")}
-      class="label-tracked text-(--color-paper)/60 transition-colors hover:text-(--color-gold)"
+      class="label-tracked text-(--color-paper)/70 transition-colors hover:text-(--color-gold)"
     >
       &larr; {t("talent.back")}
     </a>
@@ -47,13 +47,13 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
         <h1 class="font-display mt-4 text-4xl text-(--color-paper) sm:text-5xl">
           {talent.data.name}
         </h1>
-        <p class="label-tracked mt-3 text-(--color-paper)/60">{talent.data.role}</p>
+        <p class="label-tracked mt-3 text-(--color-paper)/70">{talent.data.role}</p>
 
         <div class="prose-weblack mt-8 max-w-none" set:html={talent.data.bioHtml} />
 
         {
           talent.data.specialties && talent.data.specialties.length > 0 && (
-            <p class="mt-6 text-sm text-(--color-paper)/60">{talent.data.specialties.join(" · ")}</p>
+            <p class="mt-6 text-sm text-(--color-paper)/70">{talent.data.specialties.join(" · ")}</p>
           )
         }
 
@@ -64,7 +64,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
               <ul class="mt-4 space-y-3">
                 {talent.data.highlights.map((highlight) => (
                   <li class="flex items-start gap-3 text-(--color-paper)/80">
-                    <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-gold)" />
+                    <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-action)" />
                     {highlight}
                   </li>
                 ))}

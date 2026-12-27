@@ -242,7 +242,7 @@ export function initAdminInquiries() {
     note.rows = 2;
     note.maxLength = 2000;
     noteWrap.append(noteLabel, note);
-    const save = el("button", "inline-flex min-h-12 items-center justify-center bg-(--color-gold) px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) hover:bg-(--color-gold-bright)", "Enregistrer");
+    const save = el("button", "inline-flex min-h-12 items-center justify-center bg-(--color-action) px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) hover:bg-(--color-action-hover)", "Enregistrer");
     save.type = "submit";
     const feedback = el("p", "text-sm text-(--color-paper)/70 md:col-span-3");
     feedback.setAttribute("role", "status");

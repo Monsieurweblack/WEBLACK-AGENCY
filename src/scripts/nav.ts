@@ -1,10 +1,7 @@
 /**
- * En-tête : ton de la barre selon la surface qu'elle couvre, hauteur mesurée,
- * et menu mobile (focus retenu, Échap, retour du focus). L'apparition du
+ * En-tête : hauteur mesurée, et menu mobile (focus retenu, Échap, retour du focus). L'apparition du
  * panneau est en CSS : rien n'attend une bibliothèque d'animation.
  */
-const LIGHT = '[data-surface="ivoire"], .surface-inverse, main > section[class*="bg-(--color-paper)"]';
-
 let initialized = false;
 
 export function initNav() {
@@ -17,40 +14,12 @@ export function initNav() {
   if (!header || !trigger || !panel) return;
 
   let isOpen = false;
-  let tone = header.dataset.tone;
-  const paint = () => (header.dataset.tone = isOpen ? "sombre" : tone);
 
   // Mesurée après mise en page par l'observateur : jamais de recalcul forcé au chargement.
-  let height = 0;
-  let toneObserver: IntersectionObserver | undefined;
-  const watchSurfaces = () => {
-    toneObserver?.disconnect();
-    const light = document.querySelectorAll<HTMLElement>(LIGHT);
-    if (!light.length) return;
-    const under = new Set<Element>();
-    // Une ligne d'un pixel au milieu de la barre : la surface qui la coupe donne le ton.
-    const line = Math.round(height / 2);
-    toneObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) entry.isIntersecting ? under.add(entry.target) : under.delete(entry.target);
-        tone = under.size ? "clair" : "sombre";
-        paint();
-      },
-      { rootMargin: `-${line}px 0px -${Math.max(0, window.innerHeight - line - 1)}px 0px` },
-    );
-    light.forEach((element) => toneObserver!.observe(element));
-  };
   new ResizeObserver(([entry]) => {
-    height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+    const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
     document.documentElement.style.setProperty("--header-h", `${height}px`);
-    watchSurfaces();
   }).observe(header);
-  let viewport = window.innerHeight;
-  window.addEventListener("resize", () => {
-    if (window.innerHeight === viewport) return;
-    viewport = window.innerHeight;
-    watchSurfaces();
-  });
 
   const label = trigger.querySelector<HTMLElement>("[data-menu-label]");
   const openLabel = label?.textContent ?? "Menu";
@@ -64,7 +33,6 @@ export function initNav() {
     background.forEach((element) => element.toggleAttribute("inert", open));
     document.body.style.overflow = open ? "hidden" : "";
     if (label) label.textContent = open ? (trigger!.dataset.closeLabel ?? "Fermer") : openLabel;
-    paint();
     if (open) panel!.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
     else if (returnFocus) trigger!.focus();
   }

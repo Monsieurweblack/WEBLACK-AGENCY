@@ -17,7 +17,7 @@ interface Props {
 const { lang, titre, texte, fil, image } = Astro.props;
 ---
 
-<header class:list={["tete-page", { illustree: image }]} data-surface="noir">
+<header class:list={["tete-page", { illustree: image }]} data-surface="galerie">
   <div class="texte">
     <Breadcrumb lang={lang} title={fil} />
     <h1 class="t-titre-2">{insecable(titre)}</h1>
@@ -70,7 +70,7 @@ const { lang, titre, texte, fil, image } = Astro.props;
     max-height: 72svh;
     width: 100%;
     overflow: hidden;
-    background: var(--obsidienne);
+    background: var(--brume);
   }
   .cadre :global(figure),
   .cadre :global(picture) {

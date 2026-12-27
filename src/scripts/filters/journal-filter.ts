@@ -36,7 +36,7 @@ export function initJournalFilter() {
       button.classList.toggle("border-(--color-gold)", isActive);
       button.classList.toggle("text-(--color-gold)", isActive);
       button.classList.toggle("border-transparent", !isActive);
-      button.classList.toggle("text-(--color-paper)/50", !isActive);
+      button.classList.toggle("text-(--color-paper)/70", !isActive);
       button.setAttribute("aria-current", isActive ? "true" : "false");
     });
   }

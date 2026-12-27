@@ -107,7 +107,7 @@ const l = fr
     </div>
   </PageHead>
 
-  <Section surface="obsidienne">
+  <Section surface="brume">
     <div class="duo">
       <div>
         <h2 class="t-titre-3">{l.audiences}</h2>
@@ -120,7 +120,7 @@ const l = fr
     </div>
   </Section>
 
-  <Section surface="ivoire" id="offres">
+  <Section surface="blanc" id="offres">
     <h2 class="t-titre-2">{l.offers}</h2>
     <ul class="offres">
       {
@@ -145,7 +145,7 @@ const l = fr
 
   {
     proof && (
-      <Section surface="noir">
+      <Section surface="galerie">
         <p class="t-surtitre">{l.proof}</p>
         <ProjectCase lang={lang} work={proof} niveau="h2" />
       </Section>
@@ -154,14 +154,14 @@ const l = fr
 
   {
     roster.length > 0 && (
-      <Section surface="noir">
+      <Section surface="galerie">
         <h2 class="t-titre-3">{l.roster}</h2>
         <div class="roster">{roster.map((person, index) => <CardTalent lang={lang} talent={person} index={index} />)}</div>
       </Section>
     )
   }
 
-  <Section surface="obsidienne">
+  <Section surface="brume">
     <div class="duo">
       <div>
         <h2 class="t-titre-3">{l.deliverables}</h2>
@@ -186,7 +186,7 @@ const l = fr
 
   {
     isTalent && (
-      <Section surface="graphite">
+      <Section surface="nuit">
         <div class="duo">
           <div>
             <h2 class="t-titre-3">{l.applyTitle}</h2>
@@ -202,7 +202,7 @@ const l = fr
     )
   }
 
-  <Section surface="noir">
+  <Section surface="galerie">
     <div class="duo faq">
       <h2 class="t-titre-3">{l.faq}</h2>
       <dl>

@@ -12,15 +12,16 @@ Une section choisit une surface ; la surface fixe cinq rôles. Un composant empl
 
 | Surface | Usage | Texte doux | Accent |
 |---|---|---|---|
-| `noir` | Core, projets, ouverture | gris clair | or |
-| `obsidienne` | Section voisine d'un noir | gris clair | or |
-| `graphite` | Bandeaux, pied de page | gris clair | or |
-| `ivoire` | Méthode, lecture, offres | gris sombre | or sombre |
+| `galerie` `#fafaf8` | Fond courant, ouverture de page | gris sombre | bleu |
+| `brume` `#eceff2` | Section voisine d'une galerie | gris sombre | bleu |
+| `nuit` `#0b111c` (Polar Night) | En-tête, menu, bandeaux, barre légale | gris clair | or |
+| `blanc` `#ffffff` | Méthode, lecture, offres | gris sombre | bleu |
 
 Rôles : `--surface`, `--text`, `--text-soft`, `--accent`, `--rule`. Un test calcule les contrastes depuis le fichier et échoue sous 4,5:1.
 
 - Texte secondaire : couleur pleine, pas de transparence.
-- Or : un usage majeur par écran. Il désigne ce qui est coupé, ouvert ou actif.
+- Or du logo `#f0a800` : aplat des actions (texte bleu nuit), et accent sur `nuit`. Jamais en texte sur fond clair (illisible) : l'accent y est le bleu `#2b4c70`.
+- Hors système (utilitaires), les `--color-*` de `base.css` sont des rôles : `ink` = fond, `paper` = texte, `gold` = accent, `action` = aplat or. La classe `.nuit` les bascule en version sombre (cartes photo, visionneuse, recherche, administration).
 - Dark Earth `#2a211b` : réservé aux matières 3D, absent de l'interface.
 
 ## Typographie
@@ -41,7 +42,7 @@ Corps secondaire : 16 px au moins (`--text-sm`). Légendes : 13 px au moins (`--
 
 ## En-tête
 
-Deux variantes, claire et sombre, choisies selon la surface qui passe dessous. Contraste mesuré : 18,3:1 sur les gabarits contrôlés.
+Toujours `nuit`, quelle que soit la page : le monogramme doré y garde son contraste.
 
 ## Espaces
 
@@ -102,7 +103,7 @@ Mesures du 26 décembre 2026, sur un ordinateur à puce Intel UHD 630 :
 
 ## Accueil, menu, pied de page (étape 6)
 
-- `HomePage.astro` sert les deux langues. Un seul thème, sombre : chaque section choisit sa surface (`data-surface`), l'ivoire est réservé à WEBLACK Perspective.
+- `HomePage.astro` sert les deux langues. Un seul thème, clair : chaque section choisit sa surface (`data-surface`), la nuit est réservée à l'en-tête et aux temps forts.
 - La scène vit dans `.piste`, haute comme les chapitres : elle ne doit jamais recouvrir la suite de la page.
 - L'encart WEBLACK TALENTS reste sur l'accueil : `scripts/lib/publicPages.mjs` l'exige (vérification Google).
 - `ROOM_PHOTOS` associe une photo à une fiche projet ; si l'année de la photo diffère de celle de la fiche, la légende le dit.

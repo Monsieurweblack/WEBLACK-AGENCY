@@ -20,8 +20,8 @@ export function initCommentForm() {
     if (!status) return;
     status.classList.remove("hidden");
     status.classList.toggle("text-(--color-gold)", kind === "success");
-    status.classList.toggle("text-red-400", kind === "error");
-    status.classList.toggle("text-(--color-paper)/60", kind === "submitting");
+    status.classList.toggle("text-(--color-erreur)", kind === "error");
+    status.classList.toggle("text-(--color-paper)/70", kind === "submitting");
     if (kind === "submitting") status.textContent = submittingText;
     else if (kind === "success") status.textContent = successText;
     else if (kind === "error") status.textContent = errorText;

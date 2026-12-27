@@ -22,7 +22,7 @@ import "../../styles/admin.css";
     <meta name="robots" content="noindex, nofollow" />
     <title>Candidatures Talent — Administration WEBLACK</title>
   </head>
-  <body class="min-h-screen bg-(--color-ink) text-(--color-paper)">
+  <body class="nuit min-h-screen bg-(--color-ink) text-(--color-paper)">
     <div id="admin-root" class="mx-auto max-w-5xl px-6 py-16 md:px-10">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h1 class="font-display text-3xl">Candidatures Talent</h1>
@@ -38,7 +38,7 @@ import "../../styles/admin.css";
           <label for="password" class="label-tracked text-(--color-paper)/70">Mot de passe</label>
           <input id="password" name="password" type="password" required autocomplete="current-password" class="form-input" />
         </div>
-        <button type="submit" class="inline-flex min-h-12 items-center justify-center bg-(--color-gold) px-8 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) hover:bg-(--color-gold-bright)">
+        <button type="submit" class="inline-flex min-h-12 items-center justify-center bg-(--color-action) px-8 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) hover:bg-(--color-action-hover)">
           Se connecter
         </button>
         <p id="login-status" role="status" aria-live="polite" class="min-h-[1.25em] text-sm text-red-400"></p>
@@ -80,7 +80,7 @@ import "../../styles/admin.css";
             <label for="search-country" class="label-tracked text-(--color-paper)/60">Pays (ISO)</label>
             <input id="search-country" type="text" maxlength="2" placeholder="SN" class="form-input uppercase" />
           </div>
-          <button type="submit" class="min-h-12 border border-(--color-gold) px-5 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-gold) hover:bg-(--color-gold) hover:text-(--color-on-gold)">Rechercher</button>
+          <button type="submit" class="min-h-12 border border-(--color-gold) px-5 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-gold) hover:bg-(--color-action) hover:text-(--color-on-gold)">Rechercher</button>
         </form>
 
         <div id="list-view">

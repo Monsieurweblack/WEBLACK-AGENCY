@@ -77,14 +77,14 @@ const l = fr
 
   {
     moment.onAir && (
-      <Section surface="graphite" id="direct">
+      <Section surface="nuit" id="direct">
         <h2 class="t-titre-3">{l.live}</h2>
         <ul><MomentRow {...liveItem(moment.onAir, lang, true)} /></ul>
       </Section>
     )
   }
 
-  <Section surface="obsidienne">
+  <Section surface="brume">
     {moment.tabs.length === 0 && !moment.onAir && <p class="t-appel">{l.empty}</p>}
     <div data-tabs>
       {
@@ -109,7 +109,7 @@ const l = fr
     </div>
   </Section>
 
-  <Section surface="graphite" id="alerte">
+  <Section surface="nuit" id="alerte">
     <div class="alerte">
       <div>
         <h2 class="t-titre-3">{noOpportunity ? l.alertClosed : l.alertOpen}</h2>
@@ -125,7 +125,7 @@ const l = fr
 
   {
     past.length > 0 && (
-      <Section surface="noir" id="archives">
+      <Section surface="galerie" id="archives">
         <h2 class="t-titre-3 archives">{l.past}</h2>
         <ul>{past.map((item) => <MomentRow {...item} opportunity={undefined} />)}</ul>
       </Section>

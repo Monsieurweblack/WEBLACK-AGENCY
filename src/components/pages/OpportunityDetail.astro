@@ -63,7 +63,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
         <p class="label-tracked border border-(--color-paper)/40 px-3 py-2 text-(--color-paper)/70" data-when="closed" hidden={!closedAtBuild}>{c.closed}</p>
         <a
           href="#contact-opportunity"
-          class="inline-flex min-h-12 w-full items-center justify-center bg-(--color-gold) px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) transition-colors hover:bg-(--color-gold-bright) sm:w-auto lg:hidden"
+          class="inline-flex min-h-12 w-full items-center justify-center bg-(--color-action) px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) transition-colors hover:bg-(--color-action-hover) sm:w-auto lg:hidden"
           data-when="open"
           hidden={closedAtBuild}>{c.jump} &darr;</a
         >
@@ -122,7 +122,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
           </ol>
         </section>
 
-        {x.notice && <p class="max-w-[65ch] text-sm text-(--color-paper)/60">{x.notice}</p>}
+        {x.notice && <p class="max-w-[65ch] text-sm text-(--color-paper)/70">{x.notice}</p>}
       </div>
 
       <aside class="space-y-10 lg:sticky lg:top-28 lg:self-start">
@@ -133,7 +133,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
             <p class="mt-3 text-(--color-paper)/75">{c.contactLead}</p>
             <a
               href={mailto}
-              class="mt-6 inline-flex min-h-12 w-full items-center justify-center bg-(--color-gold) px-6 py-3 text-center text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) transition-colors hover:bg-(--color-gold-bright)"
+              class="mt-6 inline-flex min-h-12 w-full items-center justify-center bg-(--color-action) px-6 py-3 text-center text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) transition-colors hover:bg-(--color-action-hover)"
               data-opportunity-contact={o.slug}
             >
               {c.contactCta}
@@ -202,7 +202,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
                   <div class="aspect-[4/5] overflow-hidden bg-(--color-ink-soft)">
                     <RemoteImage src={item.src} alt={item.alt[lang]} width={item.width} height={item.height} sizes={GALLERY_SIZES} class="h-full w-full" />
                   </div>
-                  {item.caption && <figcaption class="mt-2 text-xs text-(--color-paper)/60">{item.caption[lang]}</figcaption>}
+                  {item.caption && <figcaption class="mt-2 text-xs text-(--color-paper)/70">{item.caption[lang]}</figcaption>}
                 </figure>
               </li>
             ))}

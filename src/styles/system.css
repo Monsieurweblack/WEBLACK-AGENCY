@@ -6,14 +6,15 @@
  */
 :root {
   /* Matières. Seul endroit où une couleur s'écrit en clair. */
-  --noir: #0a0a0a;
-  --obsidienne: #141412;
-  --graphite: #242321;
-  --ivoire: #f8f6f1;
-  --or: #b8955f;
-  --or-sombre: #7d5f34;
-  --gris-clair: #c4c0b8;
-  --gris-sombre: #4b4843;
+  --galerie: #fafaf8;
+  --brume: #eceff2;
+  --blanc: #ffffff;
+  --nuit: #0b111c; /* Polar Night */
+  --clair: #f3f6f9;
+  --or: #f0a800; /* or du logo */
+  --bleu: #2b4c70;
+  --gris-clair: #b6c2cf;
+  --gris-sombre: #465260;
 
   /* Échelle typographique */
   --t-monument: clamp(3.6rem, 8.6vw, 9.5rem);
@@ -35,10 +36,10 @@
   --e-lecture: clamp(5rem, 10vw, 9rem);
   --gouttiere: 2rem;
 
-  /* Bouton principal : or plein, texte noir (7,07:1), le même sur toutes les surfaces. */
+  /* Bouton principal : or du logo, texte bleu nuit (9,3:1), le même sur toutes les surfaces. */
   --bouton-fond: var(--or);
-  --bouton-fond-survol: #d9bc86;
-  --bouton-texte: var(--noir);
+  --bouton-fond-survol: #ffc64d;
+  --bouton-texte: var(--nuit);
 
   --duree-reponse: 200ms;
   --duree-geste: 700ms;
@@ -50,33 +51,33 @@
   color: var(--text);
   font: 400 var(--t-texte) / 1.65 var(--font-sans);
 }
-[data-surface="noir"] {
-  --surface: var(--noir);
-  --text: var(--ivoire);
-  --text-soft: var(--gris-clair);
-  --accent: var(--or);
-  --rule: #3a3835;
-}
-[data-surface="obsidienne"] {
-  --surface: var(--obsidienne);
-  --text: var(--ivoire);
-  --text-soft: var(--gris-clair);
-  --accent: var(--or);
-  --rule: #3f3d39;
-}
-[data-surface="graphite"] {
-  --surface: var(--graphite);
-  --text: var(--ivoire);
-  --text-soft: var(--gris-clair);
-  --accent: var(--or);
-  --rule: #4b4843;
-}
-[data-surface="ivoire"] {
-  --surface: var(--ivoire);
-  --text: var(--noir);
+[data-surface="galerie"] {
+  --surface: var(--galerie);
+  --text: var(--nuit);
   --text-soft: var(--gris-sombre);
-  --accent: var(--or-sombre);
-  --rule: var(--noir);
+  --accent: var(--bleu);
+  --rule: #cdd3da;
+}
+[data-surface="brume"] {
+  --surface: var(--brume);
+  --text: var(--nuit);
+  --text-soft: var(--gris-sombre);
+  --accent: var(--bleu);
+  --rule: #c0c8d1;
+}
+[data-surface="nuit"] {
+  --surface: var(--nuit);
+  --text: var(--clair);
+  --text-soft: var(--gris-clair);
+  --accent: var(--or);
+  --rule: #354155;
+}
+[data-surface="blanc"] {
+  --surface: var(--blanc);
+  --text: var(--nuit);
+  --text-soft: var(--gris-sombre);
+  --accent: var(--bleu);
+  --rule: var(--nuit);
 }
 
 .t-monument,

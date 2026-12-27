@@ -32,7 +32,7 @@ const [openQuote, closeQuote]: [string, string] = bioLang === "fr" ? ["Â« ", " Â
 
 <div
   id="founder-bio-panel"
-  class="fixed inset-0 z-[60] overflow-y-auto bg-(--color-ink)/97 opacity-0 pointer-events-none backdrop-blur-sm"
+  class="nuit fixed inset-0 z-[60] overflow-y-auto bg-(--color-ink)/97 opacity-0 pointer-events-none backdrop-blur-sm"
   role="dialog"
   aria-modal="true"
   aria-labelledby="founder-bio-heading"
@@ -58,7 +58,7 @@ const [openQuote, closeQuote]: [string, string] = bioLang === "fr" ? ["Â« ", " Â
       <p class="label-tracked mt-3 text-(--color-paper)/70">{role}</p>
 
       {hasSanityBio ? (
-        <div class="prose-weblack prose-weblack--ink mt-10 max-w-none" set:html={member!.bioHtml} />
+        <div class="prose-weblack mt-10 max-w-none" set:html={member!.bioHtml} />
       ) : (
         <div class="mt-10 space-y-6 text-(--color-paper)/80">
           {fallbackBio.paragraphs.slice(0, 2).map((paragraph) => <p>{paragraph}</p>)}

@@ -19,7 +19,7 @@ export function initTalentFilter() {
     buttons.forEach((button) => {
       const isActive = button.dataset.filter === category;
       button.classList.toggle("text-(--color-gold)", isActive);
-      button.classList.toggle("text-(--color-paper)/50", !isActive);
+      button.classList.toggle("text-(--color-paper)/70", !isActive);
     });
   }
 

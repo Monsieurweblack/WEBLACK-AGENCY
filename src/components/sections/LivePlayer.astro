@@ -98,7 +98,7 @@ const stateLabel = t(`live.status.${publicState}` as UiKey);
         </span>
         {
           showCountdown && scheduledDate && (
-            <span class="text-sm text-(--color-paper)/60">
+            <span class="text-sm text-(--color-paper)/70">
               {dateFormatter.format(scheduledDate)}
               {live.timezone && ` (${live.timezone})`}
               {" · "}
@@ -220,7 +220,7 @@ const stateLabel = t(`live.status.${publicState}` as UiKey);
     height: 0.4rem;
     margin-right: 0.4rem;
     border-radius: 9999px;
-    background: var(--color-gold);
+    background: var(--color-action);
     vertical-align: middle;
   }
   @media (prefers-reduced-motion: no-preference) {

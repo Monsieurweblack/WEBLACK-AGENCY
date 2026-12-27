@@ -2,9 +2,8 @@
 /**
  * En-tête : six rubriques, une action (« Démarrer un brief »), la langue.
  *
- * Toujours sur un fond plein, donc toujours lisible : noir sur les pages
- * sombres, ivoire avec texte noir sur les surfaces claires. La page choisit
- * le ton de départ (`tone`) ; nav.ts suit ensuite la surface sous la barre.
+ * Toujours sur un fond plein bleu nuit, quelle que soit la page : le
+ * monogramme doré y garde son contraste.
  * Sous 1080 px, les mêmes rubriques passent dans une liste simple.
  */
 import "../../styles/system.css";
@@ -19,10 +18,9 @@ import { briefPath } from "../../lib/offers";
 interface Props {
   lang: Lang;
   translations?: TranslationMap;
-  tone?: "sombre" | "clair";
 }
 
-const { lang, translations, tone = "sombre" } = Astro.props;
+const { lang, translations } = Astro.props;
 const t = useTranslations(lang);
 const currentPath = Astro.url.pathname;
 const items = (
@@ -47,7 +45,7 @@ const [other] = resolveTranslations(lang, currentPath, translations);
 const { onAir } = await getMoment(lang);
 ---
 
-<header id="site-header" data-header data-tone={tone}>
+<header id="site-header" class="nuit" data-header>
   <div class="barre">
     <a href={localizedPath(lang, "/")} class="marque" aria-label={`WEBLACK, ${t("nav.home").toLowerCase()}`}>
       <Image src={weblackIcon} alt="" width={36} height={36} loading="eager" />
@@ -84,7 +82,7 @@ const { onAir } = await getMoment(lang);
   </noscript>
 </header>
 
-<div id="site-menu" data-surface="noir" data-menu-panel inert>
+<div id="site-menu" data-surface="nuit" data-menu-panel inert>
   <nav aria-label={t("nav.ariaLabel")}>
     <ul>
       {items.map((item) => (
@@ -108,9 +106,9 @@ const { onAir } = await getMoment(lang);
 <style>
   /* Empilement : 80 préférences · 78 lettre · 76 en-tête · 75 menu · 70 consentement. */
   #site-header {
-    --fond: var(--noir);
-    --encre: var(--ivoire);
-    --filet: #3a3835;
+    --fond: var(--nuit);
+    --encre: var(--clair);
+    --filet: #354155;
     --trait: var(--or);
     position: fixed;
     inset: 0 0 auto;
@@ -119,12 +117,6 @@ const { onAir } = await getMoment(lang);
     background-color: var(--fond);
     color: var(--encre);
     font-family: var(--font-sans);
-  }
-  #site-header[data-tone="clair"] {
-    --fond: var(--ivoire);
-    --encre: var(--noir);
-    --filet: #d5d0c5;
-    --trait: var(--or-sombre);
   }
   .barre {
     display: flex;

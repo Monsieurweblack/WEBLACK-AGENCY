@@ -860,7 +860,7 @@ export function initTalentApplicationForm() {
           img.alt = i18n.photoRoles[(slot.dataset.photoRole as PhotoRoleKey) ?? "extra"];
           img.className = "aspect-[3/4] w-full object-cover";
           const caption = document.createElement("span");
-          caption.className = "mt-1 block truncate text-xs text-(--color-paper)/50";
+          caption.className = "mt-1 block truncate text-xs text-(--color-paper)/70";
           caption.textContent = img.alt;
           item.append(img, caption);
           grid.append(item);
@@ -872,10 +872,10 @@ export function initTalentApplicationForm() {
         for (const [label, text] of section.rows ?? []) {
           const row = document.createElement("div");
           const dt = document.createElement("dt");
-          dt.className = "text-sm text-(--color-paper)/55";
+          dt.className = "text-sm text-(--color-paper)/70";
           dt.textContent = label;
           const dd = document.createElement("dd");
-          dd.className = text ? "m-0 whitespace-pre-line break-words text-(--color-paper)" : "m-0 text-(--color-paper)/55";
+          dd.className = text ? "m-0 whitespace-pre-line break-words text-(--color-paper)" : "m-0 text-(--color-paper)/70";
           dd.textContent = text || i18n.reviewEmpty;
           row.append(dt, dd);
           list.append(row);
@@ -927,7 +927,7 @@ export function initTalentApplicationForm() {
         const item = document.createElement("li");
         const link = document.createElement("a");
         link.href = `#${focusTargetFor(name)?.id ?? ""}`;
-        link.className = "text-red-200 underline underline-offset-4";
+        link.className = "text-(--color-erreur) underline underline-offset-4";
         const label = name.startsWith("photo.") ? i18n.photoRoles[name.slice(6) as PhotoRoleKey] : labelText(name === "country" ? "countrySearch" : name);
         link.textContent = `${label} — ${message}`;
         link.addEventListener("click", (event) => {

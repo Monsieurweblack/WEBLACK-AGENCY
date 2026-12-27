@@ -1,7 +1,7 @@
 /**
  * Fenêtre MALYA (chargée à la demande, jamais au chargement de la page). Une <dialog> native : piège du focus,
  * fermeture par Échap, arrière-plan inerte et restitution du focus au lanceur sans code supplémentaire.
- * Thème clair (ivoire / crème / champagne) défini dans src/styles/malya.css, importé ici : il n'est donc
+ * Thème clair « galerie » défini dans src/styles/malya.css, importé ici : il n'est donc
  * téléchargé qu'avec la fenêtre.
  */
 // ?inline : le CSS est une simple chaîne injectée à l'ouverture — Astro ne l'ajoute donc pas au HTML de chaque page.

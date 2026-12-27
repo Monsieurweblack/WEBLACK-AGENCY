@@ -24,7 +24,7 @@ const [products, categories, collections] = settings.active
   <PageHead lang={lang} titre={t("boutique.hero.title")} texte={settings.hero.intro || t("boutique.hero.intro")}>
     <div class="actions-page"><TextLink href={localizedPath(lang, "/creative")}>{t("boutique.creativeLink")}</TextLink></div>
   </PageHead>
-  <Section surface="obsidienne">
+  <Section surface="brume">
     <BoutiqueCatalogue lang={lang} products={products} categories={categories} collections={collections} />
   </Section>
   <CtaContact lang={lang} division="creative" from="showroom" />
