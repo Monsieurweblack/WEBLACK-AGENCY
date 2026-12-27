@@ -11,7 +11,7 @@ import { getBoutiqueCategories, getBoutiqueCollections, getBoutiqueProducts, get
 interface Props {
   lang: Lang;
 }
-/** Showroom : vitrine de la division Créatif. Titres du site, introduction et image de Sanity. */
+/** Showroom : vitrine de la division Créatif. Textes du site ; pièces, catégories et images de Sanity. */
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const settings = await getBoutiqueSettings(lang);
@@ -21,7 +21,7 @@ const [products, categories, collections] = settings.active
 ---
 
 <BaseLayout lang={lang} title={t("boutique.seo.title")} description={t("boutique.seo.description")} image={products[0]?.coverImage?.url}>
-  <PageHead lang={lang} titre={t("boutique.hero.title")} texte={settings.hero.intro || t("boutique.hero.intro")}>
+  <PageHead lang={lang} surtitre={t("boutique.hero.eyebrow")} titre={t("boutique.hero.title")} texte={t("boutique.hero.intro")}>
     <div class="actions-page"><TextLink href={localizedPath(lang, "/creative")}>{t("boutique.creativeLink")}</TextLink></div>
   </PageHead>
   <Section surface="obsidienne">

@@ -2,6 +2,10 @@
 import RemoteImage from "../media/RemoteImage.astro";
 import { useTranslations, localizedPath, type Lang, type UiKey } from "../../i18n/utils";
 import { imageFit, type BoutiqueProductData } from "../../lib/content";
+import { PENDING } from "../../lib/contact";
+import { briefPath } from "../../lib/offers";
+import { PIECES } from "../../lib/showroom-copy";
+import Button from "../system/Button.astro";
 import { formatBoutiquePrice } from "../../lib/boutique-format";
 
 interface Props {
@@ -15,48 +19,81 @@ const t = useTranslations(lang);
 const href = localizedPath(lang, `/showroom/${product.slug}/`);
 const priceLabel = formatBoutiquePrice(product.pricing, lang, t);
 const notAvailable = product.availability === "sold-out" || product.availability === "unavailable";
+const piece = PIECES[product.productCode];
+const name = piece?.name[lang] ?? product.name;
+const details = [piece?.material[lang], PENDING.workshopCities[product.productCode]?.[lang], priceLabel].filter(Boolean).join(" · ");
+const inquiry = briefPath(lang, { division: "creative", ref: product.productCode, from: "showroom" });
 ---
 
-<a
-  href={href}
-  class="group block focus-visible:outline-none"
+<article
+  class="piece"
   data-reveal
   data-reveal-delay={String((index % 4) * 0.06)}
   data-boutique-item
-  data-name={product.name.toLowerCase()}
+  data-name={`${name} ${piece?.creator ?? ""}`.trim().toLowerCase()}
   data-code={product.productCode.toLowerCase()}
   data-category={product.category?.slug ?? ""}
   data-collection={product.collection?.slug ?? ""}
-    data-availability={product.availability}
+  data-availability={product.availability}
   data-price={typeof product.pricing.amount === "number" ? String(product.pricing.amount) : ""}
   data-created={product.createdAt}
   data-featured={String(product.featured)}
   data-order={String(product.order)}
 >
-  <div
-    class="relative aspect-[4/5] overflow-hidden bg-(--color-ink-soft) transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-(--color-gold) group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-(--color-ink)"
-  >
+  <a class="cadre" href={href} tabindex="-1" aria-hidden="true">
     <RemoteImage
       src={product.coverImage!.url}
-      alt={product.coverImage!.alt}
+      alt=""
       width={800}
       height={1000}
       fit={imageFit(product.coverImage!)}
-      class:list={["h-full w-full transition-[transform,filter] duration-700 ease-(--ease-signature) group-hover:scale-105", notAvailable && "grayscale opacity-60"]}
-      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+      class:list={["h-full w-full", notAvailable && "grayscale opacity-60"]}
+      loading={index < 3 ? "eager" : "lazy"}
+      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
     />
-    {
-      notAvailable && (
-        <span class="label-tracked absolute left-4 top-4 border border-(--color-line) bg-(--color-ink)/80 px-3 py-1.5 text-(--color-paper)">
-          {t(`boutique.availability.${product.availability}` as UiKey)}
-        </span>
-      )
-    }
-    <div class="absolute inset-0 bg-gradient-to-t from-(--color-ink) via-(--color-ink)/5 to-transparent"></div>
-    <div class="absolute inset-x-0 bottom-0 p-5">
-      {product.collection && <p class="label-tracked text-(--color-gold)">{product.collection.name}</p>}
-      <h2 class="font-display mt-2 text-xl text-(--color-paper) transition-colors group-hover:text-(--color-gold)">{product.name}</h2>
-      <p class="mt-2 text-(--color-paper)/80">{priceLabel}</p>
-    </div>
-  </div>
-</a>
+  </a>
+  {piece && <p class="createur">{piece.creator}</p>}
+  <h2 class="t-titre-4"><a href={href}>{name}</a></h2>
+  <p class="t-doux">{details}</p>
+  {notAvailable && <p class="t-doux">{t(`boutique.availability.${product.availability}` as UiKey)}</p>}
+  <Button href={inquiry} variant="contour" aria-label={`${t("boutique.cta.inquiry")}${lang === "fr" ? "\u00a0: " : ": "}${name}`} data-cta-division="creative" data-cta-location="showroom">{t("boutique.cta.inquiry")}</Button>
+</article>
+
+<style>
+  .piece[hidden] {
+    display: none;
+  }
+  .cadre {
+    display: block;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    background: var(--attente);
+  }
+  p {
+    margin: 0;
+  }
+  .createur {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  h2 a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  h2 + p {
+    margin-top: 0.35rem;
+  }
+  .piece :global(.bouton) {
+    margin-top: 1.25rem;
+  }
+</style>
