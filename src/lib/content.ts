@@ -6,10 +6,11 @@ import { toHTML } from "@portabletext/to-html";
 import { parseSanityImageUrl, sanityResponsiveImage } from "./sanity-image";
 import type { PortableTextBlock } from "@portabletext/types";
 import type { Lang } from "../i18n/utils";
+import { corriger, lieu } from "./editorial-corrections";
 import { toPublicEvent, startsAfterPublication, isRunningNow, type AgendaEventData } from "./agenda-public";
 import { toPublicLive, type LivePublicData } from "./live-public";
 
-export const sanityClient: SanityClient = createClient({
+const client: SanityClient = createClient({
   projectId: import.meta.env.SANITY_PROJECT_ID,
   dataset: import.meta.env.SANITY_DATASET,
   apiVersion: "2025-01-01",
@@ -27,6 +28,11 @@ export const sanityClient: SanityClient = createClient({
   // GROQ string individually.
   perspective: "published",
 });
+
+/** Seul accès à Sanity : les graphies de référence (ZÉ DÉFILÉ, afro-descendant…) sont rétablies à la lecture. */
+export const sanityClient = {
+  fetch: async <T = any>(query: string, params: Record<string, unknown> = {}): Promise<T> => corriger(await client.fetch(query, params)) as T,
+};
 
 export interface ImageCredit {
   photographer: string;
@@ -841,6 +847,7 @@ export async function getAgendaEvents(lang: Lang): Promise<AgendaEventData[]> {
     const country = localized(lang, doc.country, doc.countryEn);
     events.push({
       ...event,
+      city: lieu(event.city, lang),
       discipline: discipline || undefined,
       country: country || undefined,
       description: description || undefined,
@@ -868,7 +875,7 @@ export async function getOngoingEvents(lang: Lang): Promise<AgendaEventData[]> {
     const description = localized(lang, doc.descriptionFr, doc.descriptionEn);
     const discipline = localized(lang, doc.discipline, doc.disciplineEn);
     const country = localized(lang, doc.country, doc.countryEn);
-    events.push({ ...event, discipline: discipline || undefined, country: country || undefined, description: description || undefined });
+    events.push({ ...event, city: lieu(event.city, lang), discipline: discipline || undefined, country: country || undefined, description: description || undefined });
   }
   return events;
 }
@@ -911,7 +918,7 @@ export async function getArchivedAgendaEvents(lang: Lang): Promise<AgendaEventDa
     const description = localized(lang, doc.descriptionFr, doc.descriptionEn);
     const discipline = localized(lang, doc.discipline, doc.disciplineEn);
     const country = localized(lang, doc.country, doc.countryEn);
-    events.push({ ...event, discipline: discipline || undefined, country: country || undefined, description: description || undefined });
+    events.push({ ...event, city: lieu(event.city, lang), discipline: discipline || undefined, country: country || undefined, description: description || undefined });
   }
   return events;
 }

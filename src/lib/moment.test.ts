@@ -30,8 +30,8 @@ test("une annonce clôturée à la main n'est jamais ouverte", () => {
 
 test("replay : sans date, ou daté d'une autre année que son titre, il n'est pas montré", () => {
   assert.equal(isDatedReplay(live({ scheduledStart: undefined })), false);
-  assert.equal(isDatedReplay(live({ title: "ZE DEFILE PARIS 2026", scheduledStart: "2025-04-26T18:00:00Z" })), false);
-  assert.equal(isDatedReplay(live({ title: "ZE DEFILE PARIS 2025", scheduledStart: "2025-04-26T18:00:00Z" })), true);
+  assert.equal(isDatedReplay(live({ title: "ZÉ DÉFILÉ PARIS 2026", scheduledStart: "2025-04-26T18:00:00Z" })), false);
+  assert.equal(isDatedReplay(live({ title: "ZÉ DÉFILÉ PARIS 2025", scheduledStart: "2025-04-26T18:00:00Z" })), true);
 });
 
 test("« direct » : seulement pendant un direct réel", () => {

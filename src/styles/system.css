@@ -14,19 +14,21 @@
   --or-sombre: #7d5f34;
   --gris-clair: #c4c0b8;
   --gris-sombre: #4b4843;
+  --attente: #2e2a24; /* fond d'attente d'une photographie : jamais un cadre noir */
 
   /* Échelle typographique */
   --t-monument: clamp(3.6rem, 8.6vw, 9.5rem);
   --t-division: clamp(4rem, 13.5vw, 15rem);
-  --t-titre-1: clamp(2.8rem, 5.6vw, 6.2rem);
-  --t-titre-2: clamp(2.4rem, 4.4vw, 4.8rem);
-  --t-titre-3: clamp(1.9rem, 2.9vw, 3.1rem);
-  --t-titre-4: clamp(1.5rem, 1.9vw, 2rem);
-  --t-titre-5: 1.25rem;
-  --t-appel: 1.25rem;
+  --t-titre-1: clamp(2.5rem, 1.9rem + 2.9vw, 5rem); /* H1 de l'accueil : 40 à 80 px */
+  --t-page: clamp(2.25rem, 2rem + 1.3vw, 3.5rem); /* H1 de page : 36 à 56 px */
+  --t-titre-2: clamp(1.75rem, 1.55rem + 0.9vw, 2.5rem); /* H2 : 28 à 40 px */
+  --t-titre-3: var(--t-titre-2);
+  --t-titre-4: clamp(1.25rem, 1.2rem + 0.25vw, 1.5rem); /* H3 : 20 à 24 px */
+  --t-titre-5: 1.1875rem;
+  --t-appel: clamp(1.125rem, 1.08rem + 0.15vw, 1.3125rem); /* chapô : 18 à 21 px */
   --t-texte: 1.0625rem;
   --t-cartel: 1rem; /* texte secondaire : jamais sous 16 px */
-  --t-legende: 0.875rem; /* légendes et crédits : jamais sous 13 px */
+  --t-legende: 0.8125rem; /* légendes et crédits : 13 px */
   --t-surtitre: 0.8125rem;
 
   /* Espaces : marge de page, et trois densités de section. */
@@ -48,7 +50,8 @@
 [data-surface] {
   background-color: var(--surface);
   color: var(--text);
-  font: 400 var(--t-texte) / 1.65 var(--font-sans);
+  font: 400 var(--t-texte) / 1.6 var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 [data-surface="noir"] {
   --surface: var(--noir);
@@ -81,6 +84,7 @@
 
 .t-monument,
 .t-division,
+.t-page,
 .t-titre-1,
 .t-titre-2,
 .t-titre-3,
@@ -96,19 +100,29 @@
 }
 .t-monument { font-size: var(--t-monument); }
 .t-division { font-size: var(--t-division); letter-spacing: -0.05em; margin-inline-start: -0.04em; }
-.t-titre-1 { font-size: var(--t-titre-1); }
-.t-titre-2 { font-size: var(--t-titre-2); }
-.t-titre-3 { font-size: var(--t-titre-3); line-height: 1.08; }
-.t-titre-4 { font-size: var(--t-titre-4); line-height: 1.18; letter-spacing: -0.015em; }
+.t-titre-1 { font-size: var(--t-titre-1); line-height: 1.02; }
+.t-page { font-size: var(--t-page); line-height: 1.05; }
+.t-titre-2,
+.t-titre-3 { font-size: var(--t-titre-2); line-height: 1.12; letter-spacing: -0.02em; }
+.t-titre-4,
+h3.t-titre-3 { font-size: var(--t-titre-4); line-height: 1.25; letter-spacing: -0.01em; }
 .t-titre-5 { font-size: var(--t-titre-5); font-weight: 400; line-height: 1.3; letter-spacing: -0.005em; }
 .t-surtitre {
   margin: 0 0 1.25rem;
   color: var(--accent);
-  font: 600 var(--t-surtitre) / 1.5 var(--font-sans);
-  letter-spacing: 0.16em;
+  font: 600 var(--t-surtitre) / 1.4 var(--font-sans);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
-.t-legende { font-size: var(--t-legende); line-height: 1.5; }
+.t-surtitre.filet::before {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  margin-bottom: 1.25rem;
+  background-color: var(--accent);
+}
+.t-legende { font-size: var(--t-legende); line-height: 1.45; }
 .t-appel { font-size: var(--t-appel); line-height: 1.5; text-wrap: pretty; }
 .t-texte { max-width: 38rem; text-wrap: pretty; }
 .t-doux { color: var(--text-soft); }

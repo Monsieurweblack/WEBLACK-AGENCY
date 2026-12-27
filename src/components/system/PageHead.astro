@@ -5,22 +5,24 @@ import RemoteImage from "../media/RemoteImage.astro";
 import type { Lang } from "../../i18n/utils";
 import { insecable } from "../../lib/offers";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
-/** Ouverture de page : fil d'Ariane, H1, une phrase, une action. Photographie réelle à droite quand elle existe. */
+/** Ouverture de page : fil d'Ariane, surtitre, H1, chapô, une action. Photographie réelle à droite quand elle existe. */
 interface Props {
   lang: Lang;
+  surtitre?: string;
   titre: string;
   texte?: string;
   /** Libellé du dernier maillon du fil, si la page n'est pas une rubrique. */
   fil?: string;
   image?: { src: string; alt: string; width: number; height: number; legende?: string; position?: string };
 }
-const { lang, titre, texte, fil, image } = Astro.props;
+const { lang, surtitre, titre, texte, fil, image } = Astro.props;
 ---
 
 <header class:list={["tete-page", { illustree: image }]} data-surface="noir">
   <div class="texte">
     <Breadcrumb lang={lang} title={fil} />
-    <h1 class="t-titre-2">{insecable(titre)}</h1>
+    {surtitre && <p class="t-surtitre">{surtitre}</p>}
+    <h1 class="t-page">{insecable(titre)}</h1>
     {texte && <p class="t-appel t-doux">{insecable(texte)}</p>}
     <slot />
   </div>
@@ -47,13 +49,14 @@ const { lang, titre, texte, fil, image } = Astro.props;
     align-items: center;
   }
   h1 {
-    max-width: 14em;
-    margin-top: clamp(1.25rem, 3vw, 2.5rem);
-    line-height: 1.04;
+    max-width: 16em;
+  }
+  .t-surtitre {
+    margin: clamp(1.25rem, 3vw, 2.5rem) 0 1rem;
   }
   .t-appel {
-    max-width: 38rem;
-    margin: 1.5rem 0 0;
+    max-width: 40rem;
+    margin: 1.25rem 0 0;
   }
   .texte > :global(.actions-page) {
     display: flex;
@@ -70,7 +73,7 @@ const { lang, titre, texte, fil, image } = Astro.props;
     max-height: 72svh;
     width: 100%;
     overflow: hidden;
-    background: var(--obsidienne);
+    background: var(--attente);
   }
   .cadre :global(figure),
   .cadre :global(picture) {
@@ -85,7 +88,7 @@ const { lang, titre, texte, fil, image } = Astro.props;
     padding-top: 0.75rem;
     color: var(--text-soft);
     font-size: var(--t-legende);
-    line-height: 1.5;
+    line-height: 1.45;
   }
   @media (max-width: 860px) {
     .illustree {

@@ -59,7 +59,7 @@ A relation is checked **within the same language**: a French journal article's `
 
 ### Entity name consistency — WARNING only, heuristic
 
-Collects `work.client` and `partners.name` across the dataset, normalizes each (strip accents, quotes, punctuation, case), and flags pairs where one normalized name contains the other but they aren't identical — e.g. `"Ze Défilé by WaxFashion"` vs `"ZE DEFILE by WAXFASHION PARIS"`. This is a heuristic for a human to review, not a decision that the two names refer to the same entity — the tool **never merges or renames** anything. Two names that normalize to be exactly equal (e.g. differing only by `«»` vs `""` quote style between languages) are treated as consistent and are not flagged.
+Collects `work.client` and `partners.name` across the dataset, normalizes each (strip accents, quotes, punctuation, case), and flags pairs where one normalized name contains the other but they aren't identical — e.g. `"Ze Défilé by WaxFashion"` vs `"ZÉ DÉFILÉ by WAXFASHION PARIS"`. This is a heuristic for a human to review, not a decision that the two names refer to the same entity — the tool **never merges or renames** anything. Two names that normalize to be exactly equal (e.g. differing only by `«»` vs `""` quote style between languages) are treated as consistent and are not flagged.
 
 ### Image integrity — ERROR / WARNING
 
