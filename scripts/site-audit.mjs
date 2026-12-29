@@ -93,7 +93,7 @@ const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => 
 for (const path of listed) if (!pages.has(path) || pages.get(path).noindex) problems.push(`sitemap : ${path} absente ou noindex`);
 for (const [url] of indexable) if (!listed.has(url)) problems.push(`sitemap : ${url} manque`);
 for (const [from, to] of redirects) {
-  const path = to.split("#")[0];
+  const path = to.split(/[?#]/)[0];
   if (path.startsWith("/") && !path.includes(":") && !pages.has(path) && !existsSync(join(DIST, path))) problems.push(`redirection ${from} → ${to} : cible absente`);
   if (path.startsWith("/") && matchers.some((m) => m.re.test(path))) problems.push(`redirection en chaîne ${from} → ${to}`);
 }

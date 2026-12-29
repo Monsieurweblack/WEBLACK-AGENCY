@@ -41,17 +41,17 @@ const target = (path: string) => rules.find(([from]) => from === path);
 
 test("redirections — chaque ancienne route mène en permanence à la nouvelle", () => {
   for (const [from, to] of [
-    ["/talent/", "/talents/"],
+    ["/talent/", "/talents/?v=2"],
     ["/creatif/", "/organisations/#creatif"],
     ["/consulting/", "/organisations/#conseil"],
     ["/brief/", "/commencer/organisation/"],
     ["/en-ce-moment/", "/opportunites/"],
-    ["/en/talent/", "/en/talents/"],
+    ["/en/talent/", "/en/talents/?v=2"],
     ["/en/creative/", "/en/organisations/#creative"],
     ["/en/consulting/", "/en/organisations/#consulting"],
     ["/en/brief/", "/en/start/organisation/"],
-    ["/en/whats-on/", "/en/opportunities/"],
-    ["/talent/:slug/", "/talents/:slug/"],
+    ["/en/whats-on/", "/en/opportunities/?v=2"],
+    ["/talent/:slug/", "/talents/:slug/?v=2"],
   ] as const) {
     assert.deepEqual(target(from)?.slice(1), [to, "301"], from);
     assert.ok(target(from.replace(/\/$/, "")), `${from} sans barre finale`);
@@ -61,7 +61,7 @@ test("redirections — chaque ancienne route mène en permanence à la nouvelle"
 test("redirections — jamais de chaîne, de boucle ni de doublon", () => {
   const froms = rules.map(([from]) => from);
   assert.equal(new Set(froms).size, froms.length);
-  for (const [from, to] of rules) assert.ok(!froms.includes(to.replace(/#.*$/, "")), `${from} → ${to} rebondit`);
+  for (const [from, to] of rules) assert.ok(!froms.includes(to.replace(/[?#].*$/, "")), `${from} → ${to} rebondit`);
   const firstDynamic = rules.findIndex(([from]) => /[:*]/.test(from));
   assert.ok(rules.length - firstDynamic <= 100, "plafond Cloudflare des règles dynamiques");
 });

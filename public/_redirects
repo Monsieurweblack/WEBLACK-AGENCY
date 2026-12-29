@@ -6,8 +6,10 @@
 # plafond de 100 règles dynamiques tout ce qui suit la première, et ignore le reste.
 
 # Site « agence » (trois divisions) remplacé par le hub de talents, décembre 2026
-/talent                                            /talents/  301
-/talent/                                           /talents/  301
+# « ?v=2 » : jusqu'au 2026-12-29 ces règles étaient inversées (/talents/ → /talent/). Un 301 reste en mémoire
+# dans Chrome : sans ce paramètre, un ancien visiteur tomberait sur une boucle. Ne pas le retirer.
+/talent                                            /talents/?v=2  301
+/talent/                                           /talents/?v=2  301
 /creatif                                           /organisations/#creatif  301
 /creatif/                                          /organisations/#creatif  301
 /creative                                          /organisations/#creatif  301
@@ -18,8 +20,8 @@
 /brief/                                            /commencer/organisation/  301
 /en-ce-moment                                      /opportunites/  301
 /en-ce-moment/                                     /opportunites/  301
-/en/talent                                         /en/talents/  301
-/en/talent/                                        /en/talents/  301
+/en/talent                                         /en/talents/?v=2  301
+/en/talent/                                        /en/talents/?v=2  301
 /en/creative                                       /en/organisations/#creative  301
 /en/creative/                                      /en/organisations/#creative  301
 /en/creatif                                        /en/organisations/#creative  301
@@ -28,8 +30,8 @@
 /en/consulting/                                    /en/organisations/#consulting  301
 /en/brief                                          /en/start/organisation/  301
 /en/brief/                                         /en/start/organisation/  301
-/en/whats-on                                       /en/opportunities/  301
-/en/whats-on/                                      /en/opportunities/  301
+/en/whats-on                                       /en/opportunities/?v=2  301
+/en/whats-on/                                      /en/opportunities/?v=2  301
 
 # Adresses en vigueur jusqu'en décembre 2026 (site « écosystème »), français
 /about                                             /a-propos/  301
@@ -135,17 +137,17 @@
 /en-ce-moment/replays/:slug/                       /opportunites/replays/:slug/  301
 /en-ce-moment/opportunites/:slug                   /opportunites/:slug/  301
 /en-ce-moment/opportunites/:slug/                  /opportunites/:slug/  301
-/talent/:slug                                      /talents/:slug/  301
-/talent/:slug/                                     /talents/:slug/  301
+/talent/:slug                                      /talents/:slug/?v=2  301
+/talent/:slug/                                     /talents/:slug/?v=2  301
 /en/whats-on/events/:slug                          /en/opportunities/events/:slug/  301
 /en/whats-on/events/:slug/                         /en/opportunities/events/:slug/  301
 /en/whats-on/replays/:slug/calendar.ics            /en/opportunities/replays/:slug/calendar.ics  301
 /en/whats-on/replays/:slug                         /en/opportunities/replays/:slug/  301
 /en/whats-on/replays/:slug/                        /en/opportunities/replays/:slug/  301
-/en/whats-on/opportunities/:slug                   /en/opportunities/:slug/  301
-/en/whats-on/opportunities/:slug/                  /en/opportunities/:slug/  301
-/en/talent/:slug                                   /en/talents/:slug/  301
-/en/talent/:slug/                                  /en/talents/:slug/  301
+/en/whats-on/opportunities/:slug                   /en/opportunities/:slug/?v=2  301
+/en/whats-on/opportunities/:slug/                  /en/opportunities/:slug/?v=2  301
+/en/talent/:slug                                   /en/talents/:slug/?v=2  301
+/en/talent/:slug/                                  /en/talents/:slug/?v=2  301
 /selected-work/:slug                               /projets/:slug/  301
 /selected-work/:slug/                              /projets/:slug/  301
 /boutique/collection/:slug                         /showroom/collection/:slug/  301
