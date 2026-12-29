@@ -9,7 +9,6 @@ import type { JournalEntry } from "../../lib/content";
 import { getEntriesByLang, sortByDateDesc } from "../../lib/content";
 import { getProjectForArticle } from "../../lib/content-graph";
 import { useTranslations, localizedPath, type Lang, type UiKey } from "../../i18n/utils";
-import { DIVISION_COPY } from "../../lib/divisions";
 import { LOCALES, intlTagFor } from "../../i18n/locales";
 
 interface Props {
@@ -33,10 +32,6 @@ const related = allArticles
   .slice(0, 3);
 
 const relatedProject = getProjectForArticle(article, await getEntriesByLang("work", lang));
-
-/** Division la plus proche du sujet : chaque article mène à une offre, avec ou sans projet lié. */
-const division = /consulting|marque|brand|luxe|luxury/.test(article.data.slug) ? "consulting" : "creative";
-const divisionCopy = DIVISION_COPY[lang][division];
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const imageUrl = new URL(article.data.coverImage.url, Astro.site).toString();
@@ -120,10 +115,8 @@ const structuredData = {
         </li>
       )}
       <li>
-        {divisionCopy.forWhom}{" "}
-        <a href={localizedPath(lang, `/${division}`)} class="text-(--color-gold) underline underline-offset-4">
-          {lang === "fr" ? `Voir la division ${divisionCopy.name}` : `See the ${divisionCopy.name} division`}
-        </a>
+        {lang === "fr" ? "Marque, institution, média : le réseau se met au service de vos projets." : "Brand, institution, media: the network serves your projects."}{" "}
+        <a href={localizedPath(lang, "/organisations")} class="text-(--color-gold) underline underline-offset-4">{t("nav.organisations")}</a>
       </li>
     </ul>
   </aside>
@@ -146,5 +139,5 @@ const structuredData = {
     </div>
   )}
 
-  <CtaContact lang={lang} division={division} from="journal" />
+  <CtaContact lang={lang} from="journal" join />
 </article>

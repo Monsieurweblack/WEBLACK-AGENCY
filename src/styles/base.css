@@ -95,9 +95,19 @@
      * forçait une mise en page complète (164 ms, processeur ralenti 4 fois).
      * nav.ts la remplace ensuite par la mesure réelle.
      */
-    --header-h: calc(65px + env(safe-area-inset-top, 0px));
+    --header-h: calc(117px + env(safe-area-inset-top, 0px));
   }
-  @media (min-width: 768px) {
+  @media (max-width: 759px) {
+    :root:has(#site-header[data-reduit]) {
+      --header-h: calc(65px + env(safe-area-inset-top, 0px));
+    }
+  }
+  @media (min-width: 760px) {
+    :root {
+      --header-h: calc(65px + env(safe-area-inset-top, 0px));
+    }
+  }
+  @media (min-width: 1200px) {
     :root {
       --header-h: calc(73px + env(safe-area-inset-top, 0px));
     }

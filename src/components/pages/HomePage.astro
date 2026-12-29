@@ -1,14 +1,14 @@
 ---
 /**
- * Accueil — neuf temps, dans l'ordre : promesse, preuve, trois expertises,
- * projets phares, « Vous êtes », méthode, fondateur, « En ce moment »
- * (seulement si du contenu est à jour), la lettre puis l'appel final.
- * Projets, portrait et actualités viennent de Sanity ; les offres de divisions.ts.
+ * Accueil, dans l'ordre : promesse, repères, quatre fonctions, projets,
+ * « Vous venez pour… », opportunités et radar, fondateur, la lettre, appel
+ * final. Projets, portrait et actualités viennent de Sanity.
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TalentsAppNotice from "../sections/TalentsAppNotice.astro";
 import LivePriority from "../sections/LivePriority.astro";
 import ProjectCase from "../sections/ProjectCase.astro";
+import Doors from "../sections/Doors.astro";
 import NewsletterForm from "../forms/NewsletterForm.astro";
 import RemoteImage from "../media/RemoteImage.astro";
 import Section from "../system/Section.astro";
@@ -17,14 +17,12 @@ import TextLink from "../system/TextLink.astro";
 import Button from "../system/Button.astro";
 import videoCarre from "../../assets/video/accueil-nta-carre.mp4?url";
 import videoLarge from "../../assets/video/accueil-nta-large.mp4?url";
-import mark from "../../assets/logo/weblack-icon-gold-180.png";
 import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
 import { getEntriesByLang, getHomeVideo, getLiveEntries, getMoment, getTeamMembers, primaryLive } from "../../lib/content";
-import { momentItems } from "../../lib/moment-items";
-import { DIVISION_COPY, DIVISION_ORDER, PROOF } from "../../lib/divisions";
+import { eventItem, opportunityItem } from "../../lib/moment-items";
 import { homeVideoUrl } from "../../lib/home-video";
-import { PROCESS, briefPath, insecable } from "../../lib/offers";
-import { PENDING } from "../../lib/contact";
+import { insecable, startPath } from "../../lib/offers";
+import { PROJECT_ORDER } from "../../lib/projects";
 
 interface Props {
   lang: Lang;
@@ -35,12 +33,13 @@ const fr = lang === "fr";
 const path = (key: string) => localizedPath(lang, key);
 
 const [work, moment, team, lives, film] = await Promise.all([getEntriesByLang("work", lang), getMoment(lang), getTeamMembers(lang), getLiveEntries(lang), getHomeVideo()]);
-const projects = Object.values({ creative: PROOF.creative, consulting: PROOF.consulting }).flatMap((key) => work.find((entry) => entry.data.slug.includes(key)) ?? []);
+const projects = PROJECT_ORDER.flatMap((key) => work.find((entry) => entry.data.slug.includes(key)) ?? []);
 const founder = team.find((person) => /kpodo/i.test(person.name));
 const portrait = founder?.photo?.url
   ? { src: founder.photo.url, alt: founder.photo.alt ?? "Deo-Gratias Kpodo" }
   : { src: "/photos/founder-deo-gratias-kpodo.png", alt: "Deo-Gratias Kpodo" };
-const current = momentItems(moment, lang).slice(0, 3);
+const open = moment.opportunities.slice(0, 3).map((item) => opportunityItem(item, lang));
+const radar = moment.events.slice(0, 3).map((event) => eventItem(event, lang));
 
 /**
  * Ouverture : la rubrique « Vidéo d'accueil » de Sanity si elle est remplie,
@@ -53,81 +52,86 @@ const heroVideo = film ? { carre: homeVideoUrl(film.desktop), large: homeVideoUr
 
 const l = fr
   ? {
-      description: "Agence créative indépendante depuis 2010 : talents, direction créative et conseil de marque pour les industries créatives africaines et afro-diasporiques.",
       videoPause: "Mettre la vidéo en pause",
       videoPlay: "Lire la vidéo",
-      h1: "De l'Afrique vers le monde.",
-      lead: "WEBLACK est l'agence créative indépendante qui connecte talents, marques et institutions des industries créatives africaines et afro-diasporiques, depuis 2010.",
-      apply: "Candidater comme talent",
+      eyebrow: "Hub de talents créatifs — depuis 2010",
+      h1: "Des talents. Des projets. Des connexions.",
+      lead: "WEBLACK repère des talents créatifs, les présente, les connecte entre eux et aux organisations qui peuvent faire exister leurs projets, et les accompagne jusqu’à la réalisation. Un réseau ouvert au monde entier.",
       heroAlt: "Mannequins en tenues de satin orange et de franges dorées sur le podium de la Nuit du Textile Africain, à Bamako.",
       heroCaption: "Nuit du Textile Africain, Bamako, 2024",
-      since: "Depuis 2010",
-      sinceText: "Agence indépendante",
-      field: "Villes d'intervention",
-      expertises: "Trois expertises, une même exigence.",
-      example: "Exemple",
-      discover: "Voir la division",
-      projects: "Deux projets, du positionnement à la scène.",
-      allProjects: "Tous les projets",
-      you: "Vous êtes…",
-      profiles: [
-        { title: "Une marque", body: "Une campagne, un défilé, un positionnement à construire.", cta: "Présenter ma marque", href: briefPath(lang, { profile: "brand", from: "home" }) },
-        { title: "Une institution", body: "Un événement, un programme, une parole publique à structurer.", cta: "Présenter mon institution", href: briefPath(lang, { profile: "institution", from: "home" }) },
-        { title: "Un talent", body: "Mannequin, créateur, artiste, photographe, styliste. Dès 18 ans, sans créer de compte.", cta: "Candidater", href: path("/candidater") },
+      facts: [
+        ["2010", "année de fondation"],
+        ["Paris et Bamako", "deux projets documentés"],
+        ["Un réseau en constitution", "ouvert aux talents du monde entier"],
       ],
-      method: "Quatre étapes, un seul interlocuteur.",
-      founderText: "Il fonde WEBLACK en 2010 sur une conviction simple : le potentiel ne prend de la valeur que lorsqu'il est accompagné d'une vision, d'une exigence et d'un véritable savoir-faire.",
-      founderLink: "Lire son parcours",
-      momentAll: "Tout voir",
-      letter: "La lettre WEBLACK",
-      letterText: "Rendez-vous, opportunités et lectures des industries créatives, par e-mail.",
-      final: "Un projet en tête ?",
-      finalText: "Décrivez-le en quelques minutes. Une référence vous est attribuée dès l'envoi.",
+      functions: "Repérer, présenter, connecter, réaliser.",
+      four: [
+        { title: "Repérer", body: "Une sélection curatée de talents créatifs, selon des critères publiés : qualité et singularité du travail, fiabilité, envie de collaborer.", link: "Les critères du réseau", href: `${path("/talents")}#${fr ? "criteres" : "criteria"}` },
+        { title: "Présenter", body: "Des profils publiés avec accord écrit : travail, ville, langues, disponibilités. Chacun dit ce qu’il cherche et ce qu’il peut offrir aux autres.", link: "Les talents du réseau", href: path("/talents") },
+        { title: "Connecter", body: "Des mises en relation qualifiées : talent et talent, talent et organisation, projet et partenaire. Rôle, calendrier et conditions sont écrits.", link: "Les opportunités", href: path("/opportunites") },
+        { title: "Réaliser", body: "Direction créative, production, stratégie de marque, partenariats, représentation. C’est le bras agence de WEBLACK, au service du réseau.", link: "Pour les organisations", href: path("/organisations") },
+      ],
+      projects: "Des projets, des personnes connectées.",
+      allProjects: "Tous les projets",
+      doors: "Vous venez pour…",
+      moment: "Opportunités et radar.",
+      noOpportunity: "Les premières opportunités du réseau seront publiées ici.",
+      radar: "Repéré par WEBLACK",
+      momentAll: "Toutes les opportunités",
+      founder: "Deo-Gratias Kpodo, fondateur.",
+      founderText: "Il fonde WEBLACK en 2010 sur une conviction simple : le potentiel ne prend de la valeur que lorsqu’il est accompagné d’une vision, d’une exigence et d’un véritable savoir-faire — et des bonnes connexions.",
+      founderLink: "À propos de WEBLACK",
+      letter: "La lettre WEBLACK.",
+      letterText: "Talents présentés, opportunités ouvertes, rendez-vous repérés et lectures des industries créatives. Sans bruit, sans revente de votre adresse.",
+      final: "Votre place dans le réseau commence ici.",
     }
   : {
-      description: "Independent creative agency since 2010: talent, creative direction and brand consulting for the African and Afro-diasporic creative industries.",
       videoPause: "Pause the video",
       videoPlay: "Play the video",
-      h1: "From Africa to the world.",
-      lead: "WEBLACK is the independent creative agency connecting talent, brands and institutions across the African and Afro-diasporic creative industries, since 2010.",
-      apply: "Apply as a talent",
+      eyebrow: "Creative talent hub — since 2010",
+      h1: "Talent. Projects. Connections.",
+      lead: "WEBLACK scouts creative talent, presents it, connects it — talent to talent, and talent to the organisations that can bring projects to life — and supports each project through to delivery. A network open to the whole world.",
       heroAlt: "Models in orange satin and golden fringe on the Nuit du Textile Africain runway in Bamako.",
       heroCaption: "Nuit du Textile Africain, Bamako, 2024",
-      since: "Since 2010",
-      sinceText: "Independent agency",
-      field: "Where we work",
-      expertises: "Three areas of expertise, one standard.",
-      example: "Example",
-      discover: "See the division",
-      projects: "Two projects, from positioning to the stage.",
-      allProjects: "All projects",
-      you: "You are…",
-      profiles: [
-        { title: "A brand", body: "A campaign, a runway show, a positioning to build.", cta: "Introduce my brand", href: briefPath(lang, { profile: "brand", from: "home" }) },
-        { title: "An institution", body: "An event, a programme, a public voice to structure.", cta: "Introduce my institution", href: briefPath(lang, { profile: "institution", from: "home" }) },
-        { title: "A talent", body: "Model, designer, artist, photographer, stylist. From 18, no account needed.", cta: "Apply", href: path("/candidater") },
+      facts: [
+        ["2010", "year founded"],
+        ["Paris and Bamako", "two documented projects"],
+        ["A network in the making", "open to talent from all over the world"],
       ],
-      method: "Four steps, one point of contact.",
-      founderText: "He founded WEBLACK in 2010 on a simple conviction: potential only gains value when paired with vision, rigour and genuine expertise.",
-      founderLink: "Read his story",
-      momentAll: "See everything",
-      letter: "The WEBLACK letter",
-      letterText: "Events, opportunities and reading from the creative industries, by email.",
-      final: "A project in mind?",
-      finalText: "Describe it in a few minutes. A reference is issued as soon as you send it.",
+      functions: "Scout, present, connect, deliver.",
+      four: [
+        { title: "Scout", body: "A curated selection of creative talent, against published criteria: quality and singularity of the work, reliability, a wish to collaborate.", link: "The network’s criteria", href: `${path("/talents")}#criteria` },
+        { title: "Present", body: "Profiles published with written consent: work, city, languages, availability. Each one says what they are looking for and what they can offer others.", link: "The network’s talent", href: path("/talents") },
+        { title: "Connect", body: "Qualified introductions: talent to talent, talent to organisation, project to partner. Role, timeline and terms are set in writing.", link: "Opportunities", href: path("/opportunites") },
+        { title: "Deliver", body: "Creative direction, production, brand strategy, partnerships, representation. This is WEBLACK’s agency arm, at the service of the network.", link: "For organisations", href: path("/organisations") },
+      ],
+      projects: "Projects, and the people they connect.",
+      allProjects: "All projects",
+      doors: "You are here to…",
+      moment: "Opportunities and radar.",
+      noOpportunity: "The network’s first opportunities will be published here.",
+      radar: "Spotted by WEBLACK",
+      momentAll: "All opportunities",
+      founder: "Deo-Gratias Kpodo, founder.",
+      founderText: "He founded WEBLACK in 2010 on a simple conviction: potential only gains value when paired with vision, high standards and genuine expertise — and the right connections.",
+      founderLink: "About WEBLACK",
+      letter: "The WEBLACK letter.",
+      letterText: "Talent presented, opportunities open, events spotted and reading from the creative industries. No noise, and your address is never sold.",
+      final: "Your place in the network starts here.",
     };
 const heroAlt = film ? film.alt[lang] : l.heroAlt;
 const heroCaption = film ? film.caption[lang] : l.heroCaption;
 ---
 
-<BaseLayout lang={lang} description={l.description} image={hero.src} imageAlt={heroAlt} lcpImage={{ src: hero.src, width: hero.width, sizes: hero.sizes }} footerLetter={false}>
+<BaseLayout lang={lang} description={t("seo.default.description")} image={hero.src} imageAlt={heroAlt} lcpImage={{ src: hero.src, width: hero.width, sizes: hero.sizes }} footerLetter={false}>
   <section class="hero" data-surface="fond" data-section="promesse">
     <div class="promesse">
-      <h1 class="t-titre-1">{insecable(l.h1)}</h1>
+      <p class="t-surtitre">{l.eyebrow}</p>
+      <h1 class="t-titre-1">{l.h1}</h1>
       <p class="t-appel">{insecable(l.lead)}</p>
       <div class="actions">
-        <Button href={briefPath(lang, { from: "home" })}>{t("nav.brief")}</Button>
-        <Button href={path("/candidater")} variant="contour">{l.apply}</Button>
+        <Button href={startPath(lang, "talent")}>{t("nav.join")}</Button>
+        <Button href={startPath(lang, "project", { from: "home" })} variant="contour">{t("nav.propose")}</Button>
       </div>
     </div>
     <figure style={`--cadrage: ${hero.position}`}>
@@ -145,50 +149,28 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
 
   <section class="preuve" data-surface="voisin" data-section="preuve" aria-label={fr ? "Repères" : "Key facts"}>
     <ul>
-      <li>
-        <b>{l.since}</b>
-        <span>{l.sinceText}</span>
-      </li>
-      {projects.map(({ data }) => (
+      {l.facts.map(([title, text]) => (
         <li>
-          <a href={path(`/projets/${data.slug}`)}>{data.title}</a>
-          <span>{`${data.location.city}, ${data.year}`}</span>
+          <b>{title}</b>
+          <span>{text}</span>
         </li>
       ))}
-      {PENDING.fieldCities.length > 0 && (
-        <li>
-          <b>{l.field}</b>
-          <span>{PENDING.fieldCities.join(", ")}</span>
-        </li>
-      )}
     </ul>
   </section>
 
-  <Section surface="lecture" data-section="expertises" id="expertises">
-    <h2 class="t-titre-2 titre">{l.expertises}</h2>
-    <ul class="expertises">
-      {DIVISION_ORDER.map((key) => {
-        const division = DIVISION_COPY[lang][key];
-        const example = work.find((entry) => entry.data.slug.includes(PROOF[key]));
-        return (
-          <li>
-            <h3 class="t-titre-3">{division.name}</h3>
-            <div>
-              <p class="verbe">{division.verb}</p>
-              <p>{insecable(division.forWhom)}</p>
-              <p>{insecable(division.outcome)}</p>
-              {example && (
-                <p class="t-doux">
-                  {l.example}{fr ? "\u00a0: " : ": "}
-                  {`${example.data.title}, ${example.data.location.city}, ${example.data.year}`}
-                </p>
-              )}
-              <TextLink href={path(`/${key}`)} aria-label={`${l.discover} ${division.name}`}>{l.discover}</TextLink>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+  <Section surface="lecture" id="fonctions" data-section="fonctions">
+    <h2 class="t-titre-2 titre">{l.functions}</h2>
+    <ol class="fonctions">
+      {l.four.map((item) => (
+        <li>
+          <h3 class="t-titre-3">{item.title}</h3>
+          <div>
+            <p class="t-texte">{insecable(item.body)}</p>
+            <TextLink href={item.href}>{item.link}</TextLink>
+          </div>
+        </li>
+      ))}
+    </ol>
   </Section>
 
   {
@@ -196,37 +178,36 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
       <Section surface="fond" id="projets" data-after-lcp>
         <h2 class="t-titre-2 titre">{l.projects}</h2>
         <div class="projets">
-          {projects.map((entry, index) => <ProjectCase lang={lang} work={entry} inverse={index % 2 === 1} sauf={hero.src} />)}
+          {projects.map((entry, index) => <ProjectCase lang={lang} work={entry} inverse={index % 2 === 1} sauf={hero.src} liens />)}
         </div>
         <TextLink href={path("/projets")}>{l.allProjects}</TextLink>
       </Section>
     )
   }
 
-  <Section surface="bandeau" id="vous-etes">
-    <h2 class="t-titre-2 titre">{l.you}</h2>
-    <ul class="profils">
-      {l.profiles.map((profile) => (
-        <li>
-          <h3 class="t-titre-3">{profile.title}</h3>
-          <p class="t-doux">{insecable(profile.body)}</p>
-          <Button href={profile.href} variant="contour">{profile.cta}</Button>
-        </li>
-      ))}
-    </ul>
+  <Section surface="bandeau" id={fr ? "vous-venez" : "you-are-here"}>
+    <h2 class="t-titre-2 titre">{l.doors}</h2>
+    <Doors lang={lang} from="home" />
     <TalentsAppNotice lang={lang} />
   </Section>
 
-  <Section surface="lecture" id="methode">
-    <h2 class="t-titre-2 titre">{l.method}</h2>
-    <ol class="etapes">
-      {PROCESS[lang].map((step) => (
-        <li>
-          <h3 class="t-titre-4">{step.title}</h3>
-          <p>{insecable(step.body)}</p>
-        </li>
-      ))}
-    </ol>
+  {/* Masqué tant qu'aucun direct n'est confirmé par YouTube (live-experience.ts). */}
+  <LivePriority lang={lang} live={primaryLive(lives, new Date())} />
+
+  <Section surface="voisin" id="opportunites">
+    <div class="tete">
+      <h2 class="t-titre-2">{l.moment}</h2>
+      <TextLink href={path("/opportunites")}>{l.momentAll}</TextLink>
+    </div>
+    {/* Une annonce échue entre deux constructions du site est retirée par le script de cette page. */}
+    {open.length > 0 && <ul data-open-list>{open.map((item) => <MomentRow {...item} niveau="h3" />)}</ul>}
+    <p class="t-appel vide" data-open-empty hidden={open.length > 0}>{l.noOpportunity}</p>
+    {radar.length > 0 && (
+      <>
+        <h3 class="t-surtitre radar">{l.radar}</h3>
+        <ul>{radar.map((item) => <MomentRow {...item} badge="" niveau="h3" />)}</ul>
+      </>
+    )}
   </Section>
 
   <Section surface="fond" id="fondateur" data-after-lcp>
@@ -235,41 +216,29 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
         <RemoteImage src={portrait.src} alt={portrait.alt} width={950} height={1266} sizes="(max-width: 900px) 70vw, 28vw" />
       </figure>
       <div>
-        <h2 class="t-titre-3">Deo-Gratias Kpodo</h2>
-        <p class="t-doux">{t("about.founder.role")}</p>
+        <h2 class="t-titre-2">{l.founder}</h2>
         <p class="conviction">{insecable(l.founderText)}</p>
-        <TextLink href={path("/deo-gratias-kpodo")}>{l.founderLink}</TextLink>
+        <TextLink href={path("/a-propos")}>{l.founderLink}</TextLink>
       </div>
     </div>
   </Section>
 
-  {/* Masqué tant qu'aucun direct n'est confirmé par YouTube (live-experience.ts). */}
-  <LivePriority lang={lang} live={primaryLive(lives, new Date())} />
-
-  {
-    moment.isFresh && (
-      <Section surface="voisin" id="en-ce-moment">
-        <div class="tete">
-          <h2 class="t-titre-2">{t("nav.moment")}</h2>
-          <TextLink href={path("/moment")}>{l.momentAll}</TextLink>
-        </div>
-        <ul class="moment">{current.map((item) => <MomentRow {...item} niveau="h3" />)}</ul>
-      </Section>
-    )
-  }
-
-  <Section surface="bandeau" id="lettre">
-    <div class="fin">
-      <div class="lettre">
-        <h2 class="t-titre-3">{l.letter}</h2>
-        <p class="t-doux">{l.letterText}</p>
-        <NewsletterForm lang={lang} idPrefix="accueil" />
+  <Section surface="voisin" id="lettre">
+    <div class="lettre">
+      <div>
+        <h2 class="t-titre-2">{l.letter}</h2>
+        <p class="t-texte">{insecable(l.letterText)}</p>
       </div>
-      <div class="appel">
-        <img src={mark.src} alt="" width="64" height="64" loading="lazy" decoding="async" />
-        <h2 class="t-titre-2">{insecable(l.final)}</h2>
-        <p class="t-appel">{l.finalText}</p>
-        <Button href={briefPath(lang, { from: "home" })}>{t("nav.brief")}</Button>
+      <NewsletterForm lang={lang} idPrefix="accueil" />
+    </div>
+  </Section>
+
+  <Section surface="bandeau">
+    <div class="appel">
+      <h2 class="t-titre-2">{l.final}</h2>
+      <div class="actions">
+        <Button href={startPath(lang, "talent")}>{t("nav.join")}</Button>
+        <Button href={startPath(lang, "project", { from: "home" })} variant="contour">{t("nav.propose")}</Button>
       </div>
     </div>
   </Section>
@@ -278,6 +247,12 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
 <script>
   import { initHeroVideo } from "../../scripts/hero-video";
   initHeroVideo();
+  const list = document.querySelector("[data-open-list]");
+  for (const row of list?.querySelectorAll<HTMLElement>("[data-deadline]") ?? []) if (Date.now() > Date.parse(row.dataset.deadline!)) row.remove();
+  if (list && !list.children.length) {
+    list.remove();
+    document.querySelector<HTMLElement>("[data-open-empty]")!.hidden = false;
+  }
 </script>
 
 <style>
@@ -386,19 +361,8 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
   .preuve li {
     display: grid;
   }
-  .preuve b,
-  .preuve a {
+  .preuve b {
     font: 400 1.25rem / 1.4 var(--font-display);
-  }
-  .preuve a {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.3em;
-  }
-  .preuve a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
   }
   .preuve span {
     color: var(--text-soft);
@@ -409,65 +373,23 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
     max-width: 13em;
     margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
   }
-  .expertises li {
+  .promesse .t-surtitre {
+    margin: 0 0 1.25rem;
+  }
+  .fonctions li {
     display: grid;
     grid-template-columns: 5fr 7fr;
-    gap: 1rem 3rem;
+    gap: 0.75rem 3rem;
     padding: 2rem 0;
     border-top: 1px solid var(--rule);
   }
-  .expertises p {
-    max-width: 38rem;
-    margin: 0 0 0.6rem;
-  }
-  .verbe {
-    font: 400 var(--t-appel) / 1.4 var(--font-display);
+  .fonctions p {
+    margin: 0 0 0.4rem;
   }
   .projets {
     display: grid;
     gap: clamp(4rem, 8vw, 7rem);
     margin-bottom: 3rem;
-  }
-  .profils {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
-  }
-  .profils li {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--rule);
-  }
-  .profils p {
-    margin: 0.75rem 0 1.5rem;
-    text-wrap: pretty;
-  }
-  .profils :global(.bouton) {
-    margin-top: auto;
-  }
-  .etapes {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2.5rem;
-    counter-reset: etape;
-  }
-  .etapes li {
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
-    counter-increment: etape;
-  }
-  .etapes li::before {
-    content: counter(etape);
-    display: block;
-    margin-bottom: 1.25rem;
-    color: var(--accent);
-    font: 300 2rem / 1 var(--font-display);
-  }
-  .etapes p {
-    margin: 0.75rem 0 0;
-    text-wrap: pretty;
   }
   .fondateur {
     display: grid;
@@ -497,19 +419,25 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
     gap: 0.5rem 2rem;
     margin-bottom: 2.5rem;
   }
-  .fin {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: clamp(3rem, 8vw, 8rem);
-    align-items: center;
+  .vide {
+    margin: 0;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--rule);
   }
-  .appel {
-    display: grid;
-    justify-items: start;
-    gap: 1.25rem;
+  .radar {
+    margin: 3rem 0 1.25rem;
   }
-  .appel p {
-    margin: 0 0 0.5rem;
+  .lettre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    align-items: end;
+  }
+  .lettre p {
+    margin: 1rem 0 0;
+  }
+  .appel h2 {
+    max-width: 14em;
   }
   @media (max-width: 900px) {
     .hero {
@@ -523,11 +451,9 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
       aspect-ratio: 3 / 2;
     }
     .preuve ul,
-    .expertises li,
-    .profils,
-    .etapes,
+    .fonctions li,
     .fondateur,
-    .fin {
+    .lettre {
       grid-template-columns: 1fr;
     }
     .preuve ul {

@@ -1,22 +1,25 @@
 ---
-/** Appel de fin de page : une seule action, le brief, préqualifié selon la page d'origine. */
+/** Appel de fin de page : une action principale vers le parcours utile, une seconde au besoin. */
 import Section from "../system/Section.astro";
 import Button from "../system/Button.astro";
 import { useTranslations, type Lang } from "../../i18n/utils";
-import { briefPath, insecable } from "../../lib/offers";
-import type { Division } from "../../../functions/lib/inquiryOptions.ts";
+import { insecable, startPath, type StartIntent, type StartParams } from "../../lib/offers";
 
 interface Props {
   lang: Lang;
   title?: string;
   lead?: string;
-  division?: Division;
+  intent?: Exclude<StartIntent, "talent">;
+  params?: StartParams;
+  /** Ajoute « Rejoindre le réseau » en action secondaire. */
+  join?: boolean;
   from?: string;
 }
-const { lang, division, from, ...copy } = Astro.props;
+const { lang, intent = "project", params, join = false, from, ...copy } = Astro.props;
 const t = useTranslations(lang);
-const title = copy.title ?? (lang === "fr" ? "Un projet en tête ?" : "A project in mind?");
-const lead = copy.lead ?? (lang === "fr" ? "Décrivez-le en quelques minutes. Une référence vous est attribuée dès l'envoi." : "Describe it in a few minutes. A reference is issued as soon as you send it.");
+const title = copy.title ?? (lang === "fr" ? "Un projet à réaliser ?" : "A project to make happen?");
+const lead = copy.lead ?? (lang === "fr" ? "Dites où il en est et ce qui lui manque. Une référence vous est attribuée dès l’envoi." : "Tell us where it stands and what it is missing. A reference is issued as soon as you send it.");
+const label = { project: t("nav.propose"), opportunity: t("nav.opportunity"), organisation: t("nav.organisation") }[intent];
 ---
 
 <Section surface="bandeau">
@@ -25,7 +28,10 @@ const lead = copy.lead ?? (lang === "fr" ? "Décrivez-le en quelques minutes. Un
       <h2 class="t-titre-2">{insecable(title)}</h2>
       <p class="t-appel t-doux">{insecable(lead)}</p>
     </div>
-    <Button href={briefPath(lang, { division, from })} data-cta-division={division} data-cta-location="footer">{t("nav.brief")}</Button>
+    <p class="actions">
+      <Button href={startPath(lang, intent, { from, ...params })} data-cta-division={intent} data-cta-location="footer">{label}</Button>
+      {join && <Button href={startPath(lang, "talent")} variant="contour">{t("nav.join")}</Button>}
+    </p>
   </div>
 </Section>
 
@@ -40,5 +46,11 @@ const lead = copy.lead ?? (lang === "fr" ? "Décrivez-le en quelques minutes. Un
   .t-appel {
     max-width: 34rem;
     margin: 1rem 0 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin: 0;
   }
 </style>

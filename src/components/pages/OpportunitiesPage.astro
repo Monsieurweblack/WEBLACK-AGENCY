@@ -1,0 +1,255 @@
+---
+/**
+ * Opportunités : les annonces ouvertes, puis le radar « Repéré par WEBLACK »
+ * (des rendez-vous, pas des candidatures), les replays et les archives.
+ * Une annonce dont la date limite passe entre deux constructions du site est
+ * retirée à la lecture de la page ; sa fiche est clôturée par le serveur.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NewsletterForm from "../forms/NewsletterForm.astro";
+import Button from "../system/Button.astro";
+import MomentRow from "../system/MomentRow.astro";
+import PageHead from "../system/PageHead.astro";
+import Section from "../system/Section.astro";
+import TextLink from "../system/TextLink.astro";
+import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
+import { getArchivedAgendaEvents, getMoment, getOpportunities } from "../../lib/content";
+import { eventItem, liveItem, opportunityItem } from "../../lib/moment-items";
+import { isClosed } from "../../lib/opportunities";
+import { insecable, startPath } from "../../lib/offers";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const fr = lang === "fr";
+const [moment, allOpportunities, archivedEvents] = await Promise.all([getMoment(lang), getOpportunities(), getArchivedAgendaEvents(lang)]);
+const open = moment.opportunities.map((item) => ({ item, row: opportunityItem(item, lang) }));
+const past = [
+  ...allOpportunities.filter((item) => isClosed(item)).map((item) => opportunityItem(item, lang, true)),
+  ...archivedEvents.map((event) => eventItem(event, lang)),
+];
+const l = fr
+  ? {
+      title: "Opportunités pour talents créatifs",
+      description: "Appels, castings, résidences, commandes et mentorats ouverts aux talents créatifs, avec leur date limite et leurs conditions. Et les rendez-vous repérés.",
+      eyebrow: "Opportunités",
+      h1: "Des portes ouvertes, datées, avec leurs conditions.",
+      lead: "Appels, castings, résidences, commandes, collaborations, mentorats : chaque opportunité publiée indique qui la propose, pour qui, jusqu’à quand, et dans quelles conditions.",
+      open: "Opportunités ouvertes.",
+      empty: "Aucune opportunité ouverte pour le moment. Les prochaines seront publiées ici et annoncées dans la lettre WEBLACK.",
+      facts: { type: "Type", organisation: "Proposée par", place: "Lieu", disciplines: "Pour qui", deadline: "Date limite", terms: "Conditions", status: "Statut" },
+      statusOpen: "Ouverte",
+      termsOnRequest: "Communiquées sur demande, depuis la fiche",
+      respond: "Lire l’annonce et répondre",
+      radar: "Repéré par WEBLACK.",
+      radarText: "Un radar de rendez-vous, vérifiés à la source. Ce ne sont pas des candidatures : chaque événement garde ses propres modalités.",
+      radarEmpty: "Aucun rendez-vous repéré en ce moment.",
+      live: "En direct maintenant",
+      replays: "Replays",
+      letterTitle: "Recevoir la lettre",
+      letterText: "Les prochaines opportunités vous parviennent par e-mail.",
+      offerTitle: "Vous avez une porte à ouvrir ?",
+      offerText: "Commande, lieu, résidence, mentorat : proposez-la. Elle est publiée après examen par WEBLACK.",
+      past: "Archives",
+    }
+  : {
+      title: "Opportunities for creative talent",
+      description: "Calls, castings, residencies, commissions and mentoring open to creative talent, each with its deadline and terms. Plus the events we have spotted.",
+      eyebrow: "Opportunities",
+      h1: "Open doors, with dates and terms.",
+      lead: "Calls, castings, residencies, commissions, collaborations, mentoring: each published opportunity states who is offering it, for whom, until when, and on what terms.",
+      open: "Open opportunities.",
+      empty: "No open opportunities at the moment. The next ones will be published here and announced in the WEBLACK letter.",
+      facts: { type: "Type", organisation: "Offered by", place: "Place", disciplines: "For whom", deadline: "Deadline", terms: "Terms", status: "Status" },
+      statusOpen: "Open",
+      termsOnRequest: "Shared on request, from the listing",
+      respond: "Read the listing and reply",
+      radar: "Spotted by WEBLACK.",
+      radarText: "A radar of events, checked at the source. These are not applications: each event keeps its own terms.",
+      radarEmpty: "No events spotted at the moment.",
+      live: "Live now",
+      replays: "Replays",
+      letterTitle: "Get the letter",
+      letterText: "The next opportunities reach you by email.",
+      offerTitle: "Do you have a door to open?",
+      offerText: "Commission, venue, residency, mentoring: offer it. It is published after review by WEBLACK.",
+      past: "Archive",
+    };
+const ids = fr ? { open: "ouvertes", radar: "rendez-vous" } : { open: "open", radar: "events" };
+---
+
+<BaseLayout lang={lang} title={l.title} description={l.description} footerLetter={false}>
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead}>
+    <div class="actions-page">
+      <Button href={startPath(lang, "opportunity", { from: "opportunities" })}>{t("nav.opportunity")}</Button>
+      <TextLink href={fr ? "#lettre" : "#letter"}>{t("newsletter.submit")}</TextLink>
+    </div>
+  </PageHead>
+
+  {
+    moment.onAir && (
+      <Section surface="bandeau" id="direct">
+        <h2 class="t-titre-3">{l.live}</h2>
+        <ul><MomentRow {...liveItem(moment.onAir, lang, true)} /></ul>
+      </Section>
+    )
+  }
+
+  <Section surface="voisin" id={ids.open}>
+    <h2 class="t-titre-2">{l.open}</h2>
+    {
+      open.length > 0 && (
+        <ul class="ouvertes" data-open-list>
+          {open.map(({ item, row }) => (
+            <li data-deadline={item.deadline}>
+              <h3 class="t-titre-3">{row.title}</h3>
+              <p class="t-doux">{insecable(item.text[lang].summary)}</p>
+              <dl>
+                {(
+                  [
+                    [l.facts.type, row.badge],
+                    [l.facts.organisation, item.organizer.name],
+                    [l.facts.place, row.place],
+                    [l.facts.disciplines, item.text[lang].category],
+                    [l.facts.deadline, row.date],
+                    [l.facts.terms, item.text[lang].specialOffer ?? l.termsOnRequest],
+                    [l.facts.status, l.statusOpen],
+                  ] as const
+                ).map(([label, value]) => (
+                  <div>
+                    <dt>{label}</dt>
+                    <dd>{insecable(value ?? "")}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Button href={row.href} variant="contour" aria-label={`${l.respond}, ${row.title}`}>{l.respond}</Button>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <p class="t-appel vide" data-open-empty hidden={open.length > 0}>{insecable(l.empty)}</p>
+  </Section>
+
+  <Section surface="fond" id={ids.radar}>
+    <div class="tete">
+      <h2 class="t-titre-2">{l.radar}</h2>
+      <p class="t-texte t-doux">{insecable(l.radarText)}</p>
+    </div>
+    {moment.events.length > 0 ? <ul>{moment.events.map((event) => <MomentRow {...eventItem(event, lang)} />)}</ul> : <p>{l.radarEmpty}</p>}
+    {
+      moment.replays.length > 0 && (
+        <div class="replays" id="replays">
+          <h2 class="t-titre-3">{l.replays}</h2>
+          <ul>{moment.replays.map((live) => <MomentRow {...liveItem(live, lang)} />)}</ul>
+        </div>
+      )
+    }
+  </Section>
+
+  <Section surface="bandeau">
+    <div class="suites">
+      <div id={fr ? "lettre" : "letter"}>
+        <h2 class="t-titre-3">{l.letterTitle}</h2>
+        <p class="t-texte t-doux">{l.letterText}</p>
+        <NewsletterForm lang={lang} idPrefix="alerte" />
+      </div>
+      <div>
+        <h2 class="t-titre-3">{insecable(l.offerTitle)}</h2>
+        <p class="t-texte t-doux">{insecable(l.offerText)}</p>
+        <Button href={startPath(lang, "opportunity", { from: "opportunities" })} variant="contour">{t("nav.opportunity")}</Button>
+      </div>
+    </div>
+  </Section>
+
+  {
+    past.length > 0 && (
+      <Section surface="fond" id="archives">
+        <h2 class="t-titre-3">{l.past}</h2>
+        <ul class="archives">{past.map((item) => <MomentRow {...item} opportunity={undefined} />)}</ul>
+      </Section>
+    )
+  }
+</BaseLayout>
+
+<script>
+  const list = document.querySelector("[data-open-list]");
+  for (const row of list?.querySelectorAll<HTMLElement>("[data-deadline]") ?? []) if (Date.now() > Date.parse(row.dataset.deadline!)) row.remove();
+  if (list && !list.children.length) {
+    list.remove();
+    document.querySelector<HTMLElement>("[data-open-empty]")!.hidden = false;
+  }
+</script>
+
+<style>
+  ul,
+  dl {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ouvertes {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  .ouvertes > li {
+    padding: 2rem 0 2.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .ouvertes p {
+    max-width: 42rem;
+    margin: 0.75rem 0 0;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 1.25rem 2rem;
+    margin: 1.75rem 0 2rem;
+  }
+  dt {
+    color: var(--text-soft);
+    font-size: var(--t-cartel);
+  }
+  dd {
+    margin: 0.2rem 0 0;
+  }
+  .vide {
+    max-width: 40rem;
+    margin: 1.5rem 0 0;
+  }
+  .tete {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem clamp(2rem, 6vw, 6rem);
+    align-items: end;
+    margin-bottom: 2.5rem;
+  }
+  .tete p {
+    margin: 0;
+  }
+  .replays {
+    margin-top: 4rem;
+  }
+  .replays ul,
+  .archives {
+    margin-top: 1.5rem;
+  }
+  .suites {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem clamp(2rem, 6vw, 6rem);
+  }
+  .suites > div {
+    scroll-margin-top: calc(var(--header-h) + 2rem);
+  }
+  .suites p {
+    margin: 0.75rem 0 1.75rem;
+  }
+  @media (max-width: 860px) {
+    .tete,
+    .suites {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

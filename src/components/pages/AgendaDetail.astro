@@ -22,7 +22,7 @@ const t = useTranslations(lang);
 // Rien à regarder pour une diffusion annulée ou archivée sans replay — le
 // lien n'apparaît que lorsqu'il mène quelque part de réellement consultable.
 const showLiveCta = relatedLive && relatedLive.state !== "CANCELLED" && relatedLive.state !== "ARCHIVED";
-const liveHref = showLiveCta ? localizedPath(lang, `/moment/replays/${relatedLive!.slug}/`) : undefined;
+const liveHref = showLiveCta ? localizedPath(lang, `/opportunites/replays/${relatedLive!.slug}/`) : undefined;
 const liveCtaLabel = relatedLive?.state === "REPLAY" ? t("live.event.watchReplay") : t("live.event.watchLive");
 
 /**
@@ -109,8 +109,8 @@ const facts: { label: string; value: string }[] = [
 
     <p class="mt-10 text-(--color-paper)/80">
       {lang === "fr" ? "Vous préparez un défilé, une exposition ou un événement ?" : "Planning a runway show, an exhibition or an event?"}{" "}
-      <a href={localizedPath(lang, "/creative")} class="text-(--color-gold) underline underline-offset-4">
-        {lang === "fr" ? "Voir ce que produit la division Créatif" : "See what the Creative division produces"}
+      <a href={localizedPath(lang, "/organisations")} class="text-(--color-gold) underline underline-offset-4">
+        {lang === "fr" ? "Ce que WEBLACK réalise avec les organisations" : "What WEBLACK delivers with organisations"}
       </a>
     </p>
 

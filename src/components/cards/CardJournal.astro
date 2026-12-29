@@ -2,6 +2,7 @@
 import RemoteImage from "../media/RemoteImage.astro";
 import { localizedPath, useTranslations, type Lang, type UiKey } from "../../i18n/utils";
 import { intlTagFor } from "../../i18n/locales";
+import { readingTime } from "../../lib/reading-time";
 import type { JournalEntry } from "../../lib/content";
 
 interface Props {
@@ -40,7 +41,7 @@ const categoryLabel = t(`journal.category.${article.data.category}` as UiKey) ??
     />
   </div>
   <div class:list={["min-w-0", wide && "mt-4 sm:mt-0"]}>
-    <p class="label-tracked mt-4 text-(--accent)">{categoryLabel} · {date}</p>
+    <p class="label-tracked mt-4 text-(--accent)">{categoryLabel} · {date} · {readingTime(article.data.bodyHtml, lang)}</p>
     <h3
       class:list={[
         "font-display mt-2 text-(--text) transition-colors group-hover:text-(--accent)",
@@ -49,6 +50,6 @@ const categoryLabel = t(`journal.category.${article.data.category}` as UiKey) ??
     >
       {article.data.title}
     </h3>
-    <p class="mt-2 text-sm text-(--text)/60">{article.data.excerpt}</p>
+    <p class="mt-2 text-sm text-(--text-soft)">{article.data.excerpt}</p>
   </div>
 </a>

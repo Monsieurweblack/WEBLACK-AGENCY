@@ -1,0 +1,281 @@
+---
+/**
+ * Pour les organisations — les offres du bras agence, la preuve par les deux
+ * projets, les livrables, les repères de budget et le processus (le seul
+ * endroit du site où il figure). Textes : src/lib/organisations.ts.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import JsonLd from "../layout/JsonLd.astro";
+import PageHead from "../system/PageHead.astro";
+import Section from "../system/Section.astro";
+import Button from "../system/Button.astro";
+import TextLink from "../system/TextLink.astro";
+import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
+import { getEntriesByLang } from "../../lib/content";
+import { ORG_COPY, type OrgOffer } from "../../lib/organisations";
+import { PROCESS, insecable, startPath } from "../../lib/offers";
+import { BRIEF_OPTIONS } from "../../lib/start-options";
+import { PAGE_IMAGES, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { PROJECT_ORDER } from "../../lib/projects";
+import { PENDING } from "../../lib/contact";
+import { faqSchema } from "../../lib/structured-data";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const fr = lang === "fr";
+const copy = ORG_COPY[lang];
+const { alt, ...photo } = PAGE_IMAGES.organisations;
+const image = { ...photo, alt: alt[lang], legende: photo.legende[lang] };
+const work = await getEntriesByLang("work", lang);
+const projects = PROJECT_ORDER.flatMap((key) => work.find((entry) => entry.data.slug.includes(key)) ?? []);
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const href = (offer: OrgOffer) =>
+  offer.need ? startPath(lang, "organisation", { need: offer.need, service: offer.service, from: "organisations" }) : startPath(lang, "opportunity", { from: "organisations" });
+const l = fr
+  ? {
+      deliverable: "Vous recevez",
+      from: "À partir de",
+      proof: "Deux projets, notre rôle exact.",
+      deliverables: "Ce que vous recevez.",
+      budget: "Repères de budget.",
+      budgetText: "Elles servent à préparer l’échange, pas à écarter une demande ; ce ne sont pas des tarifs.",
+      process: "Comment ça se passe.",
+      faq: "Questions fréquentes",
+      showroom: "Des pièces de créateurs, sur demande",
+    }
+  : {
+      deliverable: "You receive",
+      from: "From",
+      proof: "Two projects, our exact role.",
+      deliverables: "What you receive.",
+      budget: "Budget reference points.",
+      budgetText: "They help prepare the conversation and never rule a request out; they are not prices.",
+      process: "How it works.",
+      faq: "Frequent questions",
+      showroom: "Designers’ pieces, on request",
+    };
+---
+
+<BaseLayout lang={lang} title={copy.seoTitle} description={copy.seoDescription} image={photo.src} imageAlt={image.alt} lcpImage={{ src: photo.src, width: photo.width, sizes: HEAD_IMAGE_SIZES }}>
+  <JsonLd data={faqSchema(copy.faq, canonical, lang)} />
+  <PageHead lang={lang} surtitre={copy.eyebrow} titre={copy.h1} texte={copy.lead} image={image}>
+    <div class="actions-page">
+      <Button href={startPath(lang, "organisation", { from: "organisations" })} data-cta-division="organisation" data-cta-location="hero">{t("nav.organisation")}</Button>
+      <Button href={startPath(lang, "opportunity", { from: "organisations" })} variant="contour" data-cta-division="opportunity" data-cta-location="hero">{t("nav.opportunity")}</Button>
+    </div>
+  </PageHead>
+
+  <Section surface="lecture">
+    {
+      copy.groups.map((group) => (
+        <section class="groupe" id={group.ancre}>
+          <h2 class="t-titre-3">{group.title}</h2>
+          <ul>
+            {group.offers.map((offer) => {
+              const price = offer.service && PENDING.startingPrices[`${offer.need}.${offer.service}`]?.[lang];
+              return (
+                <li>
+                  <h3 class="t-titre-4">{offer.name}</h3>
+                  <p>{insecable(offer.body)}</p>
+                  <p class="livrable">
+                    <span>{l.deliverable}</span>
+                    {insecable(offer.deliverable)}
+                  </p>
+                  {price && <p>{l.from} {price}</p>}
+                  <TextLink href={href(offer)} data-cta-division={offer.need ? "organisation" : "opportunity"} data-cta-location="offer">
+                    {offer.cta}
+                  </TextLink>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+  </Section>
+
+  {
+    projects.length > 0 && (
+      <Section surface="fond">
+        <h2 class="t-titre-2">{l.proof}</h2>
+        <ul class="preuves">
+          {projects.map(({ data }) => (
+            <li>
+              <p class="t-surtitre">{`${data.location.city}, ${data.year}`}</p>
+              <h3 class="t-titre-3">{data.title}</h3>
+              <p class="t-doux">{insecable(data.role)}</p>
+              <TextLink href={localizedPath(lang, `/projets/${data.slug}`)} aria-label={`${t("home.work.readCase")}, ${data.title}`}>{t("home.work.readCase")}</TextLink>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  <Section surface="voisin">
+    <div class="duo">
+      <div>
+        <h2 class="t-titre-3">{l.deliverables}</h2>
+        <ul class="traits">{copy.deliverables.map((item) => <li>{insecable(item)}</li>)}</ul>
+        <h2 class="t-titre-3 repere">{l.budget}</h2>
+        <ul class="fourchettes">{Object.values(BRIEF_OPTIONS[lang].budget).map((item) => <li>{item}</li>)}</ul>
+        <p class="t-doux">{insecable(l.budgetText)}</p>
+      </div>
+      <div>
+        <h2 class="t-titre-3">{l.process}</h2>
+        <ol class="etapes">
+          {PROCESS[lang].map((step) => (
+            <li>
+              <h3 class="t-titre-5">{step.title}</h3>
+              <p class="t-doux">{insecable(step.body)}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </Section>
+
+  <Section surface="fond">
+    <div class="duo">
+      <div>
+        <h2 class="t-titre-3">{l.faq}</h2>
+        <p class="showroom"><TextLink href={localizedPath(lang, "/showroom")}>{l.showroom}</TextLink></p>
+      </div>
+      <dl>
+        {copy.faq.map((item) => (
+          <div>
+            <dt class="t-titre-5">{insecable(item.question)}</dt>
+            <dd class="t-doux">{insecable(item.answer)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="fin">
+      <Button href={startPath(lang, "project", { from: "organisations" })} data-cta-division="project" data-cta-location="final">{t("nav.propose")}</Button>
+      <Button href={startPath(lang, "opportunity", { from: "organisations" })} variant="contour" data-cta-division="opportunity" data-cta-location="final">{t("nav.opportunity")}</Button>
+    </div>
+  </Section>
+</BaseLayout>
+
+<script>
+  import { initServiceCtaTracking } from "../../scripts/analytics";
+  initServiceCtaTracking();
+</script>
+
+<style>
+  ul,
+  ol,
+  dl {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .groupe {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    scroll-margin-top: calc(var(--header-h) + 2rem);
+  }
+  .groupe + .groupe {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .groupe li {
+    padding: 1.75rem 0 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .groupe li p {
+    max-width: 40rem;
+    margin: 0.6rem 0 0;
+    text-wrap: pretty;
+  }
+  .livrable span {
+    display: block;
+    color: var(--text-soft);
+    font-size: var(--t-cartel);
+  }
+  .preuves,
+  .duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem clamp(2rem, 6vw, 6rem);
+  }
+  .preuves {
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .preuves li {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .preuves p {
+    margin: 0 0 0.75rem;
+  }
+  .preuves h3 {
+    margin-bottom: 0.75rem;
+  }
+  .traits,
+  .etapes {
+    margin-top: 1.75rem;
+  }
+  .traits li {
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+    text-wrap: pretty;
+  }
+  .repere {
+    margin-top: 3rem;
+  }
+  .fourchettes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 1.25rem 0 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .etapes {
+    counter-reset: etape;
+  }
+  .etapes li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+    counter-increment: etape;
+  }
+  .etapes li::before {
+    content: counter(etape);
+    grid-row: 1 / 3;
+    color: var(--accent);
+    font: 300 1.5rem / 1.1 var(--font-display);
+  }
+  .etapes p {
+    margin: 0.35rem 0 0;
+  }
+  .showroom {
+    margin: 1rem 0 0;
+  }
+  dl > div {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  dd {
+    max-width: 42rem;
+    margin: 0.5rem 0 0;
+    text-wrap: pretty;
+  }
+  .fin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 4rem;
+  }
+  @media (max-width: 860px) {
+    .groupe,
+    .preuves,
+    .duo {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

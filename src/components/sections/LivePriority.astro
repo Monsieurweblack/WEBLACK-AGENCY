@@ -39,7 +39,7 @@ const shouldRender = isEditorialOnAir || isTimeSensitive;
 const premountPlayer = isTimeSensitive && live!.state === "PRELIVE";
 const showNow = isEditorialOnAir || (isTimeSensitive && (live!.state === "ON_AIR" || live!.state === "ENDING"));
 
-const detailHref = live ? localizedPath(lang, `/moment/replays/${live.slug}/`) : undefined;
+const detailHref = live ? localizedPath(lang, `/opportunites/replays/${live.slug}/`) : undefined;
 const playerUrl = live ? `https://www.youtube-nocookie.com/embed/${live.youtubeVideoId}?enablejsapi=1` : undefined;
 ---
 

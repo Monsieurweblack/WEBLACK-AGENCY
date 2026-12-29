@@ -5,11 +5,12 @@ import CtaContact from "../sections/CtaContact.astro";
 import PageHead from "../system/PageHead.astro";
 import JsonLd from "../layout/JsonLd.astro";
 import { workCreativeWorkSchema } from "../../lib/structured-data";
-import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
+import { useTranslations, type Lang } from "../../i18n/utils";
 import { getEntriesByLang, type WorkEntry } from "../../lib/content";
 import { getRelatedProjects } from "../../lib/content-graph";
-import { DIVISION_COPY, PROOF } from "../../lib/divisions";
-import { disciplineLabels, projectPhoto } from "../../lib/projects";
+import { PROJECT_LINKS, disciplineLabels, projectKey, projectPhoto, splitResults } from "../../lib/projects";
+import { PENDING } from "../../lib/contact";
+import { insecable } from "../../lib/offers";
 
 interface Props {
   lang: Lang;
@@ -29,8 +30,12 @@ const place = `${work.data.location.city}, ${work.data.location.country}`;
 const challengeLines = work.data.challenge.split(/\n+/).map((line) => line.trim()).filter(Boolean);
 const challengeText = challengeLines.filter((line) => !line.startsWith("*"));
 const challengeList = challengeLines.filter((line) => line.startsWith("*")).map((line) => line.replace(/^\*\s*/, ""));
-/** Division qui a porté le projet : elle préremplit le brief et relie la fiche à ses offres. */
-const division = work.data.slug.includes(PROOF.consulting) ? "consulting" : "creative";
+const key = projectKey(work.data.slug);
+const links = key ? PROJECT_LINKS[key]?.[lang] : undefined;
+const { deliverables, outcomes } = splitResults(work.data.results);
+/** Chiffres et témoignages : seulement ceux que l'agence a fournis (lib/contact.ts, PENDING). */
+const figures = (key && PENDING.projectFigures[key]) || [];
+const quotes = (key && PENDING.projectQuotes[key]) || [];
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 ---
@@ -41,64 +46,66 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
   <PageHead
     lang={lang}
     titre={work.data.title}
-    texte={`${place} · ${work.data.year}`}
+    surtitre={`${place}, ${work.data.year}`}
+    texte={work.data.context}
     fil={work.data.title}
     image={{ src: photo.url, alt: photo.alt, width: photo.width ?? 1440, height: photo.height ?? 960, legende: `${work.data.title}, ${place}` }}
   />
 
   <div class="mx-auto max-w-(--container-content) px-6 py-16 md:px-10 md:py-24">
     <div class="grid grid-cols-1 gap-16 lg:grid-cols-[1.4fr_1fr]">
-      <div class="space-y-10">
+      <div class="space-y-12">
         <div>
-          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.context")}</h2>
-          <p class="mt-3 text-(--color-paper)/80">{work.data.context}</p>
-        </div>
-        <div>
-          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.challenge")}</h2>
-          {challengeText.map((line) => <p class="mt-3 text-(--color-paper)/80">{line}</p>)}
+          <h2 class="t-titre-4">{t("selectedwork.detail.challenge")}</h2>
+          {challengeText.map((line) => <p class="mt-3">{insecable(line)}</p>)}
           {challengeList.length > 0 && (
-            <ul class="mt-4 text-(--color-paper)/80">
-              {challengeList.map((line) => <li class="border-t border-(--color-line) py-3">{line}</li>)}
+            <ul class="mt-4">
+              {challengeList.map((line) => <li class="border-t border-(--color-line) py-3">{insecable(line)}</li>)}
             </ul>
           )}
         </div>
-        <div>
-          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.response")}</h2>
-          <p class="mt-3 text-(--color-paper)/80">{work.data.creativeResponse}</p>
-        </div>
+        {work.data.creativeResponse && work.data.creativeResponse !== work.data.challenge && (
+          <div>
+            <h2 class="t-titre-4">{t("selectedwork.detail.response")}</h2>
+            <p class="mt-3">{insecable(work.data.creativeResponse)}</p>
+          </div>
+        )}
+        {links && (
+          <div>
+            <h2 class="t-titre-4">{t("selectedwork.detail.connections")}</h2>
+            <p class="mt-3">{insecable(links)}</p>
+          </div>
+        )}
+        {quotes.map((quote) => (
+          <blockquote class="border-l-2 border-(--color-gold) pl-5">
+            <p class="t-titre-5">{insecable(quote.text[lang])}</p>
+            <p class="mt-2 text-(--text-soft)">{quote.author}, {quote.role[lang]}</p>
+          </blockquote>
+        ))}
       </div>
       <aside class="space-y-8 lg:pl-8">
         <div class="border-t border-(--color-line) pt-5">
-          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.role")}</h2>
-          <p class="mt-2 text-(--color-paper)/80">{work.data.role}</p>
+          <h2 class="t-titre-5">{t("selectedwork.detail.role")}</h2>
+          <p class="mt-2">{insecable(work.data.role)}</p>
         </div>
         <div class="border-t border-(--color-line) pt-5">
-          <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.disciplines")}</h2>
-          <p class="mt-2 text-(--color-paper)/80">{disciplineLabels(work.data.disciplines, lang).join(", ")}</p>
+          <h2 class="t-titre-5">{t("selectedwork.detail.disciplines")}</h2>
+          <p class="mt-2">{disciplineLabels(work.data.disciplines, lang).join(", ")}</p>
         </div>
-        {
-          work.data.results && work.data.results.length > 0 && (
-            <div class="border-t border-(--color-line) pt-5">
-              <h2 class="label-tracked text-(--color-gold)">{t("selectedwork.detail.results")}</h2>
-              <ul class="mt-3 space-y-3">
-                {work.data.results.map((result) => (
-                  <li class="flex items-start gap-3 text-(--color-paper)/80">
-                    <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-action)" />
-                    {result}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )
-        }
-        <div class="border-t border-(--color-line) pt-5">
-          <h2 class="label-tracked text-(--color-gold)">Division</h2>
-          <p class="mt-2">
-            <a href={localizedPath(lang, `/${division}`)} class="text-(--color-paper) underline decoration-(--color-gold) underline-offset-4 hover:text-(--color-gold)">
-              {DIVISION_COPY[lang][division].name}{lang === "fr" ? "\u00a0: " : ": "}{DIVISION_COPY[lang][division].verb.toLowerCase()}
-            </a>
-          </p>
-        </div>
+        {([[t("selectedwork.detail.deliverables"), deliverables], [t("selectedwork.detail.results"), outcomes]] as const).map(
+          ([label, items]) =>
+            items.length > 0 && (
+              <div class="border-t border-(--color-line) pt-5">
+                <h2 class="t-titre-5">{label}</h2>
+                <ul class="mt-2 space-y-2">
+                  {items.map((item) => <li>{insecable(item)}</li>)}
+                </ul>
+              </div>
+            ),
+        )}
+        {figures.map((figure) => (
+          <p class="border-t border-(--color-line) pt-5"><b class="t-titre-3">{figure.value}</b> {figure.label[lang]}</p>
+        ))}
       </aside>
     </div>
 
@@ -138,5 +145,5 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
     )
   }
 
-  <CtaContact lang={lang} division={division} from="work" />
+  <CtaContact lang={lang} from="work" />
 </article>

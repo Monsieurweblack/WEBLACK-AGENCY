@@ -1,0 +1,289 @@
+---
+/**
+ * Talents : les critères du réseau, l'annuaire, puis ce qui protège — le seul
+ * endroit du site où les garanties sont écrites en entier, avant la
+ * candidature. L'annuaire ne montre que des profils publiables (accord écrit
+ * daté, lib/talents.ts) ; ses filtres n'apparaissent qu'avec des profils.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import JsonLd from "../layout/JsonLd.astro";
+import CardTalent from "../cards/CardTalent.astro";
+import PageHead from "../system/PageHead.astro";
+import Section from "../system/Section.astro";
+import Button from "../system/Button.astro";
+import TextLink from "../system/TextLink.astro";
+import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
+import { getEntriesByLang } from "../../lib/content";
+import { PAGE_IMAGES, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { insecable, startPath } from "../../lib/offers";
+import { BRIEF_OPTIONS } from "../../lib/start-options";
+import { collectionSchema, faqSchema } from "../../lib/structured-data";
+import { AVAILABILITY, disciplineOf } from "../../lib/talents";
+import { AVAILABILITY_LABELS, languageName } from "../../lib/talent-labels";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const fr = lang === "fr";
+const talents = await getEntriesByLang("talent", lang);
+const { alt, ...photo } = PAGE_IMAGES.talents;
+const image = { ...photo, alt: alt[lang], legende: photo.legende[lang] };
+const casting = startPath(lang, "organisation", { need: "casting", service: "connection", from: "talents" });
+const l = fr
+  ? {
+      title: "Talents créatifs : rejoindre le réseau",
+      description: "Mannequins, créateurs, artistes, photographes, stylistes : les critères du réseau WEBLACK, les profils publiés avec accord écrit et la candidature en ligne.",
+      eyebrow: "Le réseau",
+      h1: "Des talents présentés, prêts à collaborer.",
+      lead: "Mannequins, créateurs, artistes, photographes, stylistes et autres profils créatifs. Chaque profil est publié avec l’accord écrit de la personne, et chaque collaboration se fait dans un cadre écrit.",
+      casting: "Confier un casting",
+      criteria: "Comment on entre dans le réseau.",
+      criteriaItems: ["La qualité et la singularité du travail.", "La fiabilité et l’exactitude des informations.", "L’envie de collaborer et de faire circuler."],
+      selection: "La sélection est curatée : candidater ne garantit ni sélection, ni représentation, ni engagement.",
+      directory: "Les talents du réseau.",
+      empty: "Le réseau se constitue. Les premiers profils seront publiés ici, avec l’accord écrit de chaque talent.",
+      filters: { label: "Filtrer les talents", discipline: "Discipline", place: "Ville ou pays", language: "Langue", availability: "Disponibilité", all: "Toutes", allPlaces: "Partout", reset: "Tout afficher" },
+      count: "{n} profil affiché",
+      counts: "{n} profils affichés",
+      none: "Aucun profil ne correspond à ces critères.",
+      protection: "Ce qui vous protège.",
+      protectionText:
+        "Candidater ne coûte rien. Vos photos et votre profil ne sont publiés qu’avec votre accord écrit. Vous pouvez demander l’effacement de votre dossier à tout moment. WEBLACK ne finance pas la participation des talents aux événements et ne garantit ni représentation ni engagement : chaque collaboration est étudiée, puis proposée et contractualisée au cas par cas.",
+      privacy: "Vos données et vos droits",
+      space: "Suivre une candidature déjà déposée",
+      faq: "Questions fréquentes",
+      items: [
+        { question: "Qui peut candidater ?", answer: "Toute personne de 18 ans et plus, où qu’elle vive : mannequins, créateurs, artistes, photographes, stylistes et autres profils créatifs. Les débutants sont les bienvenus." },
+        { question: "La candidature vaut-elle représentation ?", answer: "Non. Chaque dossier est étudié ; une représentation fait l’objet d’un accord distinct, écrit, au cas par cas." },
+        { question: "Pourquoi ne voit-on pas encore de talents sur cette page ?", answer: "Parce qu’aucun profil n’est publié sans l’accord écrit de la personne, et que le réseau se constitue. C’est notre règle, pas un oubli." },
+      ],
+    }
+  : {
+      title: "Creative talent: join the network",
+      description: "Models, designers, artists, photographers, stylists: the WEBLACK network’s criteria, profiles published with written consent, and the online application.",
+      eyebrow: "The network",
+      h1: "Talent presented, ready to collaborate.",
+      lead: "Models, designers, artists, photographers, stylists and other creative profiles. Each profile is published with the person’s written consent, and each collaboration takes place within a written framework.",
+      casting: "Commission a casting",
+      criteria: "How to enter the network.",
+      criteriaItems: ["The quality and singularity of the work.", "Reliability, and accurate information.", "A wish to collaborate and to pass things on."],
+      selection: "The selection is curated: applying guarantees neither selection, nor representation, nor engagement.",
+      directory: "The network’s talent.",
+      empty: "The network is taking shape. The first profiles will be published here, with each talent’s written consent.",
+      filters: { label: "Filter the talent", discipline: "Discipline", place: "City or country", language: "Language", availability: "Availability", all: "All", allPlaces: "Everywhere", reset: "Show all" },
+      count: "{n} profile shown",
+      counts: "{n} profiles shown",
+      none: "No profile matches these criteria.",
+      protection: "What protects you.",
+      protectionText:
+        "Applying is free. Your photos and your profile are only published with your written consent. You can ask for your file to be erased at any time. WEBLACK does not fund talent’s participation in events and guarantees neither representation nor engagement: each collaboration is reviewed, then offered and contracted case by case.",
+      privacy: "Your data and your rights",
+      space: "Follow an application already submitted",
+      faq: "Frequent questions",
+      items: [
+        { question: "Who can apply?", answer: "Anyone aged 18 or over, wherever they live: models, designers, artists, photographers, stylists and other creative profiles. Beginners are welcome." },
+        { question: "Does applying mean being represented?", answer: "No. Each application is reviewed; representation is the subject of a separate written agreement, case by case." },
+        { question: "Why is there no talent on this page yet?", answer: "Because no profile is published without the person’s written consent, and the network is taking shape. It is our rule, not an oversight." },
+      ],
+    };
+const faq = talents.length > 0 ? l.items.slice(0, 2) : l.items;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const collection = collectionSchema({
+  lang,
+  canonical,
+  name: l.title,
+  description: l.description,
+  items: talents.map(({ data }) => ({ url: localizedPath(lang, `/talents/${data.slug}/`), name: data.name, image: data.portraitImage.url })),
+});
+
+const unique = (values: (string | undefined)[]) => [...new Set(values.filter((value): value is string => Boolean(value)))].sort((a, b) => a.localeCompare(b, lang));
+const filters = [
+  { name: "discipline", label: l.filters.discipline, all: l.filters.all, options: unique(talents.map(({ data }) => disciplineOf(data.category))).map((code) => [code, (BRIEF_OPTIONS[lang].disciplines as Record<string, string>)[code]]) },
+  { name: "place", label: l.filters.place, all: l.filters.allPlaces, options: unique(talents.flatMap(({ data }) => [data.city, data.country])).map((place) => [place, place]) },
+  { name: "language", label: l.filters.language, all: l.filters.all, options: unique(talents.flatMap(({ data }) => data.languages)).map((code) => [code, languageName(code, lang)]) },
+  { name: "availability", label: l.filters.availability, all: l.filters.all, options: AVAILABILITY.filter((code) => talents.some(({ data }) => data.availability === code)).map((code) => [code, AVAILABILITY_LABELS[lang][code]]) },
+];
+---
+
+<BaseLayout lang={lang} title={l.title} description={l.description} image={photo.src} imageAlt={image.alt} lcpImage={{ src: photo.src, width: photo.width, sizes: HEAD_IMAGE_SIZES }}>
+  <JsonLd data={faqSchema(faq, canonical, lang)} />
+  {collection && <JsonLd data={collection} />}
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} image={image}>
+    <div class="actions-page">
+      <Button href={startPath(lang, "talent")}>{t("nav.join")}</Button>
+      <Button href={casting} variant="contour">{l.casting}</Button>
+    </div>
+  </PageHead>
+
+  <Section surface="lecture" id={fr ? "criteres" : "criteria"}>
+    <div class="duo">
+      <h2 class="t-titre-2">{l.criteria}</h2>
+      <div>
+        <ul class="traits">{l.criteriaItems.map((item) => <li class="t-titre-5">{insecable(item)}</li>)}</ul>
+        <p class="t-doux">{insecable(l.selection)}</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section surface="voisin" id={fr ? "annuaire" : "directory"}>
+    <h2 class="t-titre-2">{l.directory}</h2>
+    {
+      talents.length === 0 ? (
+        <p class="t-appel vide">{insecable(l.empty)}</p>
+      ) : (
+        <div data-directory data-count={l.count} data-counts={l.counts}>
+          <form class="filtres" aria-label={l.filters.label}>
+            {filters.map((filter) => (
+              <label>
+                <span>{filter.label}</span>
+                <select name={filter.name} class="form-input">
+                  <option value="">{filter.all}</option>
+                  {filter.options.map(([value, label]) => (
+                    <option value={value}>{label}</option>
+                  ))}
+                </select>
+              </label>
+            ))}
+            <button type="reset">{l.filters.reset}</button>
+          </form>
+          <p class="t-doux" role="status" data-directory-status />
+          <ul class="annuaire">
+            {talents.map((talent, index) => (
+              <li
+                data-discipline={disciplineOf(talent.data.category)}
+                data-place={[talent.data.city, talent.data.country].filter(Boolean).join("|")}
+                data-language={talent.data.languages.join("|")}
+                data-availability={talent.data.availability}
+              >
+                <CardTalent lang={lang} talent={talent} index={index} />
+              </li>
+            ))}
+          </ul>
+          <p class="t-appel vide" data-directory-none hidden>{l.none}</p>
+        </div>
+      )
+    }
+  </Section>
+
+  <Section surface="fond" id="protection">
+    <div class="duo">
+      <h2 class="t-titre-2">{l.protection}</h2>
+      <div>
+        <p class="t-texte">{insecable(l.protectionText)}</p>
+        <p class="liens">
+          <TextLink href={localizedPath(lang, "/candidater/donnees")}>{l.privacy}</TextLink>
+          <TextLink href={localizedPath(lang, "/espace")}>{l.space}</TextLink>
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section surface="lecture" id="questions">
+    <div class="duo">
+      <h2 class="t-titre-3">{l.faq}</h2>
+      <dl>
+        {faq.map((item) => (
+          <div>
+            <dt class="t-titre-5">{insecable(item.question)}</dt>
+            <dd class="t-doux">{insecable(item.answer)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="fin">
+      <Button href={startPath(lang, "talent")}>{t("nav.join")}</Button>
+      <Button href={casting} variant="contour">{l.casting}</Button>
+    </div>
+  </Section>
+</BaseLayout>
+
+<script>
+  import { initDirectory } from "../../scripts/filters/directory";
+  initDirectory();
+</script>
+
+<style>
+  .duo {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+  }
+  ul,
+  dl {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .traits li,
+  dl > div {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .traits + p {
+    margin: 1rem 0 0;
+  }
+  .vide {
+    max-width: 40rem;
+    margin: 1.5rem 0 0;
+  }
+  .filtres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1.25rem 2rem;
+    align-items: end;
+    margin: 2rem 0 1rem;
+  }
+  .filtres span {
+    color: var(--text-soft);
+    font-size: var(--t-cartel);
+  }
+  .filtres button {
+    min-height: 2.75rem;
+    justify-self: start;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+  .annuaire {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 3rem 2rem;
+    margin-top: 2rem;
+  }
+  [hidden] {
+    display: none;
+  }
+  .duo .t-texte {
+    max-width: 42rem;
+    margin: 0;
+  }
+  .liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    margin: 1.25rem 0 0;
+  }
+  dd {
+    max-width: 42rem;
+    margin: 0.5rem 0 0;
+    text-wrap: pretty;
+  }
+  .fin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 4rem;
+  }
+  @media (max-width: 860px) {
+    .duo {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

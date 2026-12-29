@@ -4,6 +4,8 @@ import Breadcrumb from "../components/system/Breadcrumb.astro";
 import CtaContact from "../components/sections/CtaContact.astro";
 import RemoteImage from "../components/media/RemoteImage.astro";
 import { useTranslations, localizedPath, type TranslationMap } from "../i18n/utils";
+import Button from "../components/system/Button.astro";
+import { insecable } from "../lib/offers";
 import { getSiteSettings } from "../lib/content";
 
 const lang = "fr" as const;
@@ -15,7 +17,7 @@ const translations: TranslationMap = {
 };
 
 const founderName = "Deo-Gratias Kpodo";
-const founderTitle = "Consultant en stratégie de communication, direction éditoriale & direction artistique";
+const founderTitle = "Fondateur de WEBLACK, hub indépendant de talents créatifs. Stratégie de communication, direction éditoriale et artistique, développement de talents et de projets.";
 const founderPhotoUrl = "/photos/founder-deo-gratias-kpodo.png";
 const homeUrl = new URL("/", Astro.site).toString();
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
@@ -35,8 +37,8 @@ const structuredData = {
       "@type": "Person",
       "@id": `${canonicalUrl}#person`,
       name: founderName,
-      jobTitle: founderTitle,
-      description: "Fondateur de WEBLACK. Consultant en stratégie de communication, direction éditoriale et direction artistique auprès des acteurs de la mode, du luxe et des industries créatives. Vision africaine et afro-descendante portée à l'international.",
+      jobTitle: "Fondateur",
+      description: founderTitle,
       url: canonicalUrl,
       image: {
         "@type": "ImageObject",
@@ -60,7 +62,6 @@ const structuredData = {
         "Luxe",
         "Industries créatives",
         "Intelligence culturelle",
-        "Création africaine et afro-descendante",
       ],
       sameAs: [
         siteSettings?.linkedinUrl || "https://www.linkedin.com/in/deo-gratias-kpodo/",
@@ -73,7 +74,7 @@ const structuredData = {
 <BaseLayout
   lang={lang}
   title={`${founderName}, fondateur`}
-  description="Portrait de Deo-Gratias Kpodo, fondateur et directeur créatif de WEBLACK : stratégie de communication, direction éditoriale et artistique depuis 2010."
+  description="Deo-Gratias Kpodo fonde WEBLACK en 2010 : stratégie de communication, direction éditoriale et artistique, développement de talents et de projets."
   image={founderPhotoUrl}
   imageAlt={founderName}
   translations={translations}
@@ -81,7 +82,7 @@ const structuredData = {
   <section class="bg-(--color-ink) px-6 pb-16 pt-28 md:px-10">
     <div class="mx-auto max-w-(--container-content)" data-reveal>
       <Breadcrumb lang={lang} title={founderName} />
-      <p class="label-tracked mt-6 text-(--color-gold)">FONDATEUR</p>
+      <p class="label-tracked mt-6 text-(--color-gold)">Fondateur</p>
       <h1 class="font-display mt-4 max-w-3xl text-4xl text-(--color-paper) sm:text-5xl">
         {founderName}
       </h1>
@@ -108,27 +109,24 @@ const structuredData = {
       <div data-reveal>
         <h2 class="font-display text-2xl text-(--color-paper) sm:text-3xl">Positionnement</h2>
         <p class="mt-4 text-(--color-paper)/80">
-          Fondateur de WEBLACK en 2010, Deo-Gratias Kpodo accompagne les acteurs de la mode, du luxe et des industries créatives dans leur stratégie de communication, leur expression éditoriale et leur direction artistique.
-        </p>
-        <p class="mt-3 text-(--color-paper)/80">
-          Son approche unit une vision africaine et afro-descendante, assumée et portée à l'international, avec une expertise opérationnelle en management de talents, production de contenu et événementiel.
+          Fondateur de WEBLACK en 2010, Deo-Gratias Kpodo repère des talents créatifs, les connecte entre eux et aux organisations qui peuvent faire exister leurs projets, et les accompagne jusqu’à la réalisation. Son parcours, entre l’Afrique et l’Europe, nourrit une attention particulière pour les talents d’Afrique et de ses diasporas, au sein d’un réseau ouvert au monde entier.
         </p>
       </div>
 
       <div data-reveal data-reveal-delay="0.1">
-        <h3 class="font-display text-xl text-(--color-paper)">Expertise</h3>
+        <h2 class="font-display text-xl text-(--color-paper)">Expertise</h2>
         <ul class="mt-4 space-y-2 text-(--color-paper)/80">
-          <li>Direction artistique & éditoriale</li>
+          <li>Direction artistique et éditoriale</li>
           <li>Stratégie de communication</li>
           <li>Management de talents</li>
           <li>Production de contenu</li>
           <li>Intelligence culturelle</li>
-          <li>Événementiel & expériences</li>
+          <li>Événementiel et expériences</li>
         </ul>
       </div>
 
       <div data-reveal data-reveal-delay="0.2">
-        <h3 class="font-display text-xl text-(--color-paper)">Secteurs</h3>
+        <h2 class="font-display text-xl text-(--color-paper)">Secteurs</h2>
         <p class="mt-3 space-y-1 text-(--color-paper)/80">
           Mode • Luxe • Industries créatives • Talents • Événements culturels
         </p>
@@ -140,20 +138,13 @@ const structuredData = {
     <div class="mx-auto max-w-(--container-content)">
       <div data-reveal>
         <h2 class="font-display text-2xl text-(--color-paper) sm:text-3xl">WEBLACK</h2>
-        <p class="mt-4 max-w-2xl text-(--color-paper)/80">
-          Fondée en 2010, WEBLACK est une agence créative indépendante et internationale qui relie talents, vision créative et pertinence culturelle pour construire des opportunités qui comptent, pour les marques comme pour les personnes.
-        </p>
-        <p class="mt-4 max-w-2xl text-(--color-paper)/80">
-          L'agence opère selon trois divisions : Talent (management et représentation), Créatif (direction créative, campagnes, production) et Consulting (stratégie de marque, positionnement, intelligence culturelle).
-        </p>
-        <a href="/" class="mt-6 inline-flex items-center justify-center bg-(--color-action) px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-(--color-action-hover)">
-          Découvrir WEBLACK
-        </a>
+        <p class="mt-4 max-w-2xl text-(--color-paper)/80">{insecable(t("footer.since"))}</p>
+        <p class="mt-6"><Button href={localizedPath(lang, "/a-propos")}>À propos de WEBLACK</Button></p>
       </div>
     </div>
   </section>
 
-  <CtaContact lang={lang} />
+  <CtaContact lang={lang} from="about" join />
 </BaseLayout>
 
 <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />

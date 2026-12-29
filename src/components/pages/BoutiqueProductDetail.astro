@@ -5,7 +5,7 @@ import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
 import type { BoutiqueProductData } from "../../lib/content";
 import Breadcrumb from "../system/Breadcrumb.astro";
 import Button from "../system/Button.astro";
-import { briefPath } from "../../lib/offers";
+import { startPath } from "../../lib/offers";
 import { formatBoutiquePrice } from "../../lib/boutique-format";
 
 interface Props {
@@ -20,7 +20,7 @@ const t = useTranslations(lang);
 const galleryImages = product.coverImage ? [product.coverImage, ...product.gallery] : product.gallery;
 const priceLabel = formatBoutiquePrice(product.pricing, lang, t);
 
-const inquiryHref = briefPath(lang, { division: "creative", ref: product.productCode, from: "showroom" });
+const inquiryHref = startPath(lang, "organisation", { ref: product.productCode, from: "showroom" });
 const collectionHref = product.collection ? localizedPath(lang, `/showroom/collection/${product.collection.slug}/`) : undefined;
 ---
 
@@ -55,7 +55,7 @@ const collectionHref = product.collection ? localizedPath(lang, `/showroom/colle
         )}
 
         <div class="mt-8 flex flex-wrap gap-4">
-          <Button href={inquiryHref} data-cta-division="creative" data-cta-location="showroom">{t("boutique.cta.inquiry")}</Button>
+          <Button href={inquiryHref} data-cta-division="organisation" data-cta-location="showroom">{t("boutique.cta.inquiry")}</Button>
           {product.commerceMode === "external-shop" && product.externalShopUrl && (
             <a
               href={product.externalShopUrl}

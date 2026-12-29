@@ -18,7 +18,39 @@ export function projectPhoto(work: WorkEntry, except?: string): { url: string; a
   return usable(cover) ? cover : (work.data.galleryImages?.find(usable) ?? cover);
 }
 
-/** Le nom d'une division s'écrit dans la langue de la page, même si le Studio l'a saisi en anglais. */
+/** Le Studio range encore certains projets par division : le site nomme le métier. */
+const DISCIPLINE_LABELS: Record<string, Record<Lang, string>> = {
+  Consulting: { fr: "Conseil stratégique", en: "Consulting" },
+  Creative: { fr: "Direction créative", en: "Creative direction" },
+};
+/** Fiche anglaise de ZÉ DÉFILÉ : disciplines de la fiche française, qui fait foi. */
+const ZE_DEFILE_EN: Record<string, string> = { Talent: "Communication strategy consulting", "Creative Production": "Editorial and art direction" };
+
 export function disciplineLabels(disciplines: string[], lang: Lang): string[] {
-  return disciplines.map((label) => (lang === "fr" && label === "Creative" ? "Créatif" : label));
+  return disciplines.map((label) => DISCIPLINE_LABELS[label]?.[lang] ?? (lang === "en" ? ZE_DEFILE_EN[label] : undefined) ?? label);
+}
+
+/** Les deux projets documentés, dans l'ordre d'affichage. */
+export const PROJECT_ORDER: readonly string[] = KEYS;
+
+/**
+ * Ce que chaque projet a relié, et le parcours où il mène. Uniquement ce que
+ * les fiches publiées établissent : organisateur, lieu, publics nommés.
+ */
+export const PROJECT_LINKS: Record<string, Record<Lang, string>> = {
+  "ze-defile": {
+    fr: "L’association WaxFashion, qui porte l’événement, et WEBLACK, autour d’une scène parisienne où se rencontrent créateurs, mannequins, professionnels de la mode, médias et public.",
+    en: "The WaxFashion association, which runs the event, and WEBLACK, around a Paris stage where designers, models, fashion professionals, media and the public meet.",
+  },
+  "nuit-du-textile": {
+    fr: "La Maison de Couture « Marie Kaba » et WEBLACK, autour d’un événement annuel de Bamako dédié au textile africain.",
+    en: "The Maison de Couture “Marie Kaba” and WEBLACK, around an annual Bamako event dedicated to African textiles.",
+  },
+};
+
+/** Les résultats saisis ensemble dans le Studio : ce qui a été livré, puis ce que cela a produit. */
+export function splitResults(results: string[] = []): { deliverables: string[]; outcomes: string[] } {
+  const isOutcome = (text: string) => /retombées|consolidation|coverage|strengthened/i.test(text);
+  const clean = results.map((text) => text.trim()).filter(Boolean);
+  return { deliverables: clean.filter((text) => !isOutcome(text)), outcomes: clean.filter(isOutcome) };
 }

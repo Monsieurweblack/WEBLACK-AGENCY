@@ -1,0 +1,79 @@
+---
+import "../../styles/system.css";
+/** « Vous venez pour… » : quatre portes, chacune vers son parcours. */
+import { localizedPath, type Lang } from "../../i18n/utils";
+import { INTENT_ROUTES, insecable, startPath } from "../../lib/offers";
+import { DOORS } from "../../lib/start-copy";
+
+interface Props {
+  lang: Lang;
+  from: string;
+  niveau?: "h2" | "h3";
+}
+const { lang, from, niveau: Titre = "h3" } = Astro.props;
+---
+
+<ul class="portes">
+  {
+    DOORS[lang].map((door) => (
+      <li>
+        <Titre class="t-titre-3">
+          <a href={door.intent === "talent" ? localizedPath(lang, INTENT_ROUTES.talent) : startPath(lang, door.intent, { from })}>{door.title}</a>
+        </Titre>
+        <p>{insecable(door.body)}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .portes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(2rem, 6vw, 6rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    padding: 1.75rem 0 2.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  li:hover {
+    border-top-color: var(--accent);
+  }
+  a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  /* Toute la porte est cliquable ; le lien garde un nom court. */
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  li:hover a {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  a:focus-visible {
+    outline: none;
+  }
+  a:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  p {
+    max-width: 30rem;
+    margin: 0.75rem 0 0;
+    text-wrap: pretty;
+  }
+  @media (max-width: 760px) {
+    .portes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

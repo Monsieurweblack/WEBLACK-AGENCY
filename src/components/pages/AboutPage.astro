@@ -1,5 +1,5 @@
 ---
-/** À propos : l'agence, sa méthode, son fondateur, ses engagements, ses partenaires, son entité légale. */
+/** À propos : le hub, son ambition, sa méthode, ses règles, son fondateur, ses engagements, les organisations de ses projets. */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import RemoteImage from "../media/RemoteImage.astro";
 import CtaContact from "../sections/CtaContact.astro";
@@ -31,40 +31,55 @@ const stage = {
 };
 const l = fr
   ? {
-      title: "L'agence créative fondée par Deo-Gratias Kpodo",
-      description: "WEBLACK, agence créative indépendante fondée en 2010 : vision africaine et afro-descendante, méthode, fondateur, engagements et partenaires.",
-      method: "La méthode : WEBLACK Perspective",
+      title: "À propos : un hub de talents indépendant depuis 2010",
+      description: "WEBLACK, hub indépendant de talents créatifs fondé en 2010 : son ambition, la méthode WEBLACK Perspective, les règles du réseau, son fondateur.",
+      eyebrow: "À propos",
+      method: "La méthode : WEBLACK Perspective.",
+      rules: "Les règles du réseau.",
+      rulesItems: [
+        "La sélection est curatée, selon des critères publiés.",
+        "Aucun profil n’est publié sans accord écrit.",
+        "La candidature est sans frais.",
+        "Aucune garantie n’est vendue.",
+        "Un cadre écrit précède chaque collaboration.",
+        "Les coordonnées ne sont jamais publiques sans accord spécifique.",
+      ],
+      rulesLink: "Les critères du réseau",
       story: "Lire son parcours",
-      commitments: "Nos engagements",
-      partners: "Nos partenaires",
+      commitments: "Nos engagements.",
+      partners: "Les organisations de nos projets.",
       project: "Voir le projet",
     }
   : {
-      title: "The creative agency founded by Deo-Gratias Kpodo",
-      description: "WEBLACK, an independent creative agency founded in 2010: an African and Afro-descendant vision, a method, its founder, commitments and partners.",
-      method: "The method: WEBLACK Perspective",
+      title: "About: an independent talent hub since 2010",
+      description: "WEBLACK, an independent hub for creative talent founded in 2010: its ambition, the WEBLACK Perspective method, the network’s rules and its founder.",
+      eyebrow: "About",
+      method: "The method: WEBLACK Perspective.",
+      rules: "The network’s rules.",
+      rulesItems: [
+        "Selection is curated, against published criteria.",
+        "No profile is published without written consent.",
+        "Applying is free.",
+        "No guarantee is ever sold.",
+        "A written framework comes before each collaboration.",
+        "Contact details are never public without specific consent.",
+      ],
+      rulesLink: "The network’s criteria",
       story: "Read his story",
-      commitments: "Our commitments",
-      partners: "Our partners",
+      commitments: "Our commitments.",
+      partners: "The organisations in our projects.",
       project: "See the project",
     };
 const k = (key: string) => insecable(t(key as UiKey));
 ---
 
 <BaseLayout lang={lang} title={l.title} description={l.description} image={stage.src} imageAlt={stage.alt} lcpImage={{ src: stage.src, width: stage.width, sizes: HEAD_IMAGE_SIZES }}>
-  <PageHead lang={lang} titre={t("about.hero.title")} texte={t("about.intro")} image={stage} />
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={t("about.hero.title")} texte={t("about.intro")} image={stage} />
 
-  <Section surface="voisin">
+  <Section surface="voisin" id="ambition">
     <div class="duo">
-      <div class="recit t-texte">
-        <p>{k("about.body1")}</p>
-        <p>{k("about.body2")}</p>
-        <p>{k("about.body3")}</p>
-      </div>
-      <div>
-        <h2 class="t-titre-3">{t("about.vision.title")}</h2>
-        <p class="t-doux">{k("about.vision.body")}</p>
-      </div>
+      <h2 class="t-titre-2">{t("about.vision.title")}.</h2>
+      <p class="t-appel">{k("about.vision.body")}</p>
     </div>
   </Section>
 
@@ -82,11 +97,21 @@ const k = (key: string) => insecable(t(key as UiKey));
     </ol>
   </Section>
 
+  <Section surface="voisin" id={fr ? "regles" : "rules"}>
+    <div class="duo">
+      <div>
+        <h2 class="t-titre-2">{l.rules}</h2>
+        <TextLink href={`${localizedPath(lang, "/talents")}#${fr ? "criteres" : "criteria"}`}>{l.rulesLink}</TextLink>
+      </div>
+      <ul class="regles">{l.rulesItems.map((item) => <li>{item}</li>)}</ul>
+    </div>
+  </Section>
+
   <Section surface="fond" id="equipe">
     <div class="fondateur">
       <RemoteImage src={founder?.photo?.url ?? "/photos/founder-deo-gratias-kpodo.png"} alt={founder?.photo?.alt || founderName} width={950} height={1266} sizes="(max-width: 860px) 100vw, 30vw" />
       <div>
-        <p class="t-surtitre">{founder?.role ?? t("about.founder.role")}</p>
+        <p class="t-surtitre">{t("about.founder.role")}</p>
         <h2 class="t-titre-2">{founderName}</h2>
         <p class="t-appel t-doux">{k("about.founder.bio.short")}</p>
         <div class="actions">
@@ -100,7 +125,6 @@ const k = (key: string) => insecable(t(key as UiKey));
 
   <Section surface="voisin" id="engagements">
     <h2 class="t-titre-2">{l.commitments}</h2>
-    <p class="t-appel t-doux chapeau">{k("responsibility.hero.lead")}</p>
     <ul class="engagements">
       {
         ["people", "culture", "practice"].map((key) => (
@@ -132,21 +156,17 @@ const k = (key: string) => insecable(t(key as UiKey));
     )
   }
 
-  <CtaContact lang={lang} from="about" />
+  <CtaContact lang={lang} from="about" join />
 </BaseLayout>
 
 <style>
   .duo {
     display: grid;
-    grid-template-columns: 7fr 5fr;
+    grid-template-columns: 5fr 7fr;
     gap: 3rem clamp(2rem, 6vw, 6rem);
   }
-  .recit p {
-    max-width: 38rem;
-    margin: 0 0 1.25rem;
-  }
-  .duo h2 + p {
-    margin-top: 1rem;
+  .duo p {
+    margin: 0;
   }
   ol,
   ul {
@@ -161,9 +181,16 @@ const k = (key: string) => insecable(t(key as UiKey));
   }
   .etapes li,
   .engagements li,
-  .partenaires li {
+  .partenaires li,
+  .regles li {
     padding-top: 1.25rem;
     border-top: 1px solid var(--rule);
+  }
+  .regles {
+    margin-top: 0;
+  }
+  .regles li {
+    padding-bottom: 1.25rem;
   }
   li p {
     margin: 0.6rem 0 0;
@@ -182,12 +209,8 @@ const k = (key: string) => insecable(t(key as UiKey));
   .fondateur h2 {
     margin: 0.75rem 0 1.25rem;
   }
-  .fondateur .t-appel,
-  .chapeau {
+  .fondateur .t-appel {
     max-width: 40rem;
-  }
-  .chapeau {
-    margin: 1.25rem 0 0;
   }
   .actions {
     display: flex;

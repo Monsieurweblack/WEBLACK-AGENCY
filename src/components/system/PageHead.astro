@@ -8,18 +8,21 @@ import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 /** Ouverture de page : fil d'Ariane, H1, une phrase, une action. Photographie réelle à droite quand elle existe. */
 interface Props {
   lang: Lang;
+  /** Petite ligne au-dessus du titre : la rubrique ou le lieu. */
+  surtitre?: string;
   titre: string;
   texte?: string;
   /** Libellé du dernier maillon du fil, si la page n'est pas une rubrique. */
   fil?: string;
   image?: { src: string; alt: string; width: number; height: number; legende?: string; position?: string };
 }
-const { lang, titre, texte, fil, image } = Astro.props;
+const { lang, surtitre, titre, texte, fil, image } = Astro.props;
 ---
 
 <header class:list={["tete-page", { illustree: image }]} data-surface="fond">
   <div class="texte">
     <Breadcrumb lang={lang} title={fil} />
+    {surtitre && <p class="t-surtitre">{insecable(surtitre)}</p>}
     <h1 class="t-titre-2">{insecable(titre)}</h1>
     {texte && <p class="t-appel t-doux">{insecable(texte)}</p>}
     <slot />
@@ -50,6 +53,12 @@ const { lang, titre, texte, fil, image } = Astro.props;
     max-width: 14em;
     margin-top: clamp(1.25rem, 3vw, 2.5rem);
     line-height: 1.04;
+  }
+  .t-surtitre {
+    margin: clamp(1.25rem, 3vw, 2.5rem) 0 0;
+  }
+  .t-surtitre + h1 {
+    margin-top: 1rem;
   }
   .t-appel {
     max-width: 38rem;

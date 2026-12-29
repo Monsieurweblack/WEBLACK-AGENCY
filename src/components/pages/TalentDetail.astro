@@ -1,113 +1,142 @@
 ---
+/**
+ * Un profil du réseau. Chaque ligne n'apparaît que renseignée. Aucune
+ * coordonnée directe sans accord écrit propre (lib/talents.ts) : la mise en
+ * relation passe par WEBLACK, avec le profil prérempli.
+ */
 import RemoteImage from "../media/RemoteImage.astro";
 import CtaContact from "../sections/CtaContact.astro";
 import JsonLd from "../layout/JsonLd.astro";
+import Breadcrumb from "../system/Breadcrumb.astro";
+import Button from "../system/Button.astro";
+import TextLink from "../system/TextLink.astro";
 import type { TalentEntry } from "../../lib/content";
 import { talentPersonSchema } from "../../lib/structured-data";
-import { useTranslations, localizedPath, type Lang, type UiKey } from "../../i18n/utils";
+import { BRIEF_OPTIONS } from "../../lib/start-options";
+import { AVAILABILITY_LABELS, languageName } from "../../lib/talent-labels";
+import { disciplineOf } from "../../lib/talents";
+import { insecable, startPath } from "../../lib/offers";
+import { useTranslations, type Lang } from "../../i18n/utils";
 
 interface Props {
   lang: Lang;
   talent: TalentEntry;
 }
-
 const { lang, talent } = Astro.props;
 const t = useTranslations(lang);
-const categoryLabel = t(`talent.category.${talent.data.category}` as UiKey);
+const fr = lang === "fr";
+const d = talent.data;
+const o = BRIEF_OPTIONS[lang];
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const list = (labels: Record<string, string>, codes: string[], note?: string) => [codes.map((code) => labels[code]).join(", "), note].filter(Boolean).join(". ");
+const facts = [
+  { label: fr ? "Discipline" : "Discipline", value: o.disciplines[disciplineOf(d.category)] },
+  { label: fr ? "Ville et pays" : "City and country", value: [d.city, d.country].filter(Boolean).join(", ") },
+  { label: fr ? "Langues" : "Languages", value: d.languages.map((code) => languageName(code, lang)).join(", ") },
+  { label: fr ? "Disponibilité" : "Availability", value: [d.availability && AVAILABILITY_LABELS[lang][d.availability], d.availabilityNote].filter(Boolean).join(". ") },
+  { label: fr ? "Cherche" : "Looking for", value: list(o.seeking, d.seeking, d.seekingNote) },
+  { label: fr ? "Peut offrir" : "Can offer", value: list(o.offering, d.offering, d.offeringNote) },
+].filter((fact) => fact.value);
+const links = [...(d.portfolioUrl ? [{ label: "Portfolio", url: d.portfolioUrl }] : []), ...d.links, ...(d.instagram ? [{ label: "Instagram", url: d.instagram }] : [])];
 ---
 
 <JsonLd data={talentPersonSchema(talent, lang, canonicalUrl)} />
 
-<article class="bg-(--color-ink)">
-  <div class="mx-auto max-w-(--container-content) px-6 pb-20 pt-40 md:px-10">
-    <a
-      href={localizedPath(lang, "/talent")}
-      class="label-tracked text-(--color-paper)/70 transition-colors hover:text-(--color-gold)"
-    >
-      &larr; {t("talent.back")}
-    </a>
-
-    <div class="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-      <div class="aspect-[3/4] overflow-hidden bg-(--color-ink-soft)">
-        <RemoteImage
-          src={talent.data.portraitImage.url}
-          alt={talent.data.portraitImage.alt}
-          width={900}
-          height={1200}
-          credit={talent.data.portraitImage.credit}
-          loading="eager"
-          fetchpriority="high"
-          class="h-full w-full"
-        />
-      </div>
-
-      <div>
-        <p class="label-tracked text-(--color-gold)">{categoryLabel} · {talent.data.country}</p>
-        <h1 class="font-display mt-4 text-4xl text-(--color-paper) sm:text-5xl">
-          {talent.data.name}
-        </h1>
-        <p class="label-tracked mt-3 text-(--color-paper)/70">{talent.data.role}</p>
-
-        <div class="prose-weblack mt-8 max-w-none" set:html={talent.data.bioHtml} />
-
-        {
-          talent.data.specialties && talent.data.specialties.length > 0 && (
-            <p class="mt-6 text-sm text-(--color-paper)/70">{talent.data.specialties.join(" · ")}</p>
-          )
-        }
-
-        {
-          talent.data.highlights && talent.data.highlights.length > 0 && (
-            <div class="mt-10 border-t border-(--color-line) pt-6">
-              <p class="label-tracked text-(--color-gold)">{t("talent.highlights")}</p>
-              <ul class="mt-4 space-y-3">
-                {talent.data.highlights.map((highlight) => (
-                  <li class="flex items-start gap-3 text-(--color-paper)/80">
-                    <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-(--color-action)" />
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )
-        }
-
-        <div class="mt-8 flex flex-wrap items-center gap-6">
-          {
-            talent.data.instagram && (
-              <a
-                href={talent.data.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="label-tracked inline-flex items-center gap-2 text-(--color-paper) transition-colors hover:text-(--color-gold)"
-              >
-                Instagram &rarr;
-              </a>
-            )
-          }
-          {
-            talent.data.portfolioUrl && (
-              <a
-                href={talent.data.portfolioUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="label-tracked inline-flex items-center gap-2 text-(--color-paper) transition-colors hover:text-(--color-gold)"
-              >
-                Portfolio &rarr;
-              </a>
-            )
-          }
-          <a
-            href={localizedPath(lang, "/contact")}
-            class="label-tracked inline-flex items-center gap-2 text-(--color-gold) transition-colors hover:text-(--color-gold-bright)"
-          >
-            {t("talent.cta.book")} &rarr;
-          </a>
-        </div>
-      </div>
+<article data-surface="fond">
+  <div class="profil">
+    <figure>
+      <RemoteImage src={d.portraitImage.url} alt={d.portraitImage.alt} width={900} height={1200} credit={d.portraitImage.credit} loading="eager" fetchpriority="high" sizes="(max-width: 860px) 100vw, 40vw" />
+    </figure>
+    <div>
+      <Breadcrumb lang={lang} title={d.name} />
+      <p class="t-surtitre">{insecable(d.role)}</p>
+      <h1 class="t-titre-2">{d.name}</h1>
+      <div class="prose-weblack max-w-none" set:html={d.bioHtml} />
+      <dl>
+        {facts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{insecable(fact.value ?? "")}</dd>
+          </div>
+        ))}
+        {d.publicEmail && (
+          <div>
+            <dt>{t("contact.info.email.label")}</dt>
+            <dd><a href={`mailto:${d.publicEmail}`}>{d.publicEmail}</a></dd>
+          </div>
+        )}
+      </dl>
+      {d.highlights && d.highlights.length > 0 && (
+        <>
+          <h2 class="t-titre-5">{t("talent.highlights")}</h2>
+          <ul>{d.highlights.map((highlight) => <li>{insecable(highlight)}</li>)}</ul>
+        </>
+      )}
+      {links.length > 0 && (
+        <p class="liens">
+          {links.map((link) => (
+            <TextLink href={link.url} target="_blank" rel="noopener noreferrer" aria-label={`${link.label}, ${d.name} (${t("common.newTab")})`}>{link.label}</TextLink>
+          ))}
+        </p>
+      )}
+      <Button href={startPath(lang, "project", { talent: d.slug, from: "talent" })}>{t("talent.cta.book")}</Button>
     </div>
   </div>
-
-  <CtaContact lang={lang} />
+  <CtaContact lang={lang} from="talent" join />
 </article>
+
+<style>
+  .profil {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    max-width: var(--container-content);
+    margin: 0 auto;
+    padding: calc(var(--header-h) + 2.5rem) var(--gouttiere, 1.5rem) 5rem;
+  }
+  figure {
+    margin: 0;
+  }
+  .t-surtitre {
+    margin: 1.75rem 0 0.75rem;
+  }
+  h1 {
+    margin: 0 0 1.5rem;
+  }
+  dl {
+    margin: 2rem 0;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  dt {
+    color: var(--text-soft);
+  }
+  dd {
+    margin: 0;
+  }
+  ul {
+    margin: 0.75rem 0 2rem;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    margin: 0 0 1.5rem;
+  }
+  @media (max-width: 860px) {
+    .profil {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

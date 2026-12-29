@@ -10,8 +10,8 @@ import TextLink from "../system/TextLink.astro";
 import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
 import { collectionSchema } from "../../lib/structured-data";
 import { getBoutiqueSettings, getEntriesByLang, sortByDateDesc } from "../../lib/content";
-import { projectPhoto } from "../../lib/projects";
-import { insecable } from "../../lib/offers";
+import { PROJECT_ORDER, projectPhoto } from "../../lib/projects";
+import { insecable, startPath } from "../../lib/offers";
 
 interface Props {
   lang: Lang;
@@ -20,27 +20,37 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const fr = lang === "fr";
 const [entries, partners, showroom] = await Promise.all([getEntriesByLang("work", lang), getEntriesByLang("partners", lang), getBoutiqueSettings(lang)]);
-const work = sortByDateDesc(entries);
+const rank = (slug: string) => PROJECT_ORDER.findIndex((key) => slug.includes(key)) + 1 || PROJECT_ORDER.length + 1;
+const work = sortByDateDesc(entries).sort((a, b) => rank(a.data.slug) - rank(b.data.slug));
+const seeking = work.filter((entry) => entry.data.openCall);
 const l = fr
   ? {
-      title: "Projets : défilés et événements, Paris et Bamako",
-      description: "Études de cas WEBLACK : direction artistique, conseil et communication pour ZÉ DÉFILÉ à Paris et la Nuit du Textile Africain à Bamako.",
-      h1: "Des projets menés à Paris et à Bamako.",
-      lead: "Pour chacun : le contexte, le rôle de l'agence, ce qui a été livré et ce qui en est resté.",
-      partners: "Les organisations derrière ces projets",
-      showroom: "Au Showroom",
-      showroomText: "Des pièces de créateurs, présentées par la division Créatif.",
-      showroomLink: "Entrer dans le Showroom",
+      title: "Projets réalisés et connexions",
+      description: "Projets documentés par WEBLACK : contexte, organisations connectées, rôle exact, livrables et retombées. ZÉ DÉFILÉ à Paris, Nuit du Textile Africain à Bamako.",
+      eyebrow: "Projets",
+      h1: "Ce que les connexions font exister.",
+      lead: "Chaque projet est documenté : contexte, personnes et organisations connectées, rôle de WEBLACK, livrables, retombées. Ce qui a été fait, ce que cela a produit — rien de plus, rien de moins.",
+      seeking: "Projets qui cherchent des collaborateurs.",
+      until: "Jusqu’au",
+      join: "Proposer sa collaboration",
+      partners: "Les organisations derrière ces projets.",
+      showroom: "Des pièces de créateurs, sur demande",
+      showroomText: "Le Showroom présente des pièces avec leur contexte. Prix et disponibilité sur demande.",
+      showroomLink: "Voir le Showroom",
     }
   : {
-      title: "Projects: runway shows and events, Paris and Bamako",
-      description: "WEBLACK case studies: art direction, consulting and communication for ZÉ DÉFILÉ in Paris and the Nuit du Textile Africain in Bamako.",
-      h1: "Projects delivered in Paris and Bamako.",
-      lead: "For each one: the context, the agency's role, what was delivered and what it left behind.",
-      partners: "The organisations behind these projects",
-      showroom: "In the Showroom",
-      showroomText: "Designers' pieces, presented by the Creative division.",
-      showroomLink: "Enter the Showroom",
+      title: "Completed projects and connections",
+      description: "Projects documented by WEBLACK: context, organisations connected, exact role, deliverables and outcomes. ZÉ DÉFILÉ in Paris, Nuit du Textile Africain in Bamako.",
+      eyebrow: "Projects",
+      h1: "What connections bring to life.",
+      lead: "Each project is documented: context, people and organisations connected, WEBLACK’s role, deliverables, outcomes. What was done and what it produced — nothing more, nothing less.",
+      seeking: "Projects looking for collaborators.",
+      until: "Until",
+      join: "Offer to collaborate",
+      partners: "The organisations behind these projects.",
+      showroom: "Designers’ pieces, on request",
+      showroomText: "The Showroom presents pieces with their context. Price and availability on request.",
+      showroomLink: "See the Showroom",
     };
 const collection = collectionSchema({
   lang,
@@ -53,12 +63,32 @@ const collection = collectionSchema({
 
 <BaseLayout lang={lang} title={l.title} description={l.description} image={work[0] && projectPhoto(work[0]).url}>
   {collection && <JsonLd data={collection} />}
-  <PageHead lang={lang} titre={l.h1} texte={l.lead} />
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} />
 
   <Section surface="voisin">
     <div class="cas">{work.map((entry, index) => <ProjectCase lang={lang} work={entry} niveau="h2" inverse={index % 2 === 1} />)}</div>
     {work.length === 0 && <p>{t("selectedwork.empty")}</p>}
   </Section>
+
+  {
+    seeking.length > 0 && (
+      <Section surface="fond" id={fr ? "collaborateurs" : "collaborators"}>
+        <h2 class="t-titre-2">{l.seeking}</h2>
+        <ul>
+          {seeking.map(({ data }) => (
+            <li>
+              <h3 class="t-titre-4">{data.title}</h3>
+              <div>
+                <p>{insecable(data.openCall!.text)}</p>
+                <p class="t-doux">{l.until} {new Date(`${data.openCall!.until}T12:00:00Z`).toLocaleDateString(fr ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
+                <TextLink href={startPath(lang, "talent")} aria-label={`${l.join}, ${data.title}`}>{l.join}</TextLink>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
 
   {
     partners.length > 0 && (

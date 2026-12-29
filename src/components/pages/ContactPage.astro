@@ -1,12 +1,11 @@
 ---
-/** Contact : e-mail, téléphone et WhatsApp visibles, puis deux portes, le brief et la candidature. */
+/** Contact : les quatre intentions, puis les coordonnées directes. */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHead from "../system/PageHead.astro";
 import Section from "../system/Section.astro";
-import Button from "../system/Button.astro";
-import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
+import Doors from "../sections/Doors.astro";
+import { useTranslations, type Lang } from "../../i18n/utils";
 import { CONTACT_EMAIL, CONTACT_PHONE, PENDING, WHATSAPP_URL } from "../../lib/contact";
-import { briefPath, insecable } from "../../lib/offers";
 
 interface Props {
   lang: Lang;
@@ -17,37 +16,40 @@ const fr = lang === "fr";
 const responseTime = PENDING.responseTime[lang];
 const l = fr
   ? {
-      title: "Contacter l'agence : e-mail, téléphone, WhatsApp",
-      description: "Écrire ou appeler WEBLACK, agence créative indépendante : e-mail, téléphone et WhatsApp, démarrer un brief ou candidater comme talent.",
-      h1: "Parlons de votre projet.",
-      lead: "Pour une marque, une institution ou un média, le brief est le chemin le plus court. Pour une question simple, écrivez ou appelez.",
+      title: "Contact : écrire à WEBLACK",
+      description: "Rejoindre le réseau, porter un projet, proposer une opportunité ou représenter une organisation : écrivez à WEBLACK par formulaire, e-mail ou téléphone.",
+      eyebrow: "Contact",
+      h1: "Écrivez-nous.",
+      lead: "Choisissez ce qui vous amène : votre demande arrive directement à la bonne étape.",
+      direct: "Nous joindre directement",
       phone: "Téléphone",
       city: "Implantation",
       delay: "Délai de réponse",
       whatsapp: "Écrire sur WhatsApp",
-      doors: [
-        { title: "Vous avez un projet", body: "Marques, institutions, partenaires, médias, créateurs : décrivez votre besoin en quelques minutes.", cta: t("nav.brief"), href: briefPath(lang, { from: "contact" }) },
-        { title: "Vous êtes un talent", body: "Mannequins, créateurs, artistes, photographes, stylistes : déposez votre candidature en ligne.", cta: t("nav.apply"), href: localizedPath(lang, "/candidater") },
-      ],
     }
   : {
-      title: "Contact the agency: email, phone, WhatsApp",
-      description: "Write to or call WEBLACK, an independent creative agency: email, phone and WhatsApp, start a brief or apply as a talent.",
-      h1: "Let's talk about your project.",
-      lead: "For a brand, an institution or a media outlet, the brief is the shortest route. For a simple question, write or call.",
+      title: "Contact: write to WEBLACK",
+      description: "Join the network, bring a project, offer an opportunity or represent an organisation: write to WEBLACK through a form, by email or by phone.",
+      eyebrow: "Contact",
+      h1: "Write to us.",
+      lead: "Choose what brings you here: your request goes straight to the right step.",
+      direct: "Reach us directly",
       phone: "Phone",
       city: "Location",
       delay: "Response time",
       whatsapp: "Message us on WhatsApp",
-      doors: [
-        { title: "You have a project", body: "Brands, institutions, partners, media, designers: describe what you need in a few minutes.", cta: t("nav.brief"), href: briefPath(lang, { from: "contact" }) },
-        { title: "You are a talent", body: "Models, designers, artists, photographers, stylists: apply online.", cta: t("nav.apply"), href: localizedPath(lang, "/candidater") },
-      ],
     };
 ---
 
 <BaseLayout lang={lang} title={l.title} description={l.description}>
-  <PageHead lang={lang} titre={l.h1} texte={l.lead}>
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} />
+
+  <Section surface="lecture">
+    <Doors lang={lang} from="contact" niveau="h2" />
+  </Section>
+
+  <Section surface="voisin" id="direct">
+    <h2 class="t-titre-3">{l.direct}</h2>
     <dl class="coordonnees">
       <div>
         <dt>{t("contact.info.email.label")}</dt>
@@ -66,20 +68,6 @@ const l = fr
       {PENDING.officeCities.length > 0 && <div><dt>{l.city}</dt><dd>{PENDING.officeCities.join(", ")}</dd></div>}
       {responseTime && <div><dt>{l.delay}</dt><dd>{responseTime}</dd></div>}
     </dl>
-  </PageHead>
-
-  <Section surface="lecture">
-    <div class="portes">
-      {
-        l.doors.map((door, index) => (
-          <div>
-            <h2 class="t-titre-3">{door.title}</h2>
-            <p class="t-texte">{insecable(door.body)}</p>
-            <Button href={door.href} variant={index === 0 ? "plein" : "contour"}>{door.cta}</Button>
-          </div>
-        ))
-      }
-    </div>
   </Section>
 </BaseLayout>
 
@@ -88,7 +76,7 @@ const l = fr
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
     gap: 1.75rem 3rem;
-    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+    margin: 1.75rem 0 0;
     padding-top: 1.75rem;
     border-top: 1px solid var(--rule);
   }
@@ -112,19 +100,5 @@ const l = fr
   }
   dd a:hover {
     color: var(--accent);
-  }
-  .portes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3rem clamp(2rem, 6vw, 6rem);
-  }
-  .portes p {
-    max-width: 30rem;
-    margin: 1rem 0 1.75rem;
-  }
-  @media (max-width: 720px) {
-    .portes {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { lang, talent, index = 0 } = Astro.props;
-const href = localizedPath(lang, `/talent/${talent.data.slug}`);
+const href = localizedPath(lang, `/talents/${talent.data.slug}`);
 ---
 
 <a href={href} class="group block min-w-0" data-reveal data-reveal-delay={String((index % 4) * 0.06)}>
@@ -25,6 +25,7 @@ const href = localizedPath(lang, `/talent/${talent.data.slug}`);
       sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
     />
   </div>
-  <h3 class="font-display mt-4 text-lg text-(--color-paper)">{talent.data.name}</h3>
-  <p class="label-tracked mt-1 text-(--color-gold)/80">{talent.data.role}</p>
+  <h3 class="font-display mt-4 text-lg text-(--text)">{talent.data.name}</h3>
+  <p class="label-tracked mt-1 text-(--accent)">{talent.data.role}</p>
+  <p class="mt-1 text-sm text-(--text-soft)">{[talent.data.city, talent.data.country].filter(Boolean).join(", ")}</p>
 </a>

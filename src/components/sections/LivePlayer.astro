@@ -25,9 +25,9 @@ const publicState = live.state;
 // CANCELLED, n'a besoin d'aucun recalcul : l'affichage reste statique.
 const isTimeSensitive = (publicState === "SCHEDULED" || publicState === "PRELIVE" || publicState === "ON_AIR" || publicState === "ENDING") && live.controlMode !== "EDITORIAL";
 
-const detailHref = localizedPath(lang, `/moment/replays/${live.slug}/`);
-const eventHref = live.eventSlug ? localizedPath(lang, `/moment/rendez-vous/${live.eventSlug}/`) : undefined;
-const icsHref = `${localizedPath(lang, `/moment/replays/${live.slug}/`)}calendar.ics`;
+const detailHref = localizedPath(lang, `/opportunites/replays/${live.slug}/`);
+const eventHref = live.eventSlug ? localizedPath(lang, `/opportunites/rendez-vous/${live.eventSlug}/`) : undefined;
+const icsHref = `${localizedPath(lang, `/opportunites/replays/${live.slug}/`)}calendar.ics`;
 
 const playerUrl = `https://www.youtube-nocookie.com/embed/${live.youtubeVideoId}?enablejsapi=1`;
 const embedDomain = Astro.site ? new URL(Astro.site).hostname : Astro.url.hostname;

@@ -11,7 +11,7 @@ import { getBoutiqueCategories, getBoutiqueCollections, getBoutiqueProducts, get
 interface Props {
   lang: Lang;
 }
-/** Showroom : vitrine de la division Créatif. Titres du site, introduction et image de Sanity. */
+/** Showroom : pièces de créateurs, sur demande. Rattaché à Projets et à Pour les organisations. */
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const settings = await getBoutiqueSettings(lang);
@@ -21,11 +21,11 @@ const [products, categories, collections] = settings.active
 ---
 
 <BaseLayout lang={lang} title={t("boutique.seo.title")} description={t("boutique.seo.description")} image={products[0]?.coverImage?.url}>
-  <PageHead lang={lang} titre={t("boutique.hero.title")} texte={settings.hero.intro || t("boutique.hero.intro")}>
-    <div class="actions-page"><TextLink href={localizedPath(lang, "/creative")}>{t("boutique.creativeLink")}</TextLink></div>
+  <PageHead lang={lang} surtitre={lang === "fr" ? "Pièces de créateurs, sur demande" : "Designers’ pieces, on request"} titre={t("boutique.hero.title")} texte={settings.hero.intro || t("boutique.hero.intro")}>
+    <div class="actions-page"><TextLink href={localizedPath(lang, "/organisations")}>{t("boutique.creativeLink")}</TextLink></div>
   </PageHead>
   <Section surface="voisin">
     <BoutiqueCatalogue lang={lang} products={products} categories={categories} collections={collections} />
   </Section>
-  <CtaContact lang={lang} division="creative" from="showroom" />
+  <CtaContact lang={lang} intent="organisation" from="showroom" />
 </BaseLayout>
