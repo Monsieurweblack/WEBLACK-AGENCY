@@ -4,7 +4,7 @@
  * Describes processing as actually implemented (checked in functions/api/*,
  * functions/lib/*, src/scripts/consent.ts, BaseLayout.astro). Application
  * retention periods and legal bases come from the WEBLACK TALENTS notice
- * written by the agency (Sanity, talentApplicationSettings). Keep both
+ * written by WEBLACK (Sanity, talentApplicationSettings). Keep both
  * languages in sync.
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -28,7 +28,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
     <div class="prose-weblack mx-auto max-w-3xl">
       <h1 class="font-display text-4xl text-(--color-paper) sm:text-5xl">{t("footer.privacy")}</h1>
       <p class="text-(--color-paper)/75">
-        Last updated: 26 December 2026 · <a href={localizedPath("fr", "/politique-de-confidentialite")} hreflang="fr" lang="fr">Version française</a> ·
+        Last updated: 29 December 2026 · <a href={localizedPath("fr", "/politique-de-confidentialite")} hreflang="fr" lang="fr">Version française</a> ·
         <a href="#google-user-data">Google user data</a>
       </p>
 
@@ -51,27 +51,36 @@ const mail = `mailto:${CONTACT_EMAIL}`;
       <p>
         The website is hosted by Cloudflare (Cloudflare Pages). Like any host, Cloudflare processes the IP address and
         technical request information to deliver pages and protect the site against abuse. Editorial images are served by
-        Sanity's content delivery network (cdn.sanity.io), which therefore receives the visitor's IP address. Fonts are
+        Sanity’s content delivery network (cdn.sanity.io), which therefore receives the visitor’s IP address. Fonts are
         hosted by the website itself.
       </p>
 
-      <h3>2.2 Brief: project requests</h3>
+      <h3>2.2 Projects, opportunities and requests from organisations</h3>
       <p>
-        The <a href={localizedPath(lang, "/brief")}>brief</a> lets you send a project request to WEBLACK. It collects:
-        profile (brand, institution, partner, media or designer, optional), full name, email address, organisation (optional), country, the division and service concerned, the project
-        description, the Showroom item reference when the request starts there, an indicative timeline and budget (optional), and the visit's origin channel (campaign source or
-        referring site, never a personal identifier). This data is stored in WEBLACK's database at Cloudflare; the team
-        is alerted by an email sent via Resend. Purposes: reviewing the request, replying to you, preparing and following
-        up a possible commercial proposal. None of this information is sent to Google Analytics.
+        The <a href={localizedPath(lang, "/commencer")}>Start</a> page leads to three forms. All of them collect: full
+        name, email address, country, a description, and the visit’s origin channel (campaign source or referring site,
+        never a personal identifier). Depending on the form, they also collect:
+      </p>
+      <ul>
+        <li>project: type, disciplines, city, stage, collaborators, venues or skills sought, support needed and, optionally, timeline, budget and links;</li>
+        <li>opportunity: type, disciplines, profiles sought, location, deadline, terms, organisation (optional) and link;</li>
+        <li>organisation: name of the organisation, need and, optionally, timeline, budget and the reference of a Showroom piece.</li>
+      </ul>
+      <p>
+        This data is stored in WEBLACK’s database at Cloudflare; the team is alerted by email and the person receives an
+        acknowledgement, both sent via Resend. Purposes: reviewing the request, replying, looking for useful introductions
+        between talent, projects and organisations, and preparing a possible collaboration. A submitted opportunity is
+        published only after review by WEBLACK. Contact details are passed on to a named third party only with the person’s
+        agreement. None of this information is sent to Google Analytics.
       </p>
 
       <h3>2.3 Applicant space</h3>
       <p>
         A person who has applied can access their <a href={localizedPath(lang, "/espace/")}>space</a> without a password,
-        through a sign-in link sent to their email address. We keep: the link's fingerprint (never the link itself), its
+        through a sign-in link sent to their email address. We keep: the link’s fingerprint (never the link itself), its
         expiry (15 minutes) and use time, and the sign-in session (7 days at most, revoked on sign-out). There, the person
         follows their application and updates their contact details, links, availability and contact preference; every
-        change is recorded for the team. The profile is never published. An erasure request can be made there; the team
+        change is recorded for the team. Nothing there makes the application public. An erasure request can be made there; the team
         carries it out after verification. This data is deleted together with the application.
       </p>
 
@@ -91,21 +100,25 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         <li>identity and contact details: first name, last name, date of birth, city, country, email, phone, Instagram (optional);</li>
         <li>professional profile: category, experience level and duration, portfolio links, current agency and exclusivity if any;</li>
         <li>measurements, all optional (height, chest, waist, hips, inseam, shoe size, clothing size, eye and hair colour);</li>
-        <li>photographs: three required (portrait, profile, full-length dressed) and up to three additional ones; location metadata (EXIF) is removed before storage;</li>
-        <li>languages, mobility, project types sought, optional introduction;</li>
+        <li>images: for models, three required photographs (portrait, profile, full-length, clothed) and up to three additional ones; for other disciplines, a portfolio link or up to three images of the work; location metadata (EXIF) is removed before storage;</li>
+        <li>project or ambition, what the person is looking for (collaborators, commissions, a venue, production, a mentor, a market) and, optionally, what they can offer others;</li>
+        <li>languages, mobility, availability and, optionally, project types sought and introduction;</li>
+        <li>two separate, optional and dated agreements: possible publication of a profile, and introductions to named third parties;</li>
         <li>confirmation that the information is accurate, the version of the privacy notice read, and the form language.</li>
       </ul>
       <p>
         Purposes: to receive and review the application, check that the person is an adult, get back to them and, where
-        relevant, direct them to a suitable opportunity. The legal bases and retention policy specific to applications are
-        detailed in the notice shown in step 5 of the form and summarised in sections 3 and 7 below. Submitting an
-        application does not authorise publication of the photographs.
+        relevant, direct them to a suitable opportunity, project or collaboration. The legal bases and retention policy specific to applications are
+        detailed in the notice shown at the end of the form and summarised in sections 3 and 7 below. Submitting an
+        application authorises publication of neither the profile nor the photographs: a separate, written and dated
+        agreement is always requested, and each introduction is confirmed case by case. Declining has no effect on the
+        review of the application.
       </p>
       <p>
         Storage: the application is saved in a Cloudflare D1 database and the photographs in Cloudflare storage. A photo
         uploaded but never attached to an application (abandoned form) is deleted automatically after two hours. After
         submission, a confirmation email is sent to the applicant and an internal notification, with no name or contact
-        details, is sent to the team, via Resend. An archive copy of the application may be filed in the agency's Google
+        details, is sent to the team, via Resend. An archive copy of the application may be filed in WEBLACK’s Google
         Drive (section 4).
       </p>
       <p>
@@ -144,29 +157,30 @@ const mail = `mailto:${CONTACT_EMAIL}`;
       <ul>
         <li>Newsletter and analytics: your consent, which you can withdraw at any time.</li>
         <li>
-          Applications (as set out in the WEBLACK TALENTS notice): pre-contractual steps taken at the applicant's request
-          to review the application; WEBLACK's legitimate interest in running and securing the service; separate consent
-          for any retention in a talent pool or any use of the photographs beyond the review; legal obligation or
+          Applications (as set out in the WEBLACK TALENTS notice): pre-contractual steps taken at the applicant’s request
+          to review the application; WEBLACK’s legitimate interest in running and securing the service; separate consent
+          for any retention in a talent pool or any use of the photographs beyond the review; separate, written and withdrawable consent for
+          publishing a profile and for each introduction to a named third party; legal obligation or
           legitimate interest for the defence of rights.
         </li>
         <li>
-          Brief (business requests): pre-contractual steps taken at your request; WEBLACK's legitimate interest in
-          following up its business exchanges.
+          Projects, opportunities and requests from organisations: pre-contractual steps taken at your request; WEBLACK’s
+          legitimate interest in following up its exchanges.
         </li>
-        <li>Website security and abuse prevention: WEBLACK's legitimate interest in protecting its services.</li>
+        <li>Website security and abuse prevention: WEBLACK’s legitimate interest in protecting its services.</li>
       </ul>
 
       <h2 id="google-user-data">4. Google user data (Google Drive API)</h2>
       <p>
         The WEBLACK TALENTS application uses the Google Drive API to archive each application (a text summary and the
-        photographs) in the Google Drive storage of the agency's account, {CONTACT_EMAIL}. Applicants never sign in with a
-        Google account: only the agency's account authorises the application.
+        photographs) in the Google Drive storage of WEBLACK’s account, {CONTACT_EMAIL}. Applicants never sign in with a
+        Google account: only WEBLACK’s account authorises the application.
       </p>
       <ul>
         <li>
           Google data accessed: only the folders and files the application has created itself (<code>drive.file</code>
           permission), and the email address of the authorising account (<code>openid</code> and <code>email</code>
-          permissions), used once to check that it is the agency's account. The application has no access to any other
+          permissions), used once to check that it is WEBLACK’s account. The application has no access to any other
           file in the Drive.
         </li>
         <li>
@@ -179,13 +193,13 @@ const mail = `mailto:${CONTACT_EMAIL}`;
           advertising and not used to train artificial intelligence models.
         </li>
         <li>
-          Storage and protection: the refresh token is kept only in the host's (Cloudflare) encrypted secrets, never in
+          Storage and protection: the refresh token is kept only in the host’s (Cloudflare) encrypted secrets, never in
           the code or in the browser; the access token only exists in memory for the duration of a request. The
-          account's email address is not stored by the application: it is only compared, at authorisation time, with
+          account’s email address is not stored by the application: it is only compared, at authorisation time, with
           the expected address.
         </li>
         <li>
-          Retention and deletion: archived files stay in the agency's Google Drive; the application keeps only their Drive
+          Retention and deletion: archived files stay in WEBLACK’s Google Drive; the application keeps only their Drive
           identifiers (no content) in its database, for as long as the matching application. When the application is
           deleted, its identifiers are erased and the Drive folder is moved to the trash, which Google empties after 30
           days.
@@ -194,31 +208,31 @@ const mail = `mailto:${CONTACT_EMAIL}`;
           Human access: only authorised WEBLACK staff view archived applications, to review them; no one else has access.
         </li>
         <li>
-          Revocation: the agency can revoke access at any time from its Google account settings
+          Revocation: WEBLACK can revoke access at any time from its Google account settings
           (myaccount.google.com/permissions); archiving then stops, with no effect on applications already saved. Any
           request about this data: <a href={mail}>{CONTACT_EMAIL}</a>.
         </li>
       </ul>
       <p>
-        WEBLACK TALENTS's use and transfer of information received from Google APIs will adhere to the
+        WEBLACK TALENTS’s use and transfer of information received from Google APIs will adhere to the
         <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
         including the Limited Use requirements.
       </p>
 
       <h2>5. Recipients and service providers</h2>
-      <p>Data is accessible only to authorised WEBLACK staff. It is processed on WEBLACK's behalf, within the scope of their service, by:</p>
+      <p>Data is accessible only to authorised WEBLACK staff. It is processed on WEBLACK’s behalf, within the scope of their service, by:</p>
       <ul>
-        <li>Cloudflare: website hosting, server functions, application and business-request database, photograph storage;</li>
-        <li>Resend: sending confirmation and notification emails, managing the newsletter list;</li>
-        <li>Google: archiving applications in the agency's Google Drive; Google Analytics (only after consent); YouTube player;</li>
+        <li>Cloudflare: website hosting, server functions, application and request database, photograph storage;</li>
+        <li>Resend: sending confirmation, acknowledgement and notification emails, managing the newsletter list;</li>
+        <li>Google: archiving applications in WEBLACK’s Google Drive; Google Analytics (only after consent); YouTube player;</li>
         <li>Sanity: editorial content management and delivery of website images. No application data is stored in Sanity.</li>
       </ul>
-      <p>No data is sold or made public.</p>
+      <p>No data is sold. None is made public without the written agreement of the person concerned.</p>
 
       <h2>6. Transfers outside the European Union</h2>
       <p>
         The providers above may process data from countries outside the European Economic Area, including the United
-        States. The applicable safeguards are those provided for in each provider's data protection terms.
+        States. The applicable safeguards are those provided for in each provider’s data protection terms.
       </p>
 
       <h2>7. Retention periods</h2>
@@ -230,12 +244,13 @@ const mail = `mailto:${CONTACT_EMAIL}`;
           its pending emails; the matching Google Drive archive is moved to the trash, which Google empties automatically
           after 30 days.
         </li>
+        <li>Published profile: removed as soon as the person withdraws their agreement, on request.</li>
         <li>Photos uploaded but not attached to an application: deleted automatically after two hours.</li>
         <li>Abuse-prevention counters: one hour at most. Administration session: 12 hours at most.</li>
         <li>Newsletter: until you unsubscribe.</li>
         <li>Messages sent to the contact address: as long as needed to handle the request.</li>
         <li>
-          Requests received through the brief: up to three years after the last exchange, then deleted automatically;
+          Projects, opportunities and requests from organisations: up to three years after the last exchange, then deleted automatically;
           the team may delete a request earlier, including at your request.
         </li>
       </ul>
@@ -259,7 +274,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
       <ul>
         <li>
           Data processed: the message you write, the latest turns of the current conversation and, when the answer is
-          generated by the artificial-intelligence model, short excerpts from WEBLACK's documentary base. When that mode is
+          generated by the artificial-intelligence model, short excerpts from WEBLACK’s documentary base. When that mode is
           active, these items are processed by the Cloudflare Workers AI service (Cloudflare, which already hosts the site) under its own
           terms to produce the answer; they are not passed to any other AI provider. When that mode is not active, MALYA
           answers from its documentary base without using that service; the interface shows which mode is in use.
@@ -271,7 +286,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         </li>
         <li>
           Optional local memory: only if you tick “Keep this conversation on this device”, your conversations (five at
-          most) are kept in your device's browser for 30 days at most, without being sent to WEBLACK. You can erase them at
+          most) are kept in your device’s browser for 30 days at most, without being sent to WEBLACK. You can erase them at
           any time with one click, or untick the box.
         </li>
         <li>

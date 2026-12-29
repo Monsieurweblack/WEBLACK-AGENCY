@@ -17,17 +17,17 @@ const privacy = localizedPath(lang, "/politique-de-confidentialite");
 <BaseLayout
   lang={lang}
   title="WEBLACK TALENTS — application platform"
-  description="WEBLACK TALENTS lets talent aged 18 and over apply to the WEBLACK agency, and lets authorised staff review and privately archive those applications."
+  description="WEBLACK TALENTS lets talent aged 18 and over apply to WEBLACK, and lets authorised staff review and privately archive those applications."
 >
   <section class="panneau-clair bg-(--color-ink) px-6 pb-24 pt-40 md:px-10 md:pb-32">
     <div class="prose-weblack mx-auto max-w-3xl">
-      <p class="label-tracked text-(--color-paper)/70">WEBLACK · Talent</p>
+      <p class="label-tracked text-(--color-paper)/70">WEBLACK · Talents</p>
       <h1 class="font-display text-4xl text-(--color-paper) sm:text-5xl">WEBLACK TALENTS — application platform</h1>
 
       <p class="text-lg">
-        WEBLACK is an independent creative agency founded in 2010, organised in three divisions — Talent, Creative and
-        Consulting. <strong>WEBLACK TALENTS</strong> is the application that lets talent (models, creative profiles) apply
-        to the Talent division, and lets authorised WEBLACK staff review those applications.
+        WEBLACK is an independent hub for creative talent, founded in 2010. <strong>WEBLACK TALENTS</strong> is the
+        application that lets talent (models, designers, artists, photographers, stylists and other creative profiles)
+        apply to join the network, and lets authorised WEBLACK staff review those applications.
       </p>
       <p>
         <a href={localizedPath(lang, "/candidater")}>Go to the application form</a> ·
@@ -49,7 +49,7 @@ const privacy = localizedPath(lang, "/politique-de-confidentialite");
           <strong>For WEBLACK staff</strong>: a password-protected administration area lets authorised people only view
           applications and photographs, track their status and delete them.
         </li>
-        <li><strong>Archiving</strong>: a copy of each application is filed in the agency's Google Drive (see below).</li>
+        <li><strong>Archiving</strong>: a copy of each application is filed in WEBLACK’s Google Drive (see below).</li>
       </ul>
 
       <h2>Information requested and why</h2>
@@ -57,29 +57,30 @@ const privacy = localizedPath(lang, "/politique-de-confidentialite");
         <li>Identity and contact details (first and last name, date of birth, city, country, email, phone): to identify the applicant, check they are an adult, and get back to them.</li>
         <li>Professional profile (category, experience level and duration, portfolio links, current agency if any): to assess the application.</li>
         <li>Measurements, optional and never eliminatory: used for model castings.</li>
-        <li>Three required photographs (portrait, profile, full-length dressed) and up to three additional ones: to assess the profile. Location data is removed from photos.</li>
-        <li>Languages, mobility, project types sought, optional introduction: to match the applicant with relevant opportunities.</li>
+        <li>Images: for models, three required photographs (portrait, profile, full-length, clothed) and up to three additional ones; for other disciplines, a portfolio or up to three images of the work. They are used to assess the profile. Location data is removed from photos.</li>
+        <li>Project or ambition, what the talent is looking for and can offer, languages, mobility, availability: to prepare relevant introductions and opportunities.</li>
+        <li>Two optional agreements: possible publication of the profile, and introductions to named third parties. Without written agreement, nothing is published or passed on.</li>
       </ul>
       <p>
-        This information is not published, not sold and not used for advertising. Processing details, service providers,
+        This information is not published without written agreement, not sold and not used for advertising. Processing details, service providers,
         retention periods and rights are set out in the <a href={privacy}>privacy policy</a>.
       </p>
 
       <h2>Use of Google Drive</h2>
       <p>
         The application uses the Google Drive API for one purpose only: <strong>archiving each application</strong> (a text
-        summary and the photographs) in the Google Drive storage of the agency's account, {CONTACT_EMAIL}. Only that
+        summary and the photographs) in the Google Drive storage of WEBLACK’s account, {CONTACT_EMAIL}. Only that
         account authorises the application; applicants never sign in with Google.
       </p>
       <ul>
         <li>
           Permission requested: <code>drive.file</code>. The application can only see and change folders and files it has
           created itself; it has no access to any other file in the Drive. The <code>openid</code> and <code>email</code>
-          permissions are only used, at authorisation time, to check that the account is the agency's.
+          permissions are only used, at authorisation time, to check that the account is WEBLACK’s.
         </li>
         <li>
           Folder structure: <em>WEBLACK TALENTS / year / Candidatures / reference</em>. Folders and files are named after
-          the application reference, never the applicant's name.
+          the application reference, never the applicant’s name.
         </li>
         <li>Folders stay private: the application checks that no public sharing link exists.</li>
         <li>
@@ -89,7 +90,7 @@ const privacy = localizedPath(lang, "/politique-de-confidentialite");
         <li>Data obtained through Google APIs is not transferred to third parties, used for advertising, or used to train artificial intelligence models.</li>
       </ul>
       <p>
-        WEBLACK TALENTS's use and transfer of information received from Google APIs will adhere to the
+        WEBLACK TALENTS’s use and transfer of information received from Google APIs will adhere to the
         <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
         including the Limited Use requirements.
       </p>
