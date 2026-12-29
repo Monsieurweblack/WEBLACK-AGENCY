@@ -1,12 +1,12 @@
 /**
- * Demande commerciale (brief WEBLACK) — options partagées entre le
- * formulaire (src/components/pages/BusinessInquiry.astro) et la
- * validation serveur (inquiryValidation.ts) : une option affichée est
- * forcément acceptée, et inversement.
+ * Demandes reçues par /commencer/ — options partagées entre les formulaires
+ * (src/components/pages/StartForm.astro) et la validation serveur
+ * (inquiryValidation.ts) : une option affichée est forcément acceptée, et
+ * inversement. Trois intentions passent par ici (projet, opportunité,
+ * organisation) ; la quatrième, le talent, garde son parcours de candidature.
  *
- * Le formulaire ne propose que les offres des pages de division
- * (src/lib/divisions.ts, cinq au plus). Les valeurs plus anciennes restent
- * acceptées : des demandes enregistrées les portent.
+ * `division` et `service` sont l'ancienne qualification des demandes : ils
+ * restent en base et acceptés, mais ne structurent plus la vitrine.
  *
  * Les tranches de budget ne sont PAS des tarifs : de simples repères
  * facultatifs, sans valeur éliminatoire.
@@ -31,6 +31,65 @@ export const SERVICES_BY_DIVISION = {
   ],
   unsure: ["other"],
 } as const satisfies Record<Division, readonly string[]>;
+
+/** Ce que le visiteur est venu faire. Absent d'un envoi : ancien brief, donc « organisation ». */
+export const INTENTS = ["project", "opportunity", "organisation"] as const;
+export type Intent = (typeof INTENTS)[number];
+
+/** Besoin d'une organisation, et la division historique où il se range. */
+export const NEEDS = ["casting", "production", "consulting", "partnership", "unsure"] as const;
+export type Need = (typeof NEEDS)[number];
+export const NEED_DIVISION: Record<Need, Division> = {
+  casting: "talent",
+  production: "creative",
+  consulting: "consulting",
+  partnership: "consulting",
+  unsure: "unsure",
+};
+
+/** Disciplines du réseau : listes extensibles, partagées par les demandes, les profils et la mise en relation. */
+export const DISCIPLINES = ["model", "designer", "artist", "photographer", "stylist", "other"] as const;
+export const PROJECT_KINDS = ["show", "exhibition", "shoot", "film", "publication", "event", "collection", "other"] as const;
+export const PROJECT_STAGES = ["idea", "preparation", "in_progress", "to_finalise"] as const;
+/** Ce qu'un talent ou un projet cherche ; ce qu'un talent peut offrir aux autres. */
+export const SEEKING = ["collaborators", "commissions", "venue", "production", "mentor", "market"] as const;
+export const OFFERING = ["skills", "time", "venue", "equipment", "contacts", "mentoring"] as const;
+export const SUPPORT = ["direction", "production", "strategy", "partnerships", "representation", "unsure"] as const;
+export const OPPORTUNITY_KINDS = ["call", "casting", "residency", "commission", "collaboration", "mentoring", "venue", "other"] as const;
+
+/** Champ propre à une intention, enregistré tel quel dans `details` (JSON) : filtrable, jamais noyé dans un texte libre. */
+export interface DetailField {
+  name: string;
+  kind: "one" | "many" | "text" | "long" | "links" | "date";
+  options?: readonly string[];
+  required?: boolean;
+  max?: number;
+}
+
+export const DETAIL_FIELDS = {
+  project: [
+    { name: "projectKind", kind: "one", options: PROJECT_KINDS, required: true },
+    { name: "disciplines", kind: "many", options: DISCIPLINES, required: true },
+    { name: "stage", kind: "one", options: PROJECT_STAGES, required: true },
+    { name: "seeking", kind: "many", options: SEEKING, required: true },
+    { name: "skills", kind: "text", max: 300 },
+    { name: "support", kind: "many", options: SUPPORT },
+    { name: "city", kind: "text", max: 100, required: true },
+    { name: "links", kind: "links" },
+  ],
+  opportunity: [
+    { name: "opportunityKind", kind: "one", options: OPPORTUNITY_KINDS, required: true },
+    { name: "disciplines", kind: "many", options: DISCIPLINES, required: true },
+    { name: "city", kind: "text", max: 100, required: true },
+    { name: "deadline", kind: "date" },
+    { name: "conditions", kind: "long", max: 1500, required: true },
+    { name: "links", kind: "links" },
+  ],
+  organisation: [{ name: "need", kind: "one", options: NEEDS, required: true }],
+} as const satisfies Record<Intent, readonly DetailField[]>;
+
+export const MAX_LINKS = 5;
+export type Details = Record<string, string | string[]>;
 
 /**
  * Qui écrit : facultatif, préselectionné par le lien d'origine. Libellé
@@ -85,14 +144,18 @@ export const INQUIRY_LIMITS = {
   entryPoint: 40,
 } as const;
 
-/** Points d'entrée connus du brief (paramètre ?from=) — toute autre valeur est enregistrée comme "other". */
-export const ENTRY_POINTS = ["home", "talent", "creative", "consulting", "contact", "work", "header", "footer", "about", "showroom", "moment", "journal", "other"] as const;
+/** Points d'entrée connus (paramètre ?from=) — toute autre valeur est enregistrée comme "other". */
+export const ENTRY_POINTS = ["home", "talent", "creative", "consulting", "contact", "work", "header", "footer", "about", "showroom", "moment", "journal", "projects", "opportunities", "organisations", "founder", "start", "malya", "other"] as const;
 
 /** Conservation d'une demande après sa dernière mise à jour (politique de confidentialité). */
 export const INQUIRY_RETENTION_DAYS = 3 * 365;
 
 export function isDivision(value: unknown): value is Division {
   return typeof value === "string" && (DIVISIONS as readonly string[]).includes(value);
+}
+
+export function isIntent(value: unknown): value is Intent {
+  return typeof value === "string" && (INTENTS as readonly string[]).includes(value);
 }
 
 export function isServiceOf(division: Division, value: unknown): boolean {

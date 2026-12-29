@@ -348,8 +348,20 @@ const SUMMARY_GROUPS: { title: string; fields: [keyof ApplicationRecord, string]
       ["languages", "Langues"],
       ["languages_other", "Autre langue"],
       ["mobility", "Mobilité"],
+      ["availability", "Disponibilités"],
       ["desired_projects", "Projets recherchés"],
       ["motivation", "Présentation"],
+    ],
+  },
+  {
+    title: "Mise en relation",
+    fields: [
+      ["ambition", "Projet ou ambition"],
+      ["seeking", "Cherche"],
+      ["offering", "Peut offrir"],
+      ["offering_details", "Précision"],
+      ["consent_publication", "Accord de principe, profil publié"],
+      ["consent_introduction", "Accord, mises en relation"],
     ],
   },
 ];
@@ -378,7 +390,7 @@ export function renderSummary(application: ApplicationRecord, photos: PhotoRow[]
   lines.push(
     "",
     "--",
-    "Archive générée automatiquement. Le dossier de référence (statut, notes, suppression) est géré dans l'administration WEBLACK : https://www.weblack.fr/admin/candidatures/",
+    "Archive générée automatiquement. Le dossier de référence (statut, notes, suppression) est géré dans l'administration WEBLACK : https://weblack.fr/admin/candidatures/",
     "Document confidentiel : ne pas partager ce dossier par lien public.",
   );
   return `${lines.join("\n")}\n`;

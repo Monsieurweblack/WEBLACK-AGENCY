@@ -7,7 +7,7 @@
  */
 import { ui } from "../../i18n/ui";
 import { formatApplicationField } from "../../lib/talent-application-display";
-import { TALENT_CATEGORIES } from "../../../functions/lib/talentOptions.ts";
+import { LEGACY_CATEGORIES, TALENT_CATEGORIES } from "../../../functions/lib/talentOptions.ts";
 
 /**
  * Cycle de vie (Relationship Engine v1) — même liste et même ordre que
@@ -101,7 +101,7 @@ export function initAdminCandidatures() {
     searchReady = true;
     const categorySelect = document.getElementById("search-category") as HTMLSelectElement | null;
     if (categorySelect) {
-      for (const value of TALENT_CATEGORIES) categorySelect.add(new Option(formatApplicationField("talent_category", value, translate), value));
+      for (const value of [...TALENT_CATEGORIES, ...LEGACY_CATEGORIES]) categorySelect.add(new Option(formatApplicationField("talent_category", value, translate), value));
     }
     document.getElementById("search-form")?.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -473,6 +473,17 @@ export function initAdminCandidatures() {
         ["desired_projects", "Projets recherchés"],
         ["motivation", "Présentation"],
         ["availability", "Disponibilité"],
+      ],
+    },
+    {
+      title: "Mise en relation",
+      fields: [
+        ["ambition", "Projet ou ambition"],
+        ["seeking", "Ce que le talent cherche"],
+        ["offering", "Ce qu'il peut offrir"],
+        ["offering_details", "Précision"],
+        ["consent_publication", "Accord de principe : profil publié"],
+        ["consent_introduction", "Accord : mises en relation au cas par cas"],
       ],
     },
   ];

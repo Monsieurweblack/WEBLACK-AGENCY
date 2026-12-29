@@ -1,4 +1,6 @@
 import { buildMoment, type Moment } from "./moment.ts";
+import { cityName, polishDocument } from "./text-fixes.ts";
+import { AVAILABILITY, isPublishable, offeringCodes, publicEmail, seekingCodes, type Availability } from "./talents.ts";
 import { createClient, type SanityClient } from "@sanity/client";
 import { normalizeOpportunity, OPPORTUNITY_PROJECTION, type Opportunity } from "./opportunities";
 import { HOME_VIDEO_PROJECTION, normalizeHomeVideo, type HomeVideo } from "./home-video";
@@ -137,6 +139,20 @@ export interface TalentData {
   featured: boolean;
   /** Undefined on documents saved before this field existed — never treated as "active". */
   status?: TalentStatus;
+  /** Date de l'accord écrit de publication. Sans elle, le profil ne paraît pas (lib/talents.ts). */
+  consentDate?: string;
+  city?: string;
+  /** Codes ISO 639-1. */
+  languages: string[];
+  availability?: Availability;
+  availabilityNote?: string;
+  seeking: string[];
+  seekingNote?: string;
+  offering: string[];
+  offeringNote?: string;
+  links: { label: string; url: string }[];
+  /** Présent seulement si un accord écrit distinct autorise à publier l'adresse. */
+  publicEmail?: string;
   seo?: Seo;
 }
 
@@ -157,6 +173,8 @@ export interface WorkData {
   galleryImages?: EntryImage[];
   results?: string[];
   relatedWorkSlugs?: string[];
+  /** Le projet cherche des collaborateurs : ce qu'il cherche, et jusqu'à quand. Absent = rien d'affiché. */
+  openCall?: { text: string; until: string };
   featured: boolean;
   /** Optional manual display order — undefined on every document today; callers fall back to date-sort. */
   order?: number;
@@ -314,7 +332,8 @@ function toHtmlSafe(blocks: (PortableTextBlock | { _type: "image"; asset?: { _re
   });
 }
 
-function mapEntry<C extends CollectionKey>(collection: C, doc: any): CollectionMap[C] {
+function mapEntry<C extends CollectionKey>(collection: C, raw: any): CollectionMap[C] {
+  const doc = polishDocument(raw);
   const slug = doc.slug.current as string;
   switch (collection) {
     case "talent":
@@ -335,6 +354,17 @@ function mapEntry<C extends CollectionKey>(collection: C, doc: any): CollectionM
           bioHtml: toHtmlSafe(doc.bio),
           featured: doc.featured ?? false,
           status: doc.status,
+          consentDate: doc.consentDate,
+          city: doc.city,
+          languages: Array.isArray(doc.languages) ? doc.languages.filter((code: unknown) => typeof code === "string" && /^[a-z]{2,3}$/.test(code)) : [],
+          availability: AVAILABILITY.find((code) => code === doc.availability),
+          availabilityNote: doc.availabilityNote,
+          seeking: seekingCodes(doc.seeking),
+          seekingNote: doc.seekingNote,
+          offering: offeringCodes(doc.offering),
+          offeringNote: doc.offeringNote,
+          links: (Array.isArray(doc.links) ? doc.links : []).filter((link: any) => link?.label && /^https?:\/\//.test(link?.url ?? "")).map(({ label, url }: any) => ({ label, url })),
+          publicEmail: publicEmail(doc),
           seo: doc.seo,
         },
       } as CollectionMap[C];
@@ -357,6 +387,7 @@ function mapEntry<C extends CollectionKey>(collection: C, doc: any): CollectionM
           galleryImages: doc.galleryImages,
           results: doc.results,
           relatedWorkSlugs: doc.relatedWorkSlugs,
+          openCall: doc.openCallText && doc.openCallUntil >= new Date().toISOString().slice(0, 10) ? { text: doc.openCallText, until: doc.openCallUntil } : undefined,
           featured: doc.featured ?? false,
           order: doc.order,
           seo: doc.seo,
@@ -414,7 +445,8 @@ export async function getEntriesByLang<C extends CollectionKey>(
     }`,
     { type: collection, lang },
   );
-  return docs.map((doc: any) => mapEntry(collection, doc));
+  // Un profil sans accord écrit daté n'existe pour aucune page, liste, recherche ni flux.
+  return docs.filter((doc: any) => collection !== "talent" || isPublishable(doc)).map((doc: any) => mapEntry(collection, doc));
 }
 
 export async function getEntryBySlugAndLang<C extends CollectionKey>(
@@ -430,7 +462,7 @@ export async function getEntryBySlugAndLang<C extends CollectionKey>(
     }`,
     { type: collection, lang, slug },
   );
-  return doc ? mapEntry(collection, doc) : undefined;
+  return doc && (collection !== "talent" || isPublishable(doc)) ? mapEntry(collection, doc) : undefined;
 }
 
 export async function getFeatured<C extends CollectionKey>(
@@ -756,7 +788,7 @@ const LIVE_PROJECTION = `{
 let liveDocsPromise: Promise<any[]> | undefined;
 function fetchLiveDocs(): Promise<any[]> {
   if (!liveDocsPromise) {
-    liveDocsPromise = sanityClient.fetch(`*[_type == "live"] | order(order asc) ${LIVE_PROJECTION}`);
+    liveDocsPromise = sanityClient.fetch<any[]>(`*[_type == "live"] | order(order asc) ${LIVE_PROJECTION}`).then(polishDocument);
   }
   return liveDocsPromise;
 }
@@ -841,6 +873,7 @@ export async function getAgendaEvents(lang: Lang): Promise<AgendaEventData[]> {
     const country = localized(lang, doc.country, doc.countryEn);
     events.push({
       ...event,
+      city: cityName(event.city, lang),
       discipline: discipline || undefined,
       country: country || undefined,
       description: description || undefined,
@@ -868,7 +901,7 @@ export async function getOngoingEvents(lang: Lang): Promise<AgendaEventData[]> {
     const description = localized(lang, doc.descriptionFr, doc.descriptionEn);
     const discipline = localized(lang, doc.discipline, doc.disciplineEn);
     const country = localized(lang, doc.country, doc.countryEn);
-    events.push({ ...event, discipline: discipline || undefined, country: country || undefined, description: description || undefined });
+    events.push({ ...event, city: cityName(event.city, lang), discipline: discipline || undefined, country: country || undefined, description: description || undefined });
   }
   return events;
 }
@@ -911,7 +944,7 @@ export async function getArchivedAgendaEvents(lang: Lang): Promise<AgendaEventDa
     const description = localized(lang, doc.descriptionFr, doc.descriptionEn);
     const discipline = localized(lang, doc.discipline, doc.disciplineEn);
     const country = localized(lang, doc.country, doc.countryEn);
-    events.push({ ...event, discipline: discipline || undefined, country: country || undefined, description: description || undefined });
+    events.push({ ...event, city: cityName(event.city, lang), discipline: discipline || undefined, country: country || undefined, description: description || undefined });
   }
   return events;
 }
@@ -1134,7 +1167,12 @@ function toPublicBoutiqueCollection(doc: any, lang: Lang): BoutiqueCollectionDat
 
 function toPublicBoutiqueProduct(doc: any, lang: Lang): BoutiqueProductData | undefined {
   if (!doc?.slug || !doc.productCode || !doc.coverImage) return undefined;
-  const cover = mapEditorialImage(doc.coverImage);
+  // Les textes alternatifs du Studio n'existent qu'en français : en anglais, le nom de la pièce en tient lieu.
+  const productImage = (raw: any) => {
+    const image = mapEditorialImage(raw);
+    return image && lang === "en" ? { ...image, alt: raw.altEn || localized(lang, doc.nameFr, doc.nameEn), caption: raw.captionEn } : image;
+  };
+  const cover = productImage(doc.coverImage);
   if (!cover) return undefined;
 
   const pricing: BoutiquePricing = {
@@ -1173,7 +1211,7 @@ function toPublicBoutiqueProduct(doc: any, lang: Lang): BoutiqueProductData | un
     externalShopUrl: doc.commerceMode === "external-shop" ? doc.externalShopUrl || undefined : undefined,
     variants,
     coverImage: cover,
-    gallery: (doc.gallery ?? []).map(mapEditorialImage).filter(Boolean) as EditorialImageData[],
+    gallery: (doc.gallery ?? []).map(productImage).filter(Boolean) as EditorialImageData[],
     downloads,
     relatedProductSlugs: (doc.relatedProductSlugs ?? []).filter(Boolean),
     featured: doc.featured === true,
@@ -1370,7 +1408,8 @@ export async function getTalentApplicationSettings(lang: Lang): Promise<TalentAp
     minorsMessage: localized(lang, doc?.minorsMessageFr, doc?.minorsMessageEn) || undefined,
     confirmationMessage: localized(lang, doc?.confirmationMessageFr, doc?.confirmationMessageEn) || undefined,
     faqItems,
-    privacyNoticeHtml: toHtmlSafe(lang === "en" ? doc?.privacyNoticeEn : doc?.privacyNoticeFr) || "",
+    // Domaine canonique du site : sans www.
+    privacyNoticeHtml: (toHtmlSafe(lang === "en" ? doc?.privacyNoticeEn : doc?.privacyNoticeFr) || "").replaceAll("https://www.weblack.fr", "https://weblack.fr"),
     privacyNoticeVersion: doc?.privacyNoticeVersion || "non-definie",
     seoTitle: localized(lang, doc?.seoTitleFr, doc?.seoTitleEn) || undefined,
     seoDescription: localized(lang, doc?.seoDescriptionFr, doc?.seoDescriptionEn) || undefined,

@@ -2,8 +2,8 @@
  * Pipeline commercial — administration des demandes du brief. Tout le texte
  * venu des visiteurs est inséré via textContent, jamais en HTML.
  */
-import { INQUIRY_STATUSES } from "../../../functions/lib/inquiryOptions.ts";
-import { INQUIRY_COPY } from "../../lib/inquiry-copy";
+import { INQUIRY_STATUSES, INTENTS } from "../../../functions/lib/inquiryOptions.ts";
+import { BRIEF_OPTIONS, INTENT_LABELS, detailLines, parseDetails } from "../../lib/start-options.ts";
 
 const STATUS_LABELS: Record<string, string> = {
   NEW: "Nouveau",
@@ -24,8 +24,8 @@ const NOTIFY_LABELS: Record<string, string> = {
   failed: "notification en échec",
   not_configured: "e-mail non configuré sur cet environnement",
 };
-const copy = INQUIRY_COPY.fr;
-const divisionLabel = (d: string) => copy.divisions[d as keyof typeof copy.divisions] ?? d;
+const options: Record<string, Record<string, string>> = BRIEF_OPTIONS.fr;
+const intentLabel = (intent: string | null) => (INTENT_LABELS.fr as Record<string, string>)[intent ?? "organisation"] ?? intent ?? "";
 const regionNames = new Intl.DisplayNames(["fr"], { type: "region" });
 const countryName = (code: string) => {
   try {
@@ -41,6 +41,7 @@ interface ListItem {
   reference: string;
   created_at: string;
   status: string;
+  intent: string | null;
   division: string;
   service: string;
   full_name: string;
@@ -72,6 +73,7 @@ export function initAdminInquiries() {
   const loginStatus = document.getElementById("login-status")!;
   const dashboard = document.getElementById("dashboard")!;
   const filters = document.getElementById("status-filters")!;
+  const intentFilters = document.getElementById("intent-filters")!;
   const listMeta = document.getElementById("list-meta")!;
   const listView = document.getElementById("list-view")!;
   const tbody = document.getElementById("inquiries-list")!;
@@ -80,7 +82,9 @@ export function initAdminInquiries() {
   const detailContent = document.getElementById("detail-content")!;
 
   let activeStatus = "";
+  let activeIntent = "";
   let counts: Record<string, number> = {};
+  let intentCounts: Record<string, number> = {};
 
   const showLogin = () => {
     loginForm.hidden = false;
@@ -94,30 +98,37 @@ export function initAdminInquiries() {
 
   function renderFilters() {
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
-    filters.replaceChildren(
-      ...[{ value: "", label: `Toutes (${total})` }, ...INQUIRY_STATUSES.map((s) => ({ value: s, label: `${STATUS_LABELS[s]} (${counts[s] ?? 0})` }))].map(({ value, label }) => {
+    const buttons = (entries: { value: string; label: string }[], active: string, choose: (value: string) => void) =>
+      entries.map(({ value, label }) => {
         const b = el("button", "label-tracked min-h-10 border px-3 py-2", label);
         b.type = "button";
-        b.className += value === activeStatus ? " border-(--color-gold) text-(--color-gold)" : " border-(--color-line) text-(--color-paper)/60 hover:text-(--color-paper)";
-        b.setAttribute("aria-pressed", String(value === activeStatus));
+        b.className += value === active ? " border-(--color-gold) text-(--color-gold)" : " border-(--color-line) text-(--color-paper)/60 hover:text-(--color-paper)";
+        b.setAttribute("aria-pressed", String(value === active));
         b.addEventListener("click", () => {
-          activeStatus = value;
+          choose(value);
           void loadList();
         });
         return b;
-      }),
+      });
+    const allIntents = Object.values(intentCounts).reduce((a, b) => a + b, 0);
+    intentFilters.replaceChildren(
+      ...buttons([{ value: "", label: `Toutes les intentions (${allIntents})` }, ...INTENTS.map((i) => ({ value: i, label: `${INTENT_LABELS.fr[i]} (${intentCounts[i] ?? 0})` }))], activeIntent, (value) => (activeIntent = value)),
+    );
+    filters.replaceChildren(
+      ...buttons([{ value: "", label: `Tous les statuts (${total})` }, ...INQUIRY_STATUSES.map((s) => ({ value: s, label: `${STATUS_LABELS[s]} (${counts[s] ?? 0})` }))], activeStatus, (value) => (activeStatus = value)),
     );
   }
 
   async function loadList() {
-    const response = await fetch(`/api/admin/inquiries${activeStatus ? `?status=${activeStatus}` : ""}`);
+    const response = await fetch(`/api/admin/inquiries?${new URLSearchParams({ ...(activeStatus && { status: activeStatus }), ...(activeIntent && { intent: activeIntent }) })}`);
     if (response.status === 401) return showLogin();
     if (!response.ok) {
       listMeta.textContent = "Liste indisponible (base non configurée sur cet environnement ?).";
       return;
     }
-    const data = (await response.json()) as { inquiries: ListItem[]; counts: { status: string; count: number }[]; purged: number; unnotified: number };
+    const data = (await response.json()) as { inquiries: ListItem[]; counts: { status: string; count: number }[]; intents: { intent: string; count: number }[]; purged: number; unnotified: number };
     counts = Object.fromEntries(data.counts.map((c) => [c.status, c.count]));
+    intentCounts = Object.fromEntries(data.intents.map((c) => [c.intent, c.count]));
     renderFilters();
     listMeta.textContent = [
       data.unnotified ? `${data.unnotified} demande(s) sans notification e-mail envoyée — ouvrez-les pour relancer ; elles sont bien enregistrées ci-dessous.` : "",
@@ -135,7 +146,7 @@ export function initAdminInquiries() {
         tr.append(
           ref,
           el("td", "py-3 pr-4 text-(--color-paper)/70", date(row.created_at)),
-          el("td", "py-3 pr-4", divisionLabel(row.division)),
+          el("td", "py-3 pr-4", intentLabel(row.intent)),
           el("td", "py-3 pr-4", [row.full_name, row.organisation].filter(Boolean).join(" · ")),
           el("td", "py-3 pr-4 text-(--color-paper)/60", [row.channel, row.entry_point].filter(Boolean).join(" · ")),
           el(
@@ -172,16 +183,18 @@ export function initAdminInquiries() {
 
     const facts: [string, string][] = [
       ["Reçue", date(s("created_at"))],
-      ["Division", divisionLabel(s("division"))],
-      ["Prestation", s("service")],
+      ["Intention", intentLabel(s("intent") || null)],
+      ...detailLines(parseDetails(s("details")), "fr"),
+      ["Offre demandée", s("service") === "other" ? "—" : `${s("division")} / ${s("service")}`],
       ["E-mail", s("email")],
       ["Organisation", s("organisation") || "—"],
       ["Pays", countryName(s("country"))],
-      ["Échéance", copy.timelines[s("timeline") as keyof typeof copy.timelines] ?? "—"],
-      ["Budget indicatif", copy.budgets[s("budget") as keyof typeof copy.budgets] ?? "—"],
+      ["Échéance", options.timeline?.[s("timeline")] ?? "—"],
+      ["Budget indicatif", options.budget?.[s("budget")] ?? "—"],
       ["Langue", s("lang")],
       ["Origine", [s("channel"), s("entry_point") && `entrée ${s("entry_point")}`, s("utm_medium"), s("utm_campaign") && `campagne ${s("utm_campaign")}`].filter(Boolean).join(" · ")],
       ["Notification", `${NOTIFY_LABELS[s("notify_status")] ?? s("notify_status")}${s("notify_error") ? ` (${s("notify_error")})` : ""}`],
+      ["Accusé de réception", s("confirm_status") === "sent" ? "envoyé au visiteur" : s("confirm_status") === "failed" ? "en échec" : "—"],
       ["Secteur", s("sector") || "—"],
       ["Valeur estimée", s("estimated_value") ? `${Number(s("estimated_value")).toLocaleString("fr-FR")} € (estimation interne)` : "—"],
       ["Prochaine action", s("next_action") ? `${s("next_action")}${s("next_action_at") ? ` — le ${s("next_action_at")}` : ""}` : "—"],
@@ -190,7 +203,7 @@ export function initAdminInquiries() {
     for (const [k, v] of facts) dl.append(el("dt", "label-tracked text-(--color-paper)/50", k), el("dd", "text-(--color-paper)", v));
 
     const desc = el("div", "mt-8 max-w-3xl border-l border-(--color-gold) pl-5");
-    desc.append(el("p", "label-tracked text-(--color-paper)/50", "Projet"), el("p", "mt-3 whitespace-pre-wrap text-(--color-paper)/90", s("description")));
+    desc.append(el("p", "label-tracked text-(--color-paper)/50", "Description"), el("p", "mt-3 whitespace-pre-wrap text-(--color-paper)/90", s("description")));
 
     // Statut + note
     const form = el("form", "mt-10 grid grid-cols-1 gap-6 border-t border-(--color-line) pt-8 md:grid-cols-[16rem_1fr_auto] md:items-end");

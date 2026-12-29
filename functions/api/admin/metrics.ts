@@ -39,9 +39,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     one(`SELECT COUNT(*) AS n FROM applications WHERE status IN ('REJECTED','ARCHIVED') AND updated_at < ?`, iso(RETENTION_REVIEW_DAYS)),
   ]);
 
-  const [leadsByStatus, leadsByDivision, leadsByChannel, leadsTotal, leads30, openValue, wonValue, unnotified] = await Promise.all([
+  const [leadsByStatus, leadsByIntent, leadsByChannel, leadsTotal, leads30, openValue, wonValue, unnotified] = await Promise.all([
     all(`SELECT status AS key, COUNT(*) AS n FROM business_inquiries GROUP BY status`),
-    all(`SELECT division AS key, COUNT(*) AS n FROM business_inquiries GROUP BY division`),
+    // Sans la migration 0012, l'intention n'existe pas encore : toutes comptent comme « organisation ».
+    all(`SELECT COALESCE(intent, 'organisation') AS key, COUNT(*) AS n FROM business_inquiries GROUP BY 1`).catch(() => all(`SELECT 'organisation' AS key, COUNT(*) AS n FROM business_inquiries`)),
     all(`SELECT channel AS key, COUNT(*) AS n FROM business_inquiries GROUP BY channel ORDER BY n DESC LIMIT 10`),
     one(`SELECT COUNT(*) AS n FROM business_inquiries`),
     one(`SELECT COUNT(*) AS n FROM business_inquiries WHERE created_at >= ?`, iso(30)),
@@ -73,7 +74,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
         total: leadsTotal,
         last30Days: leads30,
         byStatus: leadsByStatus,
-        byDivision: leadsByDivision,
+        byIntent: leadsByIntent,
         byChannel: leadsByChannel,
         // Taux de transformation uniquement sur les demandes conclues (gagnées + perdues), et seulement s'il y en a.
         winRate: won + lost > 0 ? won / (won + lost) : null,

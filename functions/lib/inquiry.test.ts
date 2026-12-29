@@ -83,13 +83,14 @@ test("brief — demande valide : enregistrée, référence renvoyée, équipe no
   assert.equal(row!.entry_point, "creative");
   assert.equal(row!.reference, body.reference);
   assert.equal(row!.notify_status, "sent");
-  assert.equal(network.sent.length, 1);
-  assert.equal(network.sent[0]!.to, "equipe@example.com");
+  // L'équipe d'abord, puis l'accusé de réception au visiteur.
+  assert.deepEqual(network.sent.map((m) => m.to), ["equipe@example.com", "test@example.org"]);
+  assert.equal(row!.confirm_status, "sent");
   assert.equal(network.sent[0]!.idempotencyKey, `inquiry-notify-${row!.id}`);
   assert.equal(JSON.stringify(body).includes("test@example.org"), false);
 });
 
-test("brief — double envoi du même formulaire : une seule demande, même référence, un seul e-mail", async () => {
+test("brief — double envoi du même formulaire : une seule demande, même référence, aucun e-mail en double", async () => {
   const env = makeEnv();
   const first = await post(env, valid());
   const second = await post(env, valid());
@@ -97,7 +98,7 @@ test("brief — double envoi du même formulaire : une seule demande, même réf
   assert.equal(second.body.reference, first.body.reference);
   assert.equal(second.body.duplicate, true);
   assert.equal(rows(env).length, 1);
-  assert.equal(network.sent.length, 1);
+  assert.equal(network.sent.length, 2);
 });
 
 test("brief — champs facultatifs absents acceptés ; budget jamais éliminatoire", async () => {
@@ -270,7 +271,7 @@ test("reprise — notifications en échec relancées à la demande suivante, jus
   await post(env, valid({ submissionId: "88888888-8888-4888-8888-888888888888" }));
   const all = env.DB.rows<Record<string, unknown>>(`SELECT notify_status FROM business_inquiries`);
   assert.deepEqual(all.map((r) => r.notify_status), ["sent", "sent"]);
-  assert.equal(network.sent.length, 2);
+  assert.equal(network.sent.filter((m) => m.to === "equipe@example.com").length, 2);
 
   // Au-delà de 5 essais : plus de relance automatique, mais toujours signalée.
   const env2 = makeEnv();
@@ -280,7 +281,7 @@ test("reprise — notifications en échec relancées à la demande suivante, jus
   network.resend = "ok";
   network.sent = [];
   await post(env2, valid({ submissionId: "99999999-9999-4999-8999-999999999999" }));
-  assert.equal(network.sent.length, 1);
+  assert.equal(network.sent.filter((m) => m.to === "equipe@example.com").length, 1);
   const c = await cookie();
   const listed = (await (await list({ request: req("https://weblack.test/api/admin/inquiries", { cookie: c }), env: env2 as never, params: {} })).json()) as { unnotified: number };
   assert.equal(listed.unnotified, 1);

@@ -13,6 +13,7 @@
  * archived → page conservée (clôturée), rangée dans « Archives ».
  */
 import type { Lang } from "../i18n/utils";
+import { OPPORTUNITY_KINDS } from "../../functions/lib/inquiryOptions.ts";
 
 export type OpportunityStatus = "published" | "closed" | "archived";
 
@@ -42,6 +43,8 @@ export interface OpportunityText {
 export interface Opportunity {
   slug: string;
   status: OpportunityStatus;
+  /** Appel, casting, résidence… Absent des annonces antérieures à ce champ. */
+  kind?: (typeof OPPORTUNITY_KINDS)[number];
   /** Fin de dépôt incluse (ISO 8601). Au-delà, l'annonce est affichée clôturée. */
   deadline: string;
   organizer: { name: string; url?: string };
@@ -61,7 +64,7 @@ export interface Opportunity {
 
 /** Projection GROQ — seuls les champs lus par le site. */
 export const OPPORTUNITY_PROJECTION = `{
-  _id, status, "slug": slug.current, deadline, discipline, profiles,
+  _id, status, "kind": type, "slug": slug.current, deadline, discipline, profiles,
   titleFr, titleEn, summaryFr, summaryEn, locationFr, locationEn, eventDateFr, eventDateEn,
   introFr, introEn, criteriaFr, criteriaEn, documentsFr, documentsEn,
   conditionsFr, conditionsEn, noticeFr, noticeEn,
@@ -214,6 +217,7 @@ export function normalizeOpportunity(raw: any, target: SanityTarget): NormalizeR
     opportunity: {
       slug: slug!,
       status,
+      kind: OPPORTUNITY_KINDS.find((kind) => kind === raw?.kind),
       deadline: new Date(deadline!).toISOString(),
       organizer: { name: organizerName!, url: httpUrl(raw?.organizerUrl) },
       sourceUrl: sourceUrl!,

@@ -1,5 +1,5 @@
 /**
- * Brief WEBLACK — réception d'une demande commerciale.
+ * Réception d'une demande de /commencer/ : projet, opportunité ou organisation.
  *
  * GET  : la réception est-elle possible ici ? (booléen, jamais un secret)
  * POST : enregistre la demande et renvoie sa référence. Le navigateur
@@ -15,7 +15,7 @@ import { json } from "../lib/json.ts";
 import { checkRateLimit } from "../lib/rateLimit.ts";
 import { writesAllowed } from "../lib/environment.ts";
 import { parseInquiry } from "../lib/inquiryValidation.ts";
-import { findBySubmission, insertInquiry, notifyInquiry, retryPendingNotifications, type InquiryEnv } from "../lib/inquiryStore.ts";
+import { confirmInquiry, findBySubmission, insertInquiry, notifyInquiry, retryPendingNotifications, type InquiryEnv } from "../lib/inquiryStore.ts";
 
 interface Env extends InquiryEnv {
   PHOTOS: KVNamespace;
@@ -72,6 +72,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     // Après la réponse si possible : le visiteur n'attend jamais le fournisseur d'e-mail.
     // Puis reprise des notifications restées en souffrance (voir inquiryStore.ts).
     const notify = notifyInquiry(env, stored.id)
+      .catch(() => "failed" as const)
+      .then(() => confirmInquiry(env, stored.id))
       .catch(() => "failed" as const)
       .then(() => retryPendingNotifications(env, { exceptId: stored.id }))
       .catch(() => 0);

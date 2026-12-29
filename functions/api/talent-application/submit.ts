@@ -80,9 +80,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   }
 
   // Une photo déjà rattachée à un dossier ne peut pas en rejoindre un autre.
-  const alreadyLinked = await env.DB.prepare(`SELECT id FROM application_photos WHERE id IN (${app.photoIds.map(() => "?").join(", ")}) LIMIT 1`)
-    .bind(...app.photoIds.map((p) => p.id))
-    .first<{ id: string }>();
+  const alreadyLinked = app.photoIds.length
+    ? await env.DB.prepare(`SELECT id FROM application_photos WHERE id IN (${app.photoIds.map(() => "?").join(", ")}) LIMIT 1`)
+        .bind(...app.photoIds.map((p) => p.id))
+        .first<{ id: string }>()
+    : null;
   if (alreadyLinked) return json({ ok: false, reason: "photo_already_used" }, 409);
 
   // Chaque photo référencée doit exister réellement — pas expirée, pas inventée.
@@ -110,16 +112,22 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     return json({ ok: false, reason: "storage" }, 500);
   }
 
-  try {
-    // batch() = une transaction : le dossier, ses références photo, les
-    // e-mails à envoyer et l'archivage Drive à faire sont écrits ensemble,
-    // ou pas du tout.
-    await env.DB.batch([
-      buildApplicationInsert(env.DB, id, now, app),
+  // batch() = une transaction : le dossier, ses références photo, les
+  // e-mails à envoyer et l'archivage Drive à faire sont écrits ensemble,
+  // ou pas du tout.
+  const write = (hubColumns: boolean) =>
+    env.DB.batch([
+      buildApplicationInsert(env.DB, id, now, app, hubColumns),
       ...buildPhotoInserts(env.DB, id, now, app, contentTypes),
       ...outboxInserts(env.DB, id, now),
       driveSyncInsert(env.DB, id, now),
     ]);
+  try {
+    await write(true).catch((error: unknown) => {
+      // Migration 0012 pas encore appliquée : le dossier est enregistré quand même.
+      if (!/no column named|no such column/i.test(String(error))) throw error;
+      return write(false);
+    });
   } catch {
     // Deux envois simultanés du même formulaire : l'autre a gagné (index
     // unique sur submission_id). Ses photos sont les mêmes — surtout ne pas
@@ -192,7 +200,20 @@ async function demoteIfUnlinked(env: Env, photoIds: string[]): Promise<void> {
   for (const photoId of photoIds) if (!linked.has(photoId)) await demotePhoto(env.PHOTOS, photoId);
 }
 
-function buildApplicationInsert(db: D1Database, id: string, now: string, app: ValidApplication): D1PreparedStatement {
+function buildApplicationInsert(db: D1Database, id: string, now: string, app: ValidApplication, hubColumns: boolean): D1PreparedStatement {
+  // Sans les colonnes de 0012, rien n'est perdu : les réponses rejoignent la présentation.
+  const motivation = hubColumns
+    ? app.motivation
+    : [
+        app.motivation,
+        app.ambition && `Projet ou ambition : ${app.ambition}`,
+        app.seeking.length && `Cherche : ${app.seeking.join(", ")}`,
+        (app.offering.length || app.offeringDetails) && `Peut offrir : ${[...app.offering, app.offeringDetails].filter(Boolean).join(", ")}`,
+        app.consentPublication && `Accord de principe pour un profil publié : ${now}`,
+        app.consentIntroduction && `Accord pour des mises en relation au cas par cas : ${now}`,
+      ]
+        .filter(Boolean)
+        .join("\n\n") || null;
   const columns: [string, unknown][] = [
     ["id", id],
     ["created_at", now],
@@ -231,12 +252,23 @@ function buildApplicationInsert(db: D1Database, id: string, now: string, app: Va
     ["portfolio_links", app.portfolioLinks.length ? app.portfolioLinks.join("\n") : null],
     ["mobility", app.mobility],
     ["desired_projects", JSON.stringify(app.desiredProjects)],
-    ["motivation", app.motivation],
+    ["motivation", motivation],
+    ["availability", app.availability],
     ["accuracy_confirmed", 1],
     ["privacy_notice_version", app.privacyNoticeVersion],
     ["submission_lang", app.lang],
     ["submission_id", app.submissionId],
   ];
+  if (hubColumns) {
+    columns.push(
+      ["ambition", app.ambition],
+      ["seeking", app.seeking.length ? JSON.stringify(app.seeking) : null],
+      ["offering", app.offering.length ? JSON.stringify(app.offering) : null],
+      ["offering_details", app.offeringDetails],
+      ["consent_publication", app.consentPublication ? now : null],
+      ["consent_introduction", app.consentIntroduction ? now : null],
+    );
+  }
   const names = columns.map(([name]) => name).join(", ");
   const placeholders = columns.map(() => "?").join(", ");
   return db.prepare(`INSERT INTO applications (${names}) VALUES (${placeholders})`).bind(...columns.map(([, value]) => value));

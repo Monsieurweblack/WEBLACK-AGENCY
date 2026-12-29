@@ -6,15 +6,18 @@ import {
   EYE_COLORS,
   HAIR_COLORS,
   LANGUAGES,
+  LEGACY_CATEGORIES,
   MAX_LANGUAGES,
   MEASUREMENT_LIMITS,
   MOBILITY_OPTIONS,
+  MODEL_CATEGORIES,
   PROJECT_TYPES,
   SHOE_SIZE_LIMITS,
   SHOE_SYSTEMS,
   TALENT_CATEGORIES,
   TEXT_LIMITS,
 } from "./talentOptions.ts";
+import { OFFERING, SEEKING } from "./inquiryOptions.ts";
 
 /**
  * Validation serveur — la seule qui fasse foi. Le formulaire valide aussi,
@@ -259,7 +262,7 @@ export function parseApplication(raw: unknown, minorsAllowed: boolean, today = n
 
   // --- 02 · Profil professionnel --------------------------------------------
 
-  const category = requiredChoice("category", TALENT_CATEGORIES);
+  const category = requiredChoice("category", [...TALENT_CATEGORIES, ...LEGACY_CATEGORIES]);
   let categoryOther: string | null = null;
   if (category === "other") {
     // Réponse conditionnelle : « Autre » n'a de sens qu'avec sa précision.
@@ -311,7 +314,11 @@ export function parseApplication(raw: unknown, minorsAllowed: boolean, today = n
 
   // --- 04 · Photos -----------------------------------------------------------
   // Forme seulement : l'existence réelle de chaque photo est vérifiée par
-  // submit.ts, qui seul a accès au stockage.
+  // submit.ts, qui seul a accès au stockage. Les trois photos ne sont exigées
+  // que des mannequins et modèles ; les autres montrent leur travail, par un
+  // lien ou par une image.
+
+  const model = category !== undefined && MODEL_CATEGORIES.includes(category);
 
   const photoIds: { role: PhotoRole; id: string }[] = [];
   const photosValue = input.photoIds;
@@ -321,6 +328,7 @@ export function parseApplication(raw: unknown, minorsAllowed: boolean, today = n
     const photos = photosValue as Record<string, unknown>;
     for (const role of REQUIRED_PHOTO_ROLES) {
       const ids = photos[role];
+      if (!model && category !== undefined && (ids === undefined || (Array.isArray(ids) && ids.length === 0))) continue;
       if (!Array.isArray(ids) || ids.length !== 1 || typeof ids[0] !== "string" || !PHOTO_ID_RE.test(ids[0])) {
         fail(`photo.${role}`, "required");
       } else photoIds.push({ role, id: ids[0] });
@@ -333,6 +341,9 @@ export function parseApplication(raw: unknown, minorsAllowed: boolean, today = n
       else for (const id of extra as string[]) photoIds.push({ role: "extra", id });
     }
     if (new Set(photoIds.map((p) => p.id)).size !== photoIds.length) fail("photoIds", "duplicate");
+    if (category !== undefined && !model && photoIds.length === 0 && portfolioLinks.length === 0 && !errors.some((e) => e.field === "photo.extra" || e.field === "portfolioLinks")) {
+      fail("photo.extra", "required");
+    }
   }
 
   // --- 05 · Disponibilités et confirmation ----------------------------------
@@ -345,6 +356,17 @@ export function parseApplication(raw: unknown, minorsAllowed: boolean, today = n
   const mobility = requiredChoice("mobility", MOBILITY_OPTIONS);
   const desiredProjects = choiceList("desiredProjects", PROJECT_TYPES, PROJECT_TYPES.length);
   const motivation = optionalText("motivation", TEXT_LIMITS.motivation);
+
+  // Exigés par le formulaire, tolérés absents ici : une page ouverte avant
+  // leur ajout doit pouvoir aboutir.
+  const ambition = optionalText("ambition", TEXT_LIMITS.ambition);
+  const seeking = choiceList("seeking", SEEKING, SEEKING.length);
+  const offering = choiceList("offering", OFFERING, OFFERING.length);
+  const offeringDetails = optionalText("offeringDetails", TEXT_LIMITS.offeringDetails);
+  const availability = optionalText("availability", TEXT_LIMITS.availability);
+  // Seul un « true » explicite vaut accord.
+  const consentPublication = input.consentPublication === true;
+  const consentIntroduction = input.consentIntroduction === true;
 
   if (input.accuracyConfirmed !== true) fail("accuracyConfirmed", "required");
   if (input.privacyNoticeAccepted !== true) fail("privacyNoticeAccepted", "required");
@@ -392,6 +414,13 @@ export function parseApplication(raw: unknown, minorsAllowed: boolean, today = n
       mobility,
       desiredProjects,
       motivation,
+      ambition,
+      seeking,
+      offering,
+      offeringDetails,
+      availability,
+      consentPublication,
+      consentIntroduction,
       privacyNoticeVersion,
     },
   };

@@ -30,9 +30,10 @@ export function shouldShow(when: string | null, state: PublicState): boolean | n
   return null;
 }
 
-const PATH_RE = /^(?:\/en-ce-moment(?:\/opportunites\/([a-z0-9-]+))?|(\/en)\/whats-on(?:\/opportunities\/([a-z0-9-]+))?)\/?$/;
+/** Les rubriques sœurs (rendez-vous, replays) ont deux segments : elles ne correspondent pas et passent telles quelles. */
+const PATH_RE = /^(?:\/opportunites(?:\/([a-z0-9-]+))?|(\/en)\/opportunities(?:\/([a-z0-9-]+))?)\/?$/;
 
-/** La page « En ce moment » (slug absent) ou une fiche d'opportunité, dans l'une des deux langues. */
+/** La page Opportunités (slug absent) ou une fiche d'opportunité, dans l'une des deux langues. */
 export function parseOpportunityPath(pathname: string): { lang: "fr" | "en"; slug?: string } | null {
   const m = PATH_RE.exec(pathname);
   if (!m) return null;

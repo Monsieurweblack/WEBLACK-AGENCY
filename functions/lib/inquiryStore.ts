@@ -12,7 +12,8 @@
  */
 import { CONTACT_EMAIL } from "../../src/lib/contact.ts";
 import { sendEmail } from "./email.ts";
-import { INQUIRY_RETENTION_DAYS, inquiryReference, type InquiryStatus } from "./inquiryOptions.ts";
+import { BRIEF_OPTIONS, detailLines, INTENT_LABELS, parseDetails } from "../../src/lib/start-options.ts";
+import { INQUIRY_RETENTION_DAYS, inquiryReference, isIntent, type Details, type Intent, type InquiryStatus } from "./inquiryOptions.ts";
 import type { ValidInquiry } from "./inquiryValidation.ts";
 
 export interface InquiryEnv {
@@ -30,6 +31,9 @@ export interface InquiryRow {
   updated_at: string;
   status: InquiryStatus;
   lang: string;
+  intent?: string | null;
+  details?: string | null;
+  confirm_status?: string | null;
   division: string;
   service: string;
   full_name: string;
@@ -53,39 +57,53 @@ export async function findBySubmission(db: D1Database, submissionId: string): Pr
   return db.prepare(`SELECT id, reference FROM business_inquiries WHERE submission_id = ?`).bind(submissionId).first();
 }
 
+export const rowIntent = (row: Pick<InquiryRow, "intent">): Intent => (isIntent(row.intent) ? row.intent : "organisation");
+
+export const rowDetails = (row: Pick<InquiryRow, "details">): Details => parseDetails(row.details);
+
+/** La migration 0012 n'est pas encore appliquée à cette base. */
+const missingColumn = (error: unknown) => /no column named|no such column/i.test(String(error));
+
 /** Enregistre la demande. Renvoie la référence, ou celle déjà attribuée à ce même formulaire (double envoi). */
 export async function insertInquiry(db: D1Database, inquiry: ValidInquiry, now = new Date()): Promise<{ id: string; reference: string; duplicate: boolean }> {
   const id = crypto.randomUUID();
   const reference = inquiryReference(id);
   const iso = now.toISOString();
+  const base: Record<string, string | null> = {
+    id,
+    reference,
+    submission_id: inquiry.submissionId,
+    created_at: iso,
+    updated_at: iso,
+    status: "NEW",
+    lang: inquiry.lang,
+    division: inquiry.division,
+    service: inquiry.service,
+    full_name: inquiry.fullName,
+    email: inquiry.email,
+    organisation: inquiry.organisation,
+    country: inquiry.country,
+    description: inquiry.description,
+    timeline: inquiry.timeline,
+    budget: inquiry.budget,
+    channel: inquiry.channel,
+    entry_point: inquiry.entryPoint,
+    utm_medium: inquiry.utmMedium,
+    utm_campaign: inquiry.utmCampaign,
+  };
+  const write = (row: Record<string, string | null>) => {
+    const columns = Object.keys(row);
+    return db.prepare(`INSERT INTO business_inquiries (${columns.join(", ")}) VALUES (${columns.map(() => "?").join(", ")})`).bind(...Object.values(row)).run();
+  };
   try {
-    await db
-      .prepare(
-        `INSERT INTO business_inquiries (id, reference, submission_id, created_at, updated_at, status, lang, division, service, full_name, email, organisation, country, description, timeline, budget, channel, entry_point, utm_medium, utm_campaign)
-         VALUES (?, ?, ?, ?, ?, 'NEW', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      )
-      .bind(
-        id,
-        reference,
-        inquiry.submissionId,
-        iso,
-        iso,
-        inquiry.lang,
-        inquiry.division,
-        inquiry.service,
-        inquiry.fullName,
-        inquiry.email,
-        inquiry.organisation,
-        inquiry.country,
-        inquiry.description,
-        inquiry.timeline,
-        inquiry.budget,
-        inquiry.channel,
-        inquiry.entryPoint,
-        inquiry.utmMedium,
-        inquiry.utmCampaign,
-      )
-      .run();
+    try {
+      await write({ ...base, intent: inquiry.intent, details: JSON.stringify(inquiry.details) });
+    } catch (error) {
+      if (!missingColumn(error)) throw error;
+      // Base encore sans la migration 0012 : rien n'est perdu, les réponses passent en tête de la description.
+      const lines = [`Intention : ${INTENT_LABELS.fr[inquiry.intent]}`, ...detailLines(inquiry.details, "fr").map(([label, value]) => `${label} : ${value}`)];
+      await write({ ...base, description: `${lines.join("\n")}\n\n${inquiry.description}` });
+    }
   } catch (error) {
     // Deux envois simultanés du même formulaire : l'index unique a tranché,
     // on renvoie la demande gagnante plutôt qu'une erreur.
@@ -98,29 +116,24 @@ export async function insertInquiry(db: D1Database, inquiry: ValidInquiry, now =
   return { id, reference, duplicate: false };
 }
 
-const DIVISION_LABELS: Record<string, string> = {
-  talent: "WEBLACK TALENTS",
-  creative: "WEBLACK CRÉATIF",
-  consulting: "WEBLACK CONSULTING",
-  unsure: "À orienter",
-};
-
 export function notificationText(row: InquiryRow): string {
+  const label = (list: "timeline" | "budget", value: string) => (BRIEF_OPTIONS.fr[list] as Record<string, string>)[value] ?? value;
   return [
-    `Nouvelle demande commerciale — ${row.reference}`,
+    `Nouvelle demande — ${row.reference}`,
     "",
-    `Division : ${DIVISION_LABELS[row.division] ?? row.division}`,
-    `Prestation : ${row.service}`,
+    `Intention : ${INTENT_LABELS.fr[rowIntent(row)]}`,
+    ...detailLines(rowDetails(row), "fr").map(([name, value]) => `${name} : ${value}`),
+    row.service !== "other" ? `Offre : ${row.division} / ${row.service}` : null,
     `Nom : ${row.full_name}`,
     `E-mail : ${row.email}`,
     row.organisation ? `Organisation : ${row.organisation}` : null,
     `Pays : ${row.country}`,
-    row.timeline ? `Échéance indicative : ${row.timeline}` : null,
-    row.budget ? `Budget indicatif : ${row.budget}` : null,
+    row.timeline ? `Échéance indicative : ${label("timeline", row.timeline)}` : null,
+    row.budget ? `Budget indicatif : ${label("budget", row.budget)}` : null,
     `Origine : ${row.channel}${row.entry_point ? ` · entrée ${row.entry_point}` : ""}${row.utm_campaign ? ` · campagne ${row.utm_campaign}` : ""}`,
     `Reçue le : ${row.created_at}`,
     "",
-    "Projet :",
+    "Description :",
     row.description,
     "",
     "Suivi et statut : https://weblack.fr/admin/demandes/",
@@ -150,7 +163,7 @@ export async function notifyInquiry(env: InquiryEnv, id: string, { force = false
     from: env.RESEND_FROM,
     to: env.BUSINESS_INQUIRY_NOTIFY_EMAIL || CONTACT_EMAIL,
     replyTo: row.email,
-    subject: `[WEBLACK] Demande ${row.reference} — ${DIVISION_LABELS[row.division] ?? row.division}`,
+    subject: `[WEBLACK] Demande ${row.reference} — ${INTENT_LABELS.fr[rowIntent(row)]}`,
     text: notificationText(row),
     idempotencyKey: `inquiry-notify-${row.id}`,
   });
@@ -167,6 +180,60 @@ export async function notifyInquiry(env: InquiryEnv, id: string, { force = false
     .bind(result.error.slice(0, 80), id)
     .run();
   return "failed";
+}
+
+/**
+ * Accusé de réception au visiteur : la référence et un texte fixe, rien de ce
+ * qu'il a saisi (le formulaire ne peut donc pas servir à écrire à un tiers).
+ * Un refus du fournisseur ne remet jamais la demande en cause.
+ */
+export function confirmationEmail(row: Pick<InquiryRow, "reference" | "lang" | "intent">): { subject: string; text: string } {
+  const intent = rowIntent(row);
+  return row.lang === "en"
+    ? {
+        subject: `WEBLACK — Request ${row.reference} received`,
+        text: [
+          "Hello,",
+          `We have received your request (${INTENT_LABELS.en[intent].toLowerCase()}). Its reference: ${row.reference}.`,
+          intent === "opportunity" ? "An opportunity is published only after review by WEBLACK." : "The team reviews every request, then comes back to you to clarify the scope.",
+          `Keep this reference for any exchange with us: ${CONTACT_EMAIL}.`,
+          "You can ask for this request to be deleted at any time by writing to the same address.",
+          "WEBLACK — https://weblack.fr/en/",
+        ].join("\n\n"),
+      }
+    : {
+        subject: `WEBLACK — Demande ${row.reference} reçue`,
+        text: [
+          "Bonjour,",
+          `Nous avons bien reçu votre demande (${INTENT_LABELS.fr[intent].toLowerCase()}). Sa référence : ${row.reference}.`,
+          intent === "opportunity" ? "Une opportunité n’est publiée qu’après examen par WEBLACK." : "L’équipe étudie chaque demande, puis revient vers vous pour en préciser le cadre.",
+          `Conservez cette référence pour tout échange avec nous : ${CONTACT_EMAIL}.`,
+          "Vous pouvez demander l’effacement de cette demande à tout moment en écrivant à la même adresse.",
+          "WEBLACK — https://weblack.fr/",
+        ].join("\n\n"),
+      };
+}
+
+export async function confirmInquiry(env: InquiryEnv, id: string): Promise<NotifyOutcome> {
+  if (!env.NEWSLETTER_API_KEY || !env.RESEND_FROM) return "not_configured";
+  const row = await env.DB.prepare(`SELECT * FROM business_inquiries WHERE id = ?`).bind(id).first<InquiryRow>();
+  if (!row) return "skipped";
+  const result = await sendEmail({
+    apiKey: env.NEWSLETTER_API_KEY,
+    from: env.RESEND_FROM,
+    to: row.email,
+    replyTo: CONTACT_EMAIL,
+    ...confirmationEmail(row),
+    idempotencyKey: `inquiry-confirm-${row.id}`,
+  });
+  const outcome = result.ok ? "sent" : "failed";
+  await env.DB.prepare(`UPDATE business_inquiries SET confirm_status = ? WHERE id = ?`)
+    .bind(outcome, id)
+    .run()
+    .catch((error: unknown) => {
+      if (!missingColumn(error)) throw error;
+    });
+  return outcome;
 }
 
 export const MAX_NOTIFY_ATTEMPTS = 5;

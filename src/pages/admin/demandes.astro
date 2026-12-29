@@ -15,12 +15,12 @@ import "../../styles/admin.css";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Demandes commerciales — Administration WEBLACK</title>
+    <title>Projets, opportunités et organisations — Administration WEBLACK</title>
   </head>
   <body class="nuit min-h-screen bg-(--color-ink) text-(--color-paper)">
     <div class="mx-auto max-w-6xl px-6 py-16 md:px-10">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
-        <h1 class="font-display text-3xl">Demandes commerciales</h1>
+        <h1 class="font-display text-3xl">Projets, opportunités, organisations</h1>
         <nav class="flex gap-6" aria-label="Administration">
           <a href="/admin/" class="label-tracked text-(--color-paper)/50 hover:text-(--color-gold)">Tableau de bord</a>
           <a href="/admin/candidatures/" class="label-tracked text-(--color-paper)/50 hover:text-(--color-gold)">Candidatures Talent</a>
@@ -40,7 +40,10 @@ import "../../styles/admin.css";
 
       <div id="dashboard" hidden class="mt-10">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-(--color-line) pb-4">
-          <div class="flex flex-wrap gap-2" id="status-filters"></div>
+          <div class="space-y-3">
+            <div class="flex flex-wrap gap-2" id="intent-filters" role="group" aria-label="Filtrer par intention"></div>
+            <div class="flex flex-wrap gap-2" id="status-filters" role="group" aria-label="Filtrer par statut"></div>
+          </div>
           <button id="logout-button" class="label-tracked text-(--color-paper)/50 hover:text-(--color-gold)">Déconnexion</button>
         </div>
         <p id="list-meta" class="mt-4 text-sm text-(--color-paper)/50" role="status" aria-live="polite"></p>
@@ -51,7 +54,7 @@ import "../../styles/admin.css";
               <tr class="border-b border-(--color-line)">
                 <th class="py-3 pr-4 font-semibold">Réf.</th>
                 <th class="py-3 pr-4 font-semibold">Reçue</th>
-                <th class="py-3 pr-4 font-semibold">Division</th>
+                <th class="py-3 pr-4 font-semibold">Intention</th>
                 <th class="py-3 pr-4 font-semibold">Contact</th>
                 <th class="py-3 pr-4 font-semibold">Origine</th>
                 <th class="py-3 pr-4 font-semibold">Statut</th>

@@ -2,7 +2,7 @@
  * Tableau de bord de direction (/admin/). Tout texte venu des données est
  * inséré par textContent, jamais en HTML.
  */
-import { INQUIRY_COPY } from "../../lib/inquiry-copy";
+import { INTENT_LABELS } from "../../lib/start-options.ts";
 
 const LEAD_STATUS: Record<string, string> = {
   NEW: "Nouveau",
@@ -45,7 +45,7 @@ const SEGMENT: Record<string, string> = {
   prospect: "Prospect",
   client: "Client",
 };
-const divisions = INQUIRY_COPY.fr.divisions as Record<string, string>;
+const intents: Record<string, string> = INTENT_LABELS.fr;
 
 type Count = { key: string | null; n: number };
 
@@ -56,7 +56,7 @@ interface Metrics {
     total: number;
     last30Days: number;
     byStatus: Count[];
-    byDivision: Count[];
+    byIntent: Count[];
     byChannel: Count[];
     winRate: number | null;
     closed: { won: number; lost: number };
@@ -161,7 +161,7 @@ export function initAdminDashboard() {
       kpi("Gagné (estimé)", eur(b.estimatedWonEur ?? 0), "Valeurs estimées, pas un chiffre d'affaires facturé"),
     );
     counts($("business-status"), b.byStatus, LEAD_STATUS);
-    counts($("business-division"), b.byDivision, divisions);
+    counts($("business-intent"), b.byIntent, intents);
     counts($("business-channel"), b.byChannel, {});
     $("followups").replaceChildren(
       ...(b.followUpsDue.length

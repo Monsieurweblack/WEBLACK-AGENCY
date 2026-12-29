@@ -7,10 +7,13 @@
  * en D1.
  */
 
-export const TALENT_CATEGORIES = ["runway", "commercial", "photo", "editorial", "creative", "other"] as const;
-export type TalentCategory = (typeof TALENT_CATEGORIES)[number];
+/** Liste extensible : ajouter un code ici, puis son libellé dans ui.ts. « other » ouvre un champ libre. */
+export const TALENT_CATEGORIES = ["runway", "commercial", "photo", "editorial", "designer", "artist", "photographer", "stylist", "other"] as const;
+/** Codes qui ne sont plus proposés, mais que portent des dossiers reçus : toujours acceptés, lus et filtrables. */
+export const LEGACY_CATEGORIES = ["creative"] as const;
+export type TalentCategory = (typeof TALENT_CATEGORIES)[number] | (typeof LEGACY_CATEGORIES)[number];
 
-/** Catégories pour lesquelles les mensurations complètes ont une utilité de casting. */
+/** Mannequins et modèles : les trois photos sont exigées et les mensurations, facultatives, ont une utilité de casting. */
 export const MODEL_CATEGORIES: readonly TalentCategory[] = ["runway", "commercial", "photo", "editorial"];
 
 /** Codes conservés depuis la première version (dossiers déjà compatibles) ; "some_experience" est libellé « Intermédiaire ». */
@@ -100,6 +103,9 @@ export const TEXT_LIMITS = {
   portfolioLink: 300,
   portfolioLinksCount: 5,
   motivation: 1500,
+  ambition: 1500,
+  offeringDetails: 300,
+  availability: 280,
 } as const;
 
 export const MAX_LANGUAGES = 12;

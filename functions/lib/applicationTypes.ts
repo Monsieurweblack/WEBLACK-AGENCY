@@ -94,6 +94,16 @@ export interface ValidApplication {
   desiredProjects: ProjectType[];
   motivation: string | null;
 
+  /** Mise en relation : ce que le talent veut faire, ce qu'il cherche, ce qu'il peut offrir aux autres. */
+  ambition: string | null;
+  seeking: string[];
+  offering: string[];
+  offeringDetails: string | null;
+  availability: string | null;
+  /** Accords distincts et facultatifs : ils n'autorisent aucune publication ni mise en relation automatique. */
+  consentPublication: boolean;
+  consentIntroduction: boolean;
+
   privacyNoticeVersion: string;
 }
 
@@ -148,4 +158,11 @@ export interface ApplicationRecord {
   submission_lang: string | null;
   // migrations/0003
   submission_id: string | null;
+  // migrations/0012
+  ambition?: string | null;
+  seeking?: string | null;
+  offering?: string | null;
+  offering_details?: string | null;
+  consent_publication?: string | null;
+  consent_introduction?: string | null;
 }
