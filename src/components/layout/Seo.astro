@@ -3,7 +3,7 @@ import { useTranslations, resolveTranslations, type Lang, type TranslationMap } 
 import { LOCALES, defaultLocale, ogLocaleFor } from "../../i18n/locales";
 import { localizedPath } from "../../i18n/utils";
 import { breadcrumb } from "../../lib/breadcrumb";
-import { DIVISION_COPY, DIVISION_ORDER } from "../../lib/divisions";
+import { ORG_COPY } from "../../lib/organisations";
 import { SOCIAL_LINKS } from "../../lib/social";
 import type { SiteSettingsData } from "../../lib/content";
 
@@ -51,7 +51,9 @@ const { lang, title, description, image, imageAlt, noindex = false, translations
 const t = useTranslations(lang);
 
 const pageTitle = title ? `${title} — WEBLACK` : t("seo.default.title");
-const pageDescription = description ?? t("seo.default.description");
+/** Une description de Sanity peut être longue : coupée au mot, pour rester lisible dans les résultats. */
+const clip = (text: string, max = 165) => (text.length <= max ? text : `${text.slice(0, max - 1).replace(/[\s,;:.–—-]+\S*$/u, "")}…`);
+const pageDescription = clip((description ?? t("seo.default.description")).replace(/\s+/g, " ").trim());
 const DEFAULT_OG_IMAGE = lang === "fr" ? "/photos/og-weblack-fr.jpg" : "/photos/og-weblack-en.jpg";
 const ogImage = new URL(image ?? siteSettings?.ogImage?.url ?? DEFAULT_OG_IMAGE, Astro.site);
 const isDefaultOgImage = !image;
@@ -91,8 +93,7 @@ const sameAs = [
  * Deux objets plats coexistaient ici, sans lien entre eux : un moteur — ou
  * un modèle de langage qui cite des sources — n'en tirait qu'un nom et une
  * URL. Un `@graph` avec des `@id` dit autre chose : que ce site est publié
- * par cette organisation, qu'elle a été fondée par cette personne, qu'elle
- * opère dans ces régions et exerce ces trois métiers. C'est ce maillage qui
+ * par cette organisation, et qu'elle a été fondée par cette personne. C'est ce maillage qui
  * se cite, pas une fiche isolée.
  *
  * Ce qui n'y figure pas est volontaire. Aucune adresse postale, aucun
@@ -136,7 +137,7 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfessionalService",
+      "@type": "Organization",
       "@id": ORG_ID,
       name: siteSettings?.siteName ?? "WEBLACK",
       url: homeUrl,
@@ -147,48 +148,19 @@ const structuredData = {
       founder: { "@id": FOUNDER_ID },
       sameAs,
       inLanguage: schemaLang,
-      // L'aire d'activité, dans le sens du positionnement : une vision
-      // africaine et afro-descendante portée à l'international — de
-      // l'Afrique vers le monde. Le continent est nommé comme origine du
-      // regard, « Worldwide » comme portée réelle ; l'agence ne se limite
-      // à aucun marché.
-      areaServed: [
-        { "@type": "Continent", name: lang === "en" ? "Africa" : "Afrique" },
-        { "@type": "Place", name: "Worldwide" },
-      ],
-      // `knowsAbout` est ce sur quoi un moteur génératif s'appuie pour citer
-      // une organisation à propos d'un sujet. La perspective culturelle y a
-      // donc sa place au même titre que les métiers — et les termes suivent
-      // la langue de la page : une liste française sur la version anglaise
-      // ne serait rapprochée d'aucune question posée en anglais.
+      // Un réseau ouvert au monde entier : aucune ville d'ancrage n'est annoncée.
+      areaServed: { "@type": "Place", name: "Worldwide" },
+      // Les termes suivent la langue de la page.
       knowsAbout:
         lang === "en"
-          ? [
-              "Art direction",
-              "Talent management",
-              "Brand strategy",
-              "Fashion",
-              "Content production",
-              "Cultural intelligence",
-              "African and Afro-descendant creation",
-              "African creative industries",
-            ]
-          : [
-              "Direction artistique",
-              "Management de talents",
-              "Stratégie de marque",
-              "Mode",
-              "Production de contenu",
-              "Intelligence culturelle",
-              "Création africaine et afro-descendante",
-              "Industries créatives africaines",
-            ],
-            hasOfferCatalog: {
+          ? ["Creative talent", "Casting", "Creative direction", "Brand strategy", "Fashion", "Content production", "Cultural intelligence"]
+          : ["Talents créatifs", "Casting", "Direction créative", "Stratégie de marque", "Mode", "Production de contenu", "Intelligence culturelle"],
+      hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: siteSettings?.siteName ?? "WEBLACK",
-        itemListElement: DIVISION_ORDER.map((division) => ({
+        name: t("nav.organisations"),
+        itemListElement: ORG_COPY[lang].offers.map((offer) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: DIVISION_COPY[lang][division].name, url: new URL(localizedPath(lang, `/${division}`), Astro.site).toString() },
+          itemOffered: { "@type": "Service", name: offer.name, url: new URL(localizedPath(lang, "/organisations"), Astro.site).toString() },
         })),
       },
     },

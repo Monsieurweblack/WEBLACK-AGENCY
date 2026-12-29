@@ -66,8 +66,8 @@ export class GroundedModel implements ModelProvider {
 
     if (i.skill === "assistant_meta") {
       parts.push(fr
-        ? "Je suis MALYA, l'intelligence de WEBLACK. Je peux présenter l'agence, ses trois divisions et sa méthode, vous orienter vers Talent, Creative ou Consulting, expliquer les opportunités publiées et vous aider à construire un brief de projet. Mes limites : je suis une IA, je ne recherche pas sur internet, je ne consulte que ma base documentaire (chaque information est datée, sourcée et classée par fiabilité) et je n'envoie jamais rien sans votre validation explicite."
-        : "I am MALYA, WEBLACK's intelligence. I can introduce the agency, its three divisions and its method, point you to Talent, Creative or Consulting, explain the published opportunities and help you build a project brief. My limits: I am an AI, I do not search the internet, I only use my documentary base (every item is dated, sourced and graded by reliability) and I never send anything without your explicit confirmation.");
+        ? "Je suis MALYA, l'intelligence de WEBLACK. Je peux présenter le hub et sa méthode, vous orienter vers le réseau de talents, un projet ou une collaboration, expliquer les opportunités publiées et vous aider à construire un brief de projet. Mes limites : je suis une IA, je ne recherche pas sur internet, je ne consulte que ma base documentaire (chaque information est datée, sourcée et classée par fiabilité) et je n'envoie jamais rien sans votre validation explicite."
+        : "I am MALYA, WEBLACK's intelligence. I can introduce the hub and its method, point you to the talent network, a project or a collaboration, explain the published opportunities and help you build a project brief. My limits: I am an AI, I do not search the internet, I only use my documentary base (every item is dated, sourced and graded by reliability) and I never send anything without your explicit confirmation.");
       return parts.join("\n\n");
     }
 
@@ -82,8 +82,8 @@ export class GroundedModel implements ModelProvider {
 
     if (i.skill === "general" && GREETING.test(q) && i.firstTurn) {
       parts.push(fr
-        ? "Bonjour, je suis MALYA, l'intelligence de WEBLACK. Dites-moi librement ce que vous cherchez : présenter un projet, candidater comme talent, comprendre nos divisions ou une opportunité publiée."
-        : "Hello, I am MALYA, WEBLACK's intelligence. Tell me freely what you are looking for: presenting a project, applying as talent, understanding our divisions or a published opportunity.");
+        ? "Bonjour, je suis MALYA, l'intelligence de WEBLACK. Dites-moi librement ce que vous cherchez : présenter un projet, candidater comme talent, comprendre ce que fait WEBLACK ou une opportunité publiée."
+        : "Hello, I am MALYA, WEBLACK's intelligence. Tell me freely what you are looking for: presenting a project, applying as talent, understanding what WEBLACK does or a published opportunity.");
       return parts.join("\n\n");
     }
 
@@ -107,7 +107,7 @@ export class GroundedModel implements ModelProvider {
 
   private tail(i: ModelInput): string {
     const fr = i.lang === "fr";
-    if (i.skill === "talent_guidance") return fr ? "Vous pouvez déposer votre candidature sur la page Talent ; je peux vous aider à préparer ce que vous y direz." : "You can apply on the Talent page; I can help you prepare what you will say there.";
+    if (i.skill === "talent_guidance") return fr ? "Vous pouvez déposer votre candidature sur la page Rejoindre le réseau ; je peux vous aider à préparer ce que vous y direz." : "You can apply on the Join the network page; I can help you prepare what you will say there.";
     if (i.skill === "consulting" || i.skill === "creative_brief") return fr ? "Si vous avez un projet en tête, le Project Builder transforme vos idées en brief exploitable." : "If you have a project in mind, the Project Builder turns your ideas into a usable brief.";
     return "";
   }

@@ -8,6 +8,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { designPreview } from './scripts/lib/design-preview.mjs';
 import { pruneInlineCss } from './scripts/lib/prune-css.mjs';
+import { typographieFinale } from './scripts/lib/typographie.mjs';
 
 // https://astro.build/config
 const NOINDEX_PATHS = ['/404/', '/en/404/', '/admin/', '/admin/candidatures/', '/admin/demandes/', '/espace/', '/en/espace/', '/malya/', '/en/malya/', '/apercu/systeme/', '/apercu/core/'];
@@ -50,11 +51,11 @@ function loadEnv() {
 const SITEMAP_ROUTES = {
   journal: { fr: '/journal/', en: '/en/journal/' },
   work: { fr: '/projets/', en: '/en/projects/' },
-  talent: { fr: '/talent/', en: '/en/talent/' },
+  talent: { fr: '/talents/', en: '/en/talents/' },
   boutiqueProduct: { fr: '/showroom/', en: '/en/showroom/' },
-  event: { fr: '/en-ce-moment/rendez-vous/', en: '/en/whats-on/events/' },
-  opportunity: { fr: '/en-ce-moment/opportunites/', en: '/en/whats-on/opportunities/' },
-  live: { fr: '/en-ce-moment/replays/', en: '/en/whats-on/replays/' },
+  event: { fr: '/opportunites/rendez-vous/', en: '/en/opportunities/events/' },
+  opportunity: { fr: '/opportunites/', en: '/en/opportunities/' },
+  live: { fr: '/opportunites/replays/', en: '/en/opportunities/replays/' },
 };
 /** Pages de rubrique datées par leur contenu le plus récent. */
 const SITEMAP_INDEXES = new Set(['journal', 'work', 'boutiqueProduct']);
@@ -164,6 +165,7 @@ export default defineConfig({
     designPreview(),
     // Après toutes les autres : retire de chaque page le CSS qui ne peut pas s'y appliquer.
     pruneInlineCss(),
+    typographieFinale(),
   ],
   i18n: {
     locales: ['fr', 'en'],

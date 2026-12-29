@@ -1,4 +1,4 @@
-# Déploiement — WEBLACK L'Agence
+# Déploiement — WEBLACK
 
 Le site est un site **statique** généré par Astro (`npm run build` → dossier `dist/`). Aucun serveur Node n'est nécessaire en production : n'importe quel hébergement de fichiers statiques convient.
 
@@ -94,6 +94,8 @@ Pour arrêter la reconstruction quotidienne : `npx wrangler delete --name weblac
 **Ouverture de la campagne** : uniquement `applicationsOpen` du document Sanity `talentApplicationSettings`. `minorsAllowed` doit rester `false`. Si Sanity ne répond pas, le formulaire refuse l'envoi (« service momentanément indisponible ») — jamais ouvert par défaut.
 
 **Migrations D1** (`migrations/`) : toujours additives, appliquées en production AVANT de pousser le code qui en dépend, avec un point de restauration relevé au préalable (`npx wrangler d1 time-travel info weblack-talent-applications`).
+
+**À appliquer avant la mise en ligne du hub de talents** : `migrations/0012_hub_intents.sql` (intentions de `/commencer/`, champs de mise en relation, consentements). Aperçu d'abord, puis production, par `npx wrangler d1 migrations apply <base> --remote`. Sans elle, les envois sont tout de même enregistrés, mais les nouvelles réponses arrivent dans le texte libre et l'administration ne distingue pas les intentions. Champs du Studio : `docs/hub-talents.md`.
 
 **E-mails** (Resend, même compte que la newsletter) :
 - Clé : secret Cloudflare `NEWSLETTER_API_KEY` (jamais dans le dépôt).

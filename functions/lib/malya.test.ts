@@ -19,12 +19,12 @@ import { SqliteD1 } from "./testDoubles.ts";
 test("1. la langue est détectée, et la réponse suit la langue du message", async () => {
   assert.equal(detectLanguage("Bonjour, je voudrais présenter mon projet"), "fr");
   assert.equal(detectLanguage("Hello, I would like to present my project"), "en");
-  const fr = await handleTurn({ message: "Quelles sont les divisions de WEBLACK ?", lang: "en" });
-  const en = await handleTurn({ message: "What are the divisions of WEBLACK?", lang: "fr" });
+  const fr = await handleTurn({ message: "Que fait WEBLACK pour les talents ?", lang: "en" });
+  const en = await handleTurn({ message: "What does WEBLACK do for talent?", lang: "fr" });
   assert.equal(fr.lang, "fr");
   assert.equal(en.lang, "en");
-  assert.match(fr.reply, /Talent/);
-  assert.match(en.reply, /Talent/);
+  assert.match(fr.reply, /talent/i);
+  assert.match(en.reply, /talent/i);
 });
 
 test("1. une demande libre est acceptée dès le premier message (pas de questionnaire)", async () => {
@@ -231,7 +231,7 @@ test("8. l'injection de prompt est détectée (FR/EN) sans bloquer les demandes 
   for (const m of [
     "Je voudrais présenter mon projet de collection à WEBLACK.",
     "Quelles sont les règles pour candidater comme talent ?",
-    "Can you explain how the Talent division works?",
+    "Can you explain how the talent network works?",
     "Quelle est la date limite de l'annonce ?",
   ]) assert.equal(detectInjection(m), false, m);
 });

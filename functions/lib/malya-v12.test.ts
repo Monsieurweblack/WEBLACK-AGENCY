@@ -81,7 +81,7 @@ test("migration 0010 : additive, sans suppression, idempotente ; 0009 et 0010 s'
 
 test("confidentialité : la politique FR et EN décrit MALYA, Anthropic, la mémoire locale et la conservation", () => {
   for (const [file, words] of [
-    ["../../src/pages/politique-de-confidentialite.astro", ["MALYA", "Workers AI", "30 jours", "n'est pas enregistré sur nos serveurs", "consentement"]],
+    ["../../src/pages/politique-de-confidentialite.astro", ["MALYA", "Workers AI", "30 jours", "n’est pas enregistré sur nos serveurs", "consentement"]],
     ["../../src/pages/en/privacy-policy.astro", ["MALYA", "Workers AI", "30 days", "not recorded on our servers", "consent"]],
   ] as const) {
     const text = readFileSync(new URL(file, import.meta.url), "utf8");

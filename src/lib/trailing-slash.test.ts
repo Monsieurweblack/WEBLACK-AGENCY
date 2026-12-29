@@ -3,14 +3,14 @@ import { test } from "node:test";
 import { withTrailingSlash } from "./trailing-slash.ts";
 
 test("une route reçoit la barre finale, une seule fois", () => {
-  assert.equal(withTrailingSlash("/talent"), "/talent/");
-  assert.equal(withTrailingSlash("/talent/"), "/talent/");
+  assert.equal(withTrailingSlash("/talents"), "/talents/");
+  assert.equal(withTrailingSlash("/talents/"), "/talents/");
   assert.equal(withTrailingSlash("/"), "/");
 });
 
 test("requête et ancre restent après la barre", () => {
-  assert.equal(withTrailingSlash("/brief?from=header"), "/brief/?from=header");
-  assert.equal(withTrailingSlash("/brief/?from=header"), "/brief/?from=header");
+  assert.equal(withTrailingSlash("/commencer?from=header"), "/commencer/?from=header");
+  assert.equal(withTrailingSlash("/commencer/?from=header"), "/commencer/?from=header");
   assert.equal(withTrailingSlash("/about#equipe"), "/about/#equipe");
   assert.equal(withTrailingSlash("/#work"), "/#work");
 });

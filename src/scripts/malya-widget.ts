@@ -14,7 +14,7 @@ type Lang = "fr" | "en";
 let dialog: HTMLDialogElement | null = null;
 let controller: ChatController | null = null;
 
-const FROM_PATH: [RegExp, string][] = [[/\/talent(\/|$)/, "talent"], [/\/(candidater|apply)(\/|$)/, "talent"], [/\/(creatif|creative)(\/|$)/, "creative"], [/\/consulting(\/|$)/, "consulting"], [/\/(opportunites|opportunities)(\/|$)/, "opportunities"], [/\/contact(\/|$)/, "contact"]];
+const FROM_PATH: [RegExp, string][] = [[/\/talents(\/|$)/, "talent"], [/\/(candidater|apply)(\/|$)/, "talent"], [/\/organisations(\/|$)/, "creative"], [/\/(opportunites|opportunities)(\/|$)/, "opportunities"], [/\/contact(\/|$)/, "contact"]];
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", attrs: Record<string, string> = {}, text?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);

@@ -33,7 +33,7 @@ export interface AuditEvent {
 }
 
 const SUGGESTIONS: Record<SkillId, Record<Lang, string[]>> = {
-  weblack_info: { fr: ["Quelles sont les trois divisions ?", "Qu'est-ce que WEBLACK Perspective ?"], en: ["What are the three divisions?", "What is WEBLACK Perspective?"] },
+  weblack_info: { fr: ["Que fait WEBLACK ?", "Qu'est-ce que WEBLACK Perspective ?"], en: ["What does WEBLACK do?", "What is WEBLACK Perspective?"] },
   talent_guidance: { fr: ["Comment candidater comme talent ?", "Quelles collaborations WEBLACK a-t-elle menées ?"], en: ["How do I apply as talent?", "Which collaborations has WEBLACK run?"] },
   creative_brief: { fr: ["Je veux préparer un brief de campagne", "Quelles collaborations WEBLACK a-t-elle menées ?"], en: ["I want to prepare a campaign brief", "Which collaborations has WEBLACK run?"] },
   consulting: { fr: ["Construire un brief de stratégie de marque", "Qu'est-ce que WEBLACK Perspective ?"], en: ["Build a brand strategy brief", "What is WEBLACK Perspective?"] },

@@ -34,62 +34,65 @@ export const DOMAINS = [
 const BRIEF = { label: "Brief WEBLACK (fondateur)", kind: "owner-brief" as const };
 const INGESTED = "2026-11-24";
 const PROVENANCE = "Fourni par le fondateur dans le brief du projet ; repris sans modification de sens le 2026-11-24.";
+/** Repositionnement en hub de talents, texte du fondateur. */
+const REPOSITIONED = "2026-12-29";
+const PROVENANCE_HUB = "Fourni par le fondateur dans le texte de positionnement du 2026-12-29 ; repris sans modification de sens.";
 
 export const SEED: KnowledgeEntry[] = [
   {
     id: "weblack-identite",
     domain: "weblack",
-    title: { fr: "WEBLACK, agence créative", en: "WEBLACK, a creative agency" },
+    title: { fr: "WEBLACK, hub de talents créatifs", en: "WEBLACK, a hub for creative talent" },
     text: {
-      fr: "WEBLACK est une agence créative indépendante et internationale, fondée en 2010 par Deo-Gratias Kpodo (Founder & Creative Director). Elle relie talents, vision créative et pertinence culturelle pour construire des opportunités qui comptent, pour les marques comme pour les personnes.",
-      en: "WEBLACK is an independent, international creative agency founded in 2010 by Deo-Gratias Kpodo (Founder & Creative Director). It connects talent, creative vision and cultural relevance to build opportunities that matter, for brands and people alike.",
+      fr: "WEBLACK est un hub indépendant de talents créatifs, fondé en 2010 par Deo-Gratias Kpodo. Il repère des talents, les présente, les connecte entre eux et aux organisations qui peuvent faire exister leurs projets, et les accompagne jusqu’à la réalisation.",
+      en: "WEBLACK is an independent hub for creative talent, founded in 2010 by Deo-Gratias Kpodo. It scouts talent, presents it, connects it, talent to talent and talent to the organisations that can bring projects to life, and supports each project through to delivery.",
     },
-    keywords: ["weblack", "agence", "agency", "fondee", "founded", "2010", "fondateur", "founder", "kpodo", "qui", "who", "about", "propos"],
-    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: INGESTED, verifiedAt: INGESTED, nextReviewAt: "2027-05-24", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE,
+    keywords: ["weblack", "hub", "reseau", "network", "agence", "agency", "fondee", "founded", "2010", "fondateur", "founder", "kpodo", "qui", "who", "about", "propos"],
+    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-29", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_HUB,
   },
   {
     id: "weblack-vision",
     domain: "weblack",
-    title: { fr: "Vision africaine et afro-descendante", en: "African and Afro-descendant vision" },
+    title: { fr: "Un réseau ouvert au monde entier", en: "A network open to the whole world" },
     text: {
-      fr: "WEBLACK porte une vision africaine et afro-descendante, tournée vers l'international : de l'Afrique vers le monde. C'est une origine culturelle et un point de vue créatif assumés, pas une restriction d'audience ni de marché : l'agence travaille avec des marques, des institutions et des talents partout.",
-      en: "WEBLACK carries an African and Afro-descendant vision, turned toward the world: from Africa to the world. It is a cultural origin and a creative point of view, not a restriction of audience or market: the agency works with brands, institutions and talent everywhere.",
+      fr: "Né d’une vision africaine et afro-descendante, WEBLACK est ouvert aux talents du monde entier, avec une attention particulière pour ceux d’Afrique et de ses diasporas. L’origine n’est jamais un critère d’admission.",
+      en: "Born of an African and Afro-descendant vision, WEBLACK is open to talent from all over the world, with particular attention to talent from Africa and its diasporas. Origin is never an admission criterion.",
     },
-    keywords: ["vision", "afrique", "africa", "african", "africaine", "afro", "international", "monde", "world", "positionnement", "positioning"],
-    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: INGESTED, verifiedAt: INGESTED, nextReviewAt: "2027-05-24", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE,
+    keywords: ["vision", "afrique", "africa", "african", "africaine", "afro", "diaspora", "international", "monde", "world", "positionnement", "positioning", "ouvert", "open"],
+    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-29", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_HUB,
   },
   {
-    id: "division-talent",
+    id: "fonction-talents",
     domain: "weblack",
-    title: { fr: "Division Talent", en: "Talent division" },
+    title: { fr: "Rejoindre le réseau", en: "Joining the network" },
     text: {
-      fr: "Talent : management, représentation et développement de talents (mannequins, créateurs, artistes, photographes, stylistes…). Les candidatures se déposent sur la page Talent du site.",
-      en: "Talent: management, representation and development of talent (models, designers, artists, photographers, stylists…). Applications are submitted on the Talent page of the site.",
+      fr: "Les talents (mannequins, créateurs, artistes, photographes, stylistes et autres profils créatifs) rejoignent le réseau par une candidature sans frais, ouverte à partir de 18 ans. Aucun profil ni photo n’est publié sans accord écrit, et aucune représentation ni sélection n’est garantie.",
+      en: "Talent (models, designers, artists, photographers, stylists and other creative profiles) join the network through an application that is free of charge and open from the age of 18. No profile or photo is published without written agreement, and neither representation nor selection is guaranteed.",
     },
-    keywords: ["talent", "talents", "mannequin", "model", "management", "representation", "candidature", "application", "photographe", "photographer", "styliste", "stylist", "artiste", "artist", "createur", "designer"],
-    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: INGESTED, verifiedAt: INGESTED, nextReviewAt: "2027-05-24", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE,
+    keywords: ["talent", "talents", "mannequin", "model", "management", "representation", "candidature", "application", "rejoindre", "join", "reseau", "network", "photographe", "photographer", "styliste", "stylist", "artiste", "artist", "createur", "designer", "division", "divisions"],
+    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-29", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_HUB,
   },
   {
-    id: "division-creative",
+    id: "fonction-realiser",
     domain: "weblack",
-    title: { fr: "Division Creative", en: "Creative division" },
+    title: { fr: "Direction créative et production", en: "Creative direction and production" },
     text: {
-      fr: "Creative : direction créative, campagnes, production de contenu, mode, événements.",
-      en: "Creative: creative direction, campaigns, content production, fashion, events.",
+      fr: "Pour les organisations, WEBLACK prend en charge la direction créative, les campagnes, la production de contenu, la mode et les événements, avec les talents du réseau.",
+      en: "For organisations, WEBLACK takes on creative direction, campaigns, content production, fashion and events, with talent from the network.",
     },
-    keywords: ["creative", "creatif", "direction", "campagne", "campaign", "contenu", "content", "production", "mode", "fashion", "evenement", "event", "evenementiel", "defile", "show"],
-    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: INGESTED, verifiedAt: INGESTED, nextReviewAt: "2027-05-24", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE,
+    keywords: ["creative", "creatif", "direction", "campagne", "campaign", "contenu", "content", "production", "mode", "fashion", "evenement", "event", "evenementiel", "defile", "show", "organisation", "organisations", "division"],
+    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-29", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_HUB,
   },
   {
-    id: "division-consulting",
+    id: "fonction-conseil",
     domain: "weblack",
-    title: { fr: "Division Consulting", en: "Consulting division" },
+    title: { fr: "Conseil et stratégie de marque", en: "Consulting and brand strategy" },
     text: {
-      fr: "Consulting : stratégie de marque, positionnement, intelligence culturelle.",
-      en: "Consulting: brand strategy, positioning, cultural intelligence.",
+      fr: "Pour les organisations, WEBLACK conseille sur la stratégie de marque, le positionnement et l’intelligence culturelle, une lecture précise des codes, des publics et des dynamiques culturelles utiles à la décision.",
+      en: "For organisations, WEBLACK advises on brand strategy, positioning and cultural intelligence, a precise reading of the codes, audiences and cultural dynamics that inform a decision.",
     },
-    keywords: ["consulting", "conseil", "strategie", "strategy", "marque", "brand", "positionnement", "positioning", "intelligence", "culturelle", "cultural", "branding"],
-    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: INGESTED, verifiedAt: INGESTED, nextReviewAt: "2027-05-24", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE,
+    keywords: ["consulting", "conseil", "strategie", "strategy", "marque", "brand", "positionnement", "positioning", "intelligence", "culturelle", "cultural", "branding", "division"],
+    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-29", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_HUB,
   },
   {
     id: "methode-perspective",
@@ -118,11 +121,11 @@ export const SEED: KnowledgeEntry[] = [
     domain: "weblack",
     title: { fr: "Opportunité ZEDEFILE 2027", en: "ZEDEFILE 2027 opportunity" },
     text: {
-      fr: "Une annonce ZEDEFILE 2027 est publiée sur la page « En ce moment » de WEBLACK ; la date limite de candidature affichée est le 1er décembre 2026. L'organisateur n'a pas encore confirmé l'annonce et le mandat de diffusion : elle n'est donc pas présentée comme vérifiée par l'organisateur.",
-      en: "A ZEDEFILE 2027 listing is published on WEBLACK's What's on page; the application deadline shown is 1 December 2026. The organizer has not yet confirmed the listing or the broadcast mandate, so it is not presented as organizer-verified.",
+      fr: "L’annonce ZEDEFILE 2027 est close : la date limite de candidature affichée était le 1er décembre 2026. L'organisateur n'a pas encore confirmé l'annonce et le mandat de diffusion : elle n'est donc pas présentée comme vérifiée par l'organisateur.",
+      en: "The ZEDEFILE 2027 listing is closed: the application deadline shown was 1 December 2026. The organizer has not yet confirmed the listing or the broadcast mandate, so it is not presented as organizer-verified.",
     },
     keywords: ["zedefile", "opportunite", "opportunities", "opportunity", "candidature", "deadline", "date", "limite", "2027", "appel", "call", "postuler", "apply"],
-    source: { label: "Page Opportunités — weblack.fr", kind: "primary", url: "https://weblack.fr/en-ce-moment/opportunites/zedefile-2027/" },
+    source: { label: "Page Opportunités — weblack.fr", kind: "primary", url: "https://weblack.fr/opportunites/zedefile-2027/" },
     author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: INGESTED, verifiedAt: INGESTED, nextReviewAt: "2027-05-24", lang: "fr", validation: "human-validated", reliability: "verified",
     provenance: "Annonce publiée sur weblack.fr (source Sanity) ; organisateur non confirmé à la date de reprise.",
   },

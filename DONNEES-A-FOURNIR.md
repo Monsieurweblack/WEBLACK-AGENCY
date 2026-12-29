@@ -1,25 +1,38 @@
 # Données à fournir
 
-Rien de ce qui suit n'est inventé ni affiché sur le site. Chaque emplacement est prêt et masqué : il apparaît, en français et en anglais, à la reconstruction qui suit la saisie.
+Rien de ce qui suit n'est inventé ni affiché sur le site. Chaque emplacement est prêt et masqué, ou remplacé par un état vide honnête : il apparaît, en français et en anglais, à la reconstruction qui suit la saisie.
 
 Sauf mention contraire, tout se remplit dans `src/lib/contact.ts`, objet `PENDING`.
 
-## À fournir
+## Contenus du réseau
 
-| Donnée | Où l'insérer | Ce qui reste masqué |
+| Donnée | Où l'insérer | Ce qu'elle débloque |
 |---|---|---|
-| [À FOURNIR : ville(s) d'implantation à afficher] | `officeCities`, ex. `["Paris"]` | Ligne « Ville » de la page Contact |
-| [À FOURNIR : délai de réponse] | `responseTime`, ex. `{ fr: "…", en: "…" }` | Délai sur la page Contact et sur la confirmation du brief |
-| [À FOURNIR : villes d'intervention à afficher] | `fieldCities` | Dernier élément de la bande de preuve de l'accueil |
-| [À FOURNIR : chiffres et témoignages autorisés] | `projectFigures` et `projectQuotes`, par projet (`"ze-defile"`, `"nuit-du-textile"`) | Chiffres et citation des études de cas |
-| [À FOURNIR : talents ayant donné leur accord écrit, noms/photos] | Sanity, type `talent` | Le roster public de la page Talent |
-| [À FOURNIR : SIRET] | `siret` | Ligne SIRET des mentions légales |
+| [Premiers profils et accords écrits datés] | Sanity, type `talent` (champs à ajouter au Studio : voir `docs/hub-talents.md`) | Annuaire et fiches de la page Talents ; aujourd'hui « Le réseau se constitue. » |
+| [Accord écrit distinct pour publier une adresse e-mail] | Sanity, `contactEmail` et `contactConsentDate` | Contact direct sur une fiche ; sans lui, l'échange passe par WEBLACK |
+| [Premières opportunités ouvertes : organisation, lieu, disciplines, échéance, conditions, source] | Sanity, type `opportunity` | Liste « Opportunités ouvertes » et accueil ; aujourd'hui un état vide. Expiration automatique à l'échéance |
+| [Projets ouverts à collaborateurs] | Sanity, type `work` : `openCallText`, `openCallUntil` | Mention « Ce projet cherche… » sur la fiche, jusqu'à la date indiquée |
+| [Contenu réel du Showroom : pièces, créateurs, accords] | Sanity, type `boutiqueProduct` | Pièces présentées « sur demande » ; recherche et filtres à partir de 6 références (`SHOWROOM_FILTERS_FROM`) |
+| [Chiffres et témoignages autorisés par projet] | `projectFigures`, `projectQuotes` (`"ze-defile"`, `"nuit-du-textile"`) | Chiffres et citation des études de cas |
+| [Partenariats autorisés à afficher] | Sanity, type `partners` | Logos et noms supplémentaires sur À propos |
 
-## À décider
+## Coordonnées et informations légales
+
+| Donnée | Où l'insérer | Ce qu'elle débloque |
+|---|---|---|
+| [Adresse e-mail de domaine, ex. contact@weblack.fr] | `CONTACT_EMAIL`, une ligne ; la destination interne se règle à part avec `BUSINESS_INQUIRY_NOTIFY_EMAIL` | Remplace weblackconsulting@gmail.com partout |
+| [Délai de réponse] | `responseTime`, ex. `{ fr: "…", en: "…" }` | Contact et confirmations de `/commencer/` ; aujourd'hui rien n'est annoncé |
+| [Villes d'ancrage] | `officeCities` (Contact), `fieldCities` | Aucune ville affichée en dehors de Paris et Bamako, lieux des deux projets |
+| [SIRET] | `siret` | Ligne SIRET des mentions légales |
+
+## À décider ou à valider
 
 | Décision | Où l'appliquer | En attendant |
 |---|---|---|
-| [À DÉCIDER : « à partir de » par offre] | `startingPrices`, clé `"division.service"`, ex. `"creative.campaign"` | Aucun prix par offre ; les fourchettes du formulaire Brief servent de repère |
-| [À DÉCIDER : e-mail au nom de domaine, ex. contact@weblack.fr] | `CONTACT_EMAIL`, une seule ligne ; la destination serveur se règle à part avec `BUSINESS_INQUIRY_NOTIFY_EMAIL` | weblackconsulting@gmail.com |
-| [À DÉCIDER : lien entre les deux maisons oui/non] | Page À propos | Aucune mention de l'autre maison sur le site |
-| [à confirmer, défaut 6] : seuil des filtres du Showroom | `SHOWROOM_FILTERS_FROM` | Ni recherche, ni filtres, ni tri sous 6 références |
+| [Liste définitive des disciplines] | `TALENT_CATEGORIES` (`functions/lib/talentOptions.ts`) et `DISCIPLINES` (`functions/lib/inquiryOptions.ts`) | Défilé, commercial, photo, éditorial, création de mode, art, photographie, stylisme, autre |
+| [Tarifs « à partir de »] | `startingPrices`, clé `"besoin.service"`, ex. `"production.campaign"` | Aucun prix ; les fourchettes de budget sont présentées comme des repères |
+| [Rythme du Journal] | Page Journal | Aucune promesse de fréquence |
+| [Modèle économique : commissions, abonnements, partenariats payants] | Pages Talents et Pour les organisations | Rien n'est publié |
+| [Durées de conservation : à confirmer] | Politique de confidentialité, section 7 | Durées déjà publiées, étendues telles quelles aux projets et aux opportunités |
+| [Notice de confidentialité du formulaire de candidature : à réviser] | Sanity, `talentApplicationSettings`, `privacyNoticeFr` et `privacyNoticeEn` | Le texte actuel dit « L'AGENCE WEBLACK » et « WEBLACK AFRICA », et ne cite pas les nouvelles réponses (projet, recherche, apport, accords séparés). La page Politique de confidentialité, elle, est à jour |
+| [Réglages généraux du Studio] | Sanity, `siteSettings` | Les anciens textes de positionnement ne sont plus lus par le site |

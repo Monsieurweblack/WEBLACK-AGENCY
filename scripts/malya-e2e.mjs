@@ -141,7 +141,7 @@ for (const vp of [{ width: 1280, height: 800, name: "desktop" }, { width: 768, h
     const reqs = [];
     page.on("request", (r) => reqs.push(r.url()));
     state.ai = false; state.apiHits.length = 0;
-    await page.goto(BASE + (lang === "en" ? "/en/talent/" : "/talent/"), { waitUntil: "load" });
+    await page.goto(BASE + (lang === "en" ? "/en/talents/" : "/talents/"), { waitUntil: "load" });
     ok(!reqs.some((u) => /malya-widget/.test(u)), tag + " moteur non chargé avant interaction");
     await page.click("#malya-launcher");
     await page.waitForSelector("dialog[open]");
@@ -263,7 +263,7 @@ for (const vp of [{ width: 1280, height: 800, name: "desktop" }, { width: 768, h
 {
   const ctx = await newCtx({ width: 360, height: 740, mobile: true });
   const page = await ctx.newPage();
-  for (const p of ["/talent/candidature/", "/contact/", "/en/contact/"]) {
+  for (const p of ["/candidater/", "/contact/", "/en/contact/"]) {
     await page.goto(BASE + p, { waitUntil: "load" });
     const r = await page.evaluate(() => {
       const l = document.getElementById("malya-launcher").getBoundingClientRect();

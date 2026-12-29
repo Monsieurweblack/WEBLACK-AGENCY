@@ -224,7 +224,7 @@ test("migration 0009 : additive, sans suppression, idempotente", () => {
 test("connaissances : formulations naturelles FR/EN retrouvent la bonne source malgré les mots-outils", () => {
   const cases: [string, string][] = [
     ["Which collaborations has WEBLACK run?", "collaborations-verifiees"],
-    ["Quelles sont les trois divisions de WEBLACK ?", "division-"],
+    ["Comment rejoindre le réseau de talents WEBLACK ?", "fonction-talents"],
     ["Pouvez-vous m'expliquer la méthode Perspective ?", "methode-perspective"],
     ["What does the Hague system do for fashion designers?", "ompi-la-haye-dessins"],
     ["Quelles formations propose l'Institut Français de la Mode ?", "ifm-grande-ecole"],
