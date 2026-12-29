@@ -38,13 +38,13 @@ Disallow: /api/
 # directives se contredisent : un robot qui ne peut pas la charger ne peut
 # pas y lire le `noindex`, et Google range alors ce genre d'URL en
 # « indexée malgré le blocage par robots.txt », URL nue dans les
-# résultats. Comme /espace/ est liée depuis /talent/ et la politique de
+# résultats. Comme /espace/ est liée depuis /talents/ et la politique de
 # confidentialité, le robot y arrivera : il faut donc qu'il puisse lire la
 # consigne. `noindex` seul est la règle la plus forte des deux.
 #
-# Les URL paramétrées (/contact?profile=…, /brief/?from=…) ne sont PAS
+# Les URL paramétrées (/contact?profile=…, /commencer/?from=…) ne sont PAS
 # bloquées ici, bien qu'elles soient des doublons de leur page canonique.
-# Les bloquer paraissait propre et aurait été une faute : /brief/ n'est
+# Les bloquer paraissait propre et aurait été une faute : /commencer/ n'est
 # jamais liée autrement qu'avec un paramètre — un Disallow l'aurait coupée
 # de tout lien interne. La balise <link rel="canonical">, présente sur
 # chaque page et pointant l'URL sans paramètre, est l'outil juste pour

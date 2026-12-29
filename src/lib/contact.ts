@@ -1,5 +1,5 @@
 /**
- * Coordonnées et données d'agence — seul endroit où elles s'écrivent.
+ * Coordonnées et données de WEBLACK — seul endroit où elles s'écrivent.
  * Changer d'adresse e-mail (ex. nom de domaine) : une seule ligne ici.
  */
 import type { Lang } from "../i18n/utils";
@@ -26,7 +26,7 @@ interface PendingData {
   projectFigures: Record<string, { value: string; label: Record<Lang, string> }[]>;
   /** Témoignages autorisés par écrit, par projet. */
   projectQuotes: Record<string, { text: Record<Lang, string>; author: string; role: Record<Lang, string> }[]>;
-  /** « À partir de », par offre (clé "division.service"), ex. { fr: "2 000 €", en: "€2,000" }. */
+  /** « À partir de », par offre (clé "besoin.service", ex. "production.campaign"), ex. { fr: "2 000 €", en: "€2,000" }. */
   startingPrices: Record<string, Record<Lang, string>>;
 }
 

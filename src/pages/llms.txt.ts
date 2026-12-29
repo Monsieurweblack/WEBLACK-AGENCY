@@ -5,9 +5,8 @@
  * Pourquoi ce fichier, alors qu'un sitemap existe déjà : un sitemap est
  * une liste d'URL sans hiérarchie ni sens. Il dit qu'une page existe, pas
  * ce qu'elle contient ni pourquoi elle compte. Un modèle de langage qui
- * doit répondre « qui est WEBLACK » ou « quelle agence suivre sur la mode
- * africaine » a besoin de l'inverse : une page courte, en texte, qui
- * énonce le positionnement, nomme les divisions et la méthode, puis
+ * doit répondre « qui est WEBLACK » a besoin de l'inverse : une page courte, en texte, qui
+ * énonce le positionnement, nomme les fonctions et la méthode, puis
  * renvoie vers chaque contenu réel avec une ligne de contexte.
  *
  * Généré à la compilation depuis Sanity — jamais écrit à la main : une
@@ -19,19 +18,18 @@
  * fait déjà publié ailleurs sur le site, soit un titre et une URL lus dans
  * le CMS.
  */
-import { getEntriesByLang, sortByDateDesc, getAllPublicAgendaEvents, getMoment, getOpportunities } from "../lib/content";
+import { getEntriesByLang, sortByDateDesc, getAllPublicAgendaEvents, getOpportunities } from "../lib/content";
 import { isClosed } from "../lib/opportunities";
 
 const SITE = "https://weblack.fr";
 
 export async function GET() {
-  const [journalFr, workFr, talentFr, agendaFr, opportunities, moment] = await Promise.all([
+  const [journalFr, workFr, talentFr, agendaFr, opportunities] = await Promise.all([
     getEntriesByLang("journal", "fr"),
     getEntriesByLang("work", "fr"),
     getEntriesByLang("talent", "fr"),
     getAllPublicAgendaEvents("fr"),
     getOpportunities(),
-    getMoment("fr"),
   ]);
 
   const section = (heading: string, lines: string[]) =>
@@ -50,74 +48,67 @@ export async function GET() {
   );
 
   const talentLines = talentFr
-    .filter((e) => e.data.status === "active")
-    .map((e) => `- [${e.data.name}](${SITE}/talent/${e.data.slug}/) — ${e.data.role}, ${e.data.country}.`);
+    .map((e) => `- [${e.data.name}](${SITE}/talents/${e.data.slug}/) — ${e.data.role}, ${e.data.country}.`);
 
   const agendaLines = agendaFr
     .slice(0, 30)
-    .map((e) => `- [${e.eventName}](${SITE}/en-ce-moment/rendez-vous/${e.slug}/) — ${e.startDate}, ${e.city}${e.country ? ` (${e.country})` : ""}.`);
+    .map((e) => `- [${e.eventName}](${SITE}/opportunites/rendez-vous/${e.slug}/) — ${e.startDate}, ${e.city}${e.country ? ` (${e.country})` : ""}.`);
 
   // Un appel clos garde sa page, mais ne doit jamais être annoncé « en cours ».
   const opportunityLines = opportunities.filter((o) => !isClosed(o)).map(
     (o) =>
-      `- [${o.text.fr.title}](${SITE}/en-ce-moment/opportunites/${o.slug}/) — ${o.text.fr.category}, ${o.text.fr.location}. Dépôt jusqu'au ${o.deadline.slice(0, 10)}. Organisateur : ${o.organizer.name}.`,
+      `- [${o.text.fr.title}](${SITE}/opportunites/${o.slug}/) — ${o.text.fr.category}, ${o.text.fr.location}. Dépôt jusqu’au ${o.deadline.slice(0, 10)}. Organisateur : ${o.organizer.name}.`,
   );
 
   const body = `# WEBLACK
 
-> Agence créative indépendante et internationale, fondée en 2010 par
-> Deo-Gratias Kpodo (Founder & Creative Director). WEBLACK relie talents,
-> vision créative et pertinence culturelle pour construire des
-> opportunités qui comptent — pour les marques comme pour les personnes.
-
-WEBLACK porte une vision africaine et afro-descendante tournée vers
-l'international : de l'Afrique vers le monde. C'est une origine culturelle
-et un point de vue créatif, non une restriction de marché — l'agence
-travaille avec des marques, des institutions et des talents partout.
+> Hub indépendant de talents créatifs, fondé en 2010 par Deo-Gratias Kpodo.
+> WEBLACK repère des talents, les présente, les connecte entre eux et aux
+> organisations qui peuvent faire exister leurs projets, et les accompagne
+> jusqu’à la réalisation. Un réseau ouvert au monde entier.
 
 Site bilingue : français à la racine (${SITE}/), anglais sous ${SITE}/en/.
 Les adresses sont en français sur le site français, en anglais sur le site anglais.
 
-## Les trois divisions
+## Ce que fait WEBLACK
 
-- [Talent](${SITE}/talent/) — management, représentation et développement de
-  talents : mannequins, créateurs, artistes, photographes, stylistes.
-  Candidature ouverte : [${SITE}/candidater/](${SITE}/candidater/)
-- [Créatif](${SITE}/creatif/) — direction créative, campagnes, production
-  de contenu, mode, événements.
-- [Consulting](${SITE}/consulting/) — stratégie de marque, positionnement,
-  intelligence culturelle.
+- Repérer : une sélection curatée de talents créatifs, selon des critères
+  publiés. Candidature sans frais : [${SITE}/candidater/](${SITE}/candidater/)
+- Présenter : des profils publiés avec accord écrit, sur [Talents](${SITE}/talents/).
+- Connecter : des mises en relation qualifiées, dans un cadre écrit. Voir
+  [Opportunités](${SITE}/opportunites/).
+- Réaliser : direction créative, production, stratégie de marque,
+  partenariats, représentation. Voir [Pour les organisations](${SITE}/organisations/).
 
 ## La méthode — WEBLACK Perspective
 
-Potential → Talent → Value → Opportunity → Impact : identifier un
-potentiel, le développer en talent, le structurer en valeur, le connecter
-à une opportunité, en faire un impact durable. C'est la seule méthode que
-l'agence revendique.
+Potentiel (identifier), Talent (développer), Valeur (structurer),
+Opportunité (connecter), Impact (construire une pertinence durable).
 
 ## Pages principales
 
-- [À propos](${SITE}/a-propos/) — l'agence, sa méthode, ses engagements, ses partenaires.
-- [Deo-Gratias Kpodo](${SITE}/deo-gratias-kpodo/) — fondateur et directeur de création.
-- [Projets](${SITE}/projets/) — études de cas des projets menés.
+- [À propos](${SITE}/a-propos/) — le hub, son ambition, sa méthode, les règles du réseau.
+- [Deo-Gratias Kpodo](${SITE}/deo-gratias-kpodo/) — fondateur.
+- [Projets](${SITE}/projets/) — les projets documentés.
+- [Opportunités](${SITE}/opportunites/) — opportunités ouvertes et rendez-vous repérés.
+- [Pour les organisations](${SITE}/organisations/) — casting, production, conseil.
 - [Showroom](${SITE}/showroom/) — pièces de créateurs, sur demande.
 - [Journal](${SITE}/journal/) — récits, entretiens et analyses. Flux RSS : ${SITE}/journal/rss.xml
-${moment.isFresh ? `- [En ce moment](${SITE}/en-ce-moment/) — rendez-vous, opportunités et replays à jour.\n` : ""}- [Démarrer un brief](${SITE}/brief/) — marques, institutions, partenaires, médias, créateurs.
+- [Commencer](${SITE}/commencer/) — quatre parcours : talent, projet, opportunité, organisation.
 - [Candidater](${SITE}/candidater/) — candidature des talents, dès 18 ans.
 - [Contact](${SITE}/contact/) — e-mail, téléphone, WhatsApp.
 - [Mentions légales](${SITE}/mentions-legales/)
 
 ## Collaborations réelles et vérifiées
 
-- ZÉ DÉFILÉ by WAXFASHION — Paris
-- Nuit du Textile Africain (NTA) — Bamako, Mali
-- Carrousel International de la Mode — République du Congo
+- ZÉ DÉFILÉ by WAXFASHION — Paris, 2023
+- Nuit du Textile Africain — Bamako, 2024
 
 ${section("Appels à candidatures en cours", opportunityLines)}
 ${section("Projets documentés", workLines)}
 ${section("Articles du Journal", journalLines)}
 ${section("Rendez-vous", agendaLines)}
-${section("Talents représentés", talentLines)}
+${section("Talents du réseau", talentLines)}
 ## Notes
 
 - Tout le contenu est statique et lisible sans JavaScript.

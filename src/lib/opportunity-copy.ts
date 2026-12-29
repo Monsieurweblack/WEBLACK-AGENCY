@@ -17,14 +17,14 @@ export const OPPORTUNITY_COPY = {
     broadcast: "Partenaire de diffusion",
     open: "Ouvert aux candidatures",
     closed: "Clôturé",
-    view: "Voir l'annonce",
+    view: "Voir l’annonce",
     back: "Toutes les opportunités",
-    about: "L'appel",
+    about: "L’appel",
     criteria: "Critères de sélection",
     documents: "Pièces à fournir",
     contactTitle: "Demander les conditions",
     contactLead:
-      "Les conditions de l'offre spéciale et les modalités d'envoi du dossier sont communiquées par WEBLACK sur demande.",
+      "Les conditions de l’offre spéciale et les modalités d’envoi du dossier sont communiquées par WEBLACK sur demande.",
     contactCta: "Écrire à WEBLACK",
     jump: "Demander les conditions",
     checkedOn: "Informations vérifiées par WEBLACK le",
@@ -32,13 +32,13 @@ export const OPPORTUNITY_COPY = {
     call: "Appeler",
     closedLead: "Cet appel est clôturé : les candidatures ne sont plus reçues.",
     alertLead: "Recevoir la prochaine annonce par e-mail",
-    applyLink: "Candidater auprès de la division Talent",
+    applyLink: "Rejoindre le réseau",
     newTab: "nouvel onglet",
-    organizerSite: "Site de l'organisateur",
-    verifiedNote: "Annonce confirmée par l'organisateur.",
-    pendingNote: "Annonce diffusée par WEBLACK ; la confirmation de l'organisateur est en cours.",
-    mailSubject: "Demande d'informations",
-    mailBody: "Bonjour,\n\nJe souhaite recevoir les conditions de l'offre spéciale et les modalités d'envoi du dossier.\n\nNom :\nMarque :\nVille / pays :\nSite ou Instagram de la marque :\n\nMerci.",
+    organizerSite: "Site de l’organisateur",
+    verifiedNote: "Annonce confirmée par l’organisateur.",
+    pendingNote: "Annonce diffusée par WEBLACK ; la confirmation de l’organisateur est en cours.",
+    mailSubject: "Demande d’informations",
+    mailBody: "Bonjour,\n\nJe souhaite recevoir les conditions de l’offre spéciale et les modalités d’envoi du dossier.\n\nNom :\nMarque :\nVille / pays :\nSite ou Instagram de la marque :\n\nMerci.",
   },
   en: {
     catalogSeoTitle: "Opportunities",
@@ -69,9 +69,9 @@ export const OPPORTUNITY_COPY = {
     call: "Call",
     closedLead: "This call is closed: applications are no longer accepted.",
     alertLead: "Receive the next call by email",
-    applyLink: "Apply to the Talent division",
+    applyLink: "Join the network",
     newTab: "new tab",
-    organizerSite: "Organiser's website",
+    organizerSite: "Organiser’s website",
     verifiedNote: "Listing confirmed by the organiser.",
     pendingNote: "Listing shared by WEBLACK; confirmation from the organiser is in progress.",
     mailSubject: "Information request",
@@ -86,5 +86,5 @@ export function formatDeadline(iso: string, lang: Lang): string {
   return lang === "fr" ? text.replace(/^1 /, "1er ") : text;
 }
 
-/** Tailles du visuel principal d'une fiche : identiques pour le <picture> et le préchargement LCP. */
+/** Tailles du visuel principal d’une fiche : identiques pour le <picture> et le préchargement LCP. */
 export const OPPORTUNITY_HERO_SIZES = "(min-width: 1024px) 26rem, (min-width: 448px) 28rem, 100vw";

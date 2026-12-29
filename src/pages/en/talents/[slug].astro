@@ -4,12 +4,9 @@ import TalentDetail from "../../../components/pages/TalentDetail.astro";
 import { useTranslations } from "../../../i18n/utils";
 import { getEntriesByLang } from "../../../lib/content";
 
-/**
- * Only status "active" talent get a real page — the 14 demo/seed entries
- * (status "archived") never generate one, same rule as the listing page.
- */
+/** Seuls les profils publiables (accord écrit daté) arrivent jusqu’ici : lib/content.ts. */
 export async function getStaticPaths() {
-  const talent = (await getEntriesByLang("talent", "en")).filter((entry) => entry.data.status === "active");
+  const talent = await getEntriesByLang("talent", "en");
   return talent.map((entry) => ({ params: { slug: entry.data.slug }, props: { talent: entry } }));
 }
 
@@ -21,7 +18,7 @@ const t = useTranslations(lang);
 <BaseLayout
   lang={lang}
   title={`${talent.data.name} — ${t("nav.talent")}`}
-  description={`${talent.data.role} · ${talent.data.country}`}
+  description={[talent.data.name, talent.data.role, [talent.data.city, talent.data.country].filter(Boolean).join(", "), "profile published by WEBLACK with the talent’s written consent"].join(" · ")}
   image={talent.data.portraitImage.url}
   ogType="profile"
 >

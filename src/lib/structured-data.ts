@@ -6,10 +6,10 @@
  * Ce module couvre ce qui lui manquait : les entités que le site publie
  * réellement — un talent, un projet, un appel à candidatures, une liste.
  *
- * Sans elles, un moteur — génératif ou non — ne lisait sur /talent/<nom>
+ * Sans elles, un moteur — génératif ou non — ne lisait sur /talents/<nom>
  * qu'une « WebPage » appartenant à WEBLACK : pas une personne, pas un
  * métier, pas un pays. Il ne pouvait donc ni la citer en réponse à une
- * question sur un profil, ni rattacher ce profil à l'agence.
+ * question sur un profil, ni rattacher ce profil au réseau.
  *
  * Toutes les fonctions suivent la même discipline que le reste du site :
  * aucun champ n'est déduit ni comblé. Une valeur absente du CMS est
@@ -74,7 +74,7 @@ export function talentPersonSchema(talent: TalentEntry, lang: Lang, canonical: s
       image: absolute(d.portraitImage.url),
       ...(bio ? { description: bio.slice(0, 500) } : {}),
       ...(d.specialties?.length ? { knowsAbout: d.specialties } : {}),
-      // Représenté par l'agence — pas employé par elle.
+      // Membre du réseau — pas employé par WEBLACK.
       memberOf: { "@id": orgId(lang) },
       ...(d.instagram || d.portfolioUrl
         ? { sameAs: [d.instagram, d.portfolioUrl].filter((u): u is string => Boolean(u)) }

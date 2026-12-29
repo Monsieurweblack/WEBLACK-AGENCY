@@ -4,11 +4,13 @@ import SocialLinks from "./SocialLinks.astro";
 import NewsletterForm from "../forms/NewsletterForm.astro";
 import SearchOverlay from "./SearchOverlay.astro";
 import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
-import { getMoment, type SiteSettingsData } from "../../lib/content";
+import type { SiteSettingsData } from "../../lib/content";
+import { CONTACT_EMAIL, CONTACT_PHONE } from "../../lib/contact";
+import { startPath } from "../../lib/offers";
 
 interface Props {
   lang: Lang;
-  /** From the "siteSettings" Sanity singleton — falls back to i18n copy below when a field isn't set. */
+  /** Liens sociaux seulement : la signature est fixe (ui.ts), l'ancien positionnement du Studio n'est plus lu. */
   siteSettings?: SiteSettingsData;
   /** Faux quand la page porte déjà le formulaire de la lettre. */
   letter?: boolean;
@@ -16,34 +18,37 @@ interface Props {
 
 const { lang, siteSettings, letter = true } = Astro.props;
 const t = useTranslations(lang);
-const tagline = siteSettings?.baseline ?? t("footer.tagline");
-const sinceText = siteSettings?.footerText ?? t("footer.since");
 const year = new Date().getFullYear();
 
-/** Trois listes : ce que l'agence fait, ce qu'elle publie, qui elle est. Le légal a sa propre barre. */
-const { isFresh } = await getMoment(lang);
+/** Trois listes : le réseau, WEBLACK, les quatre entrées. Le légal a sa propre barre. */
 const columns = [
   {
     title: t("footer.explore"),
     links: [
-      [t("nav.talent"), "/talent"],
-      [t("nav.creative"), "/creative"],
-      [t("nav.consulting"), "/consulting"],
-      [t("nav.selectedwork"), "/projets"],
-      [t("nav.showroom"), "/showroom"],
+      [t("nav.talent"), localizedPath(lang, "/talents")],
+      [t("nav.selectedwork"), localizedPath(lang, "/projets")],
+      [t("nav.opportunities"), localizedPath(lang, "/opportunites")],
+      [t("nav.organisations"), localizedPath(lang, "/organisations")],
+      [t("nav.showroom"), localizedPath(lang, "/showroom")],
     ],
   },
   {
     title: t("footer.publications"),
-    // « En ce moment » quitte la navigation quand rien n'est à jour.
-    links: [[t("nav.journal"), "/journal"], ...(isFresh ? [[t("nav.moment"), "/moment"]] : [])],
+    links: [
+      [t("nav.about"), localizedPath(lang, "/a-propos")],
+      [t("nav.journal"), localizedPath(lang, "/journal")],
+      [t("nav.contact"), localizedPath(lang, "/contact")],
+      [CONTACT_PHONE.label, CONTACT_PHONE.href],
+      [t("contact.info.email.label"), `mailto:${CONTACT_EMAIL}`],
+    ],
   },
   {
     title: t("footer.studio"),
     links: [
-      [t("nav.about"), "/a-propos"],
-      [t("nav.contact"), "/contact"],
-      [t("nav.apply"), "/candidater"],
+      [t("nav.join"), startPath(lang, "talent")],
+      [t("nav.project"), startPath(lang, "project", { from: "footer" })],
+      [t("nav.opportunity"), startPath(lang, "opportunity", { from: "footer" })],
+      [t("nav.organisation"), startPath(lang, "organisation", { from: "footer" })],
     ],
   },
 ];
@@ -52,8 +57,8 @@ const columns = [
 <footer class="pied" data-surface="fond">
   <div class="haut">
     <div class="lettre">
-      <p class="signature">{tagline}</p>
-      <p class="t-doux">{sinceText}</p>
+      <p class="signature">{t("footer.tagline")}</p>
+      <p class="t-doux">{t("footer.since")}</p>
       {letter && (
         <>
           <p class="titre-lettre">{t("newsletter.title")}</p>
@@ -67,9 +72,9 @@ const columns = [
         <nav aria-label={column.title}>
           <h2 class="t-surtitre">{column.title}</h2>
           <ul>
-            {column.links.map(([label, route]) => (
+            {column.links.map(([label, href]) => (
               <li>
-                <a href={localizedPath(lang, route)}>{label}</a>
+                <a href={href}>{label}</a>
               </li>
             ))}
           </ul>
@@ -86,7 +91,7 @@ const columns = [
   <div class="nom" aria-hidden="true"></div>
 
   <nav class="legal" data-surface="bandeau" aria-label={t("footer.legal")}>
-    <p>&copy; {year} WEBLACK. {t("footer.rights")} {t("contact.info.address.label")}</p>
+    <p>&copy; {year} WEBLACK. {t("footer.rights")}</p>
     <a href={localizedPath(lang, "/mentions-legales")}>{t("footer.mentions")}</a>
     <a href={localizedPath(lang, "/politique-de-confidentialite")}>{t("footer.privacy")}</a>
     <button type="button" data-open-consent-preferences>{t("footer.privacyPreferences")}</button>

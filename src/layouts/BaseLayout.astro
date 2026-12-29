@@ -31,10 +31,11 @@ interface Props {
   author?: string;
   section?: string;
   bodyClass?: string;
-  /** Ton de l'en-tête au premier rendu : "clair" quand la page s'ouvre sur une surface claire. */
   translations?: TranslationMap;
   /** Faux quand la page porte déjà le formulaire de la lettre (accueil, « En ce moment »). */
   footerLetter?: boolean;
+  /** En-tête sans ses deux actions sur mobile : pages de saisie, où elles prendraient la place du formulaire. */
+  headerReduit?: boolean;
   /**
    * L'image LCP de la page, avec EXACTEMENT les mêmes src, width et sizes
    * que le RemoteImage qui l'affiche. Elle arrive sinon après ~110 Ko de
@@ -48,7 +49,7 @@ interface Props {
 // et seulement là où son API répond : MALYA_ENABLED (wrangler.toml) commande à la fois les
 // fonctions et ce bouton. Sans elle, l'API renvoie 503 et le lanceur ouvrirait « Indisponible ».
 const showMalya = process.env.MALYA_ENABLED === "true" && !/^\/(en\/)?(malya|admin)(\/|$)/.test(Astro.url.pathname);
-const { lang, title, description, image, imageAlt, noindex, bodyClass, translations, lcpImage, ogType, publishedTime, modifiedTime, author, section, footerLetter } = Astro.props;
+const { lang, title, description, image, imageAlt, noindex, bodyClass, translations, lcpImage, ogType, publishedTime, modifiedTime, author, section, footerLetter, headerReduit } = Astro.props;
 const t = useTranslations(lang);
 const siteSettings = await getSiteSettings(lang);
 // Variante locale : seules les sources AVIF sont préchargées, filtrées par
@@ -283,7 +284,7 @@ const lcpPreload = lcpPreloads.length > 0;
     >
       {t("common.skipToContent")}
     </a>
-    <Header lang={lang} translations={translations} />
+    <Header lang={lang} translations={translations} reduit={headerReduit} />
     <main id="main-content">
       <slot />
     </main>

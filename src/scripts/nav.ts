@@ -74,8 +74,8 @@ export function initNav() {
     if ((event.target as Element).closest("a")) setOpen(false);
   });
   // Écran élargi menu ouvert : la barre complète prend le relais, la page ne doit pas rester figée.
-  window.matchMedia("(min-width: 1080px)").addEventListener("change", (event) => {
-    if (event.matches && isOpen) setOpen(false);
+  window.matchMedia("(min-width: 1200px)").addEventListener("change", (event) => {
+    if (event.matches && isOpen && !("reduit" in header.dataset)) setOpen(false);
   });
 
   document.addEventListener("keydown", (event) => {

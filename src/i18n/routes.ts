@@ -14,16 +14,17 @@ export type RouteLang = "fr" | "en";
 export const ROUTES = [
   { key: "/candidater/donnees", fr: "/candidater/protection-des-donnees", en: "/apply/data-protection" },
   { key: "/candidater", fr: "/candidater", en: "/apply" },
-  { key: "/moment/rendez-vous", fr: "/en-ce-moment/rendez-vous", en: "/whats-on/events" },
-  { key: "/moment/opportunites", fr: "/en-ce-moment/opportunites", en: "/whats-on/opportunities" },
-  { key: "/moment/replays", fr: "/en-ce-moment/replays", en: "/whats-on/replays" },
-  { key: "/moment", fr: "/en-ce-moment", en: "/whats-on" },
-  { key: "/creative", fr: "/creatif", en: "/creative" },
+  { key: "/opportunites/rendez-vous", fr: "/opportunites/rendez-vous", en: "/opportunities/events" },
+  { key: "/opportunites", fr: "/opportunites", en: "/opportunities" },
+  { key: "/commencer/projet", fr: "/commencer/projet", en: "/start/project" },
+  { key: "/commencer/opportunite", fr: "/commencer/opportunite", en: "/start/opportunity" },
+  { key: "/commencer/organisation", fr: "/commencer/organisation", en: "/start/organisation" },
+  { key: "/commencer", fr: "/commencer", en: "/start" },
   { key: "/projets", fr: "/projets", en: "/projects" },
   { key: "/a-propos", fr: "/a-propos", en: "/about" },
   { key: "/mentions-legales", fr: "/mentions-legales", en: "/legal-notice" },
   { key: "/politique-de-confidentialite", fr: "/politique-de-confidentialite", en: "/privacy-policy" },
-  // Identiques dans les deux langues : /talent, /consulting, /journal, /showroom, /contact, /brief, /espace, /malya.
+  // Identiques dans les deux langues : /talents, /organisations, /journal, /showroom, /contact, /espace, /malya.
 ] as const;
 
 const matches = (path: string, prefix: string) => path === prefix || path.startsWith(`${prefix}/`) || path.startsWith(`${prefix}#`) || path.startsWith(`${prefix}?`);

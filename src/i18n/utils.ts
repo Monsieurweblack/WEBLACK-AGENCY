@@ -1,9 +1,9 @@
 import { ui, defaultLang, languages, type Lang, type UiKey } from "./ui";
 import { LOCALE_CODES } from "./locales";
-import { keyFor, routeFor } from "./routes";
-import { withTrailingSlash } from "../lib/trailing-slash";
+import { keyFor } from "./routes";
+import { localizedPath } from "./paths";
 
-export { languages, defaultLang };
+export { languages, defaultLang, localizedPath };
 export type { Lang, UiKey };
 
 export function getLangFromUrl(url: URL): Lang {
@@ -24,7 +24,7 @@ export function otherLocales(lang: Lang): Lang[] {
 }
 
 /**
- * Même page, autre langue : /creatif/ -> /en/creative/, /en/apply/ -> /candidater/.
+ * Même page, autre langue : /projets/ -> /en/projects/, /en/apply/ -> /candidater/.
  * Résolution par défaut du sélecteur de langue et des hreflang, quand la page
  * ne fournit pas sa propre carte `translations`.
  */
@@ -33,12 +33,6 @@ export function switchLocalePath(pathname: string, targetLang: Lang): string {
   const from: Lang = segments[0] in languages ? (segments.shift() as Lang) : defaultLang;
   if (!segments.length) return localizedPath(targetLang, "/");
   return localizedPath(targetLang, keyFor(from, `/${segments.join("/")}`));
-}
-
-/** Clé interne (voir routes.ts) -> adresse publiée dans la langue, barre finale comprise. */
-export function localizedPath(lang: Lang, path: string): string {
-  const clean = withTrailingSlash(routeFor(lang, path.startsWith("/") ? path : `/${path}`));
-  return lang === defaultLang ? clean : `/${lang}${clean}`;
 }
 
 /**

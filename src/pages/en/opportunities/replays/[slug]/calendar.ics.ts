@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 
 export const GET: APIRoute = ({ props, site }) => {
   const live = props.live as Awaited<ReturnType<typeof getLiveEntries>>[number];
-  const url = new URL(localizedPath("en", `/moment/replays/${live.slug}`), site ?? "https://weblack.fr").toString();
+  const url = new URL(localizedPath("en", `/opportunites/replays/${live.slug}`), site ?? "https://weblack.fr").toString();
   const ics = buildIcsEvent(
     {
       title: live.title,
