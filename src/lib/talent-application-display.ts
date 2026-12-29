@@ -10,6 +10,8 @@
  * navigateur (src/lib/talent-application-display.test.ts).
  */
 
+import { BRIEF_OPTIONS } from "./start-options.ts";
+
 export type Translate = (key: string) => string | undefined;
 
 const CODE_GROUPS: Record<string, string> = {
@@ -42,6 +44,15 @@ export function formatApplicationField(key: string, raw: unknown, translate: Tra
     const codes = parseJsonArray(text);
     return codes ? codes.map((code) => translate(`talentApplication.option.project.${code}`) ?? code).join(", ") : text;
   }
+
+  if (key === "seeking" || key === "offering") {
+    const codes = parseJsonArray(text);
+    const labels: Record<string, string> = BRIEF_OPTIONS[locale === "en" ? "en" : "fr"][key];
+    return codes ? codes.map((code) => labels[code] ?? code).join(", ") : text;
+  }
+
+  // Un accord est une date ; absent, il n'a pas été donné.
+  if (key.startsWith("consent_")) return `Donné le ${text.slice(0, 10)}`;
 
   if (key === "languages") {
     const codes = parseJsonArray(text);

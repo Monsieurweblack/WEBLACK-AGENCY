@@ -20,7 +20,10 @@ import {
   MOBILITY_OPTIONS,
   PROJECT_TYPES,
   TALENT_CATEGORIES,
+  TEXT_LIMITS,
 } from "../../functions/lib/talentOptions.ts";
+import { OFFERING, SEEKING } from "../../functions/lib/inquiryOptions.ts";
+import { BRIEF_OPTIONS } from "../../src/lib/start-options.ts";
 import { CONTACT_EMAIL } from "../../src/lib/contact.ts";
 
 const ROOT = new URL("../../", import.meta.url);
@@ -50,21 +53,21 @@ const UI = loadUi();
 
 const COPY = {
   fr: {
-    title: "Dossier de candidature",
+    title: "Rejoindre le réseau",
     subtitle: "WEBLACK TALENTS — version PDF",
     howTitle: "Comment utiliser ce dossier",
     how: [
       "Remplissez ce PDF dans un lecteur compatible (Adobe Acrobat Reader, Aperçu, ou votre navigateur), puis enregistrez-le. Vous pouvez aussi l'imprimer et le remplir à la main, en majuscules.",
       `Envoyez le PDF rempli et vos photos à ${CONTACT_EMAIL}, avec pour objet : « Candidature PDF — Prénom NOM ».`,
-      "La voie recommandée reste le formulaire en ligne (www.weblack.fr/candidater/) : il enregistre votre dossier immédiatement et vous adresse une confirmation automatique avec une référence. Un dossier envoyé par e-mail ne déclenche pas de confirmation automatique.",
+      "La voie recommandée reste le formulaire en ligne (weblack.fr/candidater/) : il enregistre votre dossier immédiatement et vous adresse une confirmation automatique avec une référence. Un dossier envoyé par e-mail ne déclenche pas de confirmation automatique.",
       "N'envoyez pas la même candidature par les deux voies.",
       "Candidatures réservées aux personnes âgées de 18 ans ou plus.",
     ],
     required: "Les champs marqués * sont obligatoires.",
-    photosTitle: "Photos à joindre à votre e-mail",
+    photosTitle: "Images à joindre à votre e-mail",
     photos: [
-      "Trois photos obligatoires : un portrait, un profil, une photo en pied habillée.",
-      "Jusqu'à trois photos complémentaires, facultatives.",
+      "Mannequins et modèles : trois photos récentes obligatoires, un portrait, un profil et une photo en pied, habillé·e.",
+      "Autres disciplines : un lien de portfolio, ou jusqu'à trois images de votre travail.",
       "Formats JPEG, PNG ou WebP. Aucune photo dénudée.",
       "La taille d'un e-mail est souvent limitée (25 Mo chez Gmail, par exemple) : si nécessaire, réduisez la taille des photos ou envoyez-les en deux messages portant le même objet.",
     ],
@@ -73,37 +76,37 @@ const COPY = {
     shoeSystemHint: "EU, UK ou US",
     eyeHint: "Marron foncé, marron, noisette, vert, bleu, gris, autre",
     hairHint: "Noir, brun foncé, châtain, blond, roux, gris ou blanc, rasé, autre",
-    modelOnly: "Poitrine, tour de taille, hanches, entrejambe, pointure et taille de vêtements : utiles uniquement pour les catégories mannequin (runway, commercial, photo, éditorial).",
+    modelOnly: "Réservé aux mannequins et modèles ; les autres disciplines laissent cette partie vide.",
     birthHint: "JJ/MM/AAAA",
     phoneHint: "Avec l'indicatif international, ex. +221 77 123 45 67",
     adult: "J'atteste avoir 18 ans ou plus à la date d'envoi de ce dossier.",
-    privacyWhere: "Notice de confidentialité WEBLACK TALENTS : consultable sur www.weblack.fr/candidater/ (étape 5 du formulaire).",
+    privacyWhere: "Notice de confidentialité WEBLACK TALENTS : consultable sur weblack.fr/candidater/ (étape 5 du formulaire).",
     signatureTitle: "Signature",
     signName: "Nom et prénom",
     signDate: "Date",
     signPlace: "Lieu",
     signHand: "Signature (si imprimé)",
-    footer: "WEBLACK TALENTS · www.weblack.fr · Dossier PDF — voie alternative au formulaire en ligne",
+    footer: "WEBLACK TALENTS · weblack.fr · Dossier PDF — voie alternative au formulaire en ligne",
     page: (n, total) => `Page ${n} / ${total}`,
     docTitle: "Dossier de candidature WEBLACK TALENTS (PDF remplissable)",
     yes: "Oui",
   },
   en: {
-    title: "Application form",
+    title: "Join the network",
     subtitle: "WEBLACK TALENTS — PDF version",
     howTitle: "How to use this form",
     how: [
       "Fill in this PDF in a compatible reader (Adobe Acrobat Reader, Preview, or your web browser), then save it. You can also print it and complete it by hand, in capital letters.",
       `Email the completed PDF and your photos to ${CONTACT_EMAIL}, with the subject line: "PDF application — First name LAST NAME".`,
-      "The recommended route remains the online form (www.weblack.fr/en/apply/): it registers your application immediately and sends you an automatic confirmation with a reference. An application sent by email does not trigger an automatic confirmation.",
+      "The recommended route remains the online form (weblack.fr/en/apply/): it registers your application immediately and sends you an automatic confirmation with a reference. An application sent by email does not trigger an automatic confirmation.",
       "Please do not send the same application both ways.",
       "Applications are open to people aged 18 or over only.",
     ],
     required: "Fields marked * are required.",
-    photosTitle: "Photos to attach to your email",
+    photosTitle: "Images to attach to your email",
     photos: [
-      "Three required photos: a portrait, a profile, and a full-length photo, dressed.",
-      "Up to three additional photos, optional.",
+      "Models: three recent photos required, a portrait, a profile and a full-length photo, clothed.",
+      "Other disciplines: a portfolio link, or up to three images of your work.",
       "JPEG, PNG or WebP. No nude photos.",
       "Email size is often limited (25 MB on Gmail, for example): if needed, reduce the photo size or send them in two messages with the same subject line.",
     ],
@@ -112,17 +115,17 @@ const COPY = {
     shoeSystemHint: "EU, UK or US",
     eyeHint: "Dark brown, brown, hazel, green, blue, grey, other",
     hairHint: "Black, dark brown, brown, blonde, red, grey or white, shaved, other",
-    modelOnly: "Chest, waist, hips, inseam, shoe size and clothing size: useful only for model categories (runway, commercial, photo, editorial).",
+    modelOnly: "For models only; leave this part blank for other disciplines.",
     birthHint: "DD/MM/YYYY",
     phoneHint: "Including the international code, e.g. +44 7700 900123",
     adult: "I confirm that I am 18 or over on the date I send this form.",
-    privacyWhere: "WEBLACK TALENTS privacy notice: available at www.weblack.fr/en/apply/ (step 5 of the form).",
+    privacyWhere: "WEBLACK TALENTS privacy notice: available at weblack.fr/en/apply/ (step 5 of the form).",
     signatureTitle: "Signature",
     signName: "Full name",
     signDate: "Date",
     signPlace: "Place",
     signHand: "Signature (if printed)",
-    footer: "WEBLACK TALENTS · www.weblack.fr · PDF form — alternative to the online form",
+    footer: "WEBLACK TALENTS · weblack.fr · PDF form — alternative to the online form",
     page: (n, total) => `Page ${n} of ${total}`,
     docTitle: "WEBLACK TALENTS application form (fillable PDF)",
     yes: "Yes",
@@ -387,6 +390,32 @@ export async function buildPdf(lang) {
   ]);
 
   section(`3. ${label("step.3.title")}`);
+  textRow([{ name: "project.ambition", label: label("field.ambition"), required: true, multiline: true, height: 84, hint: label("help.ambition"), maxLength: TEXT_LIMITS.ambition }]);
+  choices({
+    name: "project.seeking",
+    title: label("field.seeking"),
+    multiple: true,
+    columns: 3,
+    options: SEEKING.map((v) => ({ value: v, label: BRIEF_OPTIONS[lang].seeking[v] })),
+  });
+  choices({
+    name: "project.offering",
+    title: label("field.offering"),
+    multiple: true,
+    columns: 3,
+    options: OFFERING.map((v) => ({ value: v, label: BRIEF_OPTIONS[lang].offering[v] })),
+  });
+  textRow([{ name: "project.offeringDetails", label: label("field.offeringDetails"), hint: label("help.offeringDetails"), maxLength: TEXT_LIMITS.offeringDetails }]);
+  choices({
+    name: "availability.desiredProjects",
+    title: label("field.desiredProjects"),
+    multiple: true,
+    columns: 2,
+    options: PROJECT_TYPES.map((v) => ({ value: v, label: label(`option.project.${v}`) })),
+  });
+  textRow([{ name: "availability.motivation", label: label("field.motivation"), multiline: true, height: 96, hint: lang === "fr" ? "1 500 caractères maximum" : "1,500 characters maximum", maxLength: 1500 }]);
+
+  section(`4. ${label("measurements.title")}`);
   paragraph(label("field.measurementsNote"), { size: 8.5, color: MUTED, gap: 2 });
   paragraph(c.modelOnly, { size: 8.5, color: MUTED, gap: 6 });
   textRow([
@@ -406,7 +435,7 @@ export async function buildPdf(lang) {
     { name: "measurements.hairColor", label: label("field.hairColor"), hint: c.hairHint, maxLength: 40 },
   ]);
 
-  section(`4. ${label("step.5.title")}`);
+  section(`5. ${label("step.5.title")}`);
   textRow([{ name: "availability.languages", label: label("field.languages"), required: true, hint: c.languagesHint, maxLength: 300 }]);
   choices({
     name: "availability.mobility",
@@ -415,14 +444,7 @@ export async function buildPdf(lang) {
     columns: 1,
     options: MOBILITY_OPTIONS.map((v) => ({ value: v, label: `${label(`option.mobility.${v}`)} — ${label(`option.mobilityHint.${v}`)}` })),
   });
-  choices({
-    name: "availability.desiredProjects",
-    title: label("field.desiredProjects"),
-    multiple: true,
-    columns: 2,
-    options: PROJECT_TYPES.map((v) => ({ value: v, label: label(`option.project.${v}`) })),
-  });
-  textRow([{ name: "availability.motivation", label: label("field.motivation"), multiline: true, height: 96, hint: lang === "fr" ? "1 500 caractères maximum" : "1,500 characters maximum", maxLength: 1500 }]);
+  textRow([{ name: "availability.availability", label: label("field.availability"), hint: label("help.availability"), maxLength: TEXT_LIMITS.availability }]);
 
   section(label("privacyNotice.title"));
   paragraph(c.privacyWhere, { size: 9 });
@@ -430,6 +452,10 @@ export async function buildPdf(lang) {
   declaration("confirmation.adult", c.adult);
   declaration("confirmation.accuracy", label("field.accuracyConfirmed"));
   declaration("confirmation.privacyNotice", label("field.privacyNoticeAccepted"));
+  paragraph(`${label("consent.title")} (${label("optional")})`, { size: 9, gap: 2 });
+  paragraph(label("consent.help"), { size: 8.5, color: MUTED, gap: 6 });
+  declaration("consent.publication", label("field.consentPublication"), false);
+  declaration("consent.introduction", label("field.consentIntroduction"), false);
 
   // Le bloc signature (titre, identité, ligne manuscrite) ne se coupe jamais.
   ensure(160);

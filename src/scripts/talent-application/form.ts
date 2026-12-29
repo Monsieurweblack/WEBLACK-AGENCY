@@ -68,7 +68,7 @@ interface Config {
 }
 
 type PhotoRoleKey = "portrait" | "profile" | "full_length" | "extra";
-type ReviewSectionKey = "identity" | "contact" | "professional" | "measurements" | "photos" | "languages" | "presentation";
+type ReviewSectionKey = "identity" | "contact" | "professional" | "measurements" | "photos" | "languages" | "presentation" | "project";
 
 interface Strings {
   progress: string;
@@ -126,7 +126,8 @@ interface Strings {
     | "closed"
     | "unavailable"
     | "network"
-    | "photoReused",
+    | "photoReused"
+    | "portfolioRequired",
     string
   >;
 }
@@ -225,6 +226,7 @@ export function initTalentApplicationForm() {
     if (name === "phone") return q("#phoneNumber");
     if (name === "country") return q("#countrySearch");
     if (name === "languages") return q("#languagesSearch");
+    if (name === "photo.extra") return q('.photo-slot[data-extra-entry] [data-photo-trigger]') ?? q("[data-add-extra-photo]");
     if (name.startsWith("photo.")) return q(`.photo-slot[data-photo-role="${name.slice(6)}"] [data-photo-trigger]`);
     return control(name);
   }
@@ -428,11 +430,11 @@ export function initTalentApplicationForm() {
 
   function updateCategoryUi() {
     categoryOtherBlock.hidden = category() !== "other";
-    // Mensurations complètes seulement là où elles servent un casting ; pour
-    // un talent créatif, la taille, les yeux et les cheveux suffisent.
-    const limited = category() !== "" && !isModelCategory();
-    for (const block of form.querySelectorAll<HTMLElement>('[data-measure="model"]')) block.hidden = limited;
-    q<HTMLElement>("[data-measurements-limited]")!.hidden = !limited;
+    // Trois photos et mensurations : pour les mannequins et modèles seulement.
+    // Les autres montrent leur travail, par un lien ou par une image.
+    const creative = category() !== "" && !isModelCategory();
+    for (const block of form.querySelectorAll<HTMLElement>('[data-measure="model"], [data-model-only]')) block.hidden = creative;
+    for (const block of form.querySelectorAll<HTMLElement>("[data-creative-only]")) block.hidden = !creative;
   }
   for (const radio of form.querySelectorAll<HTMLInputElement>("[data-category]")) radio.addEventListener("change", updateCategoryUi);
 
@@ -456,9 +458,17 @@ export function initTalentApplicationForm() {
     if (instagram && !INSTAGRAM_RE.test(instagram)) fail("instagram", i18n.errors.instagram);
   }
 
-  // --- Étape 3 : mensurations (facultatives, jamais éliminatoires) --------------------
+  // --- Étape 3 : projet et mise en relation ---------------------------------------------
 
   function validateStep3(fail: (name: string, message: string) => void) {
+    if (!value("ambition")) fail("ambition", i18n.errors.required);
+    if (checkedValues("seeking").length === 0) fail("seeking", i18n.errors.required);
+    if (motivation.value.length > config.textLimits.motivation!) fail("motivation", i18n.errors.tooLong);
+  }
+
+  // --- Étape 4 : mensurations (facultatives, jamais éliminatoires) --------------------
+
+  function validateMeasurements(fail: (name: string, message: string) => void) {
     for (const input of form.querySelectorAll<HTMLInputElement>("[data-decimal]")) {
       if (input.closest<HTMLElement>("[hidden]:not(fieldset)") || input.value.trim() === "") continue;
       const parsed = parseDecimal(input.value);
@@ -686,8 +696,13 @@ export function initTalentApplicationForm() {
       fail("photoPending", i18n.errors.photoPending);
       return;
     }
-    for (const role of ["portrait", "profile", "full_length"]) {
-      if (!photoIdOf(role)) fail(`photo.${role}`, i18n.errors.photoRequired);
+    if (isModelCategory()) {
+      for (const role of ["portrait", "profile", "full_length"]) {
+        if (!photoIdOf(role)) fail(`photo.${role}`, i18n.errors.photoRequired);
+      }
+      validateMeasurements(fail);
+    } else if (portfolioLinks().length === 0 && extraPhotoIds().length === 0) {
+      fail("photo.extra", i18n.errors.portfolioRequired);
     }
   }
 
@@ -752,7 +767,6 @@ export function initTalentApplicationForm() {
   function validateStep5(fail: (name: string, message: string) => void) {
     if (checkedValues("languages").length === 0 && !value("languagesOther")) fail("languages", i18n.errors.languages);
     if (!value("mobility")) fail("mobility", i18n.errors.required);
-    if (motivation.value.length > config.textLimits.motivation!) fail("motivation", i18n.errors.tooLong);
   }
 
   function validateReview(fail: (name: string, message: string) => void) {
@@ -809,48 +823,55 @@ export function initTalentApplicationForm() {
         ],
       },
       {
-        key: "measurements",
+        key: "project",
         step: 3,
-        rows: ["heightCm", "chestCm", "waistCm", "hipsCm", "inseamCm"]
-          .filter((name) => !isMeasureHidden(control(name)))
-          .map((name): [string, string] => [labelText(name), value(name)])
-          .concat(
-            isMeasureHidden(control("shoeSize"))
-              ? []
-              : [
-                  [labelText("shoeSize"), [value("shoeSize"), value("shoeSystem")].filter(Boolean).join(" ")],
-                  [labelText("clothingSize"), value("clothingSize")],
-                ],
-          )
-          .concat([
-            [labelText("eyeColor"), selectedText("eyeColor")],
-            [labelText("hairColor"), selectedText("hairColor")],
-          ]),
+        rows: [
+          [labelText("ambition"), value("ambition")],
+          [labelText("seeking"), checkedLabels("seeking").join(", ")],
+          [labelText("offering"), [...checkedLabels("offering"), value("offeringDetails")].filter(Boolean).join(", ")],
+          ...(isModelCategory() ? [[labelText("projects"), checkedLabels("desiredProjects").join(", ")] as [string, string]] : []),
+          [labelText("motivation"), motivation.value.trim()],
+        ],
       },
       { key: "photos", step: 4, photos: true },
+      ...(isModelCategory()
+        ? [
+            {
+              key: "measurements" as const,
+              step: 4,
+              rows: [
+                ...["heightCm", "chestCm", "waistCm", "hipsCm", "inseamCm"].map((name): [string, string] => [labelText(name), value(name)]),
+                [labelText("shoeSize"), [value("shoeSize"), value("shoeSystem")].filter(Boolean).join(" ")] as [string, string],
+                [labelText("clothingSize"), value("clothingSize")] as [string, string],
+                [labelText("eyeColor"), selectedText("eyeColor")] as [string, string],
+                [labelText("hairColor"), selectedText("hairColor")] as [string, string],
+              ],
+            },
+          ]
+        : []),
       {
         key: "languages",
         step: 5,
         rows: [
           [labelText("languages"), [...checkedLabels("languages"), value("languagesOther")].filter(Boolean).join(", ")],
           [labelText("mobility"), checkedLabels("mobility").join("")],
-          [labelText("projects"), checkedLabels("desiredProjects").join(", ")],
+          [labelText("availability"), value("availability")],
         ],
       },
-      { key: "presentation", step: 5, rows: [[labelText("motivation"), motivation.value.trim()]] },
     ];
 
     for (const section of sections) {
       const block = document.createElement("section");
       block.className = "grid grid-cols-1 gap-4 border-b border-(--color-line) py-8 sm:grid-cols-[12rem_minmax(0,1fr)_auto] sm:gap-8";
       const heading = document.createElement("h3");
-      heading.className = "label-tracked text-(--color-gold)";
+      heading.className = "font-semibold text-(--color-gold)";
       heading.textContent = i18n.reviewSections[section.key];
       const body = document.createElement("div");
       if (section.photos) {
         const grid = document.createElement("ul");
         grid.className = "m-0 grid list-none grid-cols-3 gap-3 p-0 sm:grid-cols-6";
         for (const slot of form.querySelectorAll<HTMLElement>(".photo-slot")) {
+          if (slot.closest("[data-model-only][hidden]")) continue;
           const id = slot.querySelector<HTMLInputElement>("[data-photo-id-field]")?.value;
           const src = slot.querySelector<HTMLImageElement>("[data-photo-preview]")?.getAttribute("src");
           if (!id || !src) continue;
@@ -1040,7 +1061,7 @@ export function initTalentApplicationForm() {
       instagram: textOrUndefined("instagram"),
       currentAgency: textOrUndefined("currentAgency"),
       exclusivity: textOrUndefined("exclusivity"),
-      heightCm: numberOrUndefined("heightCm"),
+      heightCm: model ? numberOrUndefined("heightCm") : undefined,
       chestCm: model ? numberOrUndefined("chestCm") : undefined,
       waistCm: model ? numberOrUndefined("waistCm") : undefined,
       hipsCm: model ? numberOrUndefined("hipsCm") : undefined,
@@ -1048,19 +1069,26 @@ export function initTalentApplicationForm() {
       shoeSize: model ? numberOrUndefined("shoeSize") : undefined,
       shoeSystem: model ? textOrUndefined("shoeSystem") : undefined,
       clothingSize: model ? textOrUndefined("clothingSize") : undefined,
-      eyeColor: textOrUndefined("eyeColor"),
-      hairColor: textOrUndefined("hairColor"),
+      eyeColor: model ? textOrUndefined("eyeColor") : undefined,
+      hairColor: model ? textOrUndefined("hairColor") : undefined,
       photoIds: {
-        portrait: [photoIdOf("portrait")].filter(Boolean),
-        profile: [photoIdOf("profile")].filter(Boolean),
-        full_length: [photoIdOf("full_length")].filter(Boolean),
+        portrait: model ? [photoIdOf("portrait")].filter(Boolean) : [],
+        profile: model ? [photoIdOf("profile")].filter(Boolean) : [],
+        full_length: model ? [photoIdOf("full_length")].filter(Boolean) : [],
         extra: extraPhotoIds(),
       },
       languages: checkedValues("languages"),
       languagesOther: textOrUndefined("languagesOther"),
       mobility: value("mobility"),
-      desiredProjects: checkedValues("desiredProjects"),
+      desiredProjects: model ? checkedValues("desiredProjects") : [],
       motivation: textOrUndefined("motivation"),
+      ambition: textOrUndefined("ambition"),
+      seeking: checkedValues("seeking"),
+      offering: checkedValues("offering"),
+      offeringDetails: textOrUndefined("offeringDetails"),
+      availability: textOrUndefined("availability"),
+      consentPublication: (control("consentPublication") as HTMLInputElement).checked,
+      consentIntroduction: (control("consentIntroduction") as HTMLInputElement).checked,
       accuracyConfirmed: (control("accuracyConfirmed") as HTMLInputElement).checked,
       privacyNoticeAccepted: (control("privacyNoticeAccepted") as HTMLInputElement).checked,
       privacyNoticeVersion: config.privacyNoticeVersion,
@@ -1070,6 +1098,7 @@ export function initTalentApplicationForm() {
   /** Message localisé pour une erreur renvoyée par le serveur — jamais le texte brut de l'API. */
   function serverMessage(field: string, reason: string): string {
     if (reason === "minors_not_accepted") return config.minorsMessage;
+    if (field === "photo.extra" && reason === "required") return i18n.errors.portfolioRequired;
     if (reason === "required") return field.startsWith("photo.") ? i18n.errors.photoRequired : i18n.errors.required;
     if (reason === "too_long") return i18n.errors.tooLong;
     if (reason === "out_of_range") {

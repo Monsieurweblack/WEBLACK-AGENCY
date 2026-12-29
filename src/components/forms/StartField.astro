@@ -1,0 +1,129 @@
+---
+/** Un champ de /commencer/, avec son libellé, son aide et son message d'erreur associés. */
+interface Props {
+  name: string;
+  label: string;
+  help?: string;
+  /** Mention « facultatif » ; absente, le champ est requis. */
+  optional?: string;
+  type: "text" | "email" | "date" | "long" | "links" | "select" | "radio" | "checkbox";
+  options?: { value: string; label: string }[];
+  placeholder?: string;
+  autocomplete?: string;
+  min?: number;
+  max?: number;
+}
+const { name, label, help, optional, type, options = [], placeholder = "", autocomplete, min, max } = Astro.props;
+const required = !optional;
+const group = type === "radio" || type === "checkbox";
+const describedby = [help && `${name}-help`, `${name}-error`].filter(Boolean).join(" ");
+const common = { id: name, name, "aria-describedby": describedby, required, maxlength: max };
+---
+
+<div class="champ" data-field={name} data-kind={type}>
+  {
+    group ? (
+      <div role={type === "radio" ? "radiogroup" : "group"} aria-labelledby={`${name}-label`} aria-describedby={describedby}>
+        <p class="libelle" id={`${name}-label`}>
+          <span data-label>{label}</span> {optional ? <span class="note">({optional})</span> : <span class="requis" aria-hidden="true">*</span>}
+        </p>
+        {help && <p class="note" id={`${name}-help`}>{help}</p>}
+        <div class="choix">
+          {options.map((option) => (
+            <label>
+              <input type={type} name={name} value={option.value} />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <>
+        <label class="libelle" for={name}>
+          <span data-label>{label}</span> {optional ? <span class="note">({optional})</span> : <span class="requis" aria-hidden="true">*</span>}
+        </label>
+        {type === "select" ? (
+          <select class="form-input liste" autocomplete={autocomplete} {...common}>
+            <option value="">{placeholder}</option>
+            {options.map((option) => <option value={option.value}>{option.label}</option>)}
+          </select>
+        ) : type === "long" || type === "links" ? (
+          <textarea class="form-input" rows={type === "links" ? 2 : 5} minlength={min} {...common} />
+        ) : (
+          <input class="form-input" type={type} autocomplete={autocomplete} inputmode={type === "email" ? "email" : undefined} {...common} />
+        )}
+        {help && <p class="note" id={`${name}-help`}>{help}</p>}
+      </>
+    )
+  }
+  <p class="field-error" id={`${name}-error`} data-error-for={name} hidden></p>
+</div>
+
+<style>
+  .champ {
+    min-width: 0;
+  }
+  .libelle {
+    margin: 0;
+    font-weight: 600;
+  }
+  .note {
+    margin: 0.5rem 0 0;
+    color: var(--text-soft);
+    font-weight: 400;
+  }
+  .requis {
+    color: var(--accent);
+  }
+  .choix {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .choix label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 3rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--rule);
+    cursor: pointer;
+  }
+  .choix label:has(input:checked) {
+    border-color: var(--accent);
+  }
+  .choix label:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .choix input {
+    flex-shrink: 0;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0;
+    accent-color: var(--color-gold);
+    outline: none;
+  }
+  .champ[data-invalid] .choix label {
+    border-color: var(--color-erreur);
+  }
+  textarea {
+    resize: vertical;
+  }
+  .liste {
+    appearance: none;
+    cursor: pointer;
+    padding-inline-end: 2rem;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - 12px) 55%,
+      calc(100% - 7px) 55%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+  }
+  .liste option {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+</style>

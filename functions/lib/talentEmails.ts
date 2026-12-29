@@ -19,7 +19,7 @@ export interface RenderedEmail {
   html: string;
 }
 
-const SITE_URL = "https://www.weblack.fr";
+const SITE_URL = "https://weblack.fr";
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);

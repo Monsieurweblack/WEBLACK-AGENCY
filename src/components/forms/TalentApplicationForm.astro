@@ -20,6 +20,8 @@ import {
   TEXT_LIMITS,
   UPLOAD_LIMITS,
 } from "../../../functions/lib/talentOptions.ts";
+import { OFFERING, SEEKING } from "../../../functions/lib/inquiryOptions.ts";
+import { BRIEF_OPTIONS } from "../../lib/start-options.ts";
 
 interface Props {
   lang: Lang;
@@ -61,10 +63,10 @@ const languages = LANGUAGES.map((code) => ({ code, name: capitalize(languageName
 );
 
 const fieldClass = "form-input";
-const labelClass = "label-tracked block text-(--color-paper)/70";
+const labelClass = "block font-semibold text-(--color-paper)/85";
 const helpClass = "mt-2 text-sm text-(--color-paper)/70";
 const required = `<span class="text-(--color-gold)" aria-hidden="true" data-label-extra>*</span>`;
-const optional = `<span class="normal-case tracking-normal text-(--color-paper)/70" data-label-extra>· ${k("talentApplication.optional")}</span>`;
+const optional = `<span class="font-normal text-(--color-paper)/70" data-label-extra>(${k("talentApplication.optional")})</span>`;
 
 const stepNumbers = [1, 2, 3, 4, 5] as const;
 
@@ -102,6 +104,7 @@ const clientStrings = {
     photos: k("talentApplication.review.section.photos"),
     languages: k("talentApplication.review.section.languages"),
     presentation: k("talentApplication.review.section.presentation"),
+    project: k("talentApplication.review.section.project"),
   },
   photoRoles: {
     portrait: k("talentApplication.photo.portrait"),
@@ -138,6 +141,7 @@ const clientStrings = {
     unavailable: k("talentApplication.error.unavailable"),
     network: k("talentApplication.error.network"),
     photoReused: k("talentApplication.error.photoReused"),
+    portfolioRequired: k("talentApplication.error.portfolioRequired"),
   },
 };
 
@@ -154,13 +158,7 @@ const clientConfig = {
   upload: UPLOAD_LIMITS,
 };
 
-const measureFields = [
-  { name: "heightCm", always: true },
-  { name: "chestCm", always: false },
-  { name: "waistCm", always: false },
-  { name: "hipsCm", always: false },
-  { name: "inseamCm", always: false },
-] as const;
+const measureFields = ["heightCm", "chestCm", "waistCm", "hipsCm", "inseamCm"] as const;
 
 const requiredRoles = ["portrait", "profile", "full_length"] as const;
 const acceptTypes = UPLOAD_LIMITS.acceptedTypes.join(",");
@@ -209,7 +207,7 @@ const pictograms: Record<string, string> = {
 
     <div class="min-w-0">
       <div class="mb-10">
-        <p class="label-tracked text-(--color-paper)/70" data-step-progress aria-live="polite"></p>
+        <p class="font-semibold text-(--color-paper)/70" data-step-progress aria-live="polite"></p>
         <h2 class="font-display mt-3 text-3xl text-(--color-paper) outline-none sm:text-4xl" data-step-title tabindex="-1"></h2>
         <p class="mt-4 max-w-2xl text-sm text-(--color-paper)/70" data-required-note>{k("talentApplication.requiredNote")}</p>
       </div>
@@ -371,72 +369,68 @@ const pictograms: Record<string, string> = {
           </div>
         </fieldset>
 
-        {/* 03 · Profil et mensurations */}
-        <fieldset data-step="3" hidden class="space-y-8">
+        {/* 03 · Projet et mise en relation : réponses structurées, pour rapprocher les talents entre eux et des projets. */}
+        <fieldset data-step="3" hidden class="space-y-12">
           <legend class="sr-only">{k("talentApplication.step.3.title")}</legend>
-          <p class="notice">{k("talentApplication.field.measurementsNote")}</p>
-          <p hidden class="text-sm text-(--color-gold)" data-measurements-limited>{k("talentApplication.field.measurementsLimitedNote")}</p>
+          <div>
+            <label for="ambition" class={labelClass}>{k("talentApplication.field.ambition")} <Fragment set:html={required} /></label>
+            <textarea id="ambition" name="ambition" rows="5" required maxlength={TEXT_LIMITS.ambition} class={`${fieldClass} resize-y`} aria-describedby="ambition-help ambition-error"></textarea>
+            <p id="ambition-help" class={helpClass}>{k("talentApplication.help.ambition")}</p>
+            <p id="ambition-error" class="field-error" data-error-for="ambition" hidden></p>
+          </div>
 
-          <div class="grid grid-cols-2 gap-6 sm:grid-cols-3">
-            {measureFields.map(({ name, always }) => (
-              <div data-measure={always ? "always" : "model"}>
-                <label for={name} class={labelClass}>{k(`talentApplication.field.${name}`)}</label>
-                <div class="unit-field">
-                  <input
-                    id={name}
-                    name={name}
-                    type="text"
-                    inputmode="decimal"
-                    class={fieldClass}
-                    placeholder={`${MEASUREMENT_LIMITS[name][0]}–${MEASUREMENT_LIMITS[name][1]}`}
-                    aria-describedby={`${name}-error`}
-                    data-decimal
-                    data-min={MEASUREMENT_LIMITS[name][0]}
-                    data-max={MEASUREMENT_LIMITS[name][1]}
-                  />
-                  <span class="unit" aria-hidden="true">{k("talentApplication.option.unit.cm")}</span>
-                </div>
-                <p id={`${name}-error`} class="field-error" data-error-for={name} hidden></p>
+          <div role="group" aria-labelledby="seeking-label" aria-describedby="seeking-error">
+            <p id="seeking-label" class={labelClass}>{k("talentApplication.field.seeking")} <Fragment set:html={required} /></p>
+            <div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+              {SEEKING.map((value) => (
+                <label class="choice">
+                  <input type="checkbox" name="seeking" value={value} class="choice-input" />
+                  <span class="choice-mark choice-mark-square" aria-hidden="true"></span>
+                  <span class="choice-label">{BRIEF_OPTIONS[lang].seeking[value]}</span>
+                </label>
+              ))}
+            </div>
+            <p id="seeking-error" class="field-error" data-error-for="seeking" hidden></p>
+          </div>
+
+          <div>
+            <div role="group" aria-labelledby="offering-label">
+              <p id="offering-label" class={labelClass}>{k("talentApplication.field.offering")} <Fragment set:html={optional} /></p>
+              <div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                {OFFERING.map((value) => (
+                  <label class="choice">
+                    <input type="checkbox" name="offering" value={value} class="choice-input" />
+                    <span class="choice-mark choice-mark-square" aria-hidden="true"></span>
+                    <span class="choice-label">{BRIEF_OPTIONS[lang].offering[value]}</span>
+                  </label>
+                ))}
               </div>
-            ))}
-          </div>
-
-          <div class="grid grid-cols-2 gap-6 sm:grid-cols-3" data-measure="model">
-            <div>
-              <label for="shoeSize" class={labelClass}>{k("talentApplication.field.shoeSize")}</label>
-              <input id="shoeSize" name="shoeSize" type="text" inputmode="decimal" class={fieldClass} placeholder={`${SHOE_SIZE_LIMITS[0]}–${SHOE_SIZE_LIMITS[1]}`} aria-describedby="shoeSize-error" data-decimal data-min={SHOE_SIZE_LIMITS[0]} data-max={SHOE_SIZE_LIMITS[1]} />
-              <p id="shoeSize-error" class="field-error" data-error-for="shoeSize" hidden></p>
             </div>
-            <div>
-              <label for="shoeSystem" class={labelClass}>{k("talentApplication.field.shoeSystem")}</label>
-              <select id="shoeSystem" name="shoeSystem" class={fieldClass} aria-describedby="shoeSystem-error">
-                <option value="">{k("talentApplication.selectPlaceholder")}</option>
-                {SHOE_SYSTEMS.map((value) => <option value={value}>{value}</option>)}
-              </select>
-              <p id="shoeSystem-error" class="field-error" data-error-for="shoeSystem" hidden></p>
-            </div>
-            <div class="col-span-2 sm:col-span-1">
-              <label for="clothingSize" class={labelClass}>{k("talentApplication.field.clothingSize")}</label>
-              <input id="clothingSize" name="clothingSize" type="text" maxlength={TEXT_LIMITS.clothingSize} class={fieldClass} aria-describedby="clothingSize-error" />
-              <p id="clothingSize-error" class="field-error" data-error-for="clothingSize" hidden></p>
+            <div class="mt-6">
+              <label for="offeringDetails" class={labelClass}>{k("talentApplication.field.offeringDetails")} <Fragment set:html={optional} /></label>
+              <input id="offeringDetails" name="offeringDetails" type="text" maxlength={TEXT_LIMITS.offeringDetails} class={fieldClass} aria-describedby="offeringDetails-help" />
+              <p id="offeringDetails-help" class={helpClass}>{k("talentApplication.help.offeringDetails")}</p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <div>
-              <label for="eyeColor" class={labelClass}>{k("talentApplication.field.eyeColor")}</label>
-              <select id="eyeColor" name="eyeColor" class={fieldClass}>
-                <option value="">{k("talentApplication.selectPlaceholder")}</option>
-                {EYE_COLORS.map((value) => <option value={value}>{k(`talentApplication.option.eye.${value}`)}</option>)}
-              </select>
+          <div role="group" aria-labelledby="projects-label" data-model-only>
+            <p id="projects-label" class={labelClass}>{k("talentApplication.field.desiredProjects")} <Fragment set:html={optional} /></p>
+            <div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {PROJECT_TYPES.map((value) => (
+                <label class="choice">
+                  <input type="checkbox" name="desiredProjects" value={value} class="choice-input" />
+                  <span class="choice-mark choice-mark-square" aria-hidden="true"></span>
+                  <span class="choice-label">{k(`talentApplication.option.project.${value}`)}</span>
+                </label>
+              ))}
             </div>
-            <div>
-              <label for="hairColor" class={labelClass}>{k("talentApplication.field.hairColor")}</label>
-              <select id="hairColor" name="hairColor" class={fieldClass}>
-                <option value="">{k("talentApplication.selectPlaceholder")}</option>
-                {HAIR_COLORS.map((value) => <option value={value}>{k(`talentApplication.option.hair.${value}`)}</option>)}
-              </select>
-            </div>
+          </div>
+
+          <div>
+            <label for="motivation" class={labelClass}>{k("talentApplication.field.motivation")} <Fragment set:html={optional} /></label>
+            <textarea id="motivation" name="motivation" rows="6" maxlength={TEXT_LIMITS.motivation} class={`${fieldClass} resize-y`} aria-describedby="motivation-count motivation-error"></textarea>
+            <p id="motivation-count" class={helpClass} data-motivation-count></p>
+            <p id="motivation-error" class="field-error" data-error-for="motivation" hidden></p>
           </div>
         </fieldset>
 
@@ -444,11 +438,12 @@ const pictograms: Record<string, string> = {
         <fieldset data-step="4" hidden class="space-y-10">
           <legend class="sr-only">{k("talentApplication.step.4.title")}</legend>
           <div class="space-y-2">
-            <p class="notice">{k("talentApplication.photo.formats")}</p>
+            <p class="notice" data-model-only>{k("talentApplication.photo.formats")}</p>
+            <p class="notice" data-creative-only hidden>{k("talentApplication.photo.formatsCreative")}</p>
             <p class="text-sm text-(--color-paper)/70">{k("talentApplication.photo.noFilters")}</p>
           </div>
 
-          <div class="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-5">
+          <div class="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-5" data-model-only>
             {requiredRoles.map((role, i) => (
               <div class="photo-slot" data-photo-role={role} data-state="empty">
                 <div class="flex items-baseline justify-between gap-3">
@@ -479,12 +474,19 @@ const pictograms: Record<string, string> = {
           </div>
 
           <div class="border-t border-(--color-line) pt-10">
-            <p class={labelClass}>{k("talentApplication.photo.extra")} <Fragment set:html={optional} /></p>
-            <p class="mt-2 text-sm text-(--color-paper)/70">{k("talentApplication.photo.guide.extra")}</p>
+            <div data-model-only>
+              <p class={labelClass}>{k("talentApplication.photo.extra")} <Fragment set:html={optional} /></p>
+              <p class={helpClass}>{k("talentApplication.photo.guide.extra")}</p>
+            </div>
+            <div data-creative-only hidden>
+              <p class={labelClass}>{k("talentApplication.photo.examples")}</p>
+              <p class={helpClass}>{k("talentApplication.photo.guide.examples")}</p>
+            </div>
             <div data-extra-photos-container class="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-5"></div>
             <button type="button" data-add-extra-photo class="photo-button mt-6 px-6">
               + {k("talentApplication.photo.addExtra")}
             </button>
+            <p class="field-error" data-error-for="photo.extra" hidden></p>
             <template data-extra-photo-template>
               <div class="photo-slot" data-photo-role="extra" data-extra-entry data-state="empty">
                 <div class="photo-frame" data-photo-drop>
@@ -505,13 +507,81 @@ const pictograms: Record<string, string> = {
               </div>
             </template>
           </div>
+
+          <div data-measure="model" class="space-y-8 border-t border-(--color-line) pt-10">
+            <div>
+              <h3 class="font-display text-2xl text-(--color-paper)">{k("talentApplication.measurements.title")}</h3>
+              <p class="mt-3 text-(--color-paper)/70">{k("talentApplication.field.measurementsNote")}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-6 sm:grid-cols-3">
+              {measureFields.map((name) => (
+                <div>
+                  <label for={name} class={labelClass}>{k(`talentApplication.field.${name}`)}</label>
+                  <div class="unit-field">
+                    <input
+                      id={name}
+                      name={name}
+                      type="text"
+                      inputmode="decimal"
+                      class={fieldClass}
+                      placeholder={`${MEASUREMENT_LIMITS[name][0]}–${MEASUREMENT_LIMITS[name][1]}`}
+                      aria-describedby={`${name}-error`}
+                      data-decimal
+                      data-min={MEASUREMENT_LIMITS[name][0]}
+                      data-max={MEASUREMENT_LIMITS[name][1]}
+                    />
+                    <span class="unit" aria-hidden="true">{k("talentApplication.option.unit.cm")}</span>
+                  </div>
+                  <p id={`${name}-error`} class="field-error" data-error-for={name} hidden></p>
+                </div>
+              ))}
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 sm:grid-cols-3">
+              <div>
+                <label for="shoeSize" class={labelClass}>{k("talentApplication.field.shoeSize")}</label>
+                <input id="shoeSize" name="shoeSize" type="text" inputmode="decimal" class={fieldClass} placeholder={`${SHOE_SIZE_LIMITS[0]}–${SHOE_SIZE_LIMITS[1]}`} aria-describedby="shoeSize-error" data-decimal data-min={SHOE_SIZE_LIMITS[0]} data-max={SHOE_SIZE_LIMITS[1]} />
+                <p id="shoeSize-error" class="field-error" data-error-for="shoeSize" hidden></p>
+              </div>
+              <div>
+                <label for="shoeSystem" class={labelClass}>{k("talentApplication.field.shoeSystem")}</label>
+                <select id="shoeSystem" name="shoeSystem" class={fieldClass} aria-describedby="shoeSystem-error">
+                  <option value="">{k("talentApplication.selectPlaceholder")}</option>
+                  {SHOE_SYSTEMS.map((value) => <option value={value}>{value}</option>)}
+                </select>
+                <p id="shoeSystem-error" class="field-error" data-error-for="shoeSystem" hidden></p>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label for="clothingSize" class={labelClass}>{k("talentApplication.field.clothingSize")}</label>
+                <input id="clothingSize" name="clothingSize" type="text" maxlength={TEXT_LIMITS.clothingSize} class={fieldClass} aria-describedby="clothingSize-error" />
+                <p id="clothingSize-error" class="field-error" data-error-for="clothingSize" hidden></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div>
+                <label for="eyeColor" class={labelClass}>{k("talentApplication.field.eyeColor")}</label>
+                <select id="eyeColor" name="eyeColor" class={fieldClass}>
+                  <option value="">{k("talentApplication.selectPlaceholder")}</option>
+                  {EYE_COLORS.map((value) => <option value={value}>{k(`talentApplication.option.eye.${value}`)}</option>)}
+                </select>
+              </div>
+              <div>
+                <label for="hairColor" class={labelClass}>{k("talentApplication.field.hairColor")}</label>
+                <select id="hairColor" name="hairColor" class={fieldClass}>
+                  <option value="">{k("talentApplication.selectPlaceholder")}</option>
+                  {HAIR_COLORS.map((value) => <option value={value}>{k(`talentApplication.option.hair.${value}`)}</option>)}
+                </select>
+              </div>
+            </div>
+          </div>
         </fieldset>
 
         {/* 05 · Langues, mobilité et finalisation */}
         <fieldset data-step="5" hidden class="space-y-12">
           <legend class="sr-only">{k("talentApplication.step.5.title")}</legend>
           <div>
-            <p id="languages-label" class={labelClass}>{k("talentApplication.field.languages")} <Fragment set:html={required} /> <span class="ml-2 normal-case tracking-normal text-(--color-paper)/70" data-languages-count data-label-extra></span></p>
+            <p id="languages-label" class={labelClass}>{k("talentApplication.field.languages")} <Fragment set:html={required} /> <span class="ml-2 font-normal text-(--color-paper)/70" data-languages-count data-label-extra></span></p>
             <div class="mt-4 flex flex-wrap gap-2" data-languages-chips aria-live="polite"></div>
             <label for="languagesSearch" class="sr-only">{k("talentApplication.field.languagesSearch")}</label>
             <input id="languagesSearch" type="search" placeholder={k("talentApplication.field.languagesSearch")} autocomplete="off" class={fieldClass} data-languages-search aria-describedby="languages-error" />
@@ -548,24 +618,11 @@ const pictograms: Record<string, string> = {
             <p id="mobility-error" class="field-error" data-error-for="mobility" hidden></p>
           </div>
 
-          <div role="group" aria-labelledby="projects-label">
-            <p id="projects-label" class={labelClass}>{k("talentApplication.field.desiredProjects")} <Fragment set:html={optional} /></p>
-            <div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {PROJECT_TYPES.map((value) => (
-                <label class="choice">
-                  <input type="checkbox" name="desiredProjects" value={value} class="choice-input" />
-                  <span class="choice-mark choice-mark-square" aria-hidden="true"></span>
-                  <span class="choice-label">{k(`talentApplication.option.project.${value}`)}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-
           <div>
-            <label for="motivation" class={labelClass}>{k("talentApplication.field.motivation")} <Fragment set:html={optional} /></label>
-            <textarea id="motivation" name="motivation" rows="6" maxlength={TEXT_LIMITS.motivation} class={`${fieldClass} resize-y`} aria-describedby="motivation-count motivation-error"></textarea>
-            <p id="motivation-count" class={helpClass} data-motivation-count></p>
-            <p id="motivation-error" class="field-error" data-error-for="motivation" hidden></p>
+            <label for="availability" class={labelClass}>{k("talentApplication.field.availability")} <Fragment set:html={optional} /></label>
+            <input id="availability" name="availability" type="text" maxlength={TEXT_LIMITS.availability} class={fieldClass} aria-describedby="availability-help availability-error" />
+            <p id="availability-help" class={helpClass}>{k("talentApplication.help.availability")}</p>
+            <p id="availability-error" class="field-error" data-error-for="availability" hidden></p>
           </div>
         </fieldset>
 
@@ -578,7 +635,7 @@ const pictograms: Record<string, string> = {
           {
             settings.privacyNoticeHtml && (
               <details class="group border border-(--color-line) p-6">
-                <summary class="label-tracked flex min-h-11 cursor-pointer items-center justify-between gap-4 text-(--color-gold)">
+                <summary class="font-semibold flex min-h-11 cursor-pointer items-center justify-between gap-4 text-(--color-gold)">
                   {k("talentApplication.privacyNotice.title")}
                   <span aria-hidden="true" class="transition-transform group-open:rotate-45">+</span>
                 </summary>
@@ -604,6 +661,19 @@ const pictograms: Record<string, string> = {
             <p id="privacyNoticeAccepted-error" class="field-error" data-error-for="privacyNoticeAccepted" hidden></p>
           </div>
 
+          {/* Accords distincts de l'examen du dossier : facultatifs, jamais précochés, sans effet automatique. */}
+          <div class="space-y-4" role="group" aria-labelledby="accords-label" aria-describedby="accords-help">
+            <p id="accords-label" class={labelClass}>{k("talentApplication.consent.title")} <Fragment set:html={optional} /></p>
+            <p id="accords-help" class="text-sm text-(--color-paper)/70">{k("talentApplication.consent.help")}</p>
+            {(["consentPublication", "consentIntroduction"] as const).map((name) => (
+              <label class="choice choice-tall">
+                <input type="checkbox" name={name} class="choice-input" />
+                <span class="choice-mark choice-mark-square" aria-hidden="true"></span>
+                <span class="text-(--color-paper)/85">{k(`talentApplication.field.${name}`)}</span>
+              </label>
+            ))}
+          </div>
+
           {/* Leurre anti-robot : hors écran et hors lecteur d'écran, jamais rempli par une personne. */}
           <div class="absolute -left-[9999px]" aria-hidden="true">
             <label for="company">Company</label>
@@ -620,28 +690,28 @@ const pictograms: Record<string, string> = {
         <h2 class="font-display mt-8 text-4xl text-(--color-paper) sm:text-5xl">{k("talentApplication.success.title")}</h2>
         <p class="mt-5 max-w-xl text-lg text-(--color-paper)/80" data-success-message></p>
         <div class="mt-10 inline-block border border-(--color-gold)/50 px-6 py-5">
-          <p class="label-tracked text-(--color-paper)/70">{k("talentApplication.success.reference")}</p>
+          <p class="font-semibold text-(--color-paper)/70">{k("talentApplication.success.reference")}</p>
           <p class="font-display mt-2 text-3xl tracking-wide text-(--color-gold)" data-success-reference></p>
         </div>
         <p class="mt-6 max-w-xl text-sm text-(--color-paper)/70" data-success-email></p>
         <div class="mt-12 max-w-xl border-t border-(--color-line) pt-8">
-          <h3 class="label-tracked text-(--color-paper)/70">{k("talentApplication.success.next.title")}</h3>
+          <h3 class="font-semibold text-(--color-paper)/70">{k("talentApplication.success.next.title")}</h3>
           <p class="mt-3 text-(--color-paper)/80">{k("talentApplication.success.next.text")}</p>
         </div>
       </div>
 
       <div data-nav-controls class="application-nav">
-        <button type="button" data-nav-back class="label-tracked min-h-12 shrink-0 whitespace-nowrap text-(--color-paper)/70 transition-colors hover:text-(--color-gold)" hidden>
+        <button type="button" data-nav-back class="font-semibold min-h-12 shrink-0 whitespace-nowrap text-(--color-paper)/70 transition-colors hover:text-(--color-gold)" hidden>
           &larr; {k("talentApplication.nav.back")}
         </button>
-        <button type="button" data-nav-to-review class="label-tracked min-h-12 text-(--color-gold) underline underline-offset-4" hidden>
+        <button type="button" data-nav-to-review class="font-semibold min-h-12 text-(--color-gold) underline underline-offset-4" hidden>
           {k("talentApplication.nav.backToReview")}
         </button>
         <button
           type="button"
           data-nav-continue
           data-press
-          class="ml-auto inline-flex min-h-12 items-center justify-center bg-(--color-action) px-8 py-4 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) transition-[background-color,opacity] duration-300 hover:bg-(--color-action-hover) disabled:cursor-not-allowed disabled:opacity-60"
+          class="ml-auto inline-flex min-h-12 items-center justify-center bg-(--color-action) px-8 py-4 text-sm font-semibold text-(--color-on-gold) transition-[background-color,opacity] duration-300 hover:bg-(--color-action-hover) disabled:cursor-not-allowed disabled:opacity-60"
         >
           {k("talentApplication.nav.continue")}
         </button>

@@ -34,8 +34,10 @@ for (const lang of ["fr", "en"]) {
       assert.ok(group instanceof PDFRadioGroup, name);
       assert.ok(group.isRequired(), `${name} obligatoire`);
     }
-    assert.deepEqual(form.getRadioGroup("professional.category").getOptions(), ["runway", "commercial", "photo", "editorial", "creative", "other"]);
+    assert.deepEqual(form.getRadioGroup("professional.category").getOptions(), ["runway", "commercial", "photo", "editorial", "designer", "artist", "photographer", "stylist", "other"]);
     assert.deepEqual(form.getRadioGroup("availability.mobility").getOptions(), ["local", "national", "international"]);
+    // Accords distincts : présents, jamais obligatoires.
+    for (const name of ["consent.publication", "consent.introduction"]) assert.equal(byName.get(name).isRequired(), false);
     for (const name of DECLARATIONS) {
       assert.ok(byName.get(name) instanceof PDFCheckBox, name);
       assert.ok(byName.get(name).isRequired(), `${name} obligatoire`);
@@ -61,6 +63,6 @@ for (const lang of ["fr", "en"]) {
     const generator = readFileSync(new URL("../talent-pdf/generate.mjs", import.meta.url), "utf8");
     const labels = readFileSync(new URL("../../src/i18n/ui.ts", import.meta.url), "utf8").split(/\r?\n/).filter((l) => l.includes('"talentApplication.'));
     assert.ok(!/AFRICA/.test(generator.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "")) && !labels.some((l) => /AFRICA/.test(l)), "jamais la raison sociale dans le dossier");
-    assert.ok(doc.getPageCount() <= 3, "tient sur 3 pages A4");
+    assert.ok(doc.getPageCount() <= 4, "tient sur 4 pages A4");
   });
 }
