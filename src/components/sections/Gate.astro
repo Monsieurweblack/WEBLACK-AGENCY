@@ -220,13 +220,25 @@ const pieces = Object.values(TRACE).map((points) => `M${points.map((point) => po
   }
 
   .phrase {
-    max-width: 22rem;
     margin: 0;
-    color: var(--text-soft);
-    font: 400 clamp(0.9375rem, 2.2vh, 1.125rem) / 1.5 var(--font-sans);
-    letter-spacing: 0.08em;
+    /* Métal clair, avec un éclat blanc au centre du dégradé : au repos, il est hors du texte. */
+    --metal: color-mix(in srgb, var(--accent) 50%, var(--text));
+    background: linear-gradient(105deg, var(--metal) 42%, #fff 50%, var(--metal) 58%) 100% 0 / 300% 100%;
+    background-clip: text;
+    color: transparent;
+    font: 500 clamp(0.8125rem, 3.7vw, 1rem) / 1.5 var(--font-sans);
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     text-wrap: balance;
+  }
+  /* Une seule ligne, sauf sur les très petits écrans où elle deviendrait illisible. */
+  @media (min-width: 360px) {
+    .phrase { white-space: nowrap; }
+  }
+  @media (min-width: 901px) {
+    .marque svg { width: clamp(5.5rem, 38vh, 24rem); }
+    .nom { font-size: clamp(1.75rem, 8.5vh, 5.25rem); }
+    .phrase { font-size: clamp(1rem, 2.5vh, 1.375rem); letter-spacing: 0.12em; }
   }
   .entrer {
     min-width: 8.5rem;
@@ -264,6 +276,11 @@ const pieces = Object.values(TRACE).map((points) => `M${points.map((point) => po
     }
     @keyframes sas-lame {
       to { transform: translateX(1900px) skewX(-20deg); }
+    }
+    /* L'éclat traverse le slogan, puis le laisse au repos avant de revenir. */
+    .phrase { animation: sas-eclat 6s 1200ms ease-in-out infinite; }
+    @keyframes sas-eclat {
+      45%, 100% { background-position: 0 0; }
     }
   }
   @media (prefers-reduced-motion: reduce) {
