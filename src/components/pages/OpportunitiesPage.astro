@@ -12,11 +12,11 @@ import MomentRow from "../system/MomentRow.astro";
 import PageHead from "../system/PageHead.astro";
 import Section from "../system/Section.astro";
 import TextLink from "../system/TextLink.astro";
-import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
+import { useTranslations, type Lang } from "../../i18n/utils";
 import { getArchivedAgendaEvents, getMoment, getOpportunities } from "../../lib/content";
 import { eventItem, liveItem, opportunityItem } from "../../lib/moment-items";
 import { isClosed } from "../../lib/opportunities";
-import { insecable, startPath } from "../../lib/offers";
+import { contactPath, insecable } from "../../lib/offers";
 
 interface Props {
   lang: Lang;
@@ -35,7 +35,8 @@ const l = fr
       title: "Opportunités pour talents créatifs",
       description: "Appels, castings, résidences, commandes et mentorats ouverts aux talents créatifs, avec leur date limite et leurs conditions. Et les rendez-vous repérés.",
       eyebrow: "Opportunités",
-      h1: "Des portes ouvertes, datées, avec leurs conditions.",
+      propose: "Proposer une opportunité",
+      h1: "Appels ouverts et rendez-vous professionnels.",
       lead: "Appels, castings, résidences, commandes, collaborations, mentorats : chaque opportunité publiée indique qui la propose, pour qui, jusqu’à quand, et dans quelles conditions.",
       open: "Opportunités ouvertes.",
       empty: "Aucune opportunité ouverte pour le moment. Les prochaines seront publiées ici et annoncées dans la lettre WEBLACK.",
@@ -50,7 +51,7 @@ const l = fr
       replays: "Replays",
       letterTitle: "Recevoir la lettre",
       letterText: "Les prochaines opportunités vous parviennent par e-mail.",
-      offerTitle: "Vous avez une porte à ouvrir ?",
+      offerTitle: "Vous proposez une opportunité ?",
       offerText: "Commande, lieu, résidence, mentorat : proposez-la. Elle est publiée après examen par WEBLACK.",
       past: "Archives",
     }
@@ -58,7 +59,8 @@ const l = fr
       title: "Opportunities for creative talent",
       description: "Calls, castings, residencies, commissions and mentoring open to creative talent, each with its deadline and terms. Plus the events we have spotted.",
       eyebrow: "Opportunities",
-      h1: "Open doors, with dates and terms.",
+      propose: "Offer an opportunity",
+      h1: "Open calls and industry dates.",
       lead: "Calls, castings, residencies, commissions, collaborations, mentoring: each published opportunity states who is offering it, for whom, until when, and on what terms.",
       open: "Open opportunities.",
       empty: "No open opportunities at the moment. The next ones will be published here and announced in the WEBLACK letter.",
@@ -73,7 +75,7 @@ const l = fr
       replays: "Replays",
       letterTitle: "Get the letter",
       letterText: "The next opportunities reach you by email.",
-      offerTitle: "Do you have a door to open?",
+      offerTitle: "Are you offering an opportunity?",
       offerText: "Commission, venue, residency, mentoring: offer it. It is published after review by WEBLACK.",
       past: "Archive",
     };
@@ -83,7 +85,7 @@ const ids = fr ? { open: "ouvertes", radar: "rendez-vous" } : { open: "open", ra
 <BaseLayout lang={lang} title={l.title} description={l.description} footerLetter={false}>
   <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead}>
     <div class="actions-page">
-      <Button href={startPath(lang, "opportunity", { from: "opportunities" })}>{t("nav.opportunity")}</Button>
+      <Button href={contactPath(lang, { category: "general", from: "opportunities" })}>{l.propose}</Button>
       <TextLink href={fr ? "#lettre" : "#letter"}>{t("newsletter.submit")}</TextLink>
     </div>
   </PageHead>
@@ -159,7 +161,7 @@ const ids = fr ? { open: "ouvertes", radar: "rendez-vous" } : { open: "open", ra
       <div>
         <h2 class="t-titre-3">{insecable(l.offerTitle)}</h2>
         <p class="t-texte t-doux">{insecable(l.offerText)}</p>
-        <Button href={startPath(lang, "opportunity", { from: "opportunities" })} variant="contour">{t("nav.opportunity")}</Button>
+        <Button href={contactPath(lang, { category: "general", from: "opportunities" })} variant="contour">{l.propose}</Button>
       </div>
     </div>
   </Section>

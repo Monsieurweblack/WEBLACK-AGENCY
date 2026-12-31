@@ -40,7 +40,7 @@ const locale = intlTagFor(lang);
   }
 
   <div class="mt-12 border-t border-(--color-line) pt-10">
-    <h3 class="label-tracked text-(--color-gold)">{t("comments.form.title")}</h3>
+    <h3 class="label-tracked text-(--color-accent)">{t("comments.form.title")}</h3>
     <p class="mt-3 text-sm text-(--color-paper)/70">{t("comments.form.notice")}</p>
 
     <form
@@ -65,7 +65,7 @@ const locale = intlTagFor(lang);
           name="name"
           required
           autocomplete="name"
-          class="mt-2 w-full border-0 border-b border-(--color-paper)/55 bg-transparent py-3 text-(--color-paper) outline-none transition-colors focus:border-(--color-gold)"
+          class="mt-2 w-full border-0 border-b border-(--color-paper)/55 bg-transparent py-3 text-(--color-paper) outline-none transition-colors focus:border-(--color-accent)"
         />
       </div>
 
@@ -76,13 +76,13 @@ const locale = intlTagFor(lang);
           name="text"
           rows="4"
           required
-          class="mt-2 w-full resize-none border-0 border-b border-(--color-paper)/55 bg-transparent py-3 text-(--color-paper) outline-none transition-colors focus:border-(--color-gold)"
+          class="mt-2 w-full resize-none border-0 border-b border-(--color-paper)/55 bg-transparent py-3 text-(--color-paper) outline-none transition-colors focus:border-(--color-accent)"
         ></textarea>
       </div>
 
       <button
         type="submit"
-        class="inline-flex items-center justify-center bg-(--color-action) px-8 py-4 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-(--color-action-hover)"
+        class="inline-flex items-center justify-center bg-(--color-action) px-8 py-4 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-accent) transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-(--color-action-hover)"
       >
         {t("comments.form.submit")}
       </button>

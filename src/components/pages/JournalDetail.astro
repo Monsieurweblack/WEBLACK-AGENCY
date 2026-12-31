@@ -7,6 +7,7 @@ import ShareButtons from "../layout/ShareButtons.astro";
 import CommentSection from "../sections/CommentSection.astro";
 import type { JournalEntry } from "../../lib/content";
 import { getEntriesByLang, sortByDateDesc } from "../../lib/content";
+import { themeOf } from "../../lib/journal-themes";
 import { getProjectForArticle } from "../../lib/content-graph";
 import { useTranslations, localizedPath, type Lang, type UiKey } from "../../i18n/utils";
 import { LOCALES, intlTagFor } from "../../i18n/locales";
@@ -23,12 +24,12 @@ const date = article.data.publishDate.toLocaleDateString(intlTagFor(lang), {
   month: "long",
   year: "numeric",
 });
-const categoryLabel = t(`journal.category.${article.data.category}` as UiKey) ?? article.data.category;
+const categoryLabel = t(`journal.theme.${themeOf(article)}` as UiKey);
 const formatLabel = article.data.format ? t(`journal.format.${article.data.format}` as UiKey) : null;
 
 const allArticles = sortByDateDesc(await getEntriesByLang("journal", lang));
 const related = allArticles
-  .filter((a) => a.data.slug !== article.data.slug && a.data.category === article.data.category)
+  .filter((a) => a.data.slug !== article.data.slug && themeOf(a) === themeOf(article))
   .slice(0, 3);
 
 const relatedProject = getProjectForArticle(article, await getEntriesByLang("work", lang));
@@ -65,7 +66,7 @@ const structuredData = {
 <article class="bg-(--color-ink)">
   <div class="mx-auto max-w-3xl px-6 pb-10 pt-28 md:px-10">
     <Breadcrumb lang={lang} title={article.data.title} />
-    <p class="label-tracked mt-8 text-(--color-gold)">
+    <p class="label-tracked mt-8 text-(--color-accent)">
       {categoryLabel}{formatLabel && <span class="text-(--color-paper)/70"> · {formatLabel}</span>}
     </p>
     <h1 class="font-display mt-4 text-4xl text-(--color-paper) sm:text-5xl">
@@ -111,12 +112,12 @@ const structuredData = {
       {relatedProject && (
         <li>
           {lang === "fr" ? "Le projet dont parle cet article :" : "The project behind this article:"}{" "}
-          <a href={localizedPath(lang, `/projets/${relatedProject.data.slug}`)} class="text-(--color-gold) underline underline-offset-4">{relatedProject.data.title}</a>
+          <a href={localizedPath(lang, `/projets/${relatedProject.data.slug}`)} class="text-(--color-accent) underline underline-offset-4">{relatedProject.data.title}</a>
         </li>
       )}
       <li>
-        {lang === "fr" ? "Marque, institution, média : le réseau se met au service de vos projets." : "Brand, institution, media: the network serves your projects."}{" "}
-        <a href={localizedPath(lang, "/organisations")} class="text-(--color-gold) underline underline-offset-4">{t("nav.organisations")}</a>
+        {lang === "fr" ? "Comment WEBLACK travaille avec les institutions et les entreprises créatives :" : "How WEBLACK works with institutions and creative businesses:"}{" "}
+        <a href={localizedPath(lang, "/expertises")} class="text-(--color-accent) underline underline-offset-4">{t("nav.services")}</a>
       </li>
     </ul>
   </aside>
@@ -139,5 +140,5 @@ const structuredData = {
     </div>
   )}
 
-  <CtaContact lang={lang} from="journal" join />
+  <CtaContact lang={lang} from="journal" />
 </article>

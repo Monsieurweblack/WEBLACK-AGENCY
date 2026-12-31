@@ -16,15 +16,17 @@ export const ROUTES = [
   { key: "/candidater", fr: "/candidater", en: "/apply" },
   { key: "/opportunites/rendez-vous", fr: "/opportunites/rendez-vous", en: "/opportunities/events" },
   { key: "/opportunites", fr: "/opportunites", en: "/opportunities" },
-  { key: "/commencer/projet", fr: "/commencer/projet", en: "/start/project" },
-  { key: "/commencer/opportunite", fr: "/commencer/opportunite", en: "/start/opportunity" },
-  { key: "/commencer/organisation", fr: "/commencer/organisation", en: "/start/organisation" },
-  { key: "/commencer", fr: "/commencer", en: "/start" },
+  { key: "/expertises/ingenierie", fr: "/expertises/ingenierie-de-programmes", en: "/what-we-do/programme-design" },
+  { key: "/expertises/entreprises", fr: "/expertises/developpement-entreprises-creatives", en: "/what-we-do/creative-enterprise-development" },
+  { key: "/expertises/marches", fr: "/expertises/acces-aux-marches", en: "/what-we-do/market-access" },
+  { key: "/expertises/pilotage", fr: "/expertises/pilotage-et-impact", en: "/what-we-do/programme-management-impact" },
+  { key: "/expertises", fr: "/expertises", en: "/what-we-do" },
+  { key: "/impact", fr: "/impact", en: "/impact-insights" },
   { key: "/projets", fr: "/projets", en: "/projects" },
   { key: "/a-propos", fr: "/a-propos", en: "/about" },
   { key: "/mentions-legales", fr: "/mentions-legales", en: "/legal-notice" },
   { key: "/politique-de-confidentialite", fr: "/politique-de-confidentialite", en: "/privacy-policy" },
-  // Identiques dans les deux langues : /talents, /organisations, /journal, /showroom, /contact, /espace, /malya.
+  // Identiques dans les deux langues : /programmes, /talents, /journal, /showroom, /contact, /espace, /malya.
 ] as const;
 
 const matches = (path: string, prefix: string) => path === prefix || path.startsWith(`${prefix}/`) || path.startsWith(`${prefix}#`) || path.startsWith(`${prefix}?`);

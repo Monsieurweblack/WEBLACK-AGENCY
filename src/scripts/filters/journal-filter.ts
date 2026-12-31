@@ -33,8 +33,8 @@ export function initJournalFilter() {
 
     buttons.forEach((button) => {
       const isActive = button.dataset.filter === category;
-      button.classList.toggle("border-(--color-gold)", isActive);
-      button.classList.toggle("text-(--color-gold)", isActive);
+      button.classList.toggle("border-(--color-accent)", isActive);
+      button.classList.toggle("text-(--color-accent)", isActive);
       button.classList.toggle("border-transparent", !isActive);
       button.classList.toggle("text-(--color-paper)/70", !isActive);
       button.setAttribute("aria-current", isActive ? "true" : "false");

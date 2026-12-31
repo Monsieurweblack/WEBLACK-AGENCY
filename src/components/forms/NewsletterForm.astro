@@ -47,7 +47,7 @@ const t = useTranslations(lang);
       autocomplete="email"
       placeholder=" "
       aria-describedby={`${idPrefix}-status ${idPrefix}-consent`}
-      class="peer w-full border-b border-(--color-paper)/55 bg-transparent pb-2 pt-5 text-(--color-paper) outline-none transition-colors focus-visible:border-(--color-gold) aria-[invalid=true]:border-(--color-gold)"
+      class="peer w-full border-b border-(--color-paper)/55 bg-transparent pb-2 pt-5 text-(--color-paper) outline-none transition-colors focus-visible:border-(--color-accent) aria-[invalid=true]:border-(--color-accent)"
     />
     {/*
       Le libellé flotte au-dessus du champ dès qu'il est rempli ou survolé
@@ -56,7 +56,7 @@ const t = useTranslations(lang);
       qui disparaîtrait à la saisie et laisserait l'utilisateur sans repère.
     */}
     <span
-      class="label-tracked pointer-events-none absolute left-0 top-5 text-(--color-paper)/75 transition-all duration-300 ease-(--ease-signature) peer-focus:top-0 peer-focus:text-(--color-gold) peer-[:not(:placeholder-shown)]:top-0"
+      class="label-tracked pointer-events-none absolute left-0 top-5 text-(--color-paper)/75 transition-all duration-300 ease-(--ease-signature) peer-focus:top-0 peer-focus:text-(--color-accent) peer-[:not(:placeholder-shown)]:top-0"
     >
       {t("newsletter.field")}
     </span>
@@ -76,7 +76,7 @@ const t = useTranslations(lang);
   <button
     type="submit"
     data-press
-    class="label-tracked mt-5 inline-flex items-center gap-2 border border-(--color-gold) px-5 py-3 text-(--color-gold) transition-colors hover:bg-(--color-action) hover:text-(--color-on-gold) disabled:opacity-50"
+    class="label-tracked mt-5 inline-flex items-center gap-2 border border-(--color-accent) px-5 py-3 text-(--color-accent) transition-colors hover:bg-(--color-action) hover:text-(--color-on-accent) disabled:opacity-50"
     data-newsletter-submit
   >
     <span data-newsletter-label>{t("newsletter.submit")}</span>
@@ -99,7 +99,7 @@ const t = useTranslations(lang);
     {t("newsletter.consent")}{" "}
     <a
       href={localizedPath(lang, "/politique-de-confidentialite")}
-      class="underline decoration-(--color-line) underline-offset-4 transition-colors hover:text-(--color-gold)"
+      class="underline decoration-(--color-line) underline-offset-4 transition-colors hover:text-(--color-accent)"
     >
       {t("newsletter.privacy")}
     </a>
@@ -119,11 +119,11 @@ const t = useTranslations(lang);
     lecteur plus qu'elle ne le rassurerait.
   */
   .newsletter-form[data-state="success"] .newsletter-field input {
-    border-color: var(--color-gold);
+    border-color: var(--color-accent);
   }
 
   .newsletter-status[data-tone="success"] {
-    color: var(--color-gold);
+    color: var(--color-accent);
   }
 
   .newsletter-status[data-tone="error"] {

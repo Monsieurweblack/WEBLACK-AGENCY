@@ -1,5 +1,5 @@
 /**
- * Réception d'une demande de /commencer/ : projet, opportunité ou organisation.
+ * Réception d'une demande du formulaire de contact.
  *
  * GET  : la réception est-elle possible ici ? (booléen, jamais un secret)
  * POST : enregistre la demande et renvoie sa référence. Le navigateur

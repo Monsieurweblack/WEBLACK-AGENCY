@@ -1,17 +1,18 @@
 ---
-/** À propos : le hub, son ambition, sa méthode, ses règles, son fondateur, ses engagements, les organisations de ses projets. */
+/** À propos : qui nous sommes, mission, vision, philosophie, expertises, fonctionnement, géographie, direction, experts, engagements. */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import RemoteImage from "../media/RemoteImage.astro";
 import CtaContact from "../sections/CtaContact.astro";
 import FounderBioModal from "../sections/FounderBioModal.astro";
 import PageHead from "../system/PageHead.astro";
 import Section from "../system/Section.astro";
+import ServiceCards from "../sections/ServiceCards.astro";
 import Button from "../system/Button.astro";
 import TextLink from "../system/TextLink.astro";
 import { localizedPath, useTranslations, type Lang, type UiKey } from "../../i18n/utils";
 import { getEntriesByLang, getTeamMembers } from "../../lib/content";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
-import { insecable } from "../../lib/offers";
+import { contactPath, insecable } from "../../lib/offers";
 
 interface Props {
   lang: Lang;
@@ -31,79 +32,157 @@ const stage = {
 };
 const l = fr
   ? {
-      title: "À propos : un hub de talents indépendant depuis 2010",
-      description: "WEBLACK, hub indépendant de talents créatifs fondé en 2010 : son ambition, la méthode WEBLACK Perspective, les règles du réseau, son fondateur.",
+      title: "À propos : opérateur de programmes indépendant",
+      description: "WEBLACK, structure indépendante fondée en 2010, conçoit et met en œuvre des programmes pour les industries créatives. Mission, vision, méthode et direction.",
       eyebrow: "À propos",
-      method: "La méthode : WEBLACK Perspective.",
-      rules: "Les règles du réseau.",
-      rulesItems: [
-        "La sélection est curatée, selon des critères publiés.",
-        "Aucun profil n’est publié sans accord écrit.",
-        "La candidature est sans frais.",
-        "Aucune garantie n’est vendue.",
-        "Un cadre écrit précède chaque collaboration.",
-        "Les coordonnées ne sont jamais publiques sans accord spécifique.",
+      h1: "Une structure indépendante au service des industries créatives.",
+      lead: "Fondée en 2010, WEBLACK conçoit, coordonne et met en œuvre des programmes de développement pour la mode, le design et l’artisanat.",
+      who: "Qui nous sommes.",
+      whoText: [
+        "WEBLACK est une entreprise de services professionnels. Des institutions nous confient la conception et la conduite de programmes destinés aux entreprises créatives.",
+        "Nous ne sommes ni une organisation caritative, ni un distributeur de subventions. Notre rémunération est celle d’un prestataire, prévue au contrat et connue de l’institution.",
       ],
-      rulesLink: "Les critères du réseau",
+      mission: "Mission",
+      missionText: "WEBLACK conçoit et déploie des programmes destinés à renforcer les entreprises créatives, développer les compétences professionnelles et connecter les talents aux opportunités économiques.",
+      vision: "Vision",
+      visionText: "Des industries créatives où le savoir-faire fait vivre des entreprises solides, d’abord là où il est abondant et encore peu structuré. Notre regard est africain et afro-descendant ; notre travail est international.",
+      philosophy: "Notre philosophie : WEBLACK Perspective.",
+      philosophyText: "Cinq idées ordonnent chacun de nos programmes.",
+      expertise: "Nos expertises.",
+      model: "Comment nous travaillons.",
+      modelItems: [
+        { title: "Un interlocuteur responsable", body: "WEBLACK répond de l’ensemble du programme devant l’institution, y compris du travail des experts." },
+        { title: "Une équipe composée par mission", body: "Chaque programme réunit les spécialités dont il a besoin, présentées dans la proposition." },
+        { title: "Des relais sur place", body: "Un partenaire local apporte un lieu et une connaissance du territoire, selon des rôles écrits." },
+      ],
+      geo: "Où nous intervenons.",
+      geoItems: [
+        { title: "France", body: "Notre base." },
+        { title: "Afrique de l’Ouest francophone", body: "Notre première région d’intervention." },
+        { title: "International", body: "Les partenariats institutionnels que nous cherchons à construire." },
+      ],
       story: "Lire son parcours",
+      experts: "Un réseau d’experts.",
+      expertsText: [
+        "WEBLACK est dirigée par son fondateur. Les experts en gestion, production, distribution ou évaluation sont associés selon les besoins d’une mission et rémunérés par contrat.",
+        "Ils ne sont pas présentés ici comme des salariés. Leurs noms et leurs parcours figurent dans chaque proposition remise à une institution.",
+      ],
+      expertsCta: "Proposer votre expertise",
       commitments: "Nos engagements.",
       partners: "Les organisations de nos projets.",
-      project: "Voir le projet",
+      project: "Voir la référence",
     }
   : {
-      title: "About: an independent talent hub since 2010",
-      description: "WEBLACK, an independent hub for creative talent founded in 2010: its ambition, the WEBLACK Perspective method, the network’s rules and its founder.",
+      title: "About: an independent programme operator",
+      description: "WEBLACK, an independent company founded in 2010, designs and implements creative industry programmes. Mission, vision, method and leadership.",
       eyebrow: "About",
-      method: "The method: WEBLACK Perspective.",
-      rules: "The network’s rules.",
-      rulesItems: [
-        "Selection is curated, against published criteria.",
-        "No profile is published without written consent.",
-        "Applying is free.",
-        "No guarantee is ever sold.",
-        "A written framework comes before each collaboration.",
-        "Contact details are never public without specific consent.",
+      h1: "An independent company serving the creative industries.",
+      lead: "Founded in 2010, WEBLACK designs, coordinates and implements development programmes for fashion, design and craft.",
+      who: "Who we are.",
+      whoText: [
+        "WEBLACK is a professional services company. Institutions entrust us with designing and running programmes for creative businesses.",
+        "We are neither a charity nor a grant distributor. We are paid as a contractor, on terms set out in the contract and known to the institution.",
       ],
-      rulesLink: "The network’s criteria",
-      story: "Read his story",
+      mission: "Mission",
+      missionText: "WEBLACK designs and delivers programmes that strengthen creative businesses, develop professional capabilities and connect creative talent to economic opportunities.",
+      vision: "Vision",
+      visionText: "Creative industries in which skill sustains sound businesses, beginning where that skill is abundant and still loosely structured. Our perspective is African and Afro-descendant; our work is international.",
+      philosophy: "Our philosophy: WEBLACK Perspective.",
+      philosophyText: "Five ideas give order to every programme.",
+      expertise: "Our expertise.",
+      model: "How we operate.",
+      modelItems: [
+        { title: "One accountable lead", body: "WEBLACK answers to the institution for the whole programme, including the work of experts." },
+        { title: "A team built per assignment", body: "Each programme brings together the specialists it needs, named in the proposal." },
+        { title: "Local partners", body: "A local partner provides a venue and knowledge of the territory, with roles set out in writing." },
+      ],
+      geo: "Where we work.",
+      geoItems: [
+        { title: "France", body: "Our base." },
+        { title: "Francophone West Africa", body: "Our first region of intervention." },
+        { title: "International", body: "The institutional partnerships we aim to build." },
+      ],
+      story: "Read the founder’s story",
+      experts: "An expert network.",
+      expertsText: [
+        "WEBLACK is led by its founder. Experts in management, production, distribution or evaluation join according to the needs of an assignment and are paid under contract.",
+        "They are not presented here as staff. Their names and backgrounds appear in each proposal submitted to an institution.",
+      ],
+      expertsCta: "Offer your expertise",
       commitments: "Our commitments.",
       partners: "The organisations in our projects.",
-      project: "See the project",
+      project: "See the reference",
     };
 const k = (key: string) => insecable(t(key as UiKey));
 ---
 
 <BaseLayout lang={lang} title={l.title} description={l.description} image={stage.src} imageAlt={stage.alt} lcpImage={{ src: stage.src, width: stage.width, sizes: HEAD_IMAGE_SIZES }}>
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={t("about.hero.title")} texte={t("about.intro")} image={stage} />
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} image={stage} />
 
-  <Section surface="voisin" id="ambition">
+  <Section surface="lecture" id={fr ? "qui-nous-sommes" : "who-we-are"}>
     <div class="duo">
-      <h2 class="t-titre-2">{t("about.vision.title")}.</h2>
-      <p class="t-appel">{k("about.vision.body")}</p>
+      <h2 class="t-titre-2">{l.who}</h2>
+      <div>{l.whoText.map((text) => <p class="t-appel">{insecable(text)}</p>)}</div>
     </div>
   </Section>
 
-  <Section surface="lecture" id="methode">
-    <h2 class="t-titre-2">{insecable(l.method)}</h2>
+  <Section surface="bandeau" id="mission">
+    <div class="paire">
+      <div>
+        <h2 class="t-surtitre">{l.mission}</h2>
+        <p class="t-titre-3">{insecable(l.missionText)}</p>
+      </div>
+      <div id="ambition">
+        <h2 class="t-surtitre">{l.vision}</h2>
+        <p class="t-titre-3">{insecable(l.visionText)}</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section surface="fond" id="methode">
+    <h2 class="t-titre-2">{insecable(l.philosophy)}</h2>
+    <p class="t-appel t-doux chapo">{insecable(l.philosophyText)}</p>
     <ol class="etapes">
       {
         [1, 2, 3, 4, 5].map((step) => (
           <li>
             <h3 class="t-titre-4">{k(`perspective.step${step}.name`)}</h3>
-            <p>{k(`perspective.step${step}.desc`)}</p>
+            <p class="t-doux">{k(`perspective.step${step}.desc`)}</p>
           </li>
         ))
       }
     </ol>
   </Section>
 
-  <Section surface="voisin" id={fr ? "regles" : "rules"}>
-    <div class="duo">
-      <div>
-        <h2 class="t-titre-2">{l.rules}</h2>
-        <TextLink href={`${localizedPath(lang, "/talents")}#${fr ? "criteres" : "criteria"}`}>{l.rulesLink}</TextLink>
-      </div>
-      <ul class="regles">{l.rulesItems.map((item) => <li>{item}</li>)}</ul>
+  <Section surface="voisin" id="expertises">
+    <h2 class="t-titre-2">{l.expertise}</h2>
+    <ServiceCards lang={lang} />
+  </Section>
+
+  <Section surface="lecture" id={fr ? "fonctionnement" : "operating-model"}>
+    <h2 class="t-titre-2">{l.model}</h2>
+    <ul class="grille">
+      {
+        l.modelItems.map((item) => (
+          <li>
+            <h3 class="t-titre-4">{item.title}</h3>
+            <p class="t-doux">{insecable(item.body)}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="duo geographie">
+      <h2 class="t-titre-2">{l.geo}</h2>
+      <dl>
+        {
+          l.geoItems.map((item) => (
+            <div>
+              <dt class="t-titre-3">{item.title}</dt>
+              <dd class="t-doux">{item.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </Section>
 
@@ -123,9 +202,19 @@ const k = (key: string) => insecable(t(key as UiKey));
   </Section>
   <FounderBioModal lang={lang} member={founder} />
 
+  <Section surface="lecture" id={fr ? "experts" : "expert-network"}>
+    <div class="duo">
+      <h2 class="t-titre-2">{insecable(l.experts)}</h2>
+      <div>
+        {l.expertsText.map((text) => <p class="t-appel">{insecable(text)}</p>)}
+        <Button variant="contour" href={contactPath(lang, { category: "expert", from: "about" })}>{l.expertsCta}</Button>
+      </div>
+    </div>
+  </Section>
+
   <Section surface="voisin" id="engagements">
     <h2 class="t-titre-2">{l.commitments}</h2>
-    <ul class="engagements">
+    <ul class="grille">
       {
         ["people", "culture", "practice"].map((key) => (
           <li>
@@ -135,41 +224,54 @@ const k = (key: string) => insecable(t(key as UiKey));
         ))
       }
     </ul>
+    {
+      partners.length > 0 && (
+        <div id="partenaires" class="geographie">
+          <h2 class="t-titre-3">{l.partners}</h2>
+          <ul class="grille">
+            {partners.map(({ data }) => (
+              <li>
+                <h3 class="t-titre-4">{data.name.trim()}</h3>
+                <p class="t-doux">{[data.location?.city, data.location?.country].filter(Boolean).join(", ")}</p>
+                {data.relatedWorkSlug && (
+                  <TextLink href={localizedPath(lang, `/projets/${data.relatedWorkSlug}`)} aria-label={`${l.project} ${data.name.trim()}`}>{l.project}</TextLink>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
   </Section>
 
-  {
-    partners.length > 0 && (
-      <Section surface="fond" id="partenaires">
-        <h2 class="t-titre-2">{l.partners}</h2>
-        <ul class="partenaires">
-          {partners.map(({ data }) => (
-            <li>
-              <h3 class="t-titre-4">{data.name.trim()}</h3>
-              <p class="t-doux">{[data.location?.city, data.location?.country].filter(Boolean).join(", ")}</p>
-              {data.relatedWorkSlug && (
-                <TextLink href={localizedPath(lang, `/projets/${data.relatedWorkSlug}`)} aria-label={`${l.project} ${data.name.trim()}`}>{l.project}</TextLink>
-              )}
-            </li>
-          ))}
-        </ul>
-      </Section>
-    )
-  }
-
-  <CtaContact lang={lang} from="about" join />
+  <CtaContact lang={lang} from="about" />
 </BaseLayout>
 
 <style>
   .duo {
     display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 3rem clamp(2rem, 6vw, 6rem);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2rem clamp(2rem, 7vw, 7rem);
   }
   .duo p {
-    margin: 0;
+    max-width: 44rem;
+    margin: 0 0 1.5rem;
+  }
+  .paire {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem clamp(2rem, 7vw, 7rem);
+  }
+  .paire p {
+    margin: 1rem 0 0;
+    line-height: 1.35;
+  }
+  .chapo {
+    margin: 1.25rem 0 0;
   }
   ol,
-  ul {
+  ul,
+  dl {
     margin: clamp(2rem, 4vw, 3.5rem) 0 0;
     padding: 0;
     list-style: none;
@@ -179,21 +281,24 @@ const k = (key: string) => insecable(t(key as UiKey));
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 2rem;
   }
-  .etapes li,
-  .engagements li,
-  .partenaires li,
-  .regles li {
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
-  }
-  .regles {
-    margin-top: 0;
-  }
-  .regles li {
-    padding-bottom: 1.25rem;
+  .grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
   }
   li p {
     margin: 0.6rem 0 0;
+  }
+  .geographie {
+    margin-top: var(--e-lecture);
+  }
+  .geographie dl {
+    display: grid;
+    gap: 1.75rem;
+    margin: 0;
+  }
+  dd {
+    margin: 0.25rem 0 0;
   }
   .fondateur {
     display: grid;
@@ -219,12 +324,6 @@ const k = (key: string) => insecable(t(key as UiKey));
     gap: 0.75rem 1.75rem;
     margin-top: 2rem;
   }
-  .engagements,
-  .partenaires {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: 2rem;
-  }
   @media (max-width: 960px) {
     .etapes {
       grid-template-columns: 1fr;
@@ -232,6 +331,7 @@ const k = (key: string) => insecable(t(key as UiKey));
   }
   @media (max-width: 860px) {
     .duo,
+    .paire,
     .fondateur {
       grid-template-columns: 1fr;
     }

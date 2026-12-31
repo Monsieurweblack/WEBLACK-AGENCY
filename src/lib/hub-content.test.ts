@@ -1,4 +1,4 @@
-/** Règles de publication, relecture et redirections du hub. */
+/** Règles de publication, relecture et redirections du site. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -42,14 +42,19 @@ const target = (path: string) => rules.find(([from]) => from === path);
 test("redirections — chaque ancienne route mène en permanence à la nouvelle", () => {
   for (const [from, to] of [
     ["/talent/", "/talents/?v=2"],
-    ["/creatif/", "/organisations/#creatif"],
-    ["/consulting/", "/organisations/#conseil"],
-    ["/brief/", "/commencer/organisation/"],
+    ["/creatif/", "/expertises/"],
+    ["/consulting/", "/expertises/"],
+    ["/brief/", "/contact/?category=commission"],
+    ["/organisations/", "/expertises/"],
+    ["/commencer/", "/contact/"],
+    ["/commencer/organisation/", "/contact/?category=partnership"],
     ["/en-ce-moment/", "/opportunites/"],
     ["/en/talent/", "/en/talents/?v=2"],
-    ["/en/creative/", "/en/organisations/#creative"],
-    ["/en/consulting/", "/en/organisations/#consulting"],
-    ["/en/brief/", "/en/start/organisation/"],
+    ["/en/creative/", "/en/what-we-do/"],
+    ["/en/consulting/", "/en/what-we-do/"],
+    ["/en/brief/", "/en/contact/?category=commission"],
+    ["/en/organisations/", "/en/what-we-do/"],
+    ["/en/start/project/", "/en/contact/?category=commission"],
     ["/en/whats-on/", "/en/opportunities/?v=2"],
     ["/talent/:slug/", "/talents/:slug/?v=2"],
   ] as const) {

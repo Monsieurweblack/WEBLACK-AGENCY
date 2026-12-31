@@ -1,19 +1,46 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { insecable, startPath } from "./offers.ts";
-import { ORG_COPY } from "./organisations.ts";
-import { SERVICES_BY_DIVISION } from "../../functions/lib/inquiryOptions.ts";
+import { contactPath, insecable } from "./offers.ts";
+import { CYCLE, PROGRAMME, RESULT_LEVELS } from "./programme.ts";
+import { SERVICES, SERVICE_PHOTOS, SERVICE_ROUTES } from "./services.ts";
+import { BRIEF_OPTIONS, DETAIL_LABELS, INTENT_LABELS } from "./start-options.ts";
+import { CONTACT_CATEGORIES, DETAIL_FIELDS } from "../../functions/lib/inquiryOptions.ts";
 
-test("chaque intention a sa route, et le lien porte son contexte", () => {
-  assert.equal(startPath("fr", "talent"), "/candidater/");
-  assert.equal(startPath("fr", "project"), "/commencer/projet/");
-  assert.equal(startPath("en", "opportunity"), "/en/start/opportunity/");
-  assert.equal(startPath("fr", "organisation", { need: "casting", from: "talent" }), "/commencer/organisation/?need=casting&from=talent");
+test("le lien de contact porte sa catégorie et son contexte", () => {
+  assert.equal(contactPath("fr"), "/contact/");
+  assert.equal(contactPath("fr", { category: "partnership", from: "home" }), "/contact/?category=partnership&from=home");
+  assert.equal(contactPath("en", { category: "general", ref: "WBK-001" }), "/en/contact/?category=general&ref=WBK-001");
 });
 
-test("les services portés par les offres sont acceptés par le serveur", () => {
-  const known = new Set<string>(Object.values(SERVICES_BY_DIVISION).flat());
-  for (const service of JSON.stringify(ORG_COPY).matchAll(/"service":"([^"]+)"/g)) assert.ok(known.has(service[1]!), service[1]);
+test("chaque catégorie et chaque champ de contact a ses libellés dans les deux langues", () => {
+  for (const lang of ["fr", "en"] as const)
+    for (const category of CONTACT_CATEGORIES) {
+      assert.ok(INTENT_LABELS[lang][category]);
+      for (const field of DETAIL_FIELDS[category]) {
+        assert.ok(DETAIL_LABELS[lang][field.name], `${lang} ${field.name}`);
+        if ("options" in field) for (const option of field.options) assert.ok((BRIEF_OPTIONS[lang] as Record<string, Record<string, string>>)[field.name]![option], option);
+      }
+    }
+});
+
+test("les quatre expertises sont complètes et parallèles en français et en anglais", () => {
+  assert.equal(SERVICE_PHOTOS.length, 4);
+  for (const lang of ["fr", "en"] as const) {
+    assert.deepEqual(SERVICES[lang].map((service) => service.route), [...SERVICE_ROUTES]);
+    for (const service of SERVICES[lang]) {
+      for (const [key, value] of Object.entries(service)) assert.ok(value.length > 0, `${lang} ${service.route} ${key}`);
+      assert.ok(service.seoDescription.length <= 165, service.route);
+    }
+  }
+});
+
+test("le programme se présente comme une proposition, jamais comme un programme réalisé", () => {
+  assert.match(PROGRAMME.fr.status, /proposé/);
+  assert.match(PROGRAMME.fr.statusText, /n’a pas encore été réalisé/);
+  assert.match(PROGRAMME.en.status, /Proposed/);
+  assert.match(PROGRAMME.en.statusText, /has not yet been delivered/);
+  for (const list of [CYCLE, RESULT_LEVELS]) assert.equal(list.fr.length, list.en.length);
+  for (const key of ["facts", "objectives", "beneficiaries", "selection", "phases", "delivery", "outputs", "monitoring", "partnership"] as const) assert.equal(PROGRAMME.fr[key].length, PROGRAMME.en[key].length, key);
 });
 
 test("la ponctuation double et « afro-descendante » ne se coupent pas en fin de ligne", () => {

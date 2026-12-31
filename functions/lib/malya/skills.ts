@@ -19,7 +19,7 @@ export interface Skill {
 }
 
 export const SKILLS: Skill[] = [
-  { id: "weblack_info", triggers: ["weblack", "hub", "reseau", "network", "agence", "agency", "qui etes", "who are", "fondateur", "founder", "methode", "method", "perspective", "vision", "divisions", "references", "collaborations"], tools: ["knowledge.search"], domains: ["weblack"] },
+  { id: "weblack_info", triggers: ["weblack", "operateur", "operator", "hub", "reseau", "network", "agence", "agency", "qui etes", "who are", "fondateur", "founder", "methode", "method", "perspective", "vision", "divisions", "references", "collaborations"], tools: ["knowledge.search"], domains: ["weblack"] },
   { id: "talent_guidance", triggers: ["talent", "mannequin", "model", "candidature", "application", "photographe", "photographer", "styliste", "stylist", "artiste", "artist", "casting", "representation", "management"], tools: ["knowledge.search"], domains: "all" },
   { id: "creative_brief", triggers: ["campagne", "campaign", "defile", "show", "evenement", "event", "production", "direction artistique", "art direction", "contenu", "content", "creative"], tools: ["knowledge.search", "brief.build"], domains: "all" },
   { id: "consulting", triggers: ["strategie", "strategy", "positionnement", "positioning", "branding", "marque", "brand", "conseil", "consulting", "intelligence culturelle"], tools: ["knowledge.search", "brief.build"], domains: "all" },

@@ -741,9 +741,9 @@ export function initTalentApplicationForm() {
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className =
-          "inline-flex min-h-9 items-center gap-2 border border-(--color-gold)/60 px-3 text-sm text-(--color-paper) transition-colors hover:border-(--color-gold) focus-visible:outline focus-visible:outline-1 focus-visible:outline-(--color-gold)";
+          "inline-flex min-h-9 items-center gap-2 border border-(--color-accent)/60 px-3 text-sm text-(--color-paper) transition-colors hover:border-(--color-accent) focus-visible:outline focus-visible:outline-1 focus-visible:outline-(--color-accent)";
         chip.setAttribute("aria-label", i18n.languagesRemove.replace("{name}", name));
-        chip.append(name, Object.assign(document.createElement("span"), { textContent: "×", ariaHidden: "true", className: "text-(--color-gold)" }));
+        chip.append(name, Object.assign(document.createElement("span"), { textContent: "×", ariaHidden: "true", className: "text-(--color-accent)" }));
         chip.addEventListener("click", () => {
           input.checked = false;
           input.dispatchEvent(new Event("change", { bubbles: true }));
@@ -864,7 +864,7 @@ export function initTalentApplicationForm() {
       const block = document.createElement("section");
       block.className = "grid grid-cols-1 gap-4 border-b border-(--color-line) py-8 sm:grid-cols-[12rem_minmax(0,1fr)_auto] sm:gap-8";
       const heading = document.createElement("h3");
-      heading.className = "font-semibold text-(--color-gold)";
+      heading.className = "font-semibold text-(--color-accent)";
       heading.textContent = i18n.reviewSections[section.key];
       const body = document.createElement("div");
       if (section.photos) {
@@ -905,7 +905,7 @@ export function initTalentApplicationForm() {
       }
       const edit = document.createElement("button");
       edit.type = "button";
-      edit.className = "min-h-11 justify-self-start text-sm text-(--color-gold) underline underline-offset-4 sm:justify-self-end";
+      edit.className = "min-h-11 justify-self-start text-sm text-(--color-accent) underline underline-offset-4 sm:justify-self-end";
       edit.textContent = i18n.reviewEdit;
       edit.setAttribute("aria-label", `${i18n.reviewEdit} — ${i18n.reviewSections[section.key]}`);
       edit.addEventListener("click", () => showStep(section.step, { fromReview: true }));

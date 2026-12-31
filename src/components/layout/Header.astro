@@ -1,23 +1,21 @@
 ---
 /**
- * En-tête : cinq rubriques, deux actions toujours visibles (« Rejoindre le
- * réseau », « Proposer un projet »), téléphone et langue. Pendant la saisie
- * d'un formulaire (`reduit`, ou data-reduit posé par le script), il se réduit
- * à la marque, à la langue et au menu.
+ * En-tête : sept rubriques, une action (« Échanger sur un partenariat »),
+ * l'affichage clair ou sombre et la langue. Pendant la saisie d'un
+ * formulaire (`reduit`), il se réduit à la marque, à la langue et au menu.
  *
- * Toujours sur un fond plein. Palette sombre : noir, ou ivoire quand la
- * barre passe sur une surface claire (nav.ts suit la surface). Palette
- * claire : toujours bleu nuit.
- * Sous 1200 px, les rubriques passent dans une liste simple ; sous 760 px, les deux actions prennent une seconde ligne.
+ * Toujours sur un fond plein : charbon, ou blanc chaud quand la barre passe
+ * sur une surface claire (nav.ts suit la surface). Affichage clair : charbon.
+ * Sous 1280 px, les rubriques et l'action passent dans le menu.
  */
 import "../../styles/system.css";
 import { Image } from "astro:assets";
-import weblackIcon from "../../assets/logo/weblack-icon-gold-180.png";
+import symbole from "../../assets/logo/weblack-symbol-clean.png";
 import { useTranslations, localizedPath, resolveTranslations, type Lang, type TranslationMap } from "../../i18n/utils";
 import { LOCALES } from "../../i18n/locales";
 import { getMoment } from "../../lib/content";
 import { CONTACT_PHONE } from "../../lib/contact";
-import { startPath } from "../../lib/offers";
+import { contactPath } from "../../lib/offers";
 
 interface Props {
   lang: Lang;
@@ -31,24 +29,21 @@ const t = useTranslations(lang);
 const currentPath = Astro.url.pathname;
 const items = (
   [
-    ["nav.talent", "/talents"],
-    ["nav.selectedwork", "/projets"],
-    ["nav.opportunities", "/opportunites"],
-    ["nav.journal", "/journal"],
+    ["nav.home", "/"],
     ["nav.about", "/a-propos"],
+    ["nav.services", "/expertises"],
+    ["nav.programmes", "/programmes"],
+    ["nav.impact", "/impact"],
+    ["nav.journal", "/journal"],
+    ["nav.contact", "/contact"],
   ] as const
 ).map(([label, route]) => {
   const href = localizedPath(lang, route);
   // « page » sur la rubrique elle-même, « true » sur ses pages filles : l'état actif reste visible en profondeur.
-  const current = currentPath === href ? ("page" as const) : currentPath.startsWith(href) ? ("true" as const) : undefined;
+  const current = currentPath === href ? ("page" as const) : route !== "/" && currentPath.startsWith(href) ? ("true" as const) : undefined;
   return { label: t(label), href, current };
 });
-const join = startPath(lang, "talent");
-const propose = startPath(lang, "project", { from: "header" });
-const second = [
-  [t("nav.organisations"), localizedPath(lang, "/organisations")],
-  [t("nav.contact"), localizedPath(lang, "/contact")],
-] as const;
+const partenariat = contactPath(lang, { category: "partnership", from: "header" });
 const [other] = resolveTranslations(lang, currentPath, translations);
 const { onAir } = await getMoment(lang);
 ---
@@ -56,7 +51,7 @@ const { onAir } = await getMoment(lang);
 <header id="site-header" class="nuit" data-header data-tone="sombre" data-reduit={reduit ? "" : undefined}>
   <div class="barre">
     <a href={localizedPath(lang, "/")} class="marque" aria-label={`WEBLACK, ${t("nav.home").toLowerCase()}`}>
-      <Image src={weblackIcon} alt="" width={36} height={36} loading="eager" />
+      <Image src={symbole} alt="" width={40} height={39} densities={[1, 2]} loading="eager" />
       <span>WEBLACK</span>
     </a>
 
@@ -75,16 +70,10 @@ const { onAir } = await getMoment(lang);
       {other && (
         <a class="langue" href={other.path} hreflang={LOCALES[other.lang].htmlLang} aria-label={`${other.lang.toUpperCase()}, ${t("nav.language").toLowerCase()}`}>{other.lang.toUpperCase()}</a>
       )}
-      <a class="tel" href={CONTACT_PHONE.href} aria-label={`${t("nav.call")}, ${CONTACT_PHONE.label}`} title={CONTACT_PHONE.label}>
-        <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6.6 2.5 3.8 3.3c-.6.2-1 .8-.9 1.4.7 6 5.4 10.8 11.4 11.5.6.1 1.2-.3 1.4-.9l.8-2.8-3.7-1.9-1.6 1.6c-2-1-3.6-2.6-4.5-4.6l1.6-1.5z" /></svg>
-      </a>
       <button type="button" class="palette" data-palette-toggle aria-pressed="false" aria-label={t("nav.palette")} title={t("nav.palette")}>
         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" /></svg>
       </button>
-      <div class="appels">
-        <a class="proposer" href={propose}>{t("nav.propose")}</a>
-        <a class="rejoindre" href={join}>{t("nav.join")}</a>
-      </div>
+      <a class="appel" href={partenariat}>{t("nav.partnership")}</a>
       <button type="button" id="menu-trigger" aria-expanded="false" aria-controls="site-menu" data-close-label={t("nav.close")}>
         <span data-menu-label>{t("nav.menu")}</span>
         <span class="barres" aria-hidden="true"></span>
@@ -94,7 +83,6 @@ const { onAir } = await getMoment(lang);
   <noscript>
     <nav class="repli" aria-label={t("nav.ariaLabel")}>
       {items.map((item) => <a href={item.href}>{item.label}</a>)}
-      {second.map(([label, href]) => <a href={href}>{label}</a>)}
     </nav>
   </noscript>
 </header>
@@ -110,11 +98,9 @@ const { onAir } = await getMoment(lang);
     </ul>
   </nav>
   <div class="menu-contact">
-    <a class="menu-plein" href={join}>{t("nav.join")}</a>
-    <a class="menu-second" href={propose}>{t("nav.propose")}</a>
-    <p>{second.map(([label, href]) => <a href={href}>{label}</a>)}</p>
+    <a class="menu-plein" href={partenariat}>{t("nav.partnership")}</a>
     <p>
-      <a href={CONTACT_PHONE.href}>{CONTACT_PHONE.label}</a>
+      <a href={CONTACT_PHONE.href} aria-label={`${t("nav.call")}, ${CONTACT_PHONE.label}`}>{CONTACT_PHONE.label}</a>
       {other && <a href={other.path} hreflang={LOCALES[other.lang].htmlLang} lang={LOCALES[other.lang].htmlLang}>{LOCALES[other.lang].nativeName}</a>}
     </p>
   </div>
@@ -126,7 +112,7 @@ const { onAir } = await getMoment(lang);
     --fond: var(--nuit);
     --encre: var(--clair);
     --filet: var(--filet-fond);
-    --trait: var(--or);
+    --trait: var(--accent-vif);
     position: fixed;
     inset: 0 0 auto;
     z-index: 76;
@@ -137,12 +123,19 @@ const { onAir } = await getMoment(lang);
   }
   :global(:root:not([data-palette="claire"])) #site-header[data-tone="clair"] {
     --fond: var(--lecture);
-    --encre: #0a0a0a;
-    --filet: #d5d0c5;
+    --encre: var(--gris-encre);
+    --filet: var(--filet-lecture);
+    --bouton-fond: var(--accent-clair);
+    --bouton-fond-survol: #153c33;
+    --bouton-texte: var(--clair);
     --trait: var(--accent-clair);
   }
   :global([data-palette="claire"]) #site-header {
     --filet: var(--filet-bandeau);
+  }
+  /* Le symbole est blanc : il s'inverse avec la barre. */
+  :global(:root:not([data-palette="claire"])) #site-header[data-tone="clair"] .marque :global(img) {
+    filter: invert(0.9);
   }
   .barre {
     display: flex;
@@ -168,12 +161,12 @@ const { onAir } = await getMoment(lang);
     align-items: center;
     gap: 0.7rem;
     min-height: 2.75rem;
-    font: 400 1.125rem / 1 var(--font-display);
-    letter-spacing: 0.05em;
+    font: 600 1.0625rem / 1 var(--font-sans);
+    letter-spacing: 0.14em;
   }
   .rubriques ul {
     display: flex;
-    gap: clamp(1rem, 1.7vw, 2.25rem);
+    gap: clamp(1.1rem, 1.6vw, 2rem);
   }
   .rubriques a,
   .langue,
@@ -181,7 +174,7 @@ const { onAir } = await getMoment(lang);
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    font-size: 1rem;
+    font-size: 0.9375rem;
     font-weight: 500;
     white-space: nowrap;
   }
@@ -198,16 +191,10 @@ const { onAir } = await getMoment(lang);
     align-items: center;
     gap: 0.5rem;
   }
-  .appels {
-    display: flex;
-    gap: 0.6rem;
-    margin-inline-start: 0.5rem;
-  }
   .langue {
     justify-content: center;
     min-width: 2.75rem;
   }
-  .tel,
   .palette {
     display: inline-flex;
     align-items: center;
@@ -220,7 +207,6 @@ const { onAir } = await getMoment(lang);
   .palette svg {
     transition: rotate var(--duree-reponse) ease;
   }
-  .tel:hover,
   .palette:hover {
     color: var(--trait);
   }
@@ -240,37 +226,31 @@ const { onAir } = await getMoment(lang);
     border-radius: 50%;
     background: #e11d2e;
   }
-  .rejoindre,
-  .proposer,
-  .menu-plein,
-  .menu-second {
+  .appel,
+  .menu-plein {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 2.75rem;
     padding: 0.35rem 1.1rem;
-    border: 1px solid currentColor;
     font-size: 0.9375rem;
     font-weight: 600;
     white-space: nowrap;
     transition: background-color var(--duree-reponse) ease;
   }
-  .rejoindre,
+  .appel {
+    margin-inline-start: 0.5rem;
+  }
+  .appel,
   .menu-plein {
-    border-color: var(--bouton-fond);
     background-color: var(--bouton-fond);
     color: var(--bouton-texte);
   }
-  .rejoindre:hover,
+  .appel:hover,
   .menu-plein:hover {
-    border-color: var(--bouton-fond-survol);
     background-color: var(--bouton-fond-survol);
   }
-  .proposer:hover,
-  .menu-second:hover {
-    border-color: var(--trait, var(--or));
-  }
-  #site-header[data-reduit] :is(.rubriques, .appels, .tel) {
+  #site-header[data-reduit] :is(.rubriques, .appel) {
     display: none;
   }
   #site-header[data-reduit] #menu-trigger {
@@ -301,7 +281,7 @@ const { onAir } = await getMoment(lang);
   #site-header a:focus-visible,
   #site-header button:focus-visible,
   #site-menu a:focus-visible {
-    outline: 2px solid var(--trait, var(--or));
+    outline: 2px solid var(--trait, var(--accent-vif));
     outline-offset: 3px;
   }
   .repli {
@@ -345,7 +325,7 @@ const { onAir } = await getMoment(lang);
     display: flex;
     align-items: center;
     min-height: 3.25rem;
-    font: 300 1.625rem / 1.2 var(--font-display);
+    font: 400 1.625rem / 1.2 var(--font-display);
   }
   #site-menu li a[aria-current] {
     text-decoration: underline;
@@ -355,18 +335,15 @@ const { onAir } = await getMoment(lang);
   }
   .menu-contact {
     display: grid;
-    grid-template-columns: 1fr 1fr;
     gap: 0.75rem;
   }
-  .menu-plein,
-  .menu-second {
+  .menu-plein {
     min-height: 3.25rem;
     padding-inline: 0.5rem;
     font-size: 1rem;
   }
   .menu-contact p {
     display: flex;
-    grid-column: 1 / -1;
     justify-content: space-between;
     margin: 0;
   }
@@ -388,7 +365,7 @@ const { onAir } = await getMoment(lang);
       font-size: 1rem;
     }
   }
-  @media (max-width: 1199px) {
+  @media (max-width: 1279px) {
     .rubriques {
       display: none;
     }
@@ -396,33 +373,12 @@ const { onAir } = await getMoment(lang);
       display: inline-flex;
     }
   }
-  @media (max-width: 759px) {
-    .tel {
+  @media (max-width: 639px) {
+    .appel {
       display: none;
     }
-    /* Les actions passent sous la barre, à parts égales : visibles sans ouvrir le menu. */
-    #site-header:not([data-reduit]) .barre {
-      margin-bottom: 3.25rem;
-    }
-    .appels {
-      position: absolute;
-      inset: auto var(--marge) 0.5rem;
-      margin: 0;
-    }
-    .appels a {
-      flex: 1 1 0;
-      padding-inline: 0.25rem;
-    }
   }
-  @media (max-width: 359px) {
-    .menu-contact {
-      grid-template-columns: 1fr;
-    }
-    .appels a {
-      font-size: 0.8125rem;
-    }
-  }
-  @media (min-width: 1200px) {
+  @media (min-width: 1280px) {
     #site-header:not([data-reduit]) + #site-menu {
       display: none;
     }

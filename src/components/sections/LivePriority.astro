@@ -83,7 +83,7 @@ const playerUrl = live ? `https://www.youtube-nocookie.com/embed/${live.youtubeV
       <p class="sr-only" role="status" aria-live="polite" data-live-announce></p>
       <div class="mx-auto max-w-(--container-content)">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="label-tracked inline-flex items-center gap-2 border border-(--color-gold) px-3 py-1.5 text-(--color-gold)" data-live-status-label>
+          <span class="label-tracked inline-flex items-center gap-2 border border-(--color-accent) px-3 py-1.5 text-(--color-accent)" data-live-status-label>
             <span class="live-priority-dot" aria-hidden="true" />
             {t("live.priority.eyebrow")}
           </span>
@@ -112,7 +112,7 @@ const playerUrl = live ? `https://www.youtube-nocookie.com/embed/${live.youtubeV
           </div>
           <a
             href={detailHref}
-            class="label-tracked inline-flex w-fit items-center gap-2 border border-(--color-line) px-5 py-2.5 text-(--color-paper) transition-colors hover:border-(--color-gold) hover:text-(--color-gold)"
+            class="label-tracked inline-flex w-fit items-center gap-2 border border-(--color-line) px-5 py-2.5 text-(--color-paper) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
           >
             {t("live.event.watchLive")} &rarr;
           </a>

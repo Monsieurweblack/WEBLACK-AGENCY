@@ -57,21 +57,21 @@
 
 @theme {
   /*
-   * Deux palettes. Celle-ci, sombre, est la palette par défaut ; la claire
-   * est choisie par le visiteur (html[data-palette="claire"], voir plus bas).
-   * Les noms sont des RÔLES : ink = fond, paper = texte, gold = accent,
+   * Une palette, deux affichages. Celui-ci, sombre, est l'affichage par défaut ;
+   * le clair est choisi par le visiteur (html[data-palette="claire"], plus bas).
+   * Les noms sont des RÔLES : ink = fond, paper = texte, accent = accent,
    * action = aplat des boutons.
    */
-  --color-ink: #0a0a0a;
-  --color-ink-soft: #141412;
-  --color-paper: #f8f6f1;
-  --color-gold: #b8955f;
-  --color-gold-bright: #d9bc86;
-  --color-line: rgb(248 246 241 / 14%);
+  --color-ink: #1c1c1a;
+  --color-ink-soft: #262623;
+  --color-paper: #f6f4f0;
+  --color-accent: #a3c9b7;
+  --color-accent-bright: #c2ddd0;
+  --color-line: rgb(246 244 240 / 18%);
   --color-erreur: #fca5a5;
-  --color-action: #b8955f;
-  --color-action-hover: #d9bc86;
-  --color-on-gold: #0a0a0a;
+  --color-action: #a3c9b7;
+  --color-action-hover: #c2ddd0;
+  --color-on-accent: #1c1c1a;
 
   /* Type */
   --font-display: "Fraunces Variable", "Fraunces", "Fraunces Fallback Georgia", "Fraunces Fallback Times", ui-serif, Georgia, serif;
@@ -89,70 +89,67 @@
   /* Rôles par défaut, sur la surface de la page — voir .nuit. */
   :root {
     --text: var(--color-paper);
-    --accent: var(--color-gold);
+    --accent: var(--color-accent);
     /*
      * Hauteur de l'en-tête, connue d'avance : la mesurer pendant le chargement
      * forçait une mise en page complète (164 ms, processeur ralenti 4 fois).
      * nav.ts la remplace ensuite par la mesure réelle.
      */
-    --header-h: calc(117px + env(safe-area-inset-top, 0px));
+    --header-h: calc(65px + env(safe-area-inset-top, 0px));
   }
-  @media (max-width: 759px) {
-    :root:has(#site-header[data-reduit]) {
-      --header-h: calc(65px + env(safe-area-inset-top, 0px));
-    }
-  }
-  @media (min-width: 760px) {
-    :root {
-      --header-h: calc(65px + env(safe-area-inset-top, 0px));
-    }
-  }
-  @media (min-width: 1200px) {
+  @media (min-width: 1280px) {
     :root {
       --header-h: calc(73px + env(safe-area-inset-top, 0px));
     }
   }
 
   /* Panneau de lecture (pages légales) : clair dans les deux palettes. */
-  .panneau-clair {
-    --color-ink: #f8f6f1;
-    --color-ink-soft: #efece4;
-    --color-paper: #0a0a0a;
-    --color-gold: #7d5f34;
-    --color-gold-bright: #0a0a0a;
-    --color-line: rgb(10 10 10 / 14%);
+  .panneau-clair,
+  [data-surface="lecture"] {
+    --color-ink: #f6f4f0;
+    --color-ink-soft: #e9e6df;
+    --color-paper: #1c1c1a;
+    --color-accent: #1f5447;
+    --color-accent-bright: #1c1c1a;
+    --color-line: rgb(28 28 26 / 20%);
+    --color-erreur: #a3271f;
+    --color-action: #1f5447;
+    --color-action-hover: #153c33;
+    --color-on-accent: #f6f4f0;
     --text: var(--color-paper);
-    --accent: var(--color-gold);
+    --accent: var(--color-accent);
     color: var(--color-paper);
   }
 
-  /* Palette claire « galerie » : fonds clairs, accent bleu nuit, or du logo en action. */
-  :root[data-palette="claire"],
-  [data-palette="claire"] .panneau-clair {
-    --color-ink: #fafaf8;
-    --color-ink-soft: #eceff2;
-    --color-paper: #0b111c;
-    --color-gold: #2b4c70;
-    --color-gold-bright: #0b111c;
-    --color-line: rgb(11 17 28 / 18%);
+  /* Affichage clair : mêmes teintes, fonds clairs. */
+  :root[data-palette="claire"] {
+    --color-ink: #f6f4f0;
+    --color-ink-soft: #e9e6df;
+    --color-paper: #1c1c1a;
+    --color-accent: #1f5447;
+    --color-accent-bright: #1c1c1a;
+    --color-line: rgb(28 28 26 / 20%);
     --color-erreur: #a3271f;
-    --color-action: #f0a800;
-    --color-action-hover: #ffc64d;
-    --color-on-gold: #0b111c;
+    --color-action: #1f5447;
+    --color-action-hover: #153c33;
+    --color-on-accent: #f6f4f0;
   }
   /* Zones qui restent sombres dans la palette claire (cartes photo, visionneuse, recherche). */
   [data-palette="claire"] .nuit,
   [data-palette="claire"] [data-surface="bandeau"],
   [data-palette="claire"] [data-surface="nuit"] {
-    --color-ink: #0b111c;
-    --color-ink-soft: #121b2b;
-    --color-paper: #f3f6f9;
-    --color-gold: #f0a800;
-    --color-gold-bright: #ffc64d;
-    --color-line: rgb(243 246 249 / 20%);
+    --color-ink: #1c1c1a;
+    --color-ink-soft: #262623;
+    --color-paper: #f6f4f0;
+    --color-accent: #a3c9b7;
+    --color-accent-bright: #c2ddd0;
+    --color-line: rgb(246 244 240 / 20%);
     --color-erreur: #fca5a5;
+    --color-action: #a3c9b7;
+    --color-action-hover: #c2ddd0;
+    --color-on-accent: #1c1c1a;
     --text: var(--color-paper);
-    --accent: var(--color-gold);
+    --accent: var(--color-accent);
     color: var(--color-paper);
     color-scheme: dark;
   }
@@ -182,7 +179,8 @@
     overflow-x: clip;
   }
   html[data-palette="claire"],
-  .panneau-clair {
+  .panneau-clair,
+  [data-surface="lecture"] {
     color-scheme: light;
   }
 
@@ -223,7 +221,7 @@
 
   ::selection {
     background-color: var(--color-action);
-    color: var(--color-on-gold);
+    color: var(--color-on-accent);
   }
 
   a {
@@ -313,7 +311,7 @@
     min-height: 3rem;
   }
   .form-input:focus {
-    border-color: var(--color-gold);
+    border-color: var(--color-accent);
   }
   .form-input[aria-invalid="true"] {
     border-color: var(--color-erreur);
@@ -333,9 +331,8 @@
   .label-tracked {
     font-family: var(--font-sans);
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    font-size: 0.9375rem;
   }
 
   .label-tracked-dot::before {
@@ -364,7 +361,7 @@
     margin-top: 1.4em;
   }
   .prose-weblack a {
-    color: var(--color-gold);
+    color: var(--color-accent);
     text-decoration: underline;
   }
   .prose-weblack em {

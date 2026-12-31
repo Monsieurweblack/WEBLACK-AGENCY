@@ -151,7 +151,7 @@ export function initAdminDashboard() {
         `${m.operations.pendingErasureRequests} demande(s) d'effacement formulée(s) depuis l'espace membre : à exécuter dans Contacts après vérification.`,
       );
     if (m.operations.applicationEmailsPendingOrFailed) alerts.push(`${m.operations.applicationEmailsPendingOrFailed} e-mail(s) de candidature en attente ou en échec.`);
-    $("alerts").replaceChildren(...(alerts.length ? alerts.map((a) => el("li", "border-l border-(--color-gold) pl-4 text-(--color-paper)/85", a)) : [el("li", "text-(--color-paper)/50", "Rien d'urgent.")]));
+    $("alerts").replaceChildren(...(alerts.length ? alerts.map((a) => el("li", "border-l border-(--color-accent) pl-4 text-(--color-paper)/85", a)) : [el("li", "text-(--color-paper)/50", "Rien d'urgent.")]));
 
     const b = m.business;
     $("business-kpis").replaceChildren(
@@ -167,7 +167,7 @@ export function initAdminDashboard() {
       ...(b.followUpsDue.length
         ? b.followUpsDue.map((f) => {
             const li = el("li", "flex flex-wrap justify-between gap-4 py-3");
-            const a = el("a", "text-(--color-gold) hover:underline", `${f.reference} — ${[f.full_name, f.organisation].filter(Boolean).join(" · ")}`);
+            const a = el("a", "text-(--color-accent) hover:underline", `${f.reference} — ${[f.full_name, f.organisation].filter(Boolean).join(" · ")}`);
             a.href = "/admin/demandes/";
             li.append(a, el("span", "text-(--color-paper)/70", `${f.next_action ?? "Action à préciser"} · ${f.next_action_at} · ${LEAD_STATUS[f.status] ?? f.status}`));
             return li;
@@ -251,7 +251,7 @@ export function initAdminDashboard() {
               .join(" — "),
           ),
         );
-        const exportBtn = el("button", "label-tracked min-h-10 text-(--color-gold) hover:text-(--color-gold-bright)", "Exporter (RGPD)");
+        const exportBtn = el("button", "label-tracked min-h-10 text-(--color-accent) hover:text-(--color-accent-bright)", "Exporter (RGPD)");
         exportBtn.type = "button";
         exportBtn.addEventListener("click", async () => {
           const r = await fetch("/api/admin/contacts/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: c.email }) });

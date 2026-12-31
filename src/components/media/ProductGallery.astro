@@ -20,7 +20,7 @@ const t = useTranslations(lang);
         {images.map((image, i) => (
           <button
             type="button"
-            class="group relative block aspect-square w-full overflow-hidden bg-(--color-ink-soft) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-gold)"
+            class="group relative block aspect-square w-full overflow-hidden bg-(--color-ink-soft) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent)"
             data-product-gallery-thumb
             data-index={i}
             aria-label={t("boutique.gallery.open")}
@@ -47,7 +47,7 @@ const t = useTranslations(lang);
       >
         <button
           type="button"
-          class="label-tracked absolute right-4 top-4 inline-flex min-h-11 min-w-11 items-center justify-center text-(--color-paper)/70 transition-colors hover:text-(--color-gold) sm:right-6 sm:top-6"
+          class="label-tracked absolute right-4 top-4 inline-flex min-h-11 min-w-11 items-center justify-center text-(--color-paper)/70 transition-colors hover:text-(--color-accent) sm:right-6 sm:top-6"
           data-product-gallery-close
           aria-label={t("boutique.gallery.close")}
         >
@@ -56,7 +56,7 @@ const t = useTranslations(lang);
 
         <button
           type="button"
-          class="label-tracked absolute left-2 top-1/2 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center text-(--color-paper)/70 transition-colors hover:text-(--color-gold) sm:left-6"
+          class="label-tracked absolute left-2 top-1/2 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center text-(--color-paper)/70 transition-colors hover:text-(--color-accent) sm:left-6"
           data-product-gallery-prev
           aria-label={t("boutique.gallery.previous")}
           hidden={images.length < 2}
@@ -65,7 +65,7 @@ const t = useTranslations(lang);
         </button>
         <button
           type="button"
-          class="label-tracked absolute right-2 top-1/2 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center text-(--color-paper)/70 transition-colors hover:text-(--color-gold) sm:right-6"
+          class="label-tracked absolute right-2 top-1/2 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center text-(--color-paper)/70 transition-colors hover:text-(--color-accent) sm:right-6"
           data-product-gallery-next
           aria-label={t("boutique.gallery.next")}
           hidden={images.length < 2}

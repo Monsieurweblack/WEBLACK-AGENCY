@@ -1,0 +1,23 @@
+/*
+ * Le sas d'entrée garde ses propres couleurs : elles étaient celles du site
+ * jusqu'en décembre 2026 et ne suivent pas la palette actuelle (system.css).
+ * Chargé par l'accueil seulement. Ne pas relier ces valeurs aux jetons.
+ */
+[data-gate][data-surface="nuit"] {
+  --nuit: #0a0a0a;
+  --surface: #0a0a0a;
+  --text: #f8f6f1;
+  --accent: #b8955f;
+}
+[data-palette="claire"] [data-gate][data-surface="nuit"] {
+  --nuit: #0b111c;
+  --surface: #0b111c;
+  --text: #f3f6f9;
+  --accent: #f0a800;
+}
+html:has([data-gate][open]) {
+  --nuit: #0a0a0a;
+}
+html[data-palette="claire"]:has([data-gate][open]) {
+  --nuit: #0b111c;
+}

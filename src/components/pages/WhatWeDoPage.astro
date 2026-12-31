@@ -1,0 +1,94 @@
+---
+/** Expertises : l'approche, les quatre services, la méthode, le modèle de partenariat, le déroulé d'une mission. */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaContact from "../sections/CtaContact.astro";
+import PartnershipModel from "../sections/PartnershipModel.astro";
+import ServiceCards from "../sections/ServiceCards.astro";
+import PageHead from "../system/PageHead.astro";
+import Section from "../system/Section.astro";
+import StepLine from "../system/StepLine.astro";
+import type { Lang } from "../../i18n/utils";
+import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { insecable } from "../../lib/offers";
+import { CYCLE } from "../../lib/programme";
+import { SERVICE_PHOTOS } from "../../lib/services";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fr = lang === "fr";
+const { alt, ...photo } = SERVICE_PHOTOS[0]!;
+const image = { ...photo, alt: alt[lang] };
+const l = fr
+  ? {
+      title: "Expertises : conception et pilotage de programmes",
+      description: "Conception de programmes, développement des entreprises créatives, accès aux marchés, pilotage et mesure d’impact : les quatre expertises de WEBLACK.",
+      eyebrow: "Expertises",
+      h1: "Des programmes conçus pour durer après leur dernière session.",
+      lead: "WEBLACK intervient pour des institutions qui souhaitent renforcer la mode, le design et l’artisanat. Nous pouvons prendre en charge un programme entier ou l’une de ses phases.",
+      services: "Quatre expertises.",
+      method: "Une méthode en six temps.",
+      methodText: "Les services se combinent autour d’un même déroulé, de la lecture de la filière à la transmission des enseignements.",
+      model: "Qui fait quoi.",
+      start: "Comment une mission commence.",
+      startItems: [
+        { title: "Échange de cadrage", body: "Vous présentez votre priorité, votre territoire et vos contraintes. L’échange n’engage aucune des parties." },
+        { title: "Note de cadrage", body: "Nous reformulons le besoin, signalons les hypothèses à vérifier et proposons un périmètre." },
+        { title: "Proposition", body: "Méthode, livrables, calendrier, équipe mobilisée et honoraires sont réunis dans un document écrit." },
+        { title: "Contrat et lancement", body: "La gouvernance et le suivi sont fixés avant la première activité." },
+      ],
+    }
+  : {
+      title: "What We Do: programme design and management",
+      description: "Programme design, creative enterprise development, market access, programme management and impact: WEBLACK’s four areas of expertise.",
+      eyebrow: "What We Do",
+      h1: "Programmes built to outlast their final session.",
+      lead: "WEBLACK works for institutions that want to strengthen fashion, design and craft. We can take on an entire programme or one of its phases.",
+      services: "Four areas of expertise.",
+      method: "A method in six stages.",
+      methodText: "Our services combine around one sequence, from reading the sector to passing on what was learned.",
+      model: "Who does what.",
+      start: "How an assignment begins.",
+      startItems: [
+        { title: "Scoping conversation", body: "You present your priority, territory and constraints. The conversation commits neither party." },
+        { title: "Scoping note", body: "We restate the need, flag assumptions to verify and suggest a scope." },
+        { title: "Proposal", body: "Method, deliverables, calendar, team and fees are set out in one written document." },
+        { title: "Contract and launch", body: "Governance and monitoring are agreed before the first activity." },
+      ],
+    };
+---
+
+<BaseLayout lang={lang} title={l.title} description={l.description} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES }}>
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} image={image} />
+
+  <Section surface="voisin" id="services">
+    <h2 class="t-titre-2">{l.services}</h2>
+    <ServiceCards lang={lang} />
+  </Section>
+
+  <Section surface="lecture" id={fr ? "methode" : "method"}>
+    <h2 class="t-titre-2">{l.method}</h2>
+    <p class="t-appel t-doux">{insecable(l.methodText)}</p>
+    <StepLine items={CYCLE[lang]} />
+  </Section>
+
+  <Section surface="fond" id={fr ? "partenariat" : "partnership"}>
+    <h2 class="t-titre-2">{l.model}</h2>
+    <PartnershipModel lang={lang} />
+  </Section>
+
+  <Section surface="lecture" id={fr ? "demarrer" : "getting-started"}>
+    <h2 class="t-titre-2">{l.start}</h2>
+    <StepLine items={l.startItems} />
+  </Section>
+
+  <CtaContact lang={lang} from="expertises" />
+</BaseLayout>
+
+<style>
+  .t-appel {
+    max-width: 40rem;
+    margin: 1.25rem 0 0;
+  }
+</style>

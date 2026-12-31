@@ -17,7 +17,7 @@ const indexUrl = localizedPath(lang, "/search-index.json");
   aria-label={t("search.trigger")}
   aria-haspopup="dialog"
   aria-controls="search-panel"
-  class:list={["h-11 w-11 items-center justify-center text-(--color-paper) transition-colors duration-300 hover:text-(--color-gold)", className]}
+  class:list={["h-11 w-11 items-center justify-center text-(--color-paper) transition-colors duration-300 hover:text-(--color-accent)", className]}
 >
   <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
     <circle cx="10.8" cy="10.8" r="6.3" />
@@ -58,7 +58,7 @@ const indexUrl = localizedPath(lang, "/search-index.json");
         type="button"
         id="search-close"
         aria-label={t("search.close")}
-        class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-(--color-paper)/70 transition-colors hover:text-(--color-gold)"
+        class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-(--color-paper)/70 transition-colors hover:text-(--color-accent)"
       >
         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M6 6l12 12M18 6 6 18" stroke-linecap="round" />
@@ -72,9 +72,9 @@ const indexUrl = localizedPath(lang, "/search-index.json");
 
 <template id="search-result-template">
   <li>
-    <a class="group flex items-baseline justify-between gap-4 border-b border-(--color-line) py-4 transition-colors hover:border-(--color-gold)">
+    <a class="group flex items-baseline justify-between gap-4 border-b border-(--color-line) py-4 transition-colors hover:border-(--color-accent)">
       <span>
-        <span class="block text-(--color-paper) group-hover:text-(--color-gold)" data-result-title></span>
+        <span class="block text-(--color-paper) group-hover:text-(--color-accent)" data-result-title></span>
         <span class="mt-1 block text-sm text-(--color-paper)/70" data-result-description></span>
       </span>
       <span class="label-tracked shrink-0 text-(--color-paper)/70" data-result-type></span>

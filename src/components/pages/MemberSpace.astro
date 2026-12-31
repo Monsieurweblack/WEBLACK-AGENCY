@@ -18,12 +18,12 @@ const c = MEMBER_COPY[lang];
 const label = "label-tracked text-(--color-paper)/70";
 const help = "mt-2 text-sm text-(--color-paper)/70";
 const goldButton =
-  "inline-flex min-h-12 items-center justify-center bg-(--color-action) px-8 py-3.5 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) transition-colors hover:bg-(--color-action-hover) disabled:opacity-60";
+  "inline-flex min-h-12 items-center justify-center bg-(--color-action) px-8 py-3.5 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-accent) transition-colors hover:bg-(--color-action-hover) disabled:opacity-60";
 ---
 
 <section class="bg-(--color-ink) px-6 pb-24 pt-36 md:px-10 md:pb-32 md:pt-40" data-member-root data-lang={lang} data-copy={JSON.stringify({ status: c.status, level: c.level, levelHelp: c.levelHelp, fieldErrors: c.fieldErrors, receivedOn: c.receivedOn, reference: c.reference, sent: c.sent, sending: c.sending, send: c.send, invalidEmail: c.invalidEmail, rateLimited: c.rateLimited, unavailable: c.unavailable, linkInvalid: c.linkInvalid, saved: c.saved, saveError: c.saveError, erasureConfirm: c.erasureConfirm, erasureDone: c.erasureDone, error: c.error })}>
   <div class="mx-auto max-w-3xl">
-    <p class="label-tracked label-tracked-dot text-(--color-gold)">{c.eyebrow}</p>
+    <p class="label-tracked label-tracked-dot text-(--color-accent)">{c.eyebrow}</p>
     <h1 class="font-display mt-4 text-4xl text-(--color-paper) sm:text-5xl">{c.title}</h1>
     <p class="mt-6 max-w-xl text-lg text-(--color-paper)/70">{c.lead}</p>
 
@@ -45,10 +45,10 @@ const goldButton =
     <div data-member-space hidden class="mt-6 space-y-14">
       <div class="flex flex-wrap items-start justify-between gap-4 border-t border-(--color-line) pt-8">
         <div>
-          <p class="label-tracked text-(--color-gold)" data-member-level></p>
+          <p class="label-tracked text-(--color-accent)" data-member-level></p>
           <p class="mt-2 max-w-xl text-sm text-(--color-paper)/65" data-member-level-help></p>
         </div>
-        <button type="button" data-member-logout class="label-tracked min-h-11 text-(--color-paper)/70 hover:text-(--color-gold)">{c.logout}</button>
+        <button type="button" data-member-logout class="label-tracked min-h-11 text-(--color-paper)/70 hover:text-(--color-accent)">{c.logout}</button>
       </div>
 
       <section aria-labelledby="member-apps-title">
@@ -77,7 +77,7 @@ const goldButton =
               {
                 Object.entries(c.contactPrefs).map(([value, text]) => (
                   <label class="flex min-h-11 items-center gap-3 text-(--color-paper)/85">
-                    <input type="radio" name="contactPref" value={value} class="h-4 w-4 accent-(--color-gold)" />
+                    <input type="radio" name="contactPref" value={value} class="h-4 w-4 accent-(--color-accent)" />
                     {text}
                   </label>
                 ))
@@ -95,7 +95,7 @@ const goldButton =
         <h2 id="member-erasure-title" class="label-tracked text-(--color-paper)/70">{c.erasureTitle}</h2>
         <p class="mt-3 max-w-xl text-sm text-(--color-paper)/70">{c.erasureHelp}</p>
         <button type="button" data-member-erasure class="label-tracked mt-4 min-h-11 text-(--color-erreur) hover:text-(--color-erreur)">{c.erasureButton}</button>
-        <p class="mt-6 text-sm"><a href={localizedPath(lang, "/politique-de-confidentialite")} class="text-(--color-paper)/70 underline underline-offset-4 hover:text-(--color-gold)">{c.privacy}</a></p>
+        <p class="mt-6 text-sm"><a href={localizedPath(lang, "/politique-de-confidentialite")} class="text-(--color-paper)/70 underline underline-offset-4 hover:text-(--color-accent)">{c.privacy}</a></p>
       </section>
     </div>
   </div>

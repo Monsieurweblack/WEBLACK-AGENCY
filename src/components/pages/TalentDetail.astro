@@ -15,7 +15,7 @@ import { talentPersonSchema } from "../../lib/structured-data";
 import { BRIEF_OPTIONS } from "../../lib/start-options";
 import { AVAILABILITY_LABELS, languageName } from "../../lib/talent-labels";
 import { disciplineOf } from "../../lib/talents";
-import { insecable, startPath } from "../../lib/offers";
+import { contactPath, insecable } from "../../lib/offers";
 import { useTranslations, type Lang } from "../../i18n/utils";
 
 interface Props {
@@ -79,10 +79,10 @@ const links = [...(d.portfolioUrl ? [{ label: "Portfolio", url: d.portfolioUrl }
           ))}
         </p>
       )}
-      <Button href={startPath(lang, "project", { talent: d.slug, from: "talent" })}>{t("talent.cta.book")}</Button>
+      <Button href={contactPath(lang, { category: "general", talent: d.slug, from: "talent" })}>{t("talent.cta.book")}</Button>
     </div>
   </div>
-  <CtaContact lang={lang} from="talent" join />
+  <CtaContact lang={lang} from="talent" />
 </article>
 
 <style>

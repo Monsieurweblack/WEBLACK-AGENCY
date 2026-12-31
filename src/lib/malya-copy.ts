@@ -25,7 +25,7 @@ export interface MalyaCopy {
 }
 
 const FR: MalyaCopy = {
-  seoTitle: "MALYA — l'intelligence de WEBLACK", seoDescription: "MALYA, l'interlocutrice IA de WEBLACK : présentez un projet, comprenez le réseau et la méthode, construisez un brief.",
+  seoTitle: "MALYA — l'intelligence de WEBLACK", seoDescription: "MALYA, l'interlocutrice IA de WEBLACK : présentez un projet, comprenez les expertises et la méthode, construisez un brief.",
   eyebrow: "WEBLACK AI", lead: "Posez votre question librement. MALYA s'appuie sur une base documentaire datée et sourcée, et ne transmet rien à l'équipe sans votre validation.",
   tabChat: "Conversation", tabBuilder: "Project Builder",
   logLabel: "Conversation avec MALYA", inputLabel: "Votre message", placeholder: "Écrivez à MALYA…", send: "Envoyer", sending: "MALYA réfléchit…",
@@ -47,7 +47,7 @@ const FR: MalyaCopy = {
 };
 
 const EN: MalyaCopy = {
-  seoTitle: "MALYA — WEBLACK's intelligence", seoDescription: "MALYA, WEBLACK's AI counterpart: present a project, understand the network and method, build a brief.",
+  seoTitle: "MALYA — WEBLACK's intelligence", seoDescription: "MALYA, WEBLACK's AI counterpart: present a project, understand our services and method, build a brief.",
   eyebrow: "WEBLACK AI", lead: "Ask freely. MALYA relies on a dated, sourced documentary base, and passes nothing on to the team without your confirmation.",
   tabChat: "Conversation", tabBuilder: "Project Builder",
   logLabel: "Conversation with MALYA", inputLabel: "Your message", placeholder: "Write to MALYA…", send: "Send", sending: "MALYA is thinking…",

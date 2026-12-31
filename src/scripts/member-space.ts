@@ -74,7 +74,7 @@ export function initMemberSpace() {
         left.className = "text-(--color-paper)";
         left.textContent = `${c.reference} ${a.reference} · ${c.receivedOn} ${new Date(a.createdAt).toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR")}`;
         const right = document.createElement("span");
-        right.className = "label-tracked text-(--color-gold)";
+        right.className = "label-tracked text-(--color-accent)";
         right.textContent = c.status[a.status] ?? a.status;
         li.append(left, right);
         return li;

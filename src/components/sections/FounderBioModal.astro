@@ -43,7 +43,7 @@ const [openQuote, closeQuote]: [string, string] = bioLang === "fr" ? ["Â« ", " Â
   <div class="relative mx-auto min-h-full w-full max-w-(--container-content) px-6 pb-24 pt-28 md:px-10 md:pt-32">
     <button
       type="button"
-      class="label-tracked absolute right-6 top-8 inline-flex items-center gap-3 border border-(--color-line) px-4 py-2 text-(--color-paper) transition-colors duration-300 hover:border-(--color-gold) hover:text-(--color-gold) md:right-10"
+      class="label-tracked absolute right-6 top-8 inline-flex items-center gap-3 border border-(--color-line) px-4 py-2 text-(--color-paper) transition-colors duration-300 hover:border-(--color-accent) hover:text-(--color-accent) md:right-10"
       data-founder-bio-close
     >
       {t("nav.close")}
@@ -51,7 +51,7 @@ const [openQuote, closeQuote]: [string, string] = bioLang === "fr" ? ["Â« ", " Â
     </button>
 
     <div class="max-w-3xl">
-      <p class="label-tracked label-tracked-dot text-(--color-gold)">{t("about.founder.eyebrow")}</p>
+      <p class="label-tracked label-tracked-dot text-(--color-accent)">{t("about.founder.eyebrow")}</p>
       <h2 id="founder-bio-heading" class="font-display mt-4 text-4xl text-(--color-paper) sm:text-5xl">
         {name}
       </h2>
@@ -99,11 +99,11 @@ const [openQuote, closeQuote]: [string, string] = bioLang === "fr" ? ["Â« ", " Â
         </div>
       )}
 
-      <blockquote class="mt-12 border-l-2 border-(--color-gold) pl-6 md:pl-8">
+      <blockquote class="mt-12 border-l-2 border-(--color-accent) pl-6 md:pl-8">
         <p class="font-display text-2xl italic leading-snug text-(--color-paper) sm:text-3xl">
           {openQuote}{quote}{closeQuote}
         </p>
-        <cite class="label-tracked mt-4 block not-italic text-(--color-gold)">{quoteAttribution}</cite>
+        <cite class="label-tracked mt-4 block not-italic text-(--color-accent)">{quoteAttribution}</cite>
       </blockquote>
     </div>
   </div>

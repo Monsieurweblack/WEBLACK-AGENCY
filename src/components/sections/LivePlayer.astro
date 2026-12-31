@@ -102,7 +102,7 @@ const stateLabel = t(`live.status.${publicState}` as UiKey);
               {dateFormatter.format(scheduledDate)}
               {live.timezone && ` (${live.timezone})`}
               {" · "}
-              <span class="text-(--color-gold)">{t("live.countdown.label")}</span>
+              <span class="text-(--color-accent)">{t("live.countdown.label")}</span>
               {" "}
               <span class="tabular-nums" data-live-countdown />
             </span>
@@ -120,7 +120,7 @@ const stateLabel = t(`live.status.${publicState}` as UiKey);
         (eventHref || live.eventName) && (
           <p class="mt-2 text-sm text-(--color-paper)/70">
             {eventHref ? (
-              <a href={eventHref} class="border-b border-(--color-line) text-(--color-paper)/70 transition-colors hover:border-(--color-gold) hover:text-(--color-gold)">
+              <a href={eventHref} class="border-b border-(--color-line) text-(--color-paper)/70 transition-colors hover:border-(--color-accent) hover:text-(--color-accent)">
                 {live.eventName}
               </a>
             ) : (
@@ -134,7 +134,7 @@ const stateLabel = t(`live.status.${publicState}` as UiKey);
         {showCountdown && live.scheduledStart && (
           <a
             href={icsHref}
-            class="label-tracked inline-flex items-center gap-2 border border-(--color-line) px-5 py-2.5 text-(--color-paper) transition-colors hover:border-(--color-gold) hover:text-(--color-gold)"
+            class="label-tracked inline-flex items-center gap-2 border border-(--color-line) px-5 py-2.5 text-(--color-paper) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
           >
             {t("live.cta.addToCalendar")}
           </a>
@@ -142,7 +142,7 @@ const stateLabel = t(`live.status.${publicState}` as UiKey);
         {!isDetailPage && (
           <a
             href={detailHref}
-            class="label-tracked inline-flex items-center gap-2 border border-(--color-line) px-5 py-2.5 text-(--color-paper) transition-colors hover:border-(--color-gold) hover:text-(--color-gold)"
+            class="label-tracked inline-flex items-center gap-2 border border-(--color-line) px-5 py-2.5 text-(--color-paper) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
           >
             {t("live.cta.share")}
           </a>
@@ -212,7 +212,7 @@ const stateLabel = t(`live.status.${publicState}` as UiKey);
      global.css — LivePriority et le fallback Header/JS le réutilisent tel
      quel, un seul point de définition plutôt que trois copies divergentes. */
   .live-on-air-badge {
-    border-color: var(--color-gold);
+    border-color: var(--color-accent);
   }
   .live-on-air-dot {
     display: inline-block;

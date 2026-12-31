@@ -10,6 +10,7 @@ import {
   INQUIRY_LIMITS,
   MAX_LINKS,
   NEED_DIVISION,
+  ORGANISATION_REQUIRED,
   PRODUCT_REF_RE,
   PROFILE_LABELS,
   TIMELINES,
@@ -150,7 +151,7 @@ export function parseInquiry(raw: unknown): InquiryParseResult {
   else if (email.length > INQUIRY_LIMITS.email || !EMAIL_RE.test(email)) fail("email", "invalid");
 
   const organisation = clean(body.organisation);
-  if (!legacy && intent === "organisation" && !organisation) fail("organisation", "required");
+  if (!legacy && ORGANISATION_REQUIRED.includes(intent) && !organisation) fail("organisation", "required");
   if (organisation.length > INQUIRY_LIMITS.organisation) fail("organisation", "too_long");
 
   const country = clean(body.country).toUpperCase();

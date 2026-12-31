@@ -1,10 +1,11 @@
 /**
- * Parcours de /commencer/ (projet, opportunité, organisation).
+ * Formulaire de contact (/contact/).
  *
- * - Une étape par écran, contrôlée avant d'avancer ; le focus suit le titre.
- * - Présélection depuis l'URL (?need=, ?service=, ?profile=, ?ref=, ?talent=,
- *   ?from=, et l'ancien ?division=) ; une valeur inconnue est ignorée ici et
- *   relue par le serveur.
+ * - La catégorie choisie montre ses champs et cache les autres : un champ caché
+ *   n'est ni contrôlé ni envoyé. L'organisation est requise pour les demandes
+ *   institutionnelles, facultative sinon.
+ * - Présélection depuis l'URL (?category=, ?ref=, ?talent=, ?from=) ; une
+ *   valeur inconnue est ignorée ici et relue par le serveur.
  * - Canal d'origine : utm_source, sinon domaine référent, sinon « direct ».
  * - Confirmation et business_inquiry_success UNIQUEMENT sur réponse serveur ok
  *   avec référence ; le même submissionId rend un nouvel essai sans doublon.
@@ -13,31 +14,28 @@ import { captureOrigin, trackEvent } from "../analytics";
 
 interface Config {
   lang: "fr" | "en";
-  intent: "project" | "opportunity" | "organisation";
   submit: string;
   submitting: string;
   retry: string;
   errors: Record<string, string>;
   descriptionMin: number;
-  /** « besoin.offre » → nom affiché. */
-  services: Record<string, string>;
+  /** Champs propres à chaque catégorie. */
+  fields: Record<string, string[]>;
+  organisationRequired: string[];
 }
 interface FieldError {
   name: string;
   message: string;
 }
 
-/** Les anciens liens du brief portaient une division. */
-const NEED_OF: Record<string, string> = { talent: "casting", creative: "production", consulting: "consulting" };
 /** Champs enregistrés dans leur propre colonne ; tous les autres vont dans `details`. */
-const COLUMNS = new Set(["description", "timeline", "budget", "fullName", "email", "organisation", "country"]);
+const COLUMNS = new Set(["description", "timeline", "fullName", "email", "organisation", "country"]);
 
-export function initStartForm() {
-  const form = document.getElementById("start-form") as HTMLFormElement | null;
+export function initContactForm() {
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
   if (!form || form.dataset.ready !== undefined) return;
   form.dataset.ready = "";
   const config = JSON.parse(form.dataset.config!) as Config;
-  const steps = [...form.querySelectorAll<HTMLFieldSetElement>("[data-step]")];
   const summary = form.querySelector<HTMLElement>("[data-error-summary]")!;
   const statusEl = form.querySelector<HTMLElement>("[data-status]")!;
   const submitButton = form.querySelector<HTMLButtonElement>("[data-submit]")!;
@@ -47,7 +45,6 @@ export function initStartForm() {
   const origin = captureOrigin();
   const params = new URLSearchParams(location.search);
   const entryPoint = (params.get("from") ?? "").toLowerCase().slice(0, 40) || undefined;
-  let current = 0;
 
   const fieldOf = (name: string) => form.querySelector<HTMLElement>(`[data-field="${name}"]`);
   const inputs = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`[name="${name}"]`)];
@@ -59,15 +56,26 @@ export function initStartForm() {
     return kind === "links" ? value.split(/\s+/).filter(Boolean) : value;
   };
 
-  // Présélection et contexte
-  const need = params.get("need") ?? NEED_OF[params.get("division") ?? ""] ?? "";
-  const needInput = inputs("need").find((input) => input.value === need);
-  if (needInput) needInput.checked = true;
-  const service = params.get("service") ?? "";
+  // Catégorie : présélection, champs affichés, organisation requise ou non
+  const category = () => read("category") as string;
+  const wanted = params.get("category");
+  const preset = inputs("category").find((input) => input.value === wanted);
+  if (preset) preset.checked = true;
+  const own = new Set(Object.values(config.fields).flat());
+  const names = () => [...form.querySelectorAll<HTMLElement>("[data-field]")].filter((field) => !field.closest("[hidden]")).map((field) => field.dataset.field!);
+  function applyCategory() {
+    const shown = config.fields[category()] ?? [];
+    for (const name of own) fieldOf(name)!.hidden = !shown.includes(name);
+    const required = config.organisationRequired.includes(category());
+    const field = fieldOf("organisation")!;
+    field.querySelector<HTMLElement>(".requis")!.hidden = !required;
+    field.querySelector<HTMLElement>("[data-optional]")!.hidden = required;
+    inputs("organisation")[0]!.required = required;
+    clearError("organisation");
+  }
   const ref = (params.get("ref") ?? "").toUpperCase();
   const talent = (params.get("talent") ?? "").toLowerCase();
   const context = {
-    service: config.services[`${need}.${service}`],
     ref: /^[A-Z0-9][A-Z0-9-]{2,39}$/.test(ref) ? ref : undefined,
     talent: /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(talent) ? talent : undefined,
   };
@@ -77,6 +85,9 @@ export function initStartForm() {
     note.querySelector("strong")!.textContent = value;
     note.hidden = false;
   }
+
+  applyCategory();
+  for (const input of inputs("category")) input.addEventListener("change", applyCategory);
 
   function setError({ name, message }: FieldError) {
     const el = form!.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
@@ -101,29 +112,15 @@ export function initStartForm() {
     const e = config.errors;
     const field = fieldOf(name)!;
     const value = read(name);
-    const required = field.querySelector(".requis") !== null;
+    const required = field.querySelector(".requis:not([hidden])") !== null;
     const fail = (message: string | undefined) => ({ name, message: message ?? e.generic! });
     if (!value.length) return required ? fail(e.required) : null;
     if (name === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value as string)) return fail(e.invalidEmail);
     if (name === "description" && value.length < config.descriptionMin) return fail(e.descriptionShort);
-    if (field.dataset.kind === "date" && (value as string) < new Date().toISOString().slice(0, 10)) return fail(e.date);
     if (field.dataset.kind === "links" && (value.length > 5 || !(value as string[]).every((link) => /^(https?:\/\/)?[^\s/@:]+\.[^\s@]+$/i.test(link)))) return fail(e.links);
     return null;
   }
-  const namesIn = (step: number) => [...steps[step]!.querySelectorAll<HTMLElement>("[data-field]")].map((field) => field.dataset.field!);
-
-  function show(step: number, focus = true) {
-    current = step;
-    steps.forEach((fieldset, index) => (fieldset.hidden = index !== step));
-    if (!focus) return;
-    const legend = steps[step]!.querySelector<HTMLElement>("legend")!;
-    legend.focus({ preventScroll: true });
-    legend.scrollIntoView({ behavior, block: "start" });
-  }
-
   function report(errors: FieldError[]) {
-    const first = steps.findIndex((_, index) => namesIn(index).includes(errors[0]!.name));
-    if (first >= 0 && first !== current) show(first, false);
     errors.forEach(setError);
     summary.querySelector("[data-error-list]")!.replaceChildren(
       ...errors.map(({ name, message }) => {
@@ -134,8 +131,6 @@ export function initStartForm() {
         link.textContent = label ? `${label} — ${message}` : message;
         link.addEventListener("click", (event) => {
           event.preventDefault();
-          const step = steps.findIndex((_, index) => namesIn(index).includes(name));
-          if (step >= 0 && step !== current) show(step, false);
           inputs(name)[0]?.focus();
         });
         item.append(link);
@@ -147,10 +142,10 @@ export function initStartForm() {
     summary.scrollIntoView({ behavior, block: "start" });
   }
 
-  function validate(step: number): boolean {
-    const names = namesIn(step);
-    names.forEach(clearError);
-    const errors = names.map(check).filter((error): error is FieldError => error !== null);
+  function validate(): boolean {
+    const visible = names();
+    visible.forEach(clearError);
+    const errors = visible.map(check).filter((error): error is FieldError => error !== null);
     summary.hidden = true;
     if (errors.length) report(errors);
     return errors.length === 0;
@@ -160,23 +155,15 @@ export function initStartForm() {
     const { name } = event.target as HTMLInputElement;
     if (name) clearError(name);
   });
-  // Un champ rempli puis quitté est vérifié aussitôt ; un champ vide attend la fin de l'étape.
+  // Un champ rempli puis quitté est vérifié aussitôt ; un champ vide attend l'envoi.
   form.addEventListener("focusout", (event) => {
     const { name } = event.target as HTMLInputElement;
     if (!name || !fieldOf(name) || !read(name).length) return;
     const error = check(name);
     if (error) setError(error);
   });
-  const start = () => trackEvent("business_inquiry_start", { division: config.intent, entry_point: entryPoint }, "page");
+  const start = () => trackEvent("business_inquiry_start", { division: category(), entry_point: entryPoint }, "page");
   form.addEventListener("input", start, { once: true });
-  form.addEventListener("click", (event) => {
-    const target = (event.target as Element).closest("[data-next], [data-back]");
-    if (!target) return;
-    if (target.matches("[data-back]")) {
-      summary.hidden = true;
-      show(current - 1);
-    } else if (validate(current)) show(current + 1);
-  });
 
   void fetch("/api/business-inquiry", { headers: { Accept: "application/json" } })
     .then((response) => (response.ok ? response.json() : { configured: false }))
@@ -190,20 +177,15 @@ export function initStartForm() {
     if (reason === "required") return e.required!;
     if (reason === "too_short") return e.descriptionShort!;
     if (reason === "too_long") return e.tooLong!;
-    return { email: e.invalidEmail, links: e.links, deadline: e.date }[name] ?? e.invalid!;
+    return { email: e.invalidEmail, links: e.links }[name] ?? e.invalid!;
   };
 
   let sending = false;
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sending) return;
-    // Entrée dans un champ d'une étape intermédiaire : elle fait avancer, elle n'envoie pas.
-    if (current < steps.length - 1) {
-      if (validate(current)) show(current + 1);
-      return;
-    }
     statusEl.textContent = "";
-    for (let step = 0; step < steps.length; step++) if (!validate(step)) return;
+    if (!validate()) return;
 
     sending = true;
     submitButton.disabled = true;
@@ -212,15 +194,13 @@ export function initStartForm() {
 
     const columns: Record<string, unknown> = {};
     const details: Record<string, unknown> = {};
-    for (const name of steps.flatMap((_, index) => namesIn(index))) (COLUMNS.has(name) ? columns : details)[name] = read(name);
+    for (const name of names()) if (name !== "category") (COLUMNS.has(name) ? columns : details)[name] = read(name);
     const payload = {
       ...columns,
       details,
       submissionId,
       lang: config.lang,
-      intent: config.intent,
-      service,
-      profile: params.get("profile") ?? "",
+      intent: category(),
       productRef: context.ref,
       talent: context.talent,
       website: inputs("website")[0]?.value ?? "",
@@ -251,7 +231,7 @@ export function initStartForm() {
       form.hidden = true;
       success.querySelector("[data-reference]")!.textContent = data.reference;
       success.hidden = false;
-      trackEvent("business_inquiry_success", { division: config.intent, service_type: service || (details.need as string) || undefined, entry_point: entryPoint }, data.reference);
+      trackEvent("business_inquiry_success", { division: category(), entry_point: entryPoint }, data.reference);
       success.focus({ preventScroll: true });
       success.scrollIntoView({ behavior, block: "start" });
       return;

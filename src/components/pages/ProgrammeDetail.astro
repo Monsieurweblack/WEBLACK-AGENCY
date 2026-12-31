@@ -1,0 +1,208 @@
+---
+/** Le programme proposé, en entier. Sa mention « modèle proposé » ouvre la page (voir src/lib/programme.ts). */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaContact from "../sections/CtaContact.astro";
+import Button from "../system/Button.astro";
+import PageHead from "../system/PageHead.astro";
+import Section from "../system/Section.astro";
+import StepLine from "../system/StepLine.astro";
+import type { Lang } from "../../i18n/utils";
+import { contactPath, insecable } from "../../lib/offers";
+import { PROGRAMME } from "../../lib/programme";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fr = lang === "fr";
+const p = PROGRAMME[lang];
+const l = fr
+  ? { objectives: "Objectifs.", who: "À qui il s’adresse.", selection: "La sélection.", structure: "Six mois, quatre temps.", delivery: "Le mode d’accompagnement.", outputs: "Les livrables attendus.", monitoring: "Suivi et évaluation.", monitoringText: "Les résultats seront publiés avec leurs limites. Aucun résultat n’est annoncé avant la réalisation du programme.", partnership: "Le modèle de partenariat.", cta: "Étudier ce programme avec nous." }
+  : { objectives: "Objectives.", who: "Who it is for.", selection: "Selection.", structure: "Six months, four phases.", delivery: "How support is delivered.", outputs: "Expected outputs.", monitoring: "Monitoring and evaluation.", monitoringText: "Results will be published with their limitations. No result is announced before the programme has been delivered.", partnership: "The partnership model.", cta: "Explore this programme with us." };
+---
+
+<BaseLayout lang={lang} title={p.seoTitle} description={p.seoDescription}>
+  <PageHead lang={lang} surtitre={p.status} titre={p.name} texte={p.subtitle} fil={p.name}>
+    <div class="actions-page">
+      <Button href={contactPath(lang, { category: "partnership", from: "programmes" })} data-cta-division="partnership" data-cta-location="hero">{fr ? "Échanger sur un partenariat" : "Discuss a partnership"}</Button>
+    </div>
+  </PageHead>
+
+  <Section surface="bandeau" id={fr ? "statut" : "status"}>
+    <p class="t-appel avis">{insecable(p.statusText)}</p>
+    <dl class="faits">
+      {
+        p.facts.map((fact) => (
+          <div>
+            <dt class="t-doux">{fact.label}</dt>
+            <dd>{insecable(fact.value)}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Section>
+
+  <Section surface="lecture" id={fr ? "objectifs" : "objectives"}>
+    <div class="duo">
+      <div>
+        <h2 class="t-titre-2">{l.objectives}</h2>
+        <p class="t-appel t-doux">{insecable(p.lead)}</p>
+      </div>
+      <ol class="objectifs">{p.objectives.map((item) => <li class="t-appel">{insecable(item)}</li>)}</ol>
+    </div>
+  </Section>
+
+  <Section surface="fond" id={fr ? "beneficiaires" : "beneficiaries"}>
+    <h2 class="t-titre-2">{l.who}</h2>
+    <ul class="grille">
+      {
+        p.beneficiaries.map((item) => (
+          <li>
+            <h3 class="t-titre-4">{item.title}</h3>
+            <p class="t-doux">{insecable(item.body)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section surface="voisin" id="selection">
+    <div class="duo">
+      <div>
+        <h2 class="t-titre-2">{l.selection}</h2>
+        <p class="t-doux">{insecable(p.selectionNote)}</p>
+      </div>
+      <ul class="tirets">{p.selection.map((item) => <li>{insecable(item)}</li>)}</ul>
+    </div>
+  </Section>
+
+  <Section surface="lecture" id="structure">
+    <h2 class="t-titre-2">{l.structure}</h2>
+    <StepLine items={p.phases} />
+  </Section>
+
+  <Section surface="fond" id={fr ? "accompagnement" : "delivery"}>
+    <h2 class="t-titre-2">{l.delivery}</h2>
+    <ul class="grille">
+      {
+        p.delivery.map((item) => (
+          <li>
+            <h3 class="t-titre-4">{item.title}</h3>
+            <p class="t-doux">{insecable(item.body)}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="duo livrables">
+      <h2 class="t-titre-2">{l.outputs}</h2>
+      <ul class="tirets">{p.outputs.map((item) => <li>{insecable(item)}</li>)}</ul>
+    </div>
+  </Section>
+
+  <Section surface="lecture" id={fr ? "evaluation" : "monitoring"}>
+    <h2 class="t-titre-2">{l.monitoring}</h2>
+    <StepLine items={p.monitoring} />
+    <p class="note">{insecable(l.monitoringText)}</p>
+  </Section>
+
+  <Section surface="voisin" id={fr ? "partenariat" : "partnership"}>
+    <h2 class="t-titre-2">{l.partnership}</h2>
+    <dl class="roles">
+      {
+        p.partnership.map((item) => (
+          <div>
+            <dt class="t-titre-4">{item.who}</dt>
+            <dd>{insecable(item.role)}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="note">{insecable(p.partnershipNote)}</p>
+  </Section>
+
+  <CtaContact lang={lang} from="programmes" title={l.cta} />
+</BaseLayout>
+
+<style>
+  ul,
+  ol,
+  dl,
+  dd {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .avis {
+    max-width: 48rem;
+    margin: 0;
+  }
+  .faits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1.75rem clamp(1.5rem, 4vw, 4rem);
+    margin-top: 2.75rem;
+  }
+  .faits dd {
+    margin-top: 0.25rem;
+    font: 400 var(--t-titre-4) / 1.35 var(--font-display);
+  }
+  .duo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2.5rem clamp(2rem, 7vw, 7rem);
+  }
+  .duo p {
+    margin: 1.25rem 0 0;
+  }
+  .objectifs {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .objectifs li {
+    padding-inline-start: 1.5rem;
+    border-inline-start: 2px solid var(--accent);
+  }
+  .grille {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .grille p {
+    margin: 0.6rem 0 0;
+  }
+  .livrables {
+    margin-top: var(--e-lecture);
+  }
+  .tirets {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .tirets li {
+    padding-inline-start: 1.5rem;
+    background: linear-gradient(var(--accent), var(--accent)) 0 0.75em / 0.75rem 2px no-repeat;
+  }
+  .roles {
+    display: grid;
+    gap: 1.75rem;
+    max-width: 62rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .roles div {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 0.35rem 2rem;
+  }
+  .note {
+    max-width: 44rem;
+    margin: 2.75rem 0 0;
+    color: var(--text-soft);
+  }
+  @media (max-width: 860px) {
+    .duo,
+    .grille,
+    .roles div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,4 +1,5 @@
 import { getEntriesByLang } from "./content";
+import { SERVICES } from "./services";
 import { localizedPath, defaultLang, type Lang } from "../i18n/utils";
 
 export interface SearchEntry {
@@ -10,40 +11,36 @@ export interface SearchEntry {
 
 const STATIC_PAGES: Partial<Record<Lang, { path: string; title: string; description: string }[]>> = {
   fr: [
-    { path: "/", title: "Accueil", description: "Hub de talents créatifs" },
-    { path: "/talents", title: "Talents", description: "Le réseau, ses critères et ses règles" },
-    { path: "/projets", title: "Projets", description: "Projets réalisés et connexions" },
-    { path: "/opportunites", title: "Opportunités", description: "Opportunités ouvertes et rendez-vous repérés" },
-    { path: "/organisations", title: "Pour les organisations", description: "Casting, production, conseil et partenariats" },
-    { path: "/journal", title: "Journal", description: "Portraits, récits et analyses" },
-    { path: "/a-propos", title: "À propos", description: "Le hub, sa méthode, son fondateur" },
+    { path: "/", title: "Accueil", description: "Opérateur de programmes pour les industries créatives" },
+    { path: "/a-propos", title: "À propos", description: "Mission, vision, fonctionnement, direction" },
+    { path: "/expertises", title: "Expertises", description: "Quatre services pour les institutions" },
+    { path: "/programmes", title: "Programmes", description: "La méthode et le modèle proposé" },
+    { path: "/programmes/creative-enterprise-programme", title: "WEBLACK Creative Enterprise Programme", description: "Modèle de programme proposé, six mois" },
+    { path: "/impact", title: "Impact et analyses", description: "Suivi, évaluation et indicateurs" },
+    { path: "/projets", title: "Références", description: "Missions de conseil documentées" },
+    { path: "/journal", title: "Journal", description: "Analyses et reportages" },
+    { path: "/opportunites", title: "Opportunités", description: "Appels ouverts et rendez-vous repérés" },
+    { path: "/talents", title: "Registre de talents", description: "Critères et profils publiés" },
+    { path: "/candidater", title: "Déposer une candidature", description: "Candidature au registre de talents" },
     { path: "/a-propos#engagements", title: "Engagements", description: "Personnes, culture, pratique" },
-    { path: "/a-propos#partenaires", title: "Partenaires", description: "Les organisations des projets menés" },
     { path: "/showroom", title: "Showroom", description: "Des pièces de créateurs, sur demande" },
-    { path: "/commencer", title: "Commencer", description: "Quatre parcours, selon ce qui vous amène" },
-    { path: "/candidater", title: "Rejoindre le réseau", description: "Présenter son travail et candidater" },
-    { path: "/commencer/projet", title: "Porter un projet", description: "Chercher des collaborateurs ou un accompagnement" },
-    { path: "/commencer/opportunite", title: "Proposer une opportunité", description: "Commande, lieu, résidence, mentorat" },
-    { path: "/commencer/organisation", title: "Travailler avec le réseau", description: "Marques, institutions, médias" },
-    { path: "/contact", title: "Contact", description: "Nous écrire" },
+    { path: "/contact", title: "Contact", description: "Partenariat, programme, coopération, expertise" },
   ],
   en: [
-    { path: "/", title: "Home", description: "A hub for creative talent" },
-    { path: "/talents", title: "Talents", description: "The network, its criteria and its rules" },
-    { path: "/projets", title: "Projects", description: "Delivered projects and connections" },
-    { path: "/opportunites", title: "Opportunities", description: "Open opportunities and dates we have spotted" },
-    { path: "/organisations", title: "For organisations", description: "Casting, production, consulting and partnerships" },
-    { path: "/journal", title: "Journal", description: "Portraits, stories and analysis" },
-    { path: "/a-propos", title: "About", description: "The hub, its method, its founder" },
+    { path: "/", title: "Home", description: "Creative Industry Programme Operator" },
+    { path: "/a-propos", title: "About", description: "Mission, vision, operating model, leadership" },
+    { path: "/expertises", title: "What We Do", description: "Four services for institutions" },
+    { path: "/programmes", title: "Programmes", description: "The method and the proposed model" },
+    { path: "/programmes/creative-enterprise-programme", title: "WEBLACK Creative Enterprise Programme", description: "Proposed programme model, six months" },
+    { path: "/impact", title: "Impact & Insights", description: "Monitoring, evaluation and indicators" },
+    { path: "/projets", title: "References", description: "Documented advisory assignments" },
+    { path: "/journal", title: "Journal", description: "Analysis and reporting" },
+    { path: "/opportunites", title: "Opportunities", description: "Open calls and dates we have spotted" },
+    { path: "/talents", title: "Talent register", description: "Criteria and published profiles" },
+    { path: "/candidater", title: "Submit an application", description: "Application to the talent register" },
     { path: "/a-propos#engagements", title: "Commitments", description: "People, culture, practice" },
-    { path: "/a-propos#partenaires", title: "Partners", description: "The organisations behind our projects" },
     { path: "/showroom", title: "Showroom", description: "Designers’ pieces, on request" },
-    { path: "/commencer", title: "Get started", description: "Four routes, depending on what brings you here" },
-    { path: "/candidater", title: "Join the network", description: "Present your work and apply" },
-    { path: "/commencer/projet", title: "Bring a project", description: "Look for collaborators or support" },
-    { path: "/commencer/opportunite", title: "Offer an opportunity", description: "Commission, venue, residency, mentoring" },
-    { path: "/commencer/organisation", title: "Work with the network", description: "Brands, institutions, media" },
-    { path: "/contact", title: "Contact", description: "Get in touch" },
+    { path: "/contact", title: "Contact", description: "Partnership, programme, cooperation, expertise" },
   ],
 };
 
@@ -60,6 +57,8 @@ export async function buildSearchIndex(lang: Lang): Promise<SearchEntry[]> {
     url: localizedPath(lang, page.path),
     type: "page",
   }));
+
+  const services: SearchEntry[] = SERVICES[lang].map((service) => ({ title: service.name, description: service.summary, url: localizedPath(lang, service.route), type: "page" }));
 
   const journalEntries: SearchEntry[] = journal.map((entry) => ({
     title: entry.data.title,
@@ -82,5 +81,5 @@ export async function buildSearchIndex(lang: Lang): Promise<SearchEntry[]> {
     type: "talent",
   }));
 
-  return [...pages, ...journalEntries, ...workEntries, ...talentEntries];
+  return [...pages, ...services, ...journalEntries, ...workEntries, ...talentEntries];
 }

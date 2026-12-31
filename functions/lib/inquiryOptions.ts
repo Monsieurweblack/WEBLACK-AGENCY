@@ -1,9 +1,12 @@
 /**
- * Demandes reçues par /commencer/ — options partagées entre les formulaires
- * (src/components/pages/StartForm.astro) et la validation serveur
+ * Demandes reçues par /contact/ — options partagées entre le formulaire
+ * (src/components/forms/ContactForm.astro) et la validation serveur
  * (inquiryValidation.ts) : une option affichée est forcément acceptée, et
- * inversement. Trois intentions passent par ici (projet, opportunité,
- * organisation) ; la quatrième, le talent, garde son parcours de candidature.
+ * inversement. Les candidatures de talents gardent leur parcours.
+ *
+ * Les trois premières intentions (projet, opportunité, organisation) viennent
+ * des formulaires retirés en décembre 2026 : elles restent acceptées et
+ * lisibles dans l'administration, mais ne sont plus proposées.
  *
  * `division` et `service` sont l'ancienne qualification des demandes : ils
  * restent en base et acceptés, mais ne structurent plus la vitrine.
@@ -33,8 +36,14 @@ export const SERVICES_BY_DIVISION = {
 } as const satisfies Record<Division, readonly string[]>;
 
 /** Ce que le visiteur est venu faire. Absent d'un envoi : ancien brief, donc « organisation ». */
-export const INTENTS = ["project", "opportunity", "organisation"] as const;
+export const INTENTS = ["project", "opportunity", "organisation", "partnership", "commission", "cooperation", "expert", "general"] as const;
 export type Intent = (typeof INTENTS)[number];
+
+/** Les cinq catégories du formulaire de contact, dans l'ordre d'affichage. */
+export const CONTACT_CATEGORIES = ["partnership", "commission", "cooperation", "expert", "general"] as const satisfies readonly Intent[];
+export type ContactCategory = (typeof CONTACT_CATEGORIES)[number];
+/** Catégories qui engagent une structure : son nom est demandé. */
+export const ORGANISATION_REQUIRED: readonly Intent[] = ["organisation", "partnership", "commission", "cooperation"];
 
 /** Besoin d'une organisation, et la division historique où il se range. */
 export const NEEDS = ["casting", "production", "consulting", "partnership", "unsure"] as const;
@@ -57,6 +66,8 @@ export const OFFERING = ["skills", "time", "venue", "equipment", "contacts", "me
 export const SUPPORT = ["direction", "production", "strategy", "partnerships", "representation", "unsure"] as const;
 export const OPPORTUNITY_KINDS = ["call", "casting", "residency", "commission", "collaboration", "mentoring", "venue", "other"] as const;
 
+export const SECTORS = ["fashion", "design", "craft", "entrepreneurship"] as const;
+
 /** Champ propre à une intention, enregistré tel quel dans `details` (JSON) : filtrable, jamais noyé dans un texte libre. */
 export interface DetailField {
   name: string;
@@ -65,6 +76,9 @@ export interface DetailField {
   required?: boolean;
   max?: number;
 }
+
+const SECTOR_FIELD = { name: "sectors", kind: "many", options: SECTORS } as const;
+const REGION_FIELD = { name: "region", kind: "text", max: 120 } as const;
 
 export const DETAIL_FIELDS = {
   project: [
@@ -86,6 +100,11 @@ export const DETAIL_FIELDS = {
     { name: "links", kind: "links" },
   ],
   organisation: [{ name: "need", kind: "one", options: NEEDS, required: true }],
+  partnership: [SECTOR_FIELD, REGION_FIELD],
+  commission: [SECTOR_FIELD, REGION_FIELD],
+  cooperation: [SECTOR_FIELD, REGION_FIELD],
+  expert: [{ name: "expertise", kind: "text", max: 200, required: true }, SECTOR_FIELD, REGION_FIELD, { name: "links", kind: "links" }],
+  general: [],
 } as const satisfies Record<Intent, readonly DetailField[]>;
 
 export const MAX_LINKS = 5;
@@ -145,7 +164,7 @@ export const INQUIRY_LIMITS = {
 } as const;
 
 /** Points d'entrée connus (paramètre ?from=) — toute autre valeur est enregistrée comme "other". */
-export const ENTRY_POINTS = ["home", "talent", "creative", "consulting", "contact", "work", "header", "footer", "about", "showroom", "moment", "journal", "projects", "opportunities", "organisations", "founder", "start", "malya", "other"] as const;
+export const ENTRY_POINTS = ["home", "talent", "creative", "consulting", "contact", "work", "header", "footer", "about", "showroom", "moment", "journal", "projects", "opportunities", "organisations", "expertises", "programmes", "impact", "founder", "start", "malya", "other"] as const;
 
 /** Conservation d'une demande après sa dernière mise à jour (politique de confidentialité). */
 export const INQUIRY_RETENTION_DAYS = 3 * 365;

@@ -42,10 +42,10 @@ Disallow: /api/
 # confidentialité, le robot y arrivera : il faut donc qu'il puisse lire la
 # consigne. `noindex` seul est la règle la plus forte des deux.
 #
-# Les URL paramétrées (/contact?profile=…, /commencer/?from=…) ne sont PAS
+# Les URL paramétrées (/contact?profile=…, /contact/?category=…) ne sont PAS
 # bloquées ici, bien qu'elles soient des doublons de leur page canonique.
-# Les bloquer paraissait propre et aurait été une faute : /commencer/ n'est
-# jamais liée autrement qu'avec un paramètre — un Disallow l'aurait coupée
+# Les bloquer paraissait propre et aurait été une faute : /contact/ est
+# presque toujours liée avec un paramètre — un Disallow l'aurait coupée
 # de tout lien interne. La balise <link rel="canonical">, présente sur
 # chaque page et pointant l'URL sans paramètre, est l'outil juste pour
 # cela : elle regroupe les variantes au lieu de les rendre invisibles.

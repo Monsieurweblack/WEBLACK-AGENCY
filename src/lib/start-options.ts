@@ -1,5 +1,5 @@
 /**
- * Libellés des options de /commencer/, FR et EN : formulaires, e-mails et
+ * Libellés des options des demandes, FR et EN : formulaire de contact, e-mails et
  * administration lisent les mêmes. Sans import d'exécution vers l'interface,
  * pour que les fonctions du serveur puissent s'en servir.
  */
@@ -8,13 +8,14 @@ import type { Details, Intent } from "../../functions/lib/inquiryOptions.ts";
 type L = "fr" | "en";
 
 export const INTENT_LABELS: Record<L, Record<Intent, string>> = {
-  fr: { project: "Porter un projet", opportunity: "Proposer une opportunité", organisation: "Représenter une organisation" },
-  en: { project: "Bring a project", opportunity: "Offer an opportunity", organisation: "Represent an organisation" },
+  fr: { project: "Porter un projet", opportunity: "Proposer une opportunité", organisation: "Représenter une organisation", partnership: "Partenariat institutionnel", commission: "Commande de programme", cooperation: "Proposition de coopération", expert: "Candidature d’expert", general: "Demande générale" },
+  en: { project: "Bring a project", opportunity: "Offer an opportunity", organisation: "Represent an organisation", partnership: "Institutional partnership", commission: "Programme commission", cooperation: "Cooperation proposal", expert: "Expert application", general: "General enquiry" },
 };
 
 export const BRIEF_OPTIONS = {
   fr: {
     need: { casting: "Casting et mise en relation", production: "Création et production", consulting: "Conseil", partnership: "Partenariat", unsure: "Je ne sais pas encore" },
+    sectors: { fashion: "Mode", design: "Design", craft: "Artisanat", entrepreneurship: "Entrepreneuriat créatif" },
     disciplines: { model: "Mannequinat", designer: "Création de mode", artist: "Arts visuels et scène", photographer: "Photographie", stylist: "Stylisme", other: "Autre discipline créative" },
     projectKind: { show: "Défilé ou performance", exhibition: "Exposition", shoot: "Prise de vue", film: "Film ou vidéo", publication: "Publication", event: "Événement", collection: "Collection ou objet", other: "Autre projet" },
     stage: { idea: "Une idée à préciser", preparation: "En préparation", in_progress: "En cours", to_finalise: "À finaliser" },
@@ -27,6 +28,7 @@ export const BRIEF_OPTIONS = {
   },
   en: {
     need: { casting: "Casting and introductions", production: "Creative and production", consulting: "Consulting", partnership: "Partnership", unsure: "Not sure yet" },
+    sectors: { fashion: "Fashion", design: "Design", craft: "Craft", entrepreneurship: "Creative entrepreneurship" },
     disciplines: { model: "Modelling", designer: "Fashion design", artist: "Visual and performing arts", photographer: "Photography", stylist: "Styling", other: "Another creative discipline" },
     projectKind: { show: "Runway show or performance", exhibition: "Exhibition", shoot: "Shoot", film: "Film or video", publication: "Publication", event: "Event", collection: "Collection or object", other: "Another project" },
     stage: { idea: "An idea to refine", preparation: "In preparation", in_progress: "Under way", to_finalise: "To be finalised" },
@@ -41,6 +43,9 @@ export const BRIEF_OPTIONS = {
 
 export const DETAIL_LABELS: Record<L, Record<string, string>> = {
   fr: {
+    sectors: "Secteurs concernés",
+    region: "Pays ou région d’intervention",
+    expertise: "Domaine d’expertise",
     need: "Votre besoin",
     projectKind: "Nature du projet",
     disciplines: "Disciplines concernées",
@@ -55,6 +60,9 @@ export const DETAIL_LABELS: Record<L, Record<string, string>> = {
     conditions: "Conditions proposées",
   },
   en: {
+    sectors: "Sectors concerned",
+    region: "Country or region of intervention",
+    expertise: "Area of expertise",
     need: "Your need",
     projectKind: "Kind of project",
     disciplines: "Disciplines involved",

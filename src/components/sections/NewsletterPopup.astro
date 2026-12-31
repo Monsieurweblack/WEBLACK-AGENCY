@@ -50,14 +50,14 @@ const t = useTranslations(lang);
   >
     <button
       type="button"
-      class="label-tracked absolute right-4 top-4 inline-flex min-h-11 min-w-11 items-center justify-center text-(--color-paper)/70 transition-colors hover:text-(--color-gold)"
+      class="label-tracked absolute right-4 top-4 inline-flex min-h-11 min-w-11 items-center justify-center text-(--color-paper)/70 transition-colors hover:text-(--color-accent)"
       data-newsletter-popup-close
       aria-label={t("newsletter.popup.close")}
     >
       <span aria-hidden="true">&#10005;</span>
     </button>
 
-    <p class="label-tracked label-tracked-dot text-(--color-gold)">{t("newsletter.popup.eyebrow")}</p>
+    <p class="label-tracked label-tracked-dot text-(--color-accent)">{t("newsletter.popup.eyebrow")}</p>
     <h2 id="newsletter-popup-title" class="font-display mt-4 text-3xl text-(--color-paper) sm:text-4xl">
       {t("newsletter.popup.title")}
     </h2>

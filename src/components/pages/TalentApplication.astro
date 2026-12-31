@@ -1,6 +1,6 @@
 ---
 /**
- * Candidater — parcours « talent » de /commencer/. Le formulaire est là dès
+ * Candidater — la candidature au registre de talents. Le formulaire est là dès
  * le premier écran ; viennent ensuite ce qu'il faut préparer, le dossier PDF
  * et le texte de conformité. Critères et protections sont écrits une seule
  * fois, sur la page Talents. Aucun délai ni sélection promis.
@@ -17,7 +17,7 @@ import { faqSchema } from "../../lib/structured-data";
 import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
 import { getTalentApplicationSettings } from "../../lib/content";
 import { TALENT_APPLICATION_IMAGE } from "../../lib/hero-images";
-import { insecable, startPath } from "../../lib/offers";
+import { contactPath, insecable } from "../../lib/offers";
 
 interface Props {
   lang: Lang;
@@ -33,10 +33,10 @@ const image = settings.welcomeImage
 
 const l = fr
   ? {
-      eyebrow: "Commencer",
+      eyebrow: "Registre de talents",
       title: "Candidature en ligne pour talents créatifs",
-      description: "Rejoignez le réseau WEBLACK : cinq étapes en ligne pour présenter votre travail, votre projet et ce que vous cherchez. Dès 18 ans, sans créer de compte.",
-      h1: "Rejoindre le réseau",
+      description: "Le registre de talents WEBLACK : cinq étapes en ligne pour présenter votre travail, votre projet et ce que vous cherchez. Dès 18 ans, sans créer de compte.",
+      h1: "Déposer une candidature",
       lead: "Présentez votre travail, dites ce que vous cherchez. Cinq étapes, dès 18 ans, sans créer de compte.",
       ready: "À préparer",
       readyItems: [
@@ -52,10 +52,10 @@ const l = fr
       legalText: "Le fonctionnement de la plateforme de candidature WEBLACK TALENTS, l’archivage dans Google Drive et vos droits sont décrits en détail.",
     }
   : {
-      eyebrow: "Start",
+      eyebrow: "Talent register",
       title: "Online application for creative talent",
-      description: "Join the WEBLACK network: five online steps to present your work, your project and what you are looking for. From age 18, no account needed.",
-      h1: "Join the network",
+      description: "The WEBLACK talent register: five online steps to present your work, your project and what you are looking for. From age 18, no account needed.",
+      h1: "Submit an application",
       lead: "Present your work and say what you are looking for. Five steps, from age 18, no account needed.",
       ready: "Have ready",
       readyItems: [
@@ -105,7 +105,7 @@ const l = fr
         <p class="liens">
           <TextLink href={`${localizedPath(lang, "/talents")}#protection`}>{l.protection}</TextLink>
           <TextLink href={localizedPath(lang, "/espace")}>{l.space}</TextLink>
-          <TextLink href={startPath(lang, "organisation", { need: "casting", service: "connection", from: "talent" })}>{l.casting}</TextLink>
+          <TextLink href={contactPath(lang, { category: "general", from: "talent" })}>{l.casting}</TextLink>
         </p>
       </div>
     </div>

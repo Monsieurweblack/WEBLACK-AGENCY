@@ -3,7 +3,7 @@ import { useTranslations, resolveTranslations, type Lang, type TranslationMap } 
 import { LOCALES, defaultLocale, ogLocaleFor } from "../../i18n/locales";
 import { localizedPath } from "../../i18n/utils";
 import { breadcrumb } from "../../lib/breadcrumb";
-import { ORG_COPY } from "../../lib/organisations";
+import { SERVICES } from "../../lib/services";
 import { SOCIAL_LINKS } from "../../lib/social";
 import type { SiteSettingsData } from "../../lib/content";
 
@@ -55,10 +55,9 @@ const pageTitle = title ? `${title} — WEBLACK` : t("seo.default.title");
 const clip = (text: string, max = 165) => (text.length <= max ? text : `${text.slice(0, max - 1).replace(/[\s,;:.–—-]+\S*$/u, "")}…`);
 const pageDescription = clip((description ?? t("seo.default.description")).replace(/\s+/g, " ").trim());
 const DEFAULT_OG_IMAGE = lang === "fr" ? "/photos/og-weblack-fr.jpg" : "/photos/og-weblack-en.jpg";
-const ogImage = new URL(image ?? siteSettings?.ogImage?.url ?? DEFAULT_OG_IMAGE, Astro.site);
+// L'image de partage du Studio porte l'ancien positionnement : celles du dépôt font foi.
+const ogImage = new URL(image ?? DEFAULT_OG_IMAGE, Astro.site);
 const isDefaultOgImage = !image;
-const ogImageWidth = image ? 1200 : (siteSettings?.ogImage?.width ?? 1200);
-const ogImageHeight = image ? 630 : (siteSettings?.ogImage?.height ?? 630);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const logoUrl = new URL("/apple-touch-icon.png", Astro.site);
 const homeUrl = new URL(lang === defaultLocale ? "/" : `/${lang}/`, Astro.site).toString();
@@ -148,19 +147,19 @@ const structuredData = {
       founder: { "@id": FOUNDER_ID },
       sameAs,
       inLanguage: schemaLang,
-      // Un réseau ouvert au monde entier : aucune ville d'ancrage n'est annoncée.
-      areaServed: { "@type": "Place", name: "Worldwide" },
+      // Première zone d'intervention ; aucune ville ni adresse n'est annoncée.
+      areaServed: { "@type": "Place", name: lang === "en" ? "Francophone West Africa" : "Afrique de l’Ouest francophone" },
       // Les termes suivent la langue de la page.
       knowsAbout:
         lang === "en"
-          ? ["Creative talent", "Casting", "Creative direction", "Brand strategy", "Fashion", "Content production", "Cultural intelligence"]
-          : ["Talents créatifs", "Casting", "Direction créative", "Stratégie de marque", "Mode", "Production de contenu", "Intelligence culturelle"],
+          ? ["Programme design", "Creative industries", "Creative entrepreneurship", "Fashion", "Design", "Craft", "Market access", "Monitoring and evaluation"]
+          : ["Ingénierie de programmes", "Industries créatives", "Entrepreneuriat créatif", "Mode", "Design", "Artisanat", "Accès aux marchés", "Suivi et évaluation"],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: t("nav.organisations"),
-        itemListElement: ORG_COPY[lang].offers.map((offer) => ({
+        name: t("nav.services"),
+        itemListElement: SERVICES[lang].map((service) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: offer.name, url: new URL(localizedPath(lang, "/organisations"), Astro.site).toString() },
+          itemOffered: { "@type": "Service", name: service.name, url: new URL(localizedPath(lang, service.route), Astro.site).toString() },
         })),
       },
     },
@@ -242,8 +241,8 @@ const structuredData = {
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={pageDescription} />
 <meta property="og:image" content={ogImage} />
-{isDefaultOgImage && <meta property="og:image:width" content={String(ogImageWidth)} />}
-{isDefaultOgImage && <meta property="og:image:height" content={String(ogImageHeight)} />}
+{isDefaultOgImage && <meta property="og:image:width" content="1200" />}
+{isDefaultOgImage && <meta property="og:image:height" content="630" />}
 <meta property="og:image:alt" content={imageAlt ?? t("seo.ogImage.alt")} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:locale" content={ogLocale} />

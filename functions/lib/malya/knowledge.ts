@@ -34,65 +34,65 @@ export const DOMAINS = [
 const BRIEF = { label: "Brief WEBLACK (fondateur)", kind: "owner-brief" as const };
 const INGESTED = "2026-11-24";
 const PROVENANCE = "Fourni par le fondateur dans le brief du projet ; repris sans modification de sens le 2026-11-24.";
-/** Repositionnement en hub de talents, texte du fondateur. */
-const REPOSITIONED = "2026-12-29";
-const PROVENANCE_HUB = "Fourni par le fondateur dans le texte de positionnement du 2026-12-29 ; repris sans modification de sens.";
+/** Repositionnement en opérateur de programmes, directive du fondateur. */
+const REPOSITIONED = "2026-12-31";
+const PROVENANCE_OPERATOR = "Fourni par le fondateur dans la directive de repositionnement du 2026-12-31 ; repris sans modification de sens.";
 
 export const SEED: KnowledgeEntry[] = [
   {
     id: "weblack-identite",
     domain: "weblack",
-    title: { fr: "WEBLACK, hub de talents créatifs", en: "WEBLACK, a hub for creative talent" },
+    title: { fr: "WEBLACK, qui nous sommes", en: "WEBLACK, who we are" },
     text: {
-      fr: "WEBLACK est un hub indépendant de talents créatifs, fondé en 2010 par Deo-Gratias Kpodo. Il repère des talents, les présente, les connecte entre eux et aux organisations qui peuvent faire exister leurs projets, et les accompagne jusqu’à la réalisation.",
-      en: "WEBLACK is an independent hub for creative talent, founded in 2010 by Deo-Gratias Kpodo. It scouts talent, presents it, connects it, talent to talent and talent to the organisations that can bring projects to life, and supports each project through to delivery.",
+      fr: "WEBLACK est un opérateur de programmes pour les industries créatives, structure indépendante fondée en 2010 par Deo-Gratias Kpodo. Il conçoit, coordonne et met en œuvre des programmes de développement pour la mode, le design et l’artisanat. C’est une entreprise de services, ni une ONG, ni un distributeur de subventions.",
+      en: "WEBLACK is a creative industry programme operator, an independent company founded in 2010 by Deo-Gratias Kpodo. It designs, coordinates and implements development programmes for fashion, design and craft. It is a services company, neither an NGO nor a grant distributor.",
     },
-    keywords: ["weblack", "hub", "reseau", "network", "agence", "agency", "fondee", "founded", "2010", "fondateur", "founder", "kpodo", "qui", "who", "about", "propos"],
-    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-29", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_HUB,
+    keywords: ["weblack", "operateur", "operator", "agence", "agency", "fondee", "founded", "2010", "fondateur", "founder", "kpodo", "qui", "who", "about", "propos"],
+    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-30", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_OPERATOR,
   },
   {
     id: "weblack-vision",
     domain: "weblack",
-    title: { fr: "Un réseau ouvert au monde entier", en: "A network open to the whole world" },
+    title: { fr: "Une perspective africaine et afro-descendante, un travail international", en: "An African and Afro-descendant perspective, international work" },
     text: {
-      fr: "Né d’une vision africaine et afro-descendante, WEBLACK est ouvert aux talents du monde entier, avec une attention particulière pour ceux d’Afrique et de ses diasporas. L’origine n’est jamais un critère d’admission.",
-      en: "Born of an African and Afro-descendant vision, WEBLACK is open to talent from all over the world, with particular attention to talent from Africa and its diasporas. Origin is never an admission criterion.",
+      fr: "WEBLACK porte une vision africaine et afro-descendante, tournée vers l’international. Sa base est en France et l’Afrique de l’Ouest francophone est sa première région d’intervention.",
+      en: "WEBLACK holds an African and Afro-descendant vision with an international outlook. It is based in France, and Francophone West Africa is its first region of intervention.",
     },
-    keywords: ["vision", "afrique", "africa", "african", "africaine", "afro", "diaspora", "international", "monde", "world", "positionnement", "positioning", "ouvert", "open"],
-    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-29", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_HUB,
+    keywords: ["vision", "afrique", "africa", "african", "africaine", "afro", "diaspora", "international", "monde", "world", "positionnement", "positioning", "region", "france", "west", "ouest"],
+    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-30", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_OPERATOR,
   },
   {
     id: "fonction-talents",
     domain: "weblack",
-    title: { fr: "Rejoindre le réseau", en: "Joining the network" },
+    title: { fr: "Le registre de talents", en: "The talent register" },
     text: {
-      fr: "Les talents (mannequins, créateurs, artistes, photographes, stylistes et autres profils créatifs) rejoignent le réseau par une candidature sans frais, ouverte à partir de 18 ans. Aucun profil ni photo n’est publié sans accord écrit, et aucune représentation ni sélection n’est garantie.",
-      en: "Talent (models, designers, artists, photographers, stylists and other creative profiles) join the network through an application that is free of charge and open from the age of 18. No profile or photo is published without written agreement, and neither representation nor selection is guaranteed.",
+      fr: "Les talents (mannequins, créateurs, artistes, photographes, stylistes et autres profils créatifs) entrent au registre de talents, distinct des programmes, par une candidature sans frais, ouverte à partir de 18 ans. Aucun profil ni photo n’est publié sans accord écrit, et aucune représentation ni sélection n’est garantie.",
+      en: "Talent (models, designers, artists, photographers, stylists and other creative profiles) join the talent register, which is separate from the programmes, through an application that is free of charge and open from the age of 18. No profile or photo is published without written agreement, and neither representation nor selection is guaranteed.",
     },
     keywords: ["talent", "talents", "mannequin", "model", "management", "representation", "candidature", "application", "rejoindre", "join", "reseau", "network", "photographe", "photographer", "styliste", "stylist", "artiste", "artist", "createur", "designer", "division", "divisions"],
-    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-29", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_HUB,
+    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-29", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_OPERATOR,
   },
   {
-    id: "fonction-realiser",
+    id: "services-programmes",
     domain: "weblack",
-    title: { fr: "Direction créative et production", en: "Creative direction and production" },
+    title: { fr: "Les quatre expertises", en: "Four areas of expertise" },
     text: {
-      fr: "Pour les organisations, WEBLACK prend en charge la direction créative, les campagnes, la production de contenu, la mode et les événements, avec les talents du réseau.",
-      en: "For organisations, WEBLACK takes on creative direction, campaigns, content production, fashion and events, with talent from the network.",
+      fr: "WEBLACK propose quatre expertises aux institutions : ingénierie de programmes, développement des entreprises créatives, accès aux marchés et mise en relation, pilotage de programmes et impact. Les institutions commandent et financent ; les créateurs, artisans et PME créatives bénéficient.",
+      en: "WEBLACK offers institutions four areas of expertise: Programme Design & Engineering, Creative Enterprise Development, Market Access & Industry Connections, Programme Management & Impact. Institutions commission and fund; designers, artisans and creative SMEs benefit.",
     },
-    keywords: ["creative", "creatif", "direction", "campagne", "campaign", "contenu", "content", "production", "mode", "fashion", "evenement", "event", "evenementiel", "defile", "show", "organisation", "organisations", "division"],
-    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-29", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_HUB,
+    keywords: ["service", "services", "expertise", "expertises", "conseil", "consulting", "strategie", "strategy", "creative", "creatif", "direction", "campagne", "campaign", "evenement", "event", "institution", "fondation", "foundation", "organisation", "organisations", "division", "divisions", "marche", "market", "impact"],
+    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-30", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_OPERATOR,
   },
   {
-    id: "fonction-conseil",
+    id: "programme-propose",
     domain: "weblack",
-    title: { fr: "Conseil et stratégie de marque", en: "Consulting and brand strategy" },
+    title: { fr: "WEBLACK Creative Enterprise Programme", en: "WEBLACK Creative Enterprise Programme" },
     text: {
-      fr: "Pour les organisations, WEBLACK conseille sur la stratégie de marque, le positionnement et l’intelligence culturelle, une lecture précise des codes, des publics et des dynamiques culturelles utiles à la décision.",
-      en: "For organisations, WEBLACK advises on brand strategy, positioning and cultural intelligence, a precise reading of the codes, audiences and cultural dynamics that inform a decision.",
+      fr: "Le WEBLACK Creative Enterprise Programme est un modèle de programme proposé : quinze participants, six mois, un pays francophone d’Afrique de l’Ouest à choisir avec le partenaire. Il n’a pas encore été réalisé et n’a ni financeur ni partenaire engagé. Aucune candidature n’est ouverte.",
+      en: "The WEBLACK Creative Enterprise Programme is a proposed programme model: fifteen participants, six months, one francophone West African country to be selected with the partner. It has not yet been delivered and has no committed funder or partner. No application is open.",
     },
-    keywords: ["consulting", "conseil", "strategie", "strategy", "marque", "brand", "positionnement", "positioning", "intelligence", "culturelle", "cultural", "branding", "division"],
-    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-29", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_HUB,
+    keywords: ["enterprise", "entreprise", "pilote", "pilot", "participants", "mois", "months", "duree", "duration", "formation", "training", "accompagnement"],
+    source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-30", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_OPERATOR,
   },
   {
     id: "methode-perspective",
@@ -195,7 +195,9 @@ function conceptsOf(query: string): { terms: Set<string>; phrases: string[]; con
   const concepts: { words: string[]; phrases: string[] }[] = [];
   const toks = [...new Set(tokens(q))];
   // « WEBLACK » est le sujet de tout le site : non discriminant dès qu'il y a un autre concept.
-  const useful = toks.length > 1 ? toks.filter((t) => t !== "weblack") : toks;
+  const named = toks.length > 1 ? toks.filter((t) => t !== "weblack") : toks;
+  // « programme » désigne aussi toute l'activité de WEBLACK : dans une question qui nomme autre chose, il ne doit pas l'emporter.
+  const useful = named.length > 3 ? named.filter((t) => t !== "programme") : named;
   for (const tok of useful) {
     const words = [tok];
     const ph: string[] = [];

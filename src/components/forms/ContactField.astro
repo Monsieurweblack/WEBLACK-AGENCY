@@ -1,5 +1,5 @@
 ---
-/** Un champ de /commencer/, avec son libellé, son aide et son message d'erreur associés. */
+/** Un champ du formulaire de contact, avec son libellé, son aide et son message d'erreur associés. */
 interface Props {
   name: string;
   label: string;
@@ -7,32 +7,35 @@ interface Props {
   /** Mention « facultatif » ; absente, le champ est requis. */
   optional?: string;
   type: "text" | "email" | "date" | "long" | "links" | "select" | "radio" | "checkbox";
-  options?: { value: string; label: string }[];
+  options?: { value: string; label: string; help?: string }[];
   placeholder?: string;
   autocomplete?: string;
+  /** L'obligation dépend de la catégorie : les deux marques sont rendues, le script montre la bonne. */
+  conditional?: boolean;
+  hidden?: boolean;
   min?: number;
   max?: number;
 }
-const { name, label, help, optional, type, options = [], placeholder = "", autocomplete, min, max } = Astro.props;
+const { name, label, help, optional, type, options = [], placeholder = "", autocomplete, min, max, conditional, hidden } = Astro.props;
 const required = !optional;
 const group = type === "radio" || type === "checkbox";
 const describedby = [help && `${name}-help`, `${name}-error`].filter(Boolean).join(" ");
 const common = { id: name, name, "aria-describedby": describedby, required, maxlength: max };
 ---
 
-<div class="champ" data-field={name} data-kind={type}>
+<div class="champ" data-field={name} data-kind={type} hidden={hidden}>
   {
     group ? (
       <div role={type === "radio" ? "radiogroup" : "group"} aria-labelledby={`${name}-label`} aria-describedby={describedby}>
         <p class="libelle" id={`${name}-label`}>
-          <span data-label>{label}</span> {optional ? <span class="note">({optional})</span> : <span class="requis" aria-hidden="true">*</span>}
+          <span data-label>{label}</span> {optional && <span class="note" data-optional>({optional})</span>}{(!optional || conditional) && <span class="requis" aria-hidden="true" hidden={conditional}>*</span>}
         </p>
         {help && <p class="note" id={`${name}-help`}>{help}</p>}
         <div class="choix">
           {options.map((option) => (
             <label>
               <input type={type} name={name} value={option.value} />
-              <span>{option.label}</span>
+              <span>{option.label}{option.help && <small>{option.help}</small>}</span>
             </label>
           ))}
         </div>
@@ -40,7 +43,7 @@ const common = { id: name, name, "aria-describedby": describedby, required, maxl
     ) : (
       <>
         <label class="libelle" for={name}>
-          <span data-label>{label}</span> {optional ? <span class="note">({optional})</span> : <span class="requis" aria-hidden="true">*</span>}
+          <span data-label>{label}</span> {optional && <span class="note" data-optional>({optional})</span>}{(!optional || conditional) && <span class="requis" aria-hidden="true" hidden={conditional}>*</span>}
         </label>
         {type === "select" ? (
           <select class="form-input liste" autocomplete={autocomplete} {...common}>
@@ -90,6 +93,15 @@ const common = { id: name, name, "aria-describedby": describedby, required, maxl
     border: 1px solid var(--rule);
     cursor: pointer;
   }
+  .choix small {
+    display: block;
+    color: var(--text-soft);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  [hidden] {
+    display: none;
+  }
   .choix label:has(input:checked) {
     border-color: var(--accent);
   }
@@ -102,7 +114,7 @@ const common = { id: name, name, "aria-describedby": describedby, required, maxl
     width: 1.15rem;
     height: 1.15rem;
     margin: 0;
-    accent-color: var(--color-gold);
+    accent-color: var(--color-accent);
     outline: none;
   }
   .champ[data-invalid] .choix label {

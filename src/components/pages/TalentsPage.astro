@@ -1,6 +1,6 @@
 ---
 /**
- * Talents : les critères du réseau, l'annuaire, puis ce qui protège — le seul
+ * Registre de talents (activité secondaire, distincte des programmes) : les critères, l'annuaire, puis ce qui protège — le seul
  * endroit du site où les garanties sont écrites en entier, avant la
  * candidature. L'annuaire ne montre que des profils publiables (accord écrit
  * daté, lib/talents.ts) ; ses filtres n'apparaissent qu'avec des profils.
@@ -15,7 +15,7 @@ import TextLink from "../system/TextLink.astro";
 import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
 import { getEntriesByLang } from "../../lib/content";
 import { PAGE_IMAGES, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
-import { insecable, startPath } from "../../lib/offers";
+import { contactPath, insecable } from "../../lib/offers";
 import { BRIEF_OPTIONS } from "../../lib/start-options";
 import { collectionSchema, faqSchema } from "../../lib/structured-data";
 import { AVAILABILITY, disciplineOf } from "../../lib/talents";
@@ -30,20 +30,20 @@ const fr = lang === "fr";
 const talents = await getEntriesByLang("talent", lang);
 const { alt, ...photo } = PAGE_IMAGES.talents;
 const image = { ...photo, alt: alt[lang], legende: photo.legende[lang] };
-const casting = startPath(lang, "organisation", { need: "casting", service: "connection", from: "talents" });
+const casting = contactPath(lang, { category: "general", from: "talents" });
 const l = fr
   ? {
-      title: "Talents créatifs : rejoindre le réseau",
-      description: "Mannequins, créateurs, artistes, photographes, stylistes : les critères du réseau WEBLACK, les profils publiés avec accord écrit et la candidature en ligne.",
-      eyebrow: "Le réseau",
-      h1: "Des talents présentés, prêts à collaborer.",
-      lead: "Mannequins, créateurs, artistes, photographes, stylistes et autres profils créatifs. Chaque profil est publié avec l’accord écrit de la personne, et chaque collaboration se fait dans un cadre écrit.",
-      casting: "Confier un casting",
-      criteria: "Comment on entre dans le réseau.",
+      title: "Registre de talents créatifs",
+      description: "Mannequins, créateurs, artistes, photographes, stylistes : les critères du registre WEBLACK, les profils publiés avec accord écrit et la candidature en ligne.",
+      eyebrow: "Registre de talents",
+      h1: "Un registre de professionnels de la création.",
+      lead: "Mannequins, créateurs, artistes, photographes, stylistes et autres profils créatifs. Le registre complète notre activité d’opérateur : il est distinct de nos programmes et n’y donne pas accès d’office. Chaque profil est publié avec l’accord écrit de la personne.",
+      casting: "Contacter WEBLACK",
+      criteria: "Comment entrer au registre.",
       criteriaItems: ["La qualité et la singularité du travail.", "La fiabilité et l’exactitude des informations.", "L’envie de collaborer et de faire circuler."],
       selection: "La sélection est curatée : candidater ne garantit ni sélection, ni représentation, ni engagement.",
-      directory: "Les talents du réseau.",
-      empty: "Le réseau se constitue. Les premiers profils seront publiés ici, avec l’accord écrit de chaque talent.",
+      directory: "Les profils publiés.",
+      empty: "Le registre se constitue. Les premiers profils seront publiés ici, avec l’accord écrit de chaque talent.",
       filters: { label: "Filtrer les talents", discipline: "Discipline", place: "Ville ou pays", language: "Langue", availability: "Disponibilité", all: "Toutes", allPlaces: "Partout", reset: "Tout afficher" },
       count: "{n} profil affiché",
       counts: "{n} profils affichés",
@@ -57,21 +57,21 @@ const l = fr
       items: [
         { question: "Qui peut candidater ?", answer: "Toute personne de 18 ans et plus, où qu’elle vive : mannequins, créateurs, artistes, photographes, stylistes et autres profils créatifs. Les débutants sont les bienvenus." },
         { question: "La candidature vaut-elle représentation ?", answer: "Non. Chaque dossier est étudié ; une représentation fait l’objet d’un accord distinct, écrit, au cas par cas." },
-        { question: "Pourquoi ne voit-on pas encore de talents sur cette page ?", answer: "Parce qu’aucun profil n’est publié sans l’accord écrit de la personne, et que le réseau se constitue. C’est notre règle, pas un oubli." },
+        { question: "Pourquoi ne voit-on pas encore de talents sur cette page ?", answer: "Parce qu’aucun profil n’est publié sans l’accord écrit de la personne, et que le registre se constitue." },
       ],
     }
   : {
-      title: "Creative talent: join the network",
-      description: "Models, designers, artists, photographers, stylists: the WEBLACK network’s criteria, profiles published with written consent, and the online application.",
-      eyebrow: "The network",
-      h1: "Talent presented, ready to collaborate.",
-      lead: "Models, designers, artists, photographers, stylists and other creative profiles. Each profile is published with the person’s written consent, and each collaboration takes place within a written framework.",
-      casting: "Commission a casting",
-      criteria: "How to enter the network.",
+      title: "Creative talent register",
+      description: "Models, designers, artists, photographers, stylists: the WEBLACK register’s criteria, profiles published with written consent, and the online application.",
+      eyebrow: "Talent register",
+      h1: "A register of creative professionals.",
+      lead: "Models, designers, artists, photographers, stylists and other creative profiles. The register complements our work as an operator: it is separate from our programmes and gives no automatic access to them. Each profile is published with the person’s written consent.",
+      casting: "Contact WEBLACK",
+      criteria: "How to join the register.",
       criteriaItems: ["The quality and singularity of the work.", "Reliability, and accurate information.", "A wish to collaborate and to pass things on."],
       selection: "The selection is curated: applying guarantees neither selection, nor representation, nor engagement.",
-      directory: "The network’s talent.",
-      empty: "The network is taking shape. The first profiles will be published here, with each talent’s written consent.",
+      directory: "Published profiles.",
+      empty: "The register is taking shape. The first profiles will be published here, with each talent’s written consent.",
       filters: { label: "Filter the talent", discipline: "Discipline", place: "City or country", language: "Language", availability: "Availability", all: "All", allPlaces: "Everywhere", reset: "Show all" },
       count: "{n} profile shown",
       counts: "{n} profiles shown",
@@ -85,7 +85,7 @@ const l = fr
       items: [
         { question: "Who can apply?", answer: "Anyone aged 18 or over, wherever they live: models, designers, artists, photographers, stylists and other creative profiles. Beginners are welcome." },
         { question: "Does applying mean being represented?", answer: "No. Each application is reviewed; representation is the subject of a separate written agreement, case by case." },
-        { question: "Why is there no talent on this page yet?", answer: "Because no profile is published without the person’s written consent, and the network is taking shape. It is our rule, not an oversight." },
+        { question: "Why is there no talent on this page yet?", answer: "Because no profile is published without the person’s written consent, and the register is taking shape." },
       ],
     };
 const faq = talents.length > 0 ? l.items.slice(0, 2) : l.items;
@@ -112,7 +112,7 @@ const filters = [
   {collection && <JsonLd data={collection} />}
   <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} image={image}>
     <div class="actions-page">
-      <Button href={startPath(lang, "talent")}>{t("nav.join")}</Button>
+      <Button href={localizedPath(lang, "/candidater")}>{t("nav.join")}</Button>
       <Button href={casting} variant="contour">{l.casting}</Button>
     </div>
   </PageHead>
@@ -193,7 +193,7 @@ const filters = [
       </dl>
     </div>
     <div class="fin">
-      <Button href={startPath(lang, "talent")}>{t("nav.join")}</Button>
+      <Button href={localizedPath(lang, "/candidater")}>{t("nav.join")}</Button>
       <Button href={casting} variant="contour">{l.casting}</Button>
     </div>
   </Section>

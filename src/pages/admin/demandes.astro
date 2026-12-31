@@ -22,8 +22,8 @@ import "../../styles/admin.css";
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h1 class="font-display text-3xl">Projets, opportunités, organisations</h1>
         <nav class="flex gap-6" aria-label="Administration">
-          <a href="/admin/" class="label-tracked text-(--color-paper)/50 hover:text-(--color-gold)">Tableau de bord</a>
-          <a href="/admin/candidatures/" class="label-tracked text-(--color-paper)/50 hover:text-(--color-gold)">Candidatures Talent</a>
+          <a href="/admin/" class="label-tracked text-(--color-paper)/50 hover:text-(--color-accent)">Tableau de bord</a>
+          <a href="/admin/candidatures/" class="label-tracked text-(--color-paper)/50 hover:text-(--color-accent)">Candidatures Talent</a>
         </nav>
       </div>
 
@@ -32,7 +32,7 @@ import "../../styles/admin.css";
           <label for="password" class="label-tracked text-(--color-paper)/70">Mot de passe</label>
           <input id="password" name="password" type="password" required autocomplete="current-password" class="form-input" />
         </div>
-        <button type="submit" class="inline-flex min-h-12 items-center justify-center bg-(--color-action) px-8 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) hover:bg-(--color-action-hover)">
+        <button type="submit" class="inline-flex min-h-12 items-center justify-center bg-(--color-action) px-8 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-accent) hover:bg-(--color-action-hover)">
           Se connecter
         </button>
         <p id="login-status" role="status" aria-live="polite" class="min-h-[1.25em] text-sm text-red-400"></p>
@@ -44,7 +44,7 @@ import "../../styles/admin.css";
             <div class="flex flex-wrap gap-2" id="intent-filters" role="group" aria-label="Filtrer par intention"></div>
             <div class="flex flex-wrap gap-2" id="status-filters" role="group" aria-label="Filtrer par statut"></div>
           </div>
-          <button id="logout-button" class="label-tracked text-(--color-paper)/50 hover:text-(--color-gold)">Déconnexion</button>
+          <button id="logout-button" class="label-tracked text-(--color-paper)/50 hover:text-(--color-accent)">Déconnexion</button>
         </div>
         <p id="list-meta" class="mt-4 text-sm text-(--color-paper)/50" role="status" aria-live="polite"></p>
 
@@ -67,7 +67,7 @@ import "../../styles/admin.css";
         </div>
 
         <div id="detail-view" hidden class="mt-6">
-          <button id="back-to-list" class="label-tracked text-(--color-paper)/60 hover:text-(--color-gold)">&larr; Retour à la liste</button>
+          <button id="back-to-list" class="label-tracked text-(--color-paper)/60 hover:text-(--color-accent)">&larr; Retour à la liste</button>
           <div id="detail-content" class="mt-6"></div>
         </div>
       </div>

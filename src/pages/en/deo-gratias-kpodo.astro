@@ -17,7 +17,7 @@ const translations: TranslationMap = {
 };
 
 const founderName = "Deo-Gratias Kpodo";
-const founderTitle = "Founder of WEBLACK, an independent hub for creative talent. Communication strategy, editorial and art direction, talent and project development.";
+const founderTitle = "Founder of WEBLACK, a creative industry programme operator. Communication strategy, editorial and art direction, project development.";
 const founderPhotoUrl = "/photos/founder-deo-gratias-kpodo.png";
 const homeUrl = new URL("/en/", Astro.site).toString();
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
@@ -74,7 +74,7 @@ const structuredData = {
 <BaseLayout
   lang={lang}
   title={`${founderName}, founder`}
-  description="Deo-Gratias Kpodo founded WEBLACK in 2010: communication strategy, editorial and art direction, talent development and project development."
+  description="Deo-Gratias Kpodo founded WEBLACK in 2010: communication strategy, editorial and art direction, and project development for the creative industries."
   image={founderPhotoUrl}
   imageAlt={founderName}
   translations={translations}
@@ -82,7 +82,7 @@ const structuredData = {
   <section class="bg-(--color-ink) px-6 pb-16 pt-28 md:px-10">
     <div class="mx-auto max-w-(--container-content)" data-reveal>
       <Breadcrumb lang={lang} title={founderName} />
-      <p class="label-tracked mt-6 text-(--color-gold)">Founder</p>
+      <p class="label-tracked mt-6 text-(--color-accent)">Founder</p>
       <h1 class="font-display mt-4 max-w-3xl text-4xl text-(--color-paper) sm:text-5xl">
         {founderName}
       </h1>
@@ -109,7 +109,7 @@ const structuredData = {
       <div data-reveal>
         <h2 class="font-display text-2xl text-(--color-paper) sm:text-3xl">Positioning</h2>
         <p class="mt-4 text-(--color-paper)/80">
-          Founder of WEBLACK in 2010, Deo-Gratias Kpodo scouts creative talent, connects it — talent to talent, and talent to the organisations that can bring projects to life — and supports each project through to delivery. His path, between Africa and Europe, informs a particular attention to talent from Africa and its diasporas, within a network open to the whole world.
+          Deo-Gratias Kpodo founded WEBLACK in 2010 and leads the company. His own career, between Africa and Europe, has taken him to fashion houses, events and cultural organisations. He is now steering the company towards designing and running programmes for fashion, design and craft.
         </p>
       </div>
 
@@ -144,7 +144,7 @@ const structuredData = {
     </div>
   </section>
 
-  <CtaContact lang={lang} from="about" join />
+  <CtaContact lang={lang} from="about" />
 </BaseLayout>
 
 <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />

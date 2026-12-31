@@ -47,6 +47,7 @@ test("chaque surface reste lisible dans les deux palettes : texte, texte doux et
         assert.ok(r >= 4.5, `${palette} / ${nom} / ${role} : ${r.toFixed(2)}`);
       }
     }
-    assert.ok(ratio(matieres.or, matieres.encre) >= 4.5, `${palette} / bouton`);
+    assert.ok(ratio(matieres["accent-vif"], matieres.encre) >= 4.5, `${palette} / bouton sur fond sombre`);
+    assert.ok(ratio(matieres.clair, matieres["accent-clair"]) >= 4.5, `${palette} / bouton sur fond clair`);
   }
 });

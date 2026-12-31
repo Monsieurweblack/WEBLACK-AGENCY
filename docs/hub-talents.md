@@ -1,5 +1,7 @@
 # Hub de talents — données et publication
 
+> Positionnement remplacé le 31 décembre 2026 par « opérateur de programmes » (`docs/WEBLACK_REDESIGN_FINAL_REPORT.md`). `/commencer/` et `/organisations/` n'existent plus ; les champs du Studio et la candidature décrits ici restent valables.
+
 Le site ne publie rien par défaut. Les champs ci-dessous sont déjà lus par `src/lib/content.ts` ; ils restent **à ajouter au Studio** (dépôt `WEBLACK-STUDIO`). Tant qu'ils n'existent pas, le site affiche les états vides.
 
 ## `talent` — profil du réseau

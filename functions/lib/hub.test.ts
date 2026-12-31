@@ -1,5 +1,5 @@
 /**
- * Hub de talents : les quatre parcours de /commencer/, de l'envoi à
+ * Formulaire de contact, anciens parcours encore acceptés et candidature de talent, de l'envoi à
  * l'administration, contre une base SQLite en mémoire portant les migrations
  * du dépôt. Aucun appel réel : Sanity et Resend sont simulés.
  */
@@ -52,6 +52,11 @@ const person = {
 const project = { ...person, intent: "project", details: { projectKind: "exhibition", disciplines: ["artist", "photographer"], stage: "preparation", seeking: ["collaborators", "venue"], city: "Lyon", links: ["example.org/projet"] } };
 const opportunity = { ...person, intent: "opportunity", details: { opportunityKind: "residency", disciplines: ["designer"], city: "Lisbonne", deadline: "2999-01-31", conditions: "Atelier et logement fournis." } };
 const organisation = { ...person, intent: "organisation", organisation: "Maison Exemple", details: { need: "casting" } };
+const partnership = { ...person, intent: "partnership", organisation: "Fondation Exemple", details: { sectors: ["fashion", "craft"], region: "Afrique de l’Ouest" } };
+const commission = { ...partnership, intent: "commission" };
+const cooperation = { ...partnership, intent: "cooperation" };
+const expert = { ...person, intent: "expert", details: { expertise: "Évaluation de programmes", links: ["example.org/cv"] } };
+const general = { ...person, intent: "general", details: {} };
 
 beforeEach(() => network.reset());
 
@@ -59,6 +64,11 @@ for (const [name, body, division] of [
   ["projet", project, "unsure"],
   ["opportunité", opportunity, "unsure"],
   ["organisation", organisation, "talent"],
+  ["partenariat", partnership, "unsure"],
+  ["commande de programme", commission, "unsure"],
+  ["coopération", cooperation, "unsure"],
+  ["expert", expert, "unsure"],
+  ["demande générale", general, "unsure"],
 ] as const) {
   test(`parcours ${name} — référence, réponses structurées, notification interne et accusé de réception`, async () => {
     const env = makeEnv();
@@ -122,6 +132,14 @@ test("parcours — champs requis, valeurs inconnues et liens dangereux refusés,
   assert.deepEqual(fieldsOf(past.body), ["deadline:invalid"]);
   const nameless = await inquire(env, { ...organisation, organisation: "" });
   assert.deepEqual(fieldsOf(nameless.body), ["organisation:required"]);
+  assert.equal(env.DB.rows(`SELECT id FROM business_inquiries`).length, 0);
+});
+
+test("contact — organisation requise pour une institution, expertise requise pour un expert, options fermées", async () => {
+  const env = makeEnv();
+  for (const body of [partnership, commission, cooperation]) assert.deepEqual(fieldsOf((await inquire(env, { ...body, organisation: "" })).body), ["organisation:required"]);
+  assert.deepEqual(fieldsOf((await inquire(env, { ...expert, details: {} })).body), ["expertise:required"]);
+  assert.deepEqual(fieldsOf((await inquire(env, { ...partnership, details: { sectors: ["luxe"] } })).body), ["sectors:invalid"]);
   assert.equal(env.DB.rows(`SELECT id FROM business_inquiries`).length, 0);
 });
 

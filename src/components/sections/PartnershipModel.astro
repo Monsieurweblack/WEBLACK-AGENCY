@@ -1,0 +1,75 @@
+---
+import "../../styles/system.css";
+import { insecable } from "../../lib/offers";
+import type { Lang } from "../../i18n/utils";
+/** Qui commande, qui met en œuvre, qui bénéficie : trois rôles distincts, jamais confondus. */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const roles =
+  lang === "fr"
+    ? [
+        { role: "Commande et finance", who: "Les institutions partenaires", items: ["Fondations privées", "Institutions culturelles", "Agences de coopération et de développement", "Organisations internationales", "Institutions publiques et administrations"] },
+        { role: "Conçoit et met en œuvre", who: "WEBLACK", items: ["Conception et ingénierie", "Coordination opérationnelle", "Mobilisation d’experts", "Suivi, reporting et évaluation"] },
+        { role: "Bénéficient", who: "Les entreprises et les professionnels", items: ["Créateurs de mode et designers", "Marques émergentes", "Artisans et ateliers", "PME créatives", "Professionnels de l’économie créative"] },
+      ]
+    : [
+        { role: "Commission and fund", who: "Partner institutions", items: ["Private foundations", "Cultural institutions", "Cooperation and development agencies", "International organisations", "Public institutions and government agencies"] },
+        { role: "Designs and delivers", who: "WEBLACK", items: ["Design and engineering", "Operational coordination", "Engagement of experts", "Monitoring, reporting and evaluation"] },
+        { role: "Benefit", who: "Businesses and professionals", items: ["Fashion and product designers", "Emerging brands", "Artisans and workshops", "Creative SMEs", "Creative economy professionals"] },
+      ];
+---
+
+<ul class="roles">
+  {
+    roles.map((entry, index) => (
+      <li class:list={{ centre: index === 1 }}>
+        <p class="role">{entry.role}</p>
+        <h3 class="t-titre-3">{entry.who}</h3>
+        <ul>
+          {entry.items.map((item) => (
+            <li>{insecable(item)}</li>
+          ))}
+        </ul>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .roles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .roles > li {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background: color-mix(in srgb, var(--text) 6%, var(--surface));
+  }
+  .roles > .centre {
+    background: var(--accent);
+    color: var(--surface);
+  }
+  .role {
+    margin: 0 0 0.5rem;
+    color: var(--text-soft);
+  }
+  .centre .role {
+    color: inherit;
+  }
+  .roles ul {
+    display: grid;
+    gap: 0.6rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (max-width: 900px) {
+    .roles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

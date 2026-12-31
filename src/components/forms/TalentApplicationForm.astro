@@ -65,7 +65,7 @@ const languages = LANGUAGES.map((code) => ({ code, name: capitalize(languageName
 const fieldClass = "form-input";
 const labelClass = "block font-semibold text-(--color-paper)/85";
 const helpClass = "mt-2 text-sm text-(--color-paper)/70";
-const required = `<span class="text-(--color-gold)" aria-hidden="true" data-label-extra>*</span>`;
+const required = `<span class="text-(--color-accent)" aria-hidden="true" data-label-extra>*</span>`;
 const optional = `<span class="font-normal text-(--color-paper)/70" data-label-extra>(${k("talentApplication.optional")})</span>`;
 
 const stepNumbers = [1, 2, 3, 4, 5] as const;
@@ -242,7 +242,7 @@ const pictograms: Record<string, string> = {
             <p id="birthDate-error" class="field-error" data-error-for="birthDate" hidden></p>
           </div>
 
-          <div hidden data-minor-block class="border border-(--color-gold)/40 bg-(--color-ink-soft) p-5 text-(--color-paper)/85" role="alert"></div>
+          <div hidden data-minor-block class="border border-(--color-accent)/40 bg-(--color-ink-soft) p-5 text-(--color-paper)/85" role="alert"></div>
 
           <div data-minor-gated class="space-y-8">
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -310,7 +310,7 @@ const pictograms: Record<string, string> = {
             <p id="categoryOther-error" class="field-error" data-error-for="categoryOther" hidden></p>
           </div>
 
-          <div class="border-l border-(--color-gold) pl-5">
+          <div class="border-l border-(--color-accent) pl-5">
             <p class="font-display text-xl text-(--color-paper)">{k("talentApplication.beginnersWelcome")}</p>
             <p class="mt-1 text-sm text-(--color-paper)/70">{k("talentApplication.beginnersWelcome.text")}</p>
           </div>
@@ -588,7 +588,7 @@ const pictograms: Record<string, string> = {
             <div role="group" aria-labelledby="languages-label" class="mt-3 grid max-h-64 grid-cols-1 gap-x-6 overflow-y-auto border border-(--color-line) p-4 sm:grid-cols-2" data-languages-list>
               {languages.map((language) => (
                 <label class="flex min-h-11 cursor-pointer items-center gap-3 text-(--color-paper)/80" data-language-option data-search={language.name.toLocaleLowerCase(intlTagFor(lang))}>
-                  <input type="checkbox" name="languages" value={language.code} class="h-5 w-5 shrink-0 accent-(--color-gold)" />
+                  <input type="checkbox" name="languages" value={language.code} class="h-5 w-5 shrink-0 accent-(--color-accent)" />
                   <span>{language.name}</span>
                 </label>
               ))}
@@ -635,7 +635,7 @@ const pictograms: Record<string, string> = {
           {
             settings.privacyNoticeHtml && (
               <details class="group border border-(--color-line) p-6">
-                <summary class="font-semibold flex min-h-11 cursor-pointer items-center justify-between gap-4 text-(--color-gold)">
+                <summary class="font-semibold flex min-h-11 cursor-pointer items-center justify-between gap-4 text-(--color-accent)">
                   {k("talentApplication.privacyNotice.title")}
                   <span aria-hidden="true" class="transition-transform group-open:rotate-45">+</span>
                 </summary>
@@ -689,9 +689,9 @@ const pictograms: Record<string, string> = {
         </svg>
         <h2 class="font-display mt-8 text-4xl text-(--color-paper) sm:text-5xl">{k("talentApplication.success.title")}</h2>
         <p class="mt-5 max-w-xl text-lg text-(--color-paper)/80" data-success-message></p>
-        <div class="mt-10 inline-block border border-(--color-gold)/50 px-6 py-5">
+        <div class="mt-10 inline-block border border-(--color-accent)/50 px-6 py-5">
           <p class="font-semibold text-(--color-paper)/70">{k("talentApplication.success.reference")}</p>
-          <p class="font-display mt-2 text-3xl tracking-wide text-(--color-gold)" data-success-reference></p>
+          <p class="font-display mt-2 text-3xl tracking-wide text-(--color-accent)" data-success-reference></p>
         </div>
         <p class="mt-6 max-w-xl text-sm text-(--color-paper)/70" data-success-email></p>
         <div class="mt-12 max-w-xl border-t border-(--color-line) pt-8">
@@ -701,17 +701,17 @@ const pictograms: Record<string, string> = {
       </div>
 
       <div data-nav-controls class="application-nav">
-        <button type="button" data-nav-back class="font-semibold min-h-12 shrink-0 whitespace-nowrap text-(--color-paper)/70 transition-colors hover:text-(--color-gold)" hidden>
+        <button type="button" data-nav-back class="font-semibold min-h-12 shrink-0 whitespace-nowrap text-(--color-paper)/70 transition-colors hover:text-(--color-accent)" hidden>
           &larr; {k("talentApplication.nav.back")}
         </button>
-        <button type="button" data-nav-to-review class="font-semibold min-h-12 text-(--color-gold) underline underline-offset-4" hidden>
+        <button type="button" data-nav-to-review class="font-semibold min-h-12 text-(--color-accent) underline underline-offset-4" hidden>
           {k("talentApplication.nav.backToReview")}
         </button>
         <button
           type="button"
           data-nav-continue
           data-press
-          class="ml-auto inline-flex min-h-12 items-center justify-center bg-(--color-action) px-8 py-4 text-sm font-semibold text-(--color-on-gold) transition-[background-color,opacity] duration-300 hover:bg-(--color-action-hover) disabled:cursor-not-allowed disabled:opacity-60"
+          class="ml-auto inline-flex min-h-12 items-center justify-center bg-(--color-action) px-8 py-4 text-sm font-semibold text-(--color-on-accent) transition-[background-color,opacity] duration-300 hover:bg-(--color-action-hover) disabled:cursor-not-allowed disabled:opacity-60"
         >
           {k("talentApplication.nav.continue")}
         </button>
@@ -730,12 +730,12 @@ const pictograms: Record<string, string> = {
 <style>
   /* Champ rempli et conforme (form.ts, à la sortie du champ) : un filet doré discret. */
   .form-input[data-valid]:not([aria-invalid="true"]) {
-    border-color: color-mix(in srgb, var(--color-gold) 55%, transparent);
+    border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
   }
 
   .notice {
     max-width: 42rem;
-    border-left: 1px solid var(--color-gold);
+    border-left: 1px solid var(--color-accent);
     padding-inline-start: 1.25rem;
     color: color-mix(in srgb, var(--color-paper) 75%, transparent);
   }
@@ -760,7 +760,7 @@ const pictograms: Record<string, string> = {
     display: block;
     height: 3px;
     background: var(--color-line);
-    background-image: linear-gradient(var(--color-gold), var(--color-gold));
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
     background-repeat: no-repeat;
     background-size: 0% 100%;
     transition: background-size 500ms var(--ease-signature);
@@ -783,7 +783,7 @@ const pictograms: Record<string, string> = {
   }
 
   .stepper-item[data-state="done"] {
-    color: var(--color-gold);
+    color: var(--color-accent);
   }
 
   .stepper-item[data-state="done"] .stepper-bar {
@@ -791,7 +791,7 @@ const pictograms: Record<string, string> = {
   }
 
   .stepper-item:focus-visible {
-    outline: 1px solid var(--color-gold);
+    outline: 1px solid var(--color-accent);
     outline-offset: 4px;
   }
 
@@ -829,7 +829,7 @@ const pictograms: Record<string, string> = {
     }
 
     .stepper-item[data-state="current"] .stepper-num {
-      color: var(--color-gold);
+      color: var(--color-accent);
     }
 
     .stepper-item:not(:disabled):hover {
@@ -878,13 +878,13 @@ const pictograms: Record<string, string> = {
   }
 
   .choice:has(.choice-input:checked) {
-    border-color: var(--color-gold);
-    background-color: color-mix(in srgb, var(--color-gold) 9%, transparent);
+    border-color: var(--color-accent);
+    background-color: color-mix(in srgb, var(--color-accent) 9%, transparent);
     color: var(--color-paper);
   }
 
   .choice:has(.choice-input:focus-visible) {
-    outline: 1px solid var(--color-gold);
+    outline: 1px solid var(--color-accent);
     outline-offset: 3px;
   }
 
@@ -911,13 +911,13 @@ const pictograms: Record<string, string> = {
     position: absolute;
     inset: 3px;
     border-radius: inherit;
-    background: var(--color-gold);
+    background: var(--color-accent);
     transform: scale(0);
     transition: transform 200ms var(--ease-signature);
   }
 
   .choice:has(.choice-input:checked) .choice-mark {
-    border-color: var(--color-gold);
+    border-color: var(--color-accent);
   }
 
   .choice:has(.choice-input:checked) .choice-mark::after {
@@ -984,13 +984,13 @@ const pictograms: Record<string, string> = {
   }
 
   .photo-slot[data-drag] .photo-frame {
-    border-color: var(--color-gold);
+    border-color: var(--color-accent);
     border-style: solid;
   }
 
   .photo-slot[data-state="done"] .photo-frame {
     border-style: solid;
-    border-color: color-mix(in srgb, var(--color-gold) 70%, transparent);
+    border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
   }
 
   .photo-slot[data-state="error"] .photo-frame {
@@ -1037,7 +1037,7 @@ const pictograms: Record<string, string> = {
     place-items: center;
     border-radius: 9999px;
     background: var(--color-action);
-    color: var(--color-on-gold);
+    color: var(--color-on-accent);
     font-size: 0.85rem;
     opacity: 0;
     transform: scale(0.6);
@@ -1064,8 +1064,8 @@ const pictograms: Record<string, string> = {
 
   .photo-button:hover,
   .photo-button:focus-visible {
-    border-color: var(--color-gold);
-    color: var(--color-gold);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
 
   .photo-button-quiet {
@@ -1103,7 +1103,7 @@ const pictograms: Record<string, string> = {
   .success-mark {
     width: 4rem;
     height: 4rem;
-    color: var(--color-gold);
+    color: var(--color-accent);
   }
 
   @media (prefers-reduced-motion: no-preference) {

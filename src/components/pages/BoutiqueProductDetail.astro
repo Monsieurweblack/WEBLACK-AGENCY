@@ -5,7 +5,7 @@ import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
 import type { BoutiqueProductData } from "../../lib/content";
 import Breadcrumb from "../system/Breadcrumb.astro";
 import Button from "../system/Button.astro";
-import { startPath } from "../../lib/offers";
+import { contactPath } from "../../lib/offers";
 import { formatBoutiquePrice } from "../../lib/boutique-format";
 
 interface Props {
@@ -20,7 +20,7 @@ const t = useTranslations(lang);
 const galleryImages = product.coverImage ? [product.coverImage, ...product.gallery] : product.gallery;
 const priceLabel = formatBoutiquePrice(product.pricing, lang, t);
 
-const inquiryHref = startPath(lang, "organisation", { ref: product.productCode, from: "showroom" });
+const inquiryHref = contactPath(lang, { category: "general", ref: product.productCode, from: "showroom" });
 const collectionHref = product.collection ? localizedPath(lang, `/showroom/collection/${product.collection.slug}/`) : undefined;
 ---
 
@@ -39,7 +39,7 @@ const collectionHref = product.collection ? localizedPath(lang, `/showroom/colle
 
       <div data-reveal>
         {product.collection && (
-          <a href={collectionHref} class="label-tracked text-(--color-gold) transition-colors hover:text-(--color-paper)">
+          <a href={collectionHref} class="label-tracked text-(--color-accent) transition-colors hover:text-(--color-paper)">
             {product.collection.name}
           </a>
         )}
@@ -61,7 +61,7 @@ const collectionHref = product.collection ? localizedPath(lang, `/showroom/colle
               href={product.externalShopUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="label-tracked inline-flex items-center gap-2 border border-(--color-gold) px-6 py-4 text-(--color-gold) transition-colors hover:bg-(--color-action) hover:text-(--color-on-gold)"
+              class="label-tracked inline-flex items-center gap-2 border border-(--color-accent) px-6 py-4 text-(--color-accent) transition-colors hover:bg-(--color-action) hover:text-(--color-on-accent)"
             >
               {t("boutique.cta.externalShop")} <span class="sr-only">({t("common.newTab")})</span> &nearr;
             </a>
@@ -78,7 +78,7 @@ const collectionHref = product.collection ? localizedPath(lang, `/showroom/colle
                     href={download.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 text-(--color-paper)/80 underline decoration-(--color-line) underline-offset-4 transition-colors hover:text-(--color-gold)"
+                    class="inline-flex items-center gap-2 text-(--color-paper)/80 underline decoration-(--color-line) underline-offset-4 transition-colors hover:text-(--color-accent)"
                   >
                     {download.title}
                   </a>
@@ -92,7 +92,7 @@ const collectionHref = product.collection ? localizedPath(lang, `/showroom/colle
 
     {related.length > 0 && (
       <div class="mt-20 border-t border-(--color-line) pt-14" data-reveal>
-        <p class="label-tracked label-tracked-dot text-(--color-gold)">{t("boutique.related.title")}</p>
+        <p class="label-tracked label-tracked-dot text-(--color-accent)">{t("boutique.related.title")}</p>
         <div class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {related.map((item, i) => (
             <CardBoutiqueProduct lang={lang} product={item} index={i} />

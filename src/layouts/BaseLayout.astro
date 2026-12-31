@@ -85,7 +85,7 @@ const lcpPreload = lcpPreloads.length > 0;
 <html lang={LOCALES[lang].htmlLang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#1c1c1a" />
     {/* Palette choisie par le visiteur, posée avant le premier affichage : aucun éclair de l'autre palette. */}
     <script is:inline>
       (function () {
@@ -94,7 +94,6 @@ const lcpPreload = lcpPreloads.length > 0;
           var light = value === "claire";
           if (light) root.dataset.palette = "claire";
           else delete root.dataset.palette;
-          document.querySelector('meta[name="theme-color"]').content = light ? "#0b111c" : "#0a0a0a";
           return light;
         };
         try {
@@ -280,7 +279,7 @@ const lcpPreload = lcpPreloads.length > 0;
   <body class:list={["bg-(--color-ink)", bodyClass]}>
     <a
       href="#main-content"
-      class="label-tracked fixed left-4 top-4 z-[100] -translate-y-24 bg-(--color-action) px-4 py-2 text-(--color-on-gold) transition-transform focus-visible:translate-y-0"
+      class="label-tracked fixed left-4 top-4 z-[100] -translate-y-24 bg-(--color-action) px-4 py-2 text-(--color-on-accent) transition-transform focus-visible:translate-y-0"
     >
       {t("common.skipToContent")}
     </a>

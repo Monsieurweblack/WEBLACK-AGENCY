@@ -1,0 +1,170 @@
+---
+/** Une expertise : problème, objectif, périmètre, méthode, livrables, valeur, engagement. Textes : src/lib/services.ts. */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import JsonLd from "../layout/JsonLd.astro";
+import CtaContact from "../sections/CtaContact.astro";
+import ServiceCards from "../sections/ServiceCards.astro";
+import Button from "../system/Button.astro";
+import PageHead from "../system/PageHead.astro";
+import Section from "../system/Section.astro";
+import StepLine from "../system/StepLine.astro";
+import type { Lang } from "../../i18n/utils";
+import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { contactPath, insecable } from "../../lib/offers";
+import { SERVICES, SERVICE_PHOTOS } from "../../lib/services";
+
+interface Props {
+  lang: Lang;
+  index: 0 | 1 | 2 | 3;
+}
+const { lang, index } = Astro.props;
+const fr = lang === "fr";
+const s = SERVICES[lang][index]!;
+const { alt, ...photo } = SERVICE_PHOTOS[index]!;
+const image = { ...photo, alt: alt[lang] };
+const l = fr
+  ? { eyebrow: "Expertise", problem: "Le problème.", objective: "L’objectif", scope: "Ce que couvre la mission.", method: "La méthode.", deliverables: "Ce que vous recevez.", value: "Ce que l’institution y gagne.", engagement: "Comment nous travaillons.", others: "Les autres expertises." }
+  : { eyebrow: "What We Do", problem: "The problem.", objective: "The objective", scope: "What the assignment covers.", method: "The method.", deliverables: "What you receive.", value: "What the institution gains.", engagement: "How we work together.", others: "Our other areas of expertise." };
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${canonical}#service`,
+  name: s.name,
+  description: s.summary,
+  url: canonical,
+  provider: { "@id": `${new URL(fr ? "/" : "/en/", Astro.site)}#organization` },
+};
+---
+
+<BaseLayout lang={lang} title={s.seoTitle} description={s.seoDescription} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES }}>
+  <JsonLd data={schema} />
+  <PageHead lang={lang} surtitre={s.name} titre={s.h1} texte={s.lead} fil={s.name} image={image}>
+    <div class="actions-page">
+      <Button href={contactPath(lang, { category: "commission", from: "expertises" })} data-cta-division="commission" data-cta-location="hero">{s.cta}</Button>
+    </div>
+  </PageHead>
+
+  <Section surface="lecture" id={fr ? "probleme" : "problem"}>
+    <div class="duo">
+      <h2 class="t-titre-2">{l.problem}</h2>
+      <div class="texte">{s.problem.map((text) => <p class="t-appel">{insecable(text)}</p>)}</div>
+    </div>
+  </Section>
+
+  <Section surface="bandeau" id={fr ? "objectif" : "objective"}>
+    <h2 class="t-surtitre">{l.objective}</h2>
+    <p class="declaration">{insecable(s.objective)}</p>
+  </Section>
+
+  <Section surface="fond" id={fr ? "perimetre" : "scope"}>
+    <div class="deux">
+      <div>
+        <h2 class="t-titre-3">{l.scope}</h2>
+        <ul>{s.scope.map((item) => <li>{insecable(item)}</li>)}</ul>
+      </div>
+      <div class="livrables">
+        <h2 class="t-titre-3">{l.deliverables}</h2>
+        <ul>{s.deliverables.map((item) => <li>{insecable(item)}</li>)}</ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section surface="lecture" id={fr ? "methode" : "method"}>
+    <h2 class="t-titre-2">{l.method}</h2>
+    <StepLine items={s.method} />
+  </Section>
+
+  <Section surface="voisin" id={fr ? "valeur" : "value"}>
+    <h2 class="t-titre-2">{l.value}</h2>
+    <ul class="valeur">
+      {
+        s.value.map((item) => (
+          <li>
+            <h3 class="t-titre-4">{item.title}</h3>
+            <p class="t-doux">{insecable(item.body)}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="engagement">
+      <h2 class="t-titre-3">{l.engagement}</h2>
+      <p class="t-appel">{insecable(s.engagement)}</p>
+    </div>
+  </Section>
+
+  <CtaContact lang={lang} from="expertises" category="commission" label={s.cta} />
+
+  <Section surface="fond" id="expertises">
+    <h2 class="t-titre-3">{l.others}</h2>
+    <ServiceCards lang={lang} sauf={s.route} />
+  </Section>
+</BaseLayout>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .duo,
+  .engagement {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2rem clamp(2rem, 7vw, 7rem);
+  }
+  .texte {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 44rem;
+  }
+  .texte p,
+  .engagement p {
+    margin: 0;
+  }
+  .declaration {
+    max-width: 27em;
+    margin: 1.25rem 0 0;
+    font: 400 var(--t-titre-3) / 1.35 var(--font-display);
+    letter-spacing: -0.012em;
+    text-wrap: pretty;
+  }
+  .deux {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .deux > div {
+    padding: clamp(1.5rem, 3.5vw, 3rem);
+    background: var(--voisin);
+  }
+  .deux ul {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.75rem;
+  }
+  .deux li {
+    padding-inline-start: 1.5rem;
+    background: linear-gradient(var(--accent), var(--accent)) 0 0.75em / 0.75rem 2px no-repeat;
+  }
+  .valeur {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .valeur p {
+    margin: 0.6rem 0 0;
+  }
+  .engagement {
+    margin-top: var(--e-lecture);
+  }
+  @media (max-width: 860px) {
+    .duo,
+    .engagement,
+    .deux,
+    .valeur {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

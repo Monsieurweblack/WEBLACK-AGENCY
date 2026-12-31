@@ -64,12 +64,12 @@ const facts: { label: string; value: string }[] = [
     <Breadcrumb lang={lang} title={event.eventName} />
 
     <header class="mt-10 max-w-4xl" data-reveal>
-      <p class="label-tracked label-tracked-dot text-(--color-gold)">
+      <p class="label-tracked label-tracked-dot text-(--color-accent)">
         {[archived ? t("agenda.archive.label") : t(`agenda.status.${event.status}`), eventBadge(event, lang)].join(" · ")}
       </p>
       <h1 class="font-display text-balance mt-4 text-4xl text-(--color-paper) sm:text-5xl">{event.eventName}</h1>
       {event.description && <p class="mt-6 text-lg text-(--color-paper)/70">{event.description}</p>}
-      {archived && <p class="mt-6 max-w-2xl border-l border-(--color-gold) pl-5 text-(--color-paper)/75">{t("agenda.archive.notice")}</p>}
+      {archived && <p class="mt-6 max-w-2xl border-l border-(--color-accent) pl-5 text-(--color-paper)/75">{t("agenda.archive.notice")}</p>}
     </header>
 
     <dl
@@ -91,7 +91,7 @@ const facts: { label: string; value: string }[] = [
         href={event.officialUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="label-tracked inline-flex items-center gap-2 border border-(--color-gold) px-6 py-4 text-(--color-gold) transition-colors hover:bg-(--color-action) hover:text-(--color-on-gold)"
+        class="label-tracked inline-flex items-center gap-2 border border-(--color-accent) px-6 py-4 text-(--color-accent) transition-colors hover:bg-(--color-action) hover:text-(--color-on-accent)"
       >
         {t("agenda.official")} <span class="sr-only">({t("common.newTab")})</span> &nearr;
       </a>
@@ -99,7 +99,7 @@ const facts: { label: string; value: string }[] = [
         showLiveCta && (
           <a
             href={liveHref}
-            class="label-tracked inline-flex items-center gap-2 border border-(--color-line) px-6 py-4 text-(--color-paper) transition-colors hover:border-(--color-gold) hover:text-(--color-gold)"
+            class="label-tracked inline-flex items-center gap-2 border border-(--color-line) px-6 py-4 text-(--color-paper) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
           >
             {liveCtaLabel} &rarr;
           </a>
@@ -108,9 +108,9 @@ const facts: { label: string; value: string }[] = [
     </div>
 
     <p class="mt-10 text-(--color-paper)/80">
-      {lang === "fr" ? "Vous préparez un défilé, une exposition ou un événement ?" : "Planning a runway show, an exhibition or an event?"}{" "}
-      <a href={localizedPath(lang, "/organisations")} class="text-(--color-gold) underline underline-offset-4">
-        {lang === "fr" ? "Ce que WEBLACK réalise avec les organisations" : "What WEBLACK delivers with organisations"}
+      {lang === "fr" ? "Vous représentez une institution ou une filière créative ?" : "Do you represent an institution or a creative sector?"}{" "}
+      <a href={localizedPath(lang, "/expertises")} class="text-(--color-accent) underline underline-offset-4">
+        {lang === "fr" ? "Ce que WEBLACK conçoit avec les institutions" : "What WEBLACK designs with institutions"}
       </a>
     </p>
 
@@ -133,7 +133,7 @@ const facts: { label: string; value: string }[] = [
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="break-all underline decoration-(--color-line) underline-offset-4 transition-colors hover:text-(--color-gold)"
+                    class="break-all underline decoration-(--color-line) underline-offset-4 transition-colors hover:text-(--color-accent)"
                   >
                     {url}
                   </a>

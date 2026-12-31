@@ -1,0 +1,100 @@
+---
+import "../../styles/system.css";
+import RemoteImage from "../media/RemoteImage.astro";
+import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
+import { getEntriesByLang } from "../../lib/content";
+import { PROJECT_ORDER, projectPhoto } from "../../lib/projects";
+import { insecable } from "../../lib/offers";
+/** Les missions documentées, avec le rôle exact de WEBLACK tel que publié dans Sanity. */
+interface Props {
+  lang: Lang;
+  /** Photographie déjà montrée dans la page. */
+  sauf?: string;
+}
+const { lang, sauf } = Astro.props;
+const t = useTranslations(lang);
+const work = await getEntriesByLang("work", lang);
+const projects = PROJECT_ORDER.flatMap((key) => work.find((entry) => entry.data.slug.includes(key)) ?? []);
+---
+
+<ul class="references">
+  {
+    projects.map((entry) => {
+      const photo = projectPhoto(entry, sauf);
+      return (
+        <li>
+          <div class="cadre">
+            <RemoteImage src={photo.url} alt="" width={photo.width ?? 1440} height={photo.height ?? 960} sizes="(max-width: 860px) 100vw, 45vw" />
+          </div>
+          <h3 class="t-titre-3">
+            <a href={localizedPath(lang, `/projets/${entry.data.slug}`)}>{entry.data.title}</a>
+          </h3>
+          <p class="lieu">{`${entry.data.location.city}, ${entry.data.location.country} · ${entry.data.year}`}</p>
+          <p class="t-doux">
+            {t("selectedwork.detail.role")}{lang === "fr" ? "\u00a0: " : ": "}
+            {insecable(entry.data.role)}
+          </p>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .references {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem clamp(1.5rem, 3vw, 3rem);
+    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+  }
+  .cadre {
+    aspect-ratio: 3 / 2;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    background: var(--voisin);
+  }
+  .cadre :global(:is(figure, picture)) {
+    display: block;
+    height: 100%;
+    margin: 0;
+  }
+  .cadre :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  a {
+    text-decoration: none;
+  }
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  li:hover a {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  p {
+    margin: 0.5rem 0 0;
+  }
+  .lieu {
+    font-weight: 600;
+  }
+  @media (max-width: 720px) {
+    .references {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -102,7 +102,7 @@ export function initAdminInquiries() {
       entries.map(({ value, label }) => {
         const b = el("button", "label-tracked min-h-10 border px-3 py-2", label);
         b.type = "button";
-        b.className += value === active ? " border-(--color-gold) text-(--color-gold)" : " border-(--color-line) text-(--color-paper)/60 hover:text-(--color-paper)";
+        b.className += value === active ? " border-(--color-accent) text-(--color-accent)" : " border-(--color-line) text-(--color-paper)/60 hover:text-(--color-paper)";
         b.setAttribute("aria-pressed", String(value === active));
         b.addEventListener("click", () => {
           choose(value);
@@ -139,7 +139,7 @@ export function initAdminInquiries() {
     tbody.replaceChildren(
       ...data.inquiries.map((row) => {
         const tr = el("tr", "cursor-pointer hover:bg-(--color-ink-soft)");
-        const ref = el("td", "py-3 pr-4 font-semibold text-(--color-gold)");
+        const ref = el("td", "py-3 pr-4 font-semibold text-(--color-accent)");
         const open = el("button", "underline-offset-4 hover:underline", row.reference);
         open.type = "button";
         ref.append(open);
@@ -151,7 +151,7 @@ export function initAdminInquiries() {
           el("td", "py-3 pr-4 text-(--color-paper)/60", [row.channel, row.entry_point].filter(Boolean).join(" · ")),
           el(
             "td",
-            `py-3 pr-4 ${row.next_action_at && row.next_action_at <= new Date().toISOString().slice(0, 10) && !["WON", "LOST"].includes(row.status) ? "text-(--color-gold)" : ""}`,
+            `py-3 pr-4 ${row.next_action_at && row.next_action_at <= new Date().toISOString().slice(0, 10) && !["WON", "LOST"].includes(row.status) ? "text-(--color-accent)" : ""}`,
             [STATUS_LABELS[row.status] ?? row.status, row.next_action_at ? `· action ${row.next_action_at}` : ""].filter(Boolean).join(" "),
           ),
           el("td", `py-3 pr-4 ${row.notify_status === "sent" ? "text-(--color-paper)/40" : "text-red-300"}`, row.notify_status === "sent" ? "notifiée" : (NOTIFY_LABELS[row.notify_status] ?? row.notify_status)),
@@ -177,7 +177,7 @@ export function initAdminInquiries() {
 
     const head = el("div", "flex flex-wrap items-baseline justify-between gap-4 border-b border-(--color-line) pb-6");
     const title = el("h2", "font-display text-3xl", `${s("reference")} — ${s("full_name")}`);
-    const reply = el("a", "label-tracked text-(--color-gold) hover:text-(--color-gold-bright)", "Répondre par e-mail");
+    const reply = el("a", "label-tracked text-(--color-accent) hover:text-(--color-accent-bright)", "Répondre par e-mail");
     reply.href = `mailto:${s("email")}?subject=${encodeURIComponent(`WEBLACK — ${s("reference")}`)}`;
     head.append(title, reply);
 
@@ -202,7 +202,7 @@ export function initAdminInquiries() {
     const dl = el("dl", "mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-[12rem_1fr]");
     for (const [k, v] of facts) dl.append(el("dt", "label-tracked text-(--color-paper)/50", k), el("dd", "text-(--color-paper)", v));
 
-    const desc = el("div", "mt-8 max-w-3xl border-l border-(--color-gold) pl-5");
+    const desc = el("div", "mt-8 max-w-3xl border-l border-(--color-accent) pl-5");
     desc.append(el("p", "label-tracked text-(--color-paper)/50", "Description"), el("p", "mt-3 whitespace-pre-wrap text-(--color-paper)/90", s("description")));
 
     // Statut + note
@@ -255,7 +255,7 @@ export function initAdminInquiries() {
     note.rows = 2;
     note.maxLength = 2000;
     noteWrap.append(noteLabel, note);
-    const save = el("button", "inline-flex min-h-12 items-center justify-center bg-(--color-action) px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) hover:bg-(--color-action-hover)", "Enregistrer");
+    const save = el("button", "inline-flex min-h-12 items-center justify-center bg-(--color-action) px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-accent) hover:bg-(--color-action-hover)", "Enregistrer");
     save.type = "submit";
     const feedback = el("p", "text-sm text-(--color-paper)/70 md:col-span-3");
     feedback.setAttribute("role", "status");
@@ -304,7 +304,7 @@ export function initAdminInquiries() {
     // Actions
     const actions = el("div", "mt-12 flex flex-wrap gap-6 border-t border-(--color-line) pt-6");
     if (s("notify_status") !== "sent") {
-      const retry = el("button", "label-tracked min-h-10 text-(--color-gold)", "Relancer la notification e-mail");
+      const retry = el("button", "label-tracked min-h-10 text-(--color-accent)", "Relancer la notification e-mail");
       retry.type = "button";
       retry.addEventListener("click", async () => {
         const r = await fetch(`/api/admin/inquiries/${id}`, { method: "POST" });

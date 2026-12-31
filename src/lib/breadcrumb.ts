@@ -3,19 +3,17 @@ import { useTranslations, localizedPath, type Lang, type UiKey } from "../i18n/u
 import { keyFor } from "../i18n/routes";
 
 const LABELS: Record<string, UiKey> = {
+  "/expertises": "nav.services",
+  "/programmes": "nav.programmes",
+  "/impact": "nav.impact",
   "/talents": "nav.talent",
   "/projets": "nav.selectedwork",
   "/opportunites": "nav.opportunities",
-  "/organisations": "nav.organisations",
   "/journal": "nav.journal",
   "/a-propos": "nav.about",
   "/contact": "nav.contact",
   "/showroom": "nav.showroom",
   "/candidater": "nav.join",
-  "/commencer": "nav.start",
-  "/commencer/projet": "nav.project",
-  "/commencer/opportunite": "nav.opportunity",
-  "/commencer/organisation": "nav.organisation",
   "/mentions-legales": "footer.mentions",
   "/politique-de-confidentialite": "footer.privacy",
 };

@@ -42,7 +42,9 @@ export function initNav() {
   };
   new ResizeObserver(([entry]) => {
     height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
-    document.documentElement.style.setProperty("--header-h", `${height}px`);
+    // La feuille de style donne déjà la bonne valeur : ne la réécrire que si elle diffère, sinon tout le document est recalculé.
+    const root = document.documentElement;
+    if (parseFloat(getComputedStyle(root).getPropertyValue("--header-h")) !== height) root.style.setProperty("--header-h", `${height}px`);
     watchSurfaces();
   }).observe(header);
   let viewport = window.innerHeight;
@@ -74,7 +76,7 @@ export function initNav() {
     if ((event.target as Element).closest("a")) setOpen(false);
   });
   // Écran élargi menu ouvert : la barre complète prend le relais, la page ne doit pas rester figée.
-  window.matchMedia("(min-width: 1200px)").addEventListener("change", (event) => {
+  window.matchMedia("(min-width: 1280px)").addEventListener("change", (event) => {
     if (event.matches && isOpen && !("reduit" in header.dataset)) setOpen(false);
   });
 

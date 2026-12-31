@@ -66,8 +66,8 @@ export class GroundedModel implements ModelProvider {
 
     if (i.skill === "assistant_meta") {
       parts.push(fr
-        ? "Je suis MALYA, l'intelligence de WEBLACK. Je peux présenter le hub et sa méthode, vous orienter vers le réseau de talents, un projet ou une collaboration, expliquer les opportunités publiées et vous aider à construire un brief de projet. Mes limites : je suis une IA, je ne recherche pas sur internet, je ne consulte que ma base documentaire (chaque information est datée, sourcée et classée par fiabilité) et je n'envoie jamais rien sans votre validation explicite."
-        : "I am MALYA, WEBLACK's intelligence. I can introduce the hub and its method, point you to the talent network, a project or a collaboration, explain the published opportunities and help you build a project brief. My limits: I am an AI, I do not search the internet, I only use my documentary base (every item is dated, sourced and graded by reliability) and I never send anything without your explicit confirmation.");
+        ? "Je suis MALYA, l'intelligence de WEBLACK. Je peux présenter WEBLACK, ses programmes et sa méthode, vous orienter vers un partenariat ou le registre de talents, expliquer les opportunités publiées et vous aider à construire un brief de projet. Mes limites : je suis une IA, je ne recherche pas sur internet, je ne consulte que ma base documentaire (chaque information est datée, sourcée et classée par fiabilité) et je n'envoie jamais rien sans votre validation explicite."
+        : "I am MALYA, WEBLACK's intelligence. I can introduce WEBLACK, its programmes and its method, point you to a partnership or the talent register, explain the published opportunities and help you build a project brief. My limits: I am an AI, I do not search the internet, I only use my documentary base (every item is dated, sourced and graded by reliability) and I never send anything without your explicit confirmation.");
       return parts.join("\n\n");
     }
 

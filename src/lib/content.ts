@@ -103,23 +103,6 @@ export type JournalFormat =
   | "opinion"
   | "project-partnership";
 
-/**
- * Canonical editorial ordering for category tabs. Pages derive the actual
- * tab set from published articles (never show a tab with nothing behind
- * it) but sort it against this order for a stable, intentional sequence.
- */
-export const JOURNAL_CATEGORY_ORDER: JournalCategory[] = [
-  "news",
-  "fashion",
-  "designers",
-  "industry-perspectives",
-  "culture",
-  "interviews",
-  "insights",
-  "reports",
-  "projects",
-];
-
 export type TalentStatus = "draft" | "active" | "archived";
 
 export interface TalentData {

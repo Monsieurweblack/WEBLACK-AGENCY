@@ -1,0 +1,92 @@
+---
+import "../../styles/system.css";
+import { insecable } from "../../lib/offers";
+/** Étapes d'un vrai déroulé, reliées par un fil continu : horizontal sur grand écran, vertical sinon. */
+interface Props {
+  items: readonly { title: string; body: string; when?: string; output?: string }[];
+  niveau?: "h3" | "h4";
+}
+const { items, niveau: Titre = "h3" } = Astro.props;
+---
+
+<ol class="fil" style={`--n:${items.length}`}>
+  {
+    items.map((item) => (
+      <li>
+        {item.when && <p class="quand">{item.when}</p>}
+        <Titre class="t-titre-4">{insecable(item.title)}</Titre>
+        <p class="t-doux">{insecable(item.body)}</p>
+        {item.output && <p class="sortie">{insecable(item.output)}</p>}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .fil {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    padding: 2rem 1.5rem 0 0;
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--accent);
+  }
+  li::after {
+    content: "";
+    position: absolute;
+    top: -0.3125rem;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  li:last-child::before {
+    right: auto;
+    width: 0.75rem;
+  }
+  p {
+    margin: 0.6rem 0 0;
+  }
+  .quand {
+    margin: 0 0 0.4rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .sortie {
+    font-weight: 600;
+  }
+  @media (max-width: 1100px) {
+    .fil {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 44rem;
+    }
+    li {
+      padding: 0 0 2rem 2.25rem;
+    }
+    li::before {
+      inset: 0.6rem auto -0.6rem 0.3125rem;
+      width: 2px;
+      height: auto;
+    }
+    li::after {
+      top: 0.5rem;
+    }
+    li:last-child {
+      padding-bottom: 0;
+    }
+    li:last-child::before {
+      display: none;
+    }
+  }
+</style>

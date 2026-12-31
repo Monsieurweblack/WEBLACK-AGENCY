@@ -181,7 +181,7 @@ export function initAdminCandidatures() {
     };
     if (data.ok && data.selfTest) {
       const t = data.selfTest;
-      driveSelfTestResult.innerHTML = `Test d'archivage réussi : <strong>${escapeHtml(t.fileName)}</strong> (${t.sizeBytes} octets) créé, relu, retrouvé par sa propriété technique, aucun lien public — ${escapeHtml(new Date(t.verifiedAt).toLocaleString("fr-FR"))}. <a href="${escapeHtml(t.folderUrl)}" target="_blank" rel="noopener noreferrer" class="text-(--color-gold) underline">Ouvrir le dossier de test</a>`;
+      driveSelfTestResult.innerHTML = `Test d'archivage réussi : <strong>${escapeHtml(t.fileName)}</strong> (${t.sizeBytes} octets) créé, relu, retrouvé par sa propriété technique, aucun lien public — ${escapeHtml(new Date(t.verifiedAt).toLocaleString("fr-FR"))}. <a href="${escapeHtml(t.folderUrl)}" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) underline">Ouvrir le dossier de test</a>`;
     } else {
       driveSelfTestResult.textContent = `Test d'archivage en échec : ${data.code ?? data.reason ?? "erreur"}`;
     }
@@ -206,17 +206,17 @@ export function initAdminCandidatures() {
   function driveHtml(drive: DriveInfo | null): string {
     if (!drive) return "";
     const parts = [
-      `<span class="text-(--color-gold)">${escapeHtml(DRIVE_STATUS_LABELS[drive.status] ?? drive.status)}</span>`,
+      `<span class="text-(--color-accent)">${escapeHtml(DRIVE_STATUS_LABELS[drive.status] ?? drive.status)}</span>`,
       drive.status === "synced" ? `${drive.files} fichier(s) vérifié(s)` : `${drive.attempts} tentative(s)`,
       drive.lastSyncedAt ? `le ${escapeHtml(new Date(drive.lastSyncedAt).toLocaleString("fr-FR"))}` : "",
       drive.lastError ? `motif : ${escapeHtml(drive.lastError)}` : "",
     ].filter(Boolean);
     // Lien privé : présent uniquement dans la réponse authentifiée de l'API, ouvert avec le compte Google propriétaire.
     const link = drive.folderUrl
-      ? ` · <a href="${escapeHtml(drive.folderUrl)}" target="_blank" rel="noopener noreferrer" class="text-(--color-gold) underline">Ouvrir le dossier Drive</a>`
+      ? ` · <a href="${escapeHtml(drive.folderUrl)}" target="_blank" rel="noopener noreferrer" class="text-(--color-accent) underline">Ouvrir le dossier Drive</a>`
       : "";
-    const retry = drive.status === "synced" ? "" : ` · <button id="drive-retry-one" class="text-(--color-gold) underline">Relancer l'archivage</button>`;
-    return `<div class="mt-8"><h3 class="label-tracked text-(--color-gold)">Archive Google Drive</h3><p class="mt-3 text-sm text-(--color-paper)">${parts.join(" — ")}${link}${retry}</p></div>`;
+    const retry = drive.status === "synced" ? "" : ` · <button id="drive-retry-one" class="text-(--color-accent) underline">Relancer l'archivage</button>`;
+    return `<div class="mt-8"><h3 class="label-tracked text-(--color-accent)">Archive Google Drive</h3><p class="mt-3 text-sm text-(--color-paper)">${parts.join(" — ")}${link}${retry}</p></div>`;
   }
 
   // --- Suivi des e-mails ------------------------------------------------------
@@ -323,7 +323,7 @@ export function initAdminCandidatures() {
   }
 
   function filterClass(active: boolean): string {
-    return `label-tracked border-b px-1 py-2 ${active ? "border-(--color-gold) text-(--color-gold)" : "border-transparent text-(--color-paper)/50 hover:text-(--color-paper)"}`;
+    return `label-tracked border-b px-1 py-2 ${active ? "border-(--color-accent) text-(--color-accent)" : "border-transparent text-(--color-paper)/50 hover:text-(--color-paper)"}`;
   }
 
   function statusLabel(value: string): string {
@@ -358,11 +358,11 @@ export function initAdminCandidatures() {
       item.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p class="text-(--color-paper)">${escapeHtml(app.first_name)} ${escapeHtml(app.last_name)} ${app.is_minor ? "<span class=\"text-xs text-(--color-gold)\">(mineur·e)</span>" : ""}</p>
+            <p class="text-(--color-paper)">${escapeHtml(app.first_name)} ${escapeHtml(app.last_name)} ${app.is_minor ? "<span class=\"text-xs text-(--color-accent)\">(mineur·e)</span>" : ""}</p>
             <p class="text-sm text-(--color-paper)/50">${escapeHtml(app.city)}, ${escapeHtml(formatApplicationField("country", app.country, translate))} — ${escapeHtml(formatApplicationField(app.talent_category ? "talent_category" : "experience_level", app.talent_category ?? app.experience_level, translate))}</p>
           </div>
           <div class="text-right">
-            <p class="label-tracked text-(--color-gold)">${statusLabel(app.status)}</p>
+            <p class="label-tracked text-(--color-accent)">${statusLabel(app.status)}</p>
             <p class="text-xs text-(--color-paper)/40">${new Date(app.created_at).toLocaleDateString("fr-FR")}</p>
           </div>
         </div>
@@ -407,10 +407,10 @@ export function initAdminCandidatures() {
       .map((e) => {
         const when = e.sent_at ? ` le ${new Date(e.sent_at).toLocaleString("fr-FR")}` : "";
         const detail = e.status === "sent" ? when : ` — ${e.attempts} tentative(s)${e.last_error ? `, motif : ${e.last_error}` : ""}`;
-        return `<li class="text-(--color-paper)">${escapeHtml(EMAIL_KIND_LABELS[e.kind] ?? e.kind)} : <span class="text-(--color-gold)">${escapeHtml(EMAIL_STATUS_LABELS[e.status] ?? e.status)}</span>${escapeHtml(detail)}</li>`;
+        return `<li class="text-(--color-paper)">${escapeHtml(EMAIL_KIND_LABELS[e.kind] ?? e.kind)} : <span class="text-(--color-accent)">${escapeHtml(EMAIL_STATUS_LABELS[e.status] ?? e.status)}</span>${escapeHtml(detail)}</li>`;
       })
       .join("");
-    return `<div class="mt-8"><h3 class="label-tracked text-(--color-gold)">E-mails</h3><ul class="mt-3 space-y-1 text-sm">${rows}</ul></div>`;
+    return `<div class="mt-8"><h3 class="label-tracked text-(--color-accent)">E-mails</h3><ul class="mt-3 space-y-1 text-sm">${rows}</ul></div>`;
   }
 
   // Les colonnes des premiers dossiers (missions, compétences, formations,
@@ -500,7 +500,7 @@ export function initAdminCandidatures() {
           })
           .join("")
       : `<li class="text-(--color-paper)/50">Aucune étape enregistrée depuis la mise en place de l'historique.</li>`;
-    return `<div class="mt-8"><h3 class="label-tracked text-(--color-gold)">Historique</h3><ul class="mt-3 space-y-2 text-sm">${items}</ul></div>`;
+    return `<div class="mt-8"><h3 class="label-tracked text-(--color-accent)">Historique</h3><ul class="mt-3 space-y-2 text-sm">${items}</ul></div>`;
   }
 
   function renderDetail(id: string, application: ApplicationDetail, photos: PhotoRef[], emails: EmailRow[], drive: DriveInfo | null, events: HistoryEvent[]) {
@@ -510,14 +510,14 @@ export function initAdminCandidatures() {
         .filter(([, text]) => text !== "")
         .map(([label, text]) => `<div><dt class="label-tracked text-(--color-paper)/40">${label}</dt><dd class="mt-1 break-words text-(--color-paper)">${escapeHtml(text)}</dd></div>`)
         .join("");
-      return rows ? `<div class="mt-8"><h3 class="label-tracked text-(--color-gold)">${group.title}</h3><dl class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">${rows}</dl></div>` : "";
+      return rows ? `<div class="mt-8"><h3 class="label-tracked text-(--color-accent)">${group.title}</h3><dl class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">${rows}</dl></div>` : "";
     }).join("");
 
     let projects = "";
     try {
       const parsed = application.projects_json ? (JSON.parse(String(application.projects_json)) as { name: string; role: string; year: string }[]) : [];
       if (parsed.length > 0) {
-        projects = `<div class="mt-8"><h3 class="label-tracked text-(--color-gold)">Projets</h3><ul class="mt-3 space-y-2">${parsed.map((p) => `<li class="text-(--color-paper)">${escapeHtml(p.name)} — ${escapeHtml(p.role)} (${escapeHtml(p.year)})</li>`).join("")}</ul></div>`;
+        projects = `<div class="mt-8"><h3 class="label-tracked text-(--color-accent)">Projets</h3><ul class="mt-3 space-y-2">${parsed.map((p) => `<li class="text-(--color-paper)">${escapeHtml(p.name)} — ${escapeHtml(p.role)} (${escapeHtml(p.year)})</li>`).join("")}</ul></div>`;
       }
     } catch {
       // projects_json mal formé : on l'ignore plutôt que de casser l'affichage du reste du dossier.
@@ -525,7 +525,7 @@ export function initAdminCandidatures() {
 
     const photosHtml =
       photos.length > 0
-        ? `<div class="mt-8"><h3 class="label-tracked text-(--color-gold)">Photos</h3><div class="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3">${photos
+        ? `<div class="mt-8"><h3 class="label-tracked text-(--color-accent)">Photos</h3><div class="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3">${photos
             .map((p) => `<figure><img src="${p.url}" alt="${escapeHtml(p.role)}" class="aspect-[3/4] w-full border border-(--color-line) object-cover" loading="lazy" /><figcaption class="mt-1 text-xs text-(--color-paper)/50">${escapeHtml(p.role)}</figcaption></figure>`)
             .join("")}</div></div>`
         : "";
@@ -547,7 +547,7 @@ export function initAdminCandidatures() {
         <label class="label-tracked mt-4 block text-(--color-paper)/70">Notes internes</label>
         <textarea id="detail-notes" rows="4" class="form-input resize-none">${escapeHtml(String(application.notes ?? ""))}</textarea>
         <div class="mt-4 flex flex-wrap items-center gap-4">
-          <button id="save-detail" class="bg-(--color-action) px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-gold) hover:bg-(--color-action-hover)">Enregistrer</button>
+          <button id="save-detail" class="bg-(--color-action) px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-accent) hover:bg-(--color-action-hover)">Enregistrer</button>
           <span id="save-status" class="text-sm text-(--color-paper)/60"></span>
           <button id="delete-detail" class="ml-auto text-sm text-red-400 hover:text-red-300">Supprimer définitivement</button>
         </div>

@@ -57,22 +57,21 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         du visiteur. Les polices de caractères sont hébergées par le site lui-même.
       </p>
 
-      <h3>2.2 Projets, opportunités et demandes d’organisations</h3>
+      <h3>2.2 Demandes adressées par le formulaire de contact</h3>
       <p>
-        La page <a href={localizedPath(lang, "/commencer")}>Commencer</a> mène à trois formulaires. Tous recueillent : nom
-        et prénom, adresse e-mail, pays, description, et le canal d’origine de la visite (source de campagne ou site
-        référent, jamais d’identifiant personnel). S’y ajoutent, selon le parcours :
+        Le <a href={localizedPath(lang, "/contact")}>formulaire de contact</a> recueille : nom et prénom, adresse e-mail,
+        pays, message, et le canal d’origine de la visite (source de campagne ou site référent, jamais d’identifiant
+        personnel). S’y ajoutent, selon la nature de la demande :
       </p>
       <ul>
-        <li>projet : nature, disciplines, ville, état d’avancement, collaborateurs, lieux ou compétences recherchés, accompagnement souhaité, et, facultatifs, échéance, budget et liens ;</li>
-        <li>opportunité : type, disciplines, profils recherchés, lieu, date limite, conditions, organisation (facultative) et lien ;</li>
-        <li>organisation : nom de l’organisation, besoin, et, facultatifs, échéance, budget et référence d’une pièce du Showroom.</li>
+        <li>partenariat, commande de programme ou coopération : nom de l’organisation et, facultatifs, secteurs, zone d’intervention et échéance ;</li>
+        <li>candidature d’expert : domaine d’expertise et, facultatifs, organisation, secteurs, zone d’intervention, échéance et liens professionnels ;</li>
+        <li>demande générale : facultatifs, organisation, échéance et référence d’une pièce du Showroom ou d’un profil.</li>
       </ul>
       <p>
         Ces données sont enregistrées dans la base de données de WEBLACK chez Cloudflare ; l’équipe est prévenue par un
         e-mail et la personne reçoit un accusé de réception, tous deux envoyés via Resend. Finalités : étudier la demande,
-        répondre, rechercher des mises en relation utiles entre talents, projets et organisations, et préparer une
-        éventuelle collaboration. Une opportunité proposée n’est publiée qu’après examen par WEBLACK. Les coordonnées ne
+        répondre et préparer une éventuelle collaboration. Les coordonnées ne
         sont transmises à un tiers nommé qu’avec l’accord de la personne. Aucune de ces informations n’est transmise à
         Google Analytics.
       </p>
@@ -169,7 +168,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
           relation avec un tiers nommé ; obligation légale ou intérêt légitime pour la défense des droits.
         </li>
         <li>
-          Projets, opportunités et demandes d’organisations : mesures précontractuelles prises à votre demande ; intérêt
+          Demandes adressées par le formulaire de contact : mesures précontractuelles prises à votre demande ; intérêt
           légitime de WEBLACK à suivre ses échanges.
         </li>
         <li>Sécurité du site et prévention des abus : intérêt légitime de WEBLACK à protéger ses services.</li>
@@ -266,7 +265,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         <li>Lettre d’information : jusqu’à la désinscription.</li>
         <li>Messages envoyés à l’adresse de contact : le temps nécessaire au traitement de la demande.</li>
         <li>
-          Projets, opportunités et demandes d’organisations : trois ans au plus après le dernier échange, suppression automatique au-delà ;
+          Demandes adressées par le formulaire de contact : trois ans au plus après le dernier échange, suppression automatique au-delà ;
           l’équipe peut supprimer une demande plus tôt, notamment à votre demande.
         </li>
       </ul>

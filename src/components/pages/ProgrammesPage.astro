@@ -1,0 +1,113 @@
+---
+/** Programmes : notre manière de construire un programme, puis le modèle proposé. Aucun programme réalisé n'est annoncé. */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaContact from "../sections/CtaContact.astro";
+import ProgrammeCard from "../sections/ProgrammeCard.astro";
+import PageHead from "../system/PageHead.astro";
+import Section from "../system/Section.astro";
+import StepLine from "../system/StepLine.astro";
+import TextLink from "../system/TextLink.astro";
+import { localizedPath, type Lang } from "../../i18n/utils";
+import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { insecable } from "../../lib/offers";
+import { CYCLE } from "../../lib/programme";
+import { SERVICE_PHOTOS } from "../../lib/services";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fr = lang === "fr";
+const { alt, ...photo } = SERVICE_PHOTOS[1]!;
+const image = { ...photo, alt: alt[lang] };
+const l = fr
+  ? {
+      title: "Programmes pour les entreprises créatives",
+      description: "Comment WEBLACK construit ses programmes pour la mode, le design et l’artisanat, et le modèle de six mois proposé aux institutions partenaires.",
+      eyebrow: "Programmes",
+      h1: "Un parcours complet, du diagnostic au marché.",
+      lead: "Un programme relie des étapes trop souvent séparées : former, structurer, vendre et mesurer. Voici notre méthode et le modèle que nous proposons aux institutions.",
+      method: "Six étapes, un même fil.",
+      principles: "Ce que nous tenons pour acquis.",
+      principleItems: [
+        { title: "Partir de l’entreprise", body: "Le contenu répond à un diagnostic, non à un catalogue de formations." },
+        { title: "Choisir ouvertement", body: "Les critères de sélection sont publiés avant l’ouverture des candidatures." },
+        { title: "Mesurer dès le début", body: "Sans point de départ, aucun résultat ne peut être établi." },
+        { title: "Rendre compte", body: "Le partenaire reçoit aussi ce qui n’a pas fonctionné." },
+      ],
+      custom: "Un programme sur mesure.",
+      customText: "Le modèle ci-dessus est un point de départ. Un autre pays, un autre secteur ou une autre durée appellent un programme conçu pour eux.",
+      customLink: "Ingénierie de programmes",
+    }
+  : {
+      title: "Programmes for creative businesses",
+      description: "How WEBLACK builds programmes for fashion, design and craft, and the six-month model it proposes to partner institutions.",
+      eyebrow: "Programmes",
+      h1: "A complete pathway, from diagnosis to market.",
+      lead: "A programme joins steps that are too often kept apart: training, structuring, selling and measuring. Here is our method, and the model we propose to institutions.",
+      method: "Six stages, one thread.",
+      principles: "What we hold to.",
+      principleItems: [
+        { title: "Start from the business", body: "Content answers a diagnosis, not a training catalogue." },
+        { title: "Select openly", body: "Selection criteria are published before applications open." },
+        { title: "Measure from day one", body: "Without a baseline, no result can be established." },
+        { title: "Report in full", body: "The partner also hears about what did not work." },
+      ],
+      custom: "A programme made to measure.",
+      customText: "The model above is a starting point. Another country, sector or duration calls for a programme designed around it.",
+      customLink: "Programme Design & Engineering",
+    };
+---
+
+<BaseLayout lang={lang} title={l.title} description={l.description} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES }}>
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} image={image} />
+
+  <Section surface="lecture" id={fr ? "methode" : "method"}>
+    <h2 class="t-titre-2">{l.method}</h2>
+    <StepLine items={CYCLE[lang]} />
+  </Section>
+
+  <Section surface="fond" id="programme">
+    <ProgrammeCard lang={lang} />
+  </Section>
+
+  <Section surface="voisin" id={fr ? "principes" : "principles"}>
+    <h2 class="t-titre-2">{l.principles}</h2>
+    <ul>
+      {
+        l.principleItems.map((item) => (
+          <li>
+            <h3 class="t-titre-4">{item.title}</h3>
+            <p class="t-doux">{insecable(item.body)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section surface="lecture" id={fr ? "sur-mesure" : "bespoke"}>
+    <h2 class="t-titre-3">{l.custom}</h2>
+    <p class="t-appel">{insecable(l.customText)}</p>
+    <TextLink href={localizedPath(lang, "/expertises/ingenierie")}>{l.customLink}</TextLink>
+  </Section>
+
+  <CtaContact lang={lang} from="programmes" category="commission" label={fr ? "Commander un programme" : "Commission a programme"} />
+</BaseLayout>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li p {
+    margin: 0.6rem 0 0;
+  }
+  .t-appel {
+    max-width: 40rem;
+    margin: 1.25rem 0 1rem;
+  }
+</style>

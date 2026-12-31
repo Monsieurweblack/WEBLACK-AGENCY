@@ -34,7 +34,7 @@ const notAvailable = product.availability === "sold-out" || product.availability
   data-order={String(product.order)}
 >
   <div
-    class="nuit relative aspect-[4/5] overflow-hidden bg-(--color-ink-soft) transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-(--color-gold) group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-(--color-ink)"
+    class="nuit relative aspect-[4/5] overflow-hidden bg-(--color-ink-soft) transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-(--color-accent) group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-(--color-ink)"
   >
     <RemoteImage
       src={product.coverImage!.url}
@@ -54,8 +54,8 @@ const notAvailable = product.availability === "sold-out" || product.availability
     }
     <div class="absolute inset-0 bg-gradient-to-t from-(--color-ink) via-(--color-ink)/5 to-transparent"></div>
     <div class="absolute inset-x-0 bottom-0 p-5">
-      {product.collection && <p class="label-tracked text-(--color-gold)">{product.collection.name}</p>}
-      <h2 class="font-display mt-2 text-xl text-(--color-paper) transition-colors group-hover:text-(--color-gold)">{product.name}</h2>
+      {product.collection && <p class="label-tracked text-(--color-accent)">{product.collection.name}</p>}
+      <h2 class="font-display mt-2 text-xl text-(--color-paper) transition-colors group-hover:text-(--color-accent)">{product.name}</h2>
       <p class="mt-2 text-(--color-paper)/80">{priceLabel}</p>
     </div>
   </div>

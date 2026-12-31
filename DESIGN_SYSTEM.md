@@ -1,4 +1,6 @@
-# DESIGN_SYSTEM — WEBLACK 2027
+# DESIGN_SYSTEM — WEBLACK
+
+**Mise à jour du 31 décembre 2026 : opérateur de programmes.** Palette charbon, blanc chaud, terre d'ombre et un seul accent vert-de-gris ; l'or n'est plus une couleur d'interface. Il reste dans le sas d'entrée, isolé dans `src/styles/sas.css` et inchangé.
 
 Direction validée le 26 décembre 2026 : **une forme, trois ouvertures** (depuis le même jour : le W du logo, à la demande du fondateur, à la place du bloc). Ce document dit comment l'appliquer. Les valeurs font foi dans le code : `src/styles/system.css`.
 
@@ -10,26 +12,26 @@ Page interne `/apercu/systeme/`. Elle existe en développement (`npm run dev`), 
 
 Une section choisit une surface ; la surface fixe cinq rôles. Un composant emploie les rôles, jamais une couleur.
 
-Deux palettes : **sombre** (par défaut) et **claire** (« galerie », Polar Night et or du logo), choisie par le visiteur avec le bouton de l'en-tête et mémorisée (`localStorage`, `weblack-palette`). La palette active est posée sur `html[data-palette="claire"]` avant le premier affichage (`BaseLayout.astro`), le bouton est géré par `src/scripts/palette.ts`.
+Deux palettes : **sombre** (par défaut) et **claire** (les deux fonds courants s'inversent), choisie par le visiteur avec le bouton de l'en-tête et mémorisée (`localStorage`, `weblack-palette`). La palette active est posée sur `html[data-palette="claire"]` avant le premier affichage (`BaseLayout.astro`), le bouton est géré par `src/scripts/palette.ts`.
 
 | Surface | Usage | Palette sombre | Palette claire |
 |---|---|---|---|
-| `fond` | Fond courant, ouverture de page | `#0a0a0a` | `#fafaf8` |
-| `voisin` | Section voisine d'un fond | `#141412` | `#eceff2` |
-| `bandeau` | Bandeaux, barre légale | `#242321` | `#0b111c` |
-| `lecture` | Méthode, lecture, offres (toujours claire) | `#f8f6f1` | `#ffffff` |
-| `nuit` | Menu, images plein écran (toujours sombre) | `#0a0a0a` | `#0b111c` |
+| `fond` | Fond courant, ouverture de page | `#1c1c1a` | `#f6f4f0` |
+| `voisin` | Section voisine d'un fond | `#262623` | `#e9e6df` |
+| `bandeau` | Bandeaux, barre légale | `#3a322a` | `#3a322a` |
+| `lecture` | Méthode, lecture, offres (toujours claire) | `#f6f4f0` | `#ffffff` |
+| `nuit` | Menu, images plein écran (toujours sombre) | `#1c1c1a` | `#1c1c1a` |
 
 Rôles : `--surface`, `--text`, `--text-soft`, `--accent`, `--rule`. Un test calcule les contrastes depuis le fichier et échoue sous 4,5:1.
 
 - Texte secondaire : couleur pleine, pas de transparence.
-- Or : un usage majeur par écran. Palette sombre `#b8955f` ; palette claire, or du logo `#f0a800` en aplat, jamais en texte sur fond clair (l'accent y est le bleu `#2b4c70`).
-- Hors système (utilitaires), les `--color-*` de `base.css` sont des rôles : `ink` = fond, `paper` = texte, `gold` = accent, `action` = aplat des boutons. `.nuit` garde une zone sombre dans la palette claire, `.panneau-clair` une zone claire dans la palette sombre. Ne jamais écrire une couleur en dur dans un composant.
+- Accent : `#a3c9b7` sur fond sombre, `#1f5447` sur fond clair. Boutons, liens, repères de méthode ; jamais une grande surface décorative.
+- Hors système (utilitaires), les `--color-*` de `base.css` sont des rôles : `ink` = fond, `paper` = texte, `accent` = accent, `action` = aplat des boutons. `.nuit` garde une zone sombre dans la palette claire, `.panneau-clair` une zone claire dans la palette sombre. Ne jamais écrire une couleur en dur dans un composant.
 - Dark Earth `#2a211b` : réservé aux matières 3D, absent de l'interface.
 
 ## Typographie
 
-Fraunces (graisse 300) pour ce qui se regarde, Manrope pour ce qui se lit.
+Fraunces (graisse 400) pour ce qui se regarde, Manrope pour ce qui se lit.
 
 | Classe | Usage |
 |---|---|
@@ -45,7 +47,7 @@ Corps secondaire : 16 px au moins (`--text-sm`). Légendes : 13 px au moins (`--
 
 ## En-tête
 
-Palette sombre : noir, ou ivoire quand la barre passe sur une surface claire. Palette claire : toujours bleu nuit.
+Charbon, ou blanc chaud quand la barre passe sur une surface claire. Sept entrées et une seule action, « Échanger sur un partenariat ». Menu replié sous 1280 px.
 
 ## Sas d'entrée
 
@@ -69,7 +71,15 @@ Accueil seulement, une fois par session (`Gate.astro`, `scripts/gate.ts`). « WE
 | `PageHead` | Ouverture d'une page | Fil d'Ariane, un seul H1 |
 | `Breadcrumb` | Pages profondes | |
 | `MomentRow` | Ligne d'« En ce moment » | Étiquette « Organisé » ou « Repéré par WEBLACK » |
-| `PerspectiveLine` | Méthode en cinq étapes | Seule méthode affichée |
+| `PerspectiveLine` | Philosophie WEBLACK Perspective, en cinq idées | Page À propos |
+| `StepLine` | Déroulé d'un programme ou d'une évaluation | Ligne horizontale, verticale sur mobile |
+| `ServiceCards`, `ProgrammeCard`, `PartnershipModel`, `References` (`sections/`) | Blocs réutilisés entre pages | Textes dans `src/lib/services.ts` et `programme.ts` |
+
+## Images et mouvement
+
+- Photographies réelles des missions, avec légende (événement, ville). Pas de banque d'images illustrant l'Afrique, pas de motif décoratif, pas de logo tiers mis en avant.
+- Icônes : trait simple, seulement pour une commande (recherche, menu, réseaux). Jamais pour illustrer une idée.
+- Mouvement en CSS, bref, désactivé avec `prefers-reduced-motion`. Aucune vidéo automatique hors du sas.
 
 Le composant `Eyebrow` prévu dans l'architecture n'est pas créé : la direction rend ces petits labels exceptionnels, un composant les aurait rendus automatiques.
 

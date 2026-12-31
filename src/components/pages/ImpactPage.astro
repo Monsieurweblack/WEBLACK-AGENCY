@@ -1,0 +1,236 @@
+---
+/**
+ * Impact et analyses. Aucun programme n'a encore été réalisé sous ce modèle :
+ * la page explique la mesure, montre les missions documentées et les analyses
+ * publiées, et dit clairement qu'il n'y a pas de résultat à annoncer.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CardJournal from "../cards/CardJournal.astro";
+import CtaContact from "../sections/CtaContact.astro";
+import References from "../sections/References.astro";
+import PageHead from "../system/PageHead.astro";
+import Section from "../system/Section.astro";
+import StepLine from "../system/StepLine.astro";
+import TextLink from "../system/TextLink.astro";
+import { localizedPath, type Lang } from "../../i18n/utils";
+import { getEntriesByLang, sortByDateDesc } from "../../lib/content";
+import { insecable } from "../../lib/offers";
+import { RESULT_LEVELS } from "../../lib/programme";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fr = lang === "fr";
+const articles = sortByDateDesc(await getEntriesByLang("journal", lang)).slice(0, 3);
+const l = fr
+  ? {
+      title: "Impact et analyses : mesurer les programmes",
+      description: "Suivi, évaluation et indicateurs : comment WEBLACK mesure un programme pour les industries créatives, sans confondre réalisations, effets et impact.",
+      eyebrow: "Impact & analyses",
+      h1: "Dire ce qui a changé, et comment on le sait.",
+      lead: "Un programme se juge à ce qu’il laisse aux entreprises. Nous distinguons ce qui a été fait, ce qui a changé et ce qui dure.",
+      levels: "Trois niveaux de résultat.",
+      cycle: "Suivre, puis évaluer.",
+      cycleItems: [
+        { title: "Point de départ", body: "Mesurer la situation de chaque entreprise avant toute activité." },
+        { title: "Collecte régulière", body: "Relever les mêmes données, selon la même méthode, pendant le programme." },
+        { title: "Analyse", body: "Comparer, vérifier et chercher les autres explications possibles." },
+        { title: "Restitution", body: "Remettre au partenaire les résultats, leurs limites et les recommandations." },
+      ],
+      indicators: "Des indicateurs utiles à la décision.",
+      indicatorsText: "Ils sont choisis avec l’institution au lancement. Voici les domaines que nous proposons de suivre.",
+      indicatorItems: [
+        { title: "Gestion", body: "Comptes tenus, coûts connus, prix calculés." },
+        { title: "Compétences", body: "Savoir-faire acquis et réellement appliqués dans l’atelier." },
+        { title: "Production", body: "Régularité, qualité et respect des délais." },
+        { title: "Marché", body: "Contacts qualifiés, commandes et diversité des débouchés." },
+        { title: "Emploi", body: "Postes maintenus ou créés, conditions de travail." },
+        { title: "Équité", body: "Accès au programme selon le genre, le métier et le territoire." },
+      ],
+      status: "Où nous en sommes.",
+      statusText: [
+        "WEBLACK n’a pas encore de résultats de programme à publier. Notre modèle d’opérateur est récent et le programme que nous proposons n’a pas été réalisé.",
+        "Quand un programme aura été mené et évalué, cette page présentera ses données, sa méthode et ses limites, avec l’accord du partenaire.",
+      ],
+      references: "Ce qui est documenté aujourd’hui.",
+      referencesText: "Deux missions de conseil et de communication auprès d’événements de mode. Elles ne constituent pas des programmes et ne sont associées à aucun chiffre d’impact.",
+      insights: "Recherche et publications.",
+      insightsText: "Nos analyses de l’économie créative paraissent dans le Journal.",
+      insightsLink: "Toutes les publications",
+    }
+  : {
+      title: "Impact & Insights: measuring programmes",
+      description: "Monitoring, evaluation and indicators: how WEBLACK measures creative industry programmes while keeping outputs, outcomes and impact distinct.",
+      eyebrow: "Impact & Insights",
+      h1: "Saying what changed, and how we know.",
+      lead: "A programme is judged by what it leaves with businesses. We separate what was done, what changed and what lasts.",
+      levels: "Three levels of result.",
+      cycle: "Monitor, then evaluate.",
+      cycleItems: [
+        { title: "Baseline", body: "Measure each business’s position before any activity begins." },
+        { title: "Regular collection", body: "Record the same data in the same way throughout the programme." },
+        { title: "Analysis", body: "Compare, verify and look for other possible explanations." },
+        { title: "Reporting", body: "Give the partner the results, their limitations and recommendations." },
+      ],
+      indicators: "Indicators that inform decisions.",
+      indicatorsText: "They are chosen with the institution at launch. These are the areas we suggest tracking.",
+      indicatorItems: [
+        { title: "Management", body: "Accounts kept, costs known, prices calculated." },
+        { title: "Skills", body: "Abilities acquired and actually applied in the workshop." },
+        { title: "Production", body: "Consistency, quality and delivery on time." },
+        { title: "Market", body: "Qualified contacts, orders and range of outlets." },
+        { title: "Employment", body: "Jobs kept or created, and working conditions." },
+        { title: "Equity", body: "Access to the programme by gender, trade and territory." },
+      ],
+      status: "Where we stand.",
+      statusText: [
+        "WEBLACK does not yet have programme results to publish. Our operator model is recent, and the programme we propose has not been delivered.",
+        "Once a programme has been run and evaluated, this page will present its data, method and limitations, with the partner’s consent.",
+      ],
+      references: "What is documented today.",
+      referencesText: "Two advisory and communications assignments for fashion events. They are not programmes, and no impact figure is attached to them.",
+      insights: "Research and publications.",
+      insightsText: "Our analysis of the creative economy appears in the Journal.",
+      insightsLink: "All publications",
+    };
+---
+
+<BaseLayout lang={lang} title={l.title} description={l.description}>
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} />
+
+  <Section surface="lecture" id={fr ? "resultats" : "results"}>
+    <h2 class="t-titre-2">{l.levels}</h2>
+    <ol class="niveaux">
+      {
+        RESULT_LEVELS[lang].map((level) => (
+          <li>
+            <h3 class="t-titre-3">{level.title}</h3>
+            <p>{insecable(level.body)}</p>
+            <ul>{level.examples.map((example) => <li>{insecable(example)}</li>)}</ul>
+            <p class="t-doux">{level.when}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section surface="fond" id="evaluation">
+    <h2 class="t-titre-2">{l.cycle}</h2>
+    <StepLine items={l.cycleItems} />
+  </Section>
+
+  <Section surface="voisin" id={fr ? "indicateurs" : "indicators"}>
+    <h2 class="t-titre-2">{l.indicators}</h2>
+    <p class="t-appel t-doux chapo">{insecable(l.indicatorsText)}</p>
+    <dl>
+      {
+        l.indicatorItems.map((item) => (
+          <div>
+            <dt class="t-titre-4">{item.title}</dt>
+            <dd class="t-doux">{insecable(item.body)}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Section>
+
+  <Section surface="bandeau" id={fr ? "etat" : "status"}>
+    <h2 class="t-titre-2">{l.status}</h2>
+    {l.statusText.map((text) => <p class="t-appel chapo">{insecable(text)}</p>)}
+  </Section>
+
+  <Section surface="lecture" id="references">
+    <h2 class="t-titre-2">{l.references}</h2>
+    <p class="t-appel t-doux chapo">{insecable(l.referencesText)}</p>
+    <References lang={lang} />
+  </Section>
+
+  <Section surface="fond" id="publications">
+    <h2 class="t-titre-2">{l.insights}</h2>
+    <p class="t-appel t-doux chapo">{insecable(l.insightsText)}</p>
+    <div class="articles">{articles.map((article, index) => <CardJournal lang={lang} article={article} index={index} />)}</div>
+    <p class="suite"><TextLink href={localizedPath(lang, "/journal")}>{l.insightsLink}</TextLink></p>
+  </Section>
+
+  <CtaContact lang={lang} from="impact" approach />
+</BaseLayout>
+
+<style>
+  ol,
+  ul,
+  dl {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  dd {
+    margin: 0.4rem 0 0;
+  }
+  .chapo {
+    max-width: 42rem;
+    margin: 1.25rem 0 0;
+  }
+  .niveaux {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 1rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  /* Chaque niveau pose un pas de plus : la hauteur dit l'éloignement dans le temps. */
+  .niveaux > li {
+    padding: clamp(1.5rem, 2.5vw, 2.25rem);
+    background: color-mix(in srgb, var(--text) 6%, var(--surface));
+  }
+  .niveaux > li:nth-child(2) {
+    padding-bottom: clamp(3rem, 5vw, 5rem);
+  }
+  .niveaux > li:nth-child(3) {
+    padding-bottom: clamp(4.5rem, 8vw, 8rem);
+  }
+  .niveaux ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1.25rem 0;
+  }
+  .niveaux ul li {
+    padding-inline-start: 1.5rem;
+    background: linear-gradient(var(--accent), var(--accent)) 0 0.75em / 0.75rem 2px no-repeat;
+  }
+  .niveaux p {
+    margin: 0.75rem 0 0;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem clamp(1.5rem, 4vw, 4rem);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem clamp(1.25rem, 2.5vw, 2.5rem);
+    margin-top: 2.5rem;
+  }
+  .suite {
+    margin: 2rem 0 0;
+  }
+  @media (max-width: 860px) {
+    .niveaux,
+    .articles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .niveaux > li:nth-child(n) {
+      padding-bottom: 1.5rem;
+    }
+    dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 480px) {
+    dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

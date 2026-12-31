@@ -10,7 +10,8 @@ import { collectionSchema } from "../../../lib/structured-data";
 import { useTranslations, localizedPath, type UiKey } from "../../../i18n/utils";
 import { intlTagFor } from "../../../i18n/locales";
 import { readingTime } from "../../../lib/reading-time";
-import { getEntriesByLang, sortByDateDesc, JOURNAL_CATEGORY_ORDER } from "../../../lib/content";
+import { getEntriesByLang, sortByDateDesc } from "../../../lib/content";
+import { JOURNAL_THEMES, themeOf } from "../../../lib/journal-themes";
 
 const lang = "en" as const;
 const t = useTranslations(lang);
@@ -20,16 +21,14 @@ const featuredFirst = articles.find((a) => a.data.featured) ?? articles[0];
 const rest = articles.filter((a) => a !== featuredFirst);
 
 /** Sous ce nombre d'articles, la liste se lit d'un regard : pas de filtre. */
-const FILTERS_FROM = 9;
-const categories = JOURNAL_CATEGORY_ORDER.filter((category) =>
-  rest.some((article) => article.data.category === category),
-);
+const FILTERS_FROM = 4;
+const categories = JOURNAL_THEMES.filter((theme) => rest.some((article) => themeOf(article) === theme));
 
 const leadDate = featuredFirst
   ? featuredFirst.data.publishDate.toLocaleDateString(intlTagFor(lang), { day: "numeric", month: "long", year: "numeric" })
   : "";
 const leadCategoryLabel = featuredFirst
-  ? (t(`journal.category.${featuredFirst.data.category}` as UiKey) ?? featuredFirst.data.category)
+  ? t(`journal.theme.${themeOf(featuredFirst)}` as UiKey)
   : "";
 const collection = collectionSchema({
   lang,
@@ -66,15 +65,15 @@ const collection = collectionSchema({
               />
             </div>
             <div>
-              <p class="label-tracked label-tracked-dot text-(--color-gold)">{t("journal.featured.eyebrow")}</p>
+              <p class="label-tracked label-tracked-dot text-(--color-accent)">{t("journal.featured.eyebrow")}</p>
               <p class="label-tracked mt-4 text-(--color-paper)/70">
                 {leadCategoryLabel} · {leadDate} · {readingTime(featuredFirst.data.bodyHtml, lang)}
               </p>
-              <h2 class="font-display mt-4 text-3xl text-(--color-paper) transition-colors group-hover:text-(--color-gold) sm:text-4xl lg:text-5xl">
+              <h2 class="font-display mt-4 text-3xl text-(--color-paper) transition-colors group-hover:text-(--color-accent) sm:text-4xl lg:text-5xl">
                 {featuredFirst.data.title}
               </h2>
               <p class="mt-5 max-w-xl text-lg text-(--color-paper)/70">{featuredFirst.data.excerpt}</p>
-              <span class="label-tracked mt-6 inline-flex items-center gap-2 text-(--color-paper)/75 transition-colors group-hover:text-(--color-gold)">
+              <span class="label-tracked mt-6 inline-flex items-center gap-2 text-(--color-paper)/75 transition-colors group-hover:text-(--color-accent)">
                 {t("journal.readMore")} &rarr;
               </span>
             </div>
@@ -103,7 +102,7 @@ const collection = collectionSchema({
               type="button"
               data-filter="all"
               aria-current="true"
-              class="label-tracked shrink-0 border-b-2 border-(--color-gold) pb-4 text-(--color-gold)"
+              class="label-tracked shrink-0 border-b-2 border-(--color-accent) pb-4 text-(--color-accent)"
             >
               {t("journal.filter.all")}
             </button>
@@ -114,7 +113,7 @@ const collection = collectionSchema({
                 aria-current="false"
                 class="label-tracked shrink-0 border-b-2 border-transparent pb-4 text-(--color-paper)/70"
               >
-                {t(`journal.category.${category}` as UiKey) ?? category}
+                {t(`journal.theme.${category}` as UiKey)}
               </button>
             ))}
           </div>
@@ -131,7 +130,7 @@ const collection = collectionSchema({
             )}
             <div id="journal-grid" data-view-collection class="mt-6 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((article, i) => (
-              <div data-category={article.data.category} class:list={["min-w-0", i === 0 && "sm:col-span-2"]}>
+              <div data-category={themeOf(article)} class:list={["min-w-0", i === 0 && "sm:col-span-2"]}>
                 <CardJournal lang={lang} article={article} index={i} wide={i === 0} />
               </div>
             ))}
@@ -142,12 +141,12 @@ const collection = collectionSchema({
         ) : null
       }
       <p class="mt-14 border-t border-(--color-line) pt-6">
-        <a href={localizedPath(lang, "/journal/rss.xml")} class="inline-flex min-h-11 items-center text-(--color-paper)/75 underline underline-offset-4 hover:text-(--color-gold)">{t("footer.rss")}</a>
+        <a href={localizedPath(lang, "/journal/rss.xml")} class="inline-flex min-h-11 items-center text-(--color-paper)/75 underline underline-offset-4 hover:text-(--color-accent)">{t("footer.rss")}</a>
       </p>
     </div>
   </section>
 
-  <CtaContact lang={lang} from="journal" join />
+  <CtaContact lang={lang} from="journal" />
 </BaseLayout>
 
 <script>

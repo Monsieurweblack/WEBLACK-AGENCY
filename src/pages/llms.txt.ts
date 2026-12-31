@@ -20,6 +20,9 @@
  */
 import { getEntriesByLang, sortByDateDesc, getAllPublicAgendaEvents, getOpportunities } from "../lib/content";
 import { isClosed } from "../lib/opportunities";
+import { PROGRAMME } from "../lib/programme";
+import { SERVICES } from "../lib/services";
+import { localizedPath } from "../i18n/utils";
 
 const SITE = "https://weblack.fr";
 
@@ -62,23 +65,28 @@ export async function GET() {
 
   const body = `# WEBLACK
 
-> Hub indépendant de talents créatifs, fondé en 2010 par Deo-Gratias Kpodo.
-> WEBLACK repère des talents, les présente, les connecte entre eux et aux
-> organisations qui peuvent faire exister leurs projets, et les accompagne
-> jusqu’à la réalisation. Un réseau ouvert au monde entier.
+> Opérateur de programmes pour les industries créatives, structure indépendante
+> fondée en 2010 par Deo-Gratias Kpodo. WEBLACK conçoit, coordonne et met en
+> œuvre des programmes de développement pour la mode, le design et l’artisanat.
 
 Site bilingue : français à la racine (${SITE}/), anglais sous ${SITE}/en/.
 Les adresses sont en français sur le site français, en anglais sur le site anglais.
 
 ## Ce que fait WEBLACK
 
-- Repérer : une sélection curatée de talents créatifs, selon des critères
-  publiés. Candidature sans frais : [${SITE}/candidater/](${SITE}/candidater/)
-- Présenter : des profils publiés avec accord écrit, sur [Talents](${SITE}/talents/).
-- Connecter : des mises en relation qualifiées, dans un cadre écrit. Voir
-  [Opportunités](${SITE}/opportunites/).
-- Réaliser : direction créative, production, stratégie de marque,
-  partenariats, représentation. Voir [Pour les organisations](${SITE}/organisations/).
+${SERVICES.fr.map((service) => `- [${service.name}](${SITE}${localizedPath("fr", service.route)}) — ${service.summary}`).join("\n")}
+
+Clients : fondations privées, institutions culturelles, agences de coopération et
+de développement, organisations internationales, institutions publiques.
+Bénéficiaires : créateurs de mode, designers, marques émergentes, artisans,
+ateliers et PME créatives. Clients et bénéficiaires sont distincts.
+Zone : base en France ; Afrique de l’Ouest francophone, première région
+d’intervention. WEBLACK est une entreprise de services, ni une ONG, ni un
+distributeur de subventions.
+
+## Programme proposé
+
+- [${PROGRAMME.fr.name}](${SITE}/programmes/creative-enterprise-programme/) — ${PROGRAMME.fr.status}. ${PROGRAMME.fr.statusText}
 
 ## La méthode — WEBLACK Perspective
 
@@ -87,28 +95,32 @@ Opportunité (connecter), Impact (construire une pertinence durable).
 
 ## Pages principales
 
-- [À propos](${SITE}/a-propos/) — le hub, son ambition, sa méthode, les règles du réseau.
+- [À propos](${SITE}/a-propos/) — mission, vision, fonctionnement, réseau d’experts, direction.
 - [Deo-Gratias Kpodo](${SITE}/deo-gratias-kpodo/) — fondateur.
-- [Projets](${SITE}/projets/) — les projets documentés.
+- [Expertises](${SITE}/expertises/) — les quatre services et la méthode.
+- [Programmes](${SITE}/programmes/) — la méthode et le modèle proposé.
+- [Impact et analyses](${SITE}/impact/) — suivi et évaluation ; aucun résultat de programme publié à ce jour.
+- [Références](${SITE}/projets/) — missions de conseil et de communication documentées.
 - [Opportunités](${SITE}/opportunites/) — opportunités ouvertes et rendez-vous repérés.
-- [Pour les organisations](${SITE}/organisations/) — casting, production, conseil.
 - [Showroom](${SITE}/showroom/) — pièces de créateurs, sur demande.
-- [Journal](${SITE}/journal/) — récits, entretiens et analyses. Flux RSS : ${SITE}/journal/rss.xml
-- [Commencer](${SITE}/commencer/) — quatre parcours : talent, projet, opportunité, organisation.
+- [Journal](${SITE}/journal/) — analyses et reportages. Flux RSS : ${SITE}/journal/rss.xml
+- [Registre de talents](${SITE}/talents/) — activité secondaire, distincte des programmes.
 - [Candidater](${SITE}/candidater/) — candidature des talents, dès 18 ans.
-- [Contact](${SITE}/contact/) — e-mail, téléphone, WhatsApp.
+- [Contact](${SITE}/contact/) — partenariat, commande de programme, coopération, expertise, demande générale.
 - [Mentions légales](${SITE}/mentions-legales/)
 
-## Collaborations réelles et vérifiées
+## Références vérifiées
+
+Missions de conseil et de communication, antérieures au modèle d’opérateur :
 
 - ZÉ DÉFILÉ by WAXFASHION — Paris, 2023
 - Nuit du Textile Africain — Bamako, 2024
 
 ${section("Appels à candidatures en cours", opportunityLines)}
-${section("Projets documentés", workLines)}
+${section("Références documentées", workLines)}
 ${section("Articles du Journal", journalLines)}
 ${section("Rendez-vous", agendaLines)}
-${section("Talents du réseau", talentLines)}
+${section("Registre de talents", talentLines)}
 ## Notes
 
 - Tout le contenu est statique et lisible sans JavaScript.

@@ -27,9 +27,10 @@
  * et la séquence de fin de CDATA est neutralisée au cas où un contenu la
  * contienne.
  */
-import type { Lang } from "../i18n/utils";
+import { useTranslations, type Lang, type UiKey } from "../i18n/utils";
 import { LOCALES } from "../i18n/locales";
 import type { JournalEntry } from "./content";
+import { themeOf } from "./journal-themes";
 
 const SITE = "https://weblack.fr";
 
@@ -47,6 +48,7 @@ function cdata(value: string): string {
 }
 
 export function journalRss(entries: JournalEntry[], lang: Lang, title: string, description: string): string {
+  const t = useTranslations(lang);
   const prefix = lang === "fr" ? "" : `/${lang}`;
   const feedUrl = `${SITE}${prefix}/journal/rss.xml`;
   const channelUrl = `${SITE}${prefix}/journal/`;
@@ -65,7 +67,7 @@ export function journalRss(entries: JournalEntry[], lang: Lang, title: string, d
       <guid isPermaLink="true">${xmlEscape(url)}</guid>
       <pubDate>${d.publishDate.toUTCString()}</pubDate>
       <description>${cdata(d.excerpt)}</description>
-      <category>${xmlEscape(d.category)}</category>${d.author ? `\n      <dc:creator>${cdata(d.author)}</dc:creator>` : ""}
+      <category>${xmlEscape(t(`journal.theme.${themeOf(entry)}` as UiKey))}</category>${d.author ? `\n      <dc:creator>${cdata(d.author)}</dc:creator>` : ""}
       <media:content url="${xmlEscape(image)}" medium="image" />
       <content:encoded>${cdata(d.bodyHtml)}</content:encoded>
     </item>`;

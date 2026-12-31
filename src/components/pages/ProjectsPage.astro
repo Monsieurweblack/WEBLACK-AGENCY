@@ -11,7 +11,7 @@ import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
 import { collectionSchema } from "../../lib/structured-data";
 import { getBoutiqueSettings, getEntriesByLang, sortByDateDesc } from "../../lib/content";
 import { PROJECT_ORDER, projectPhoto } from "../../lib/projects";
-import { insecable, startPath } from "../../lib/offers";
+import { insecable } from "../../lib/offers";
 
 interface Props {
   lang: Lang;
@@ -25,29 +25,29 @@ const work = sortByDateDesc(entries).sort((a, b) => rank(a.data.slug) - rank(b.d
 const seeking = work.filter((entry) => entry.data.openCall);
 const l = fr
   ? {
-      title: "Projets réalisés et connexions",
-      description: "Projets documentés par WEBLACK : contexte, organisations connectées, rôle exact, livrables et retombées. ZÉ DÉFILÉ à Paris, Nuit du Textile Africain à Bamako.",
-      eyebrow: "Projets",
-      h1: "Ce que les connexions font exister.",
-      lead: "Chaque projet est documenté : contexte, personnes et organisations connectées, rôle de WEBLACK, livrables, retombées. Ce qui a été fait, ce que cela a produit — rien de plus, rien de moins.",
+      title: "Références : missions documentées",
+      description: "Missions de conseil et de communication menées par WEBLACK : contexte, rôle exact et livrables. ZÉ DÉFILÉ à Paris, Nuit du Textile Africain à Bamako.",
+      eyebrow: "Références",
+      h1: "Des missions documentées, un rôle précis.",
+      lead: "Ces missions de conseil et de communication précèdent notre modèle d’opérateur de programmes. Pour chacune : le contexte, le rôle exact de WEBLACK et ce qui a été livré.",
       seeking: "Projets qui cherchent des collaborateurs.",
       until: "Jusqu’au",
       join: "Proposer sa collaboration",
-      partners: "Les organisations derrière ces projets.",
+      partners: "Les organisations concernées.",
       showroom: "Des pièces de créateurs, sur demande",
       showroomText: "Le Showroom présente des pièces avec leur contexte. Prix et disponibilité sur demande.",
       showroomLink: "Voir le Showroom",
     }
   : {
-      title: "Completed projects and connections",
-      description: "Projects documented by WEBLACK: context, organisations connected, exact role, deliverables and outcomes. ZÉ DÉFILÉ in Paris, Nuit du Textile Africain in Bamako.",
-      eyebrow: "Projects",
-      h1: "What connections bring to life.",
-      lead: "Each project is documented: context, people and organisations connected, WEBLACK’s role, deliverables, outcomes. What was done and what it produced — nothing more, nothing less.",
+      title: "References: documented assignments",
+      description: "Advisory and communications assignments carried out by WEBLACK: context, exact role and deliverables. ZÉ DÉFILÉ in Paris, Nuit du Textile Africain in Bamako.",
+      eyebrow: "References",
+      h1: "Documented assignments, a precise role.",
+      lead: "These advisory and communications assignments predate our programme operator model. For each: the context, WEBLACK’s exact role and what was delivered.",
       seeking: "Projects looking for collaborators.",
       until: "Until",
       join: "Offer to collaborate",
-      partners: "The organisations behind these projects.",
+      partners: "The organisations concerned.",
       showroom: "Designers’ pieces, on request",
       showroomText: "The Showroom presents pieces with their context. Price and availability on request.",
       showroomLink: "See the Showroom",
@@ -81,7 +81,7 @@ const collection = collectionSchema({
               <div>
                 <p>{insecable(data.openCall!.text)}</p>
                 <p class="t-doux">{l.until} {new Date(`${data.openCall!.until}T12:00:00Z`).toLocaleDateString(fr ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
-                <TextLink href={startPath(lang, "talent")} aria-label={`${l.join}, ${data.title}`}>{l.join}</TextLink>
+                <TextLink href={localizedPath(lang, "/candidater")} aria-label={`${l.join}, ${data.title}`}>{l.join}</TextLink>
               </div>
             </li>
           ))}

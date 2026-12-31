@@ -1,0 +1,75 @@
+---
+import "../../styles/system.css";
+import Button from "../system/Button.astro";
+import { PROGRAMME } from "../../lib/programme";
+import { insecable } from "../../lib/offers";
+import { localizedPath, type Lang } from "../../i18n/utils";
+/** Le programme signature, toujours sous sa mention « modèle proposé ». */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = PROGRAMME[lang];
+---
+
+<div class="programme">
+  <div>
+    <p class="statut">{p.status}</p>
+    <h2 class="t-titre-2">{p.name}</h2>
+    <p class="t-appel">{insecable(p.subtitle)}</p>
+    <p class="t-doux">{insecable(p.statusText)}</p>
+    <Button href={localizedPath(lang, "/programmes/creative-enterprise-programme")}>{lang === "fr" ? "Voir le programme" : "View the programme"}</Button>
+  </div>
+  <dl>
+    {
+      p.facts.map((fact) => (
+        <div>
+          <dt>{fact.label}</dt>
+          <dd>{insecable(fact.value)}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<style>
+  .programme {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 3rem clamp(2rem, 7vw, 7rem);
+    align-items: end;
+  }
+  .statut {
+    display: inline-block;
+    margin: 0 0 1.5rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .t-appel {
+    max-width: 38rem;
+    margin: 1.5rem 0 0;
+  }
+  .t-doux {
+    max-width: 38rem;
+    margin: 1rem 0 2rem;
+  }
+  dl {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+  }
+  dt {
+    color: var(--text-soft);
+  }
+  dd {
+    margin: 0.15rem 0 0;
+    font: 400 var(--t-titre-4) / 1.35 var(--font-display);
+  }
+  @media (max-width: 900px) {
+    .programme {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

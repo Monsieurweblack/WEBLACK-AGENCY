@@ -6,44 +6,46 @@
  */
 :root {
   /* Matières. Seul endroit où une couleur s'écrit en clair. */
-  --fond: #0a0a0a;
-  --voisin: #141412;
-  --bandeau: #242321;
-  --lecture: #f8f6f1;
-  --nuit: #0a0a0a;
-  --encre: #0a0a0a;
-  --clair: #f8f6f1;
-  --gris-clair: #c4c0b8;
-  --gris-sombre: #4b4843;
-  --or: #b8955f;
-  --accent-clair: #7d5f34; /* accent lisible sur fond clair */
-  --filet-fond: #3a3835;
-  --filet-voisin: #3f3d39;
-  --filet-bandeau: #4b4843;
+  --fond: #1c1c1a; /* charbon */
+  --voisin: #262623;
+  --bandeau: #3a322a; /* terre d'ombre */
+  --lecture: #f6f4f0; /* blanc chaud */
+  --nuit: #1c1c1a;
+  --encre: #1c1c1a;
+  --gris-encre: #1c1c1a; /* l'encre, sous un nom qu'aucun composant ne redéfinit */
+  --clair: #f6f4f0;
+  --gris-clair: #c8c5be;
+  --gris-sombre: #55534e;
+  --accent-vif: #a3c9b7; /* vert-de-gris, sur fond sombre */
+  --accent-clair: #1f5447; /* le même, sur fond clair */
+  --filet-fond: #403f3b;
+  --filet-voisin: #4a4944;
+  --filet-bandeau: #5d5246;
+  --filet-lecture: #cdc8be;
 
   /* Échelle typographique */
   --t-monument: clamp(3.6rem, 8.6vw, 9.5rem);
   --t-division: clamp(4rem, 13.5vw, 15rem);
-  --t-titre-1: clamp(2.8rem, 5.6vw, 6.2rem);
-  --t-titre-2: clamp(2.4rem, 4.4vw, 4.8rem);
-  --t-titre-3: clamp(1.9rem, 2.9vw, 3.1rem);
-  --t-titre-4: clamp(1.5rem, 1.9vw, 2rem);
-  --t-titre-5: 1.25rem;
+  --t-titre-1: clamp(2.5rem, 5vw, 5.25rem);
+  --t-titre-2: clamp(2rem, 3.5vw, 3.6rem);
+  --t-titre-3: clamp(1.6rem, 2.3vw, 2.35rem);
+  --t-titre-4: clamp(1.25rem, 1.5vw, 1.45rem);
+  --t-titre-5: 1.125rem;
   --t-appel: 1.25rem;
   --t-texte: 1.0625rem;
   --t-cartel: 1rem; /* texte secondaire : jamais sous 16 px */
   --t-legende: 0.875rem; /* légendes et crédits : jamais sous 13 px */
-  --t-surtitre: 0.8125rem;
+  --t-surtitre: 0.9375rem;
 
   /* Espaces : marge de page, et trois densités de section. */
   --marge: clamp(1.25rem, 4.4vw, 5rem);
-  --e-vide: clamp(7rem, 13vw, 13rem);
-  --e-lecture: clamp(5rem, 10vw, 9rem);
+  --e-vide: clamp(6rem, 11vw, 11rem);
+  --e-lecture: clamp(4rem, 8vw, 7.5rem);
   --gouttiere: 2rem;
 
-  /* Bouton principal : aplat or, texte sombre, le même sur toutes les surfaces. */
-  --bouton-fond: var(--or);
-  --bouton-fond-survol: #d9bc86;
+  /* Bouton principal : aplat de l'accent, clair sur fond sombre, foncé sur fond clair (surface « lecture »). */
+  --bouton-fond: var(--accent-vif);
+  --bouton-fond-survol: #c2ddd0;
   --bouton-texte: var(--encre);
 
   --duree-reponse: 200ms;
@@ -60,28 +62,28 @@
   --surface: var(--fond);
   --text: var(--clair);
   --text-soft: var(--gris-clair);
-  --accent: var(--or);
+  --accent: var(--accent-vif);
   --rule: var(--filet-fond);
 }
 [data-surface="voisin"] {
   --surface: var(--voisin);
   --text: var(--clair);
   --text-soft: var(--gris-clair);
-  --accent: var(--or);
+  --accent: var(--accent-vif);
   --rule: var(--filet-voisin);
 }
 [data-surface="bandeau"] {
   --surface: var(--bandeau);
   --text: var(--clair);
   --text-soft: var(--gris-clair);
-  --accent: var(--or);
+  --accent: var(--accent-vif);
   --rule: var(--filet-bandeau);
 }
 [data-surface="nuit"] {
   --surface: var(--nuit);
   --text: var(--clair);
   --text-soft: var(--gris-clair);
-  --accent: var(--or);
+  --accent: var(--accent-vif);
   --rule: var(--filet-fond);
 }
 [data-surface="lecture"] {
@@ -89,31 +91,27 @@
   --text: var(--encre);
   --text-soft: var(--gris-sombre);
   --accent: var(--accent-clair);
-  --rule: var(--encre);
+  --rule: var(--filet-lecture);
+  --bouton-fond: var(--accent-clair);
+  --bouton-fond-survol: #153c33;
+  --bouton-texte: var(--clair);
 }
 
-/* Palette claire, choisie par le visiteur : autres matières, et le texte des deux fonds courants s'inverse. */
+/* Affichage clair, choisi par le visiteur : la même palette, où les deux fonds courants s'inversent. */
 :root[data-palette="claire"] {
-  --fond: #fafaf8;
-  --voisin: #eceff2;
-  --bandeau: #0b111c; /* Polar Night */
+  --fond: #f6f4f0;
+  --voisin: #e9e6df;
   --lecture: #ffffff;
-  --nuit: #0b111c;
-  --encre: #0b111c;
-  --clair: #f3f6f9;
-  --gris-clair: #b6c2cf;
-  --gris-sombre: #465260;
-  --or: #f0a800; /* or du logo */
-  --accent-clair: #2b4c70;
-  --filet-fond: #cdd3da;
-  --filet-voisin: #c0c8d1;
-  --filet-bandeau: #354155;
-  --bouton-fond-survol: #ffc64d;
+  --filet-fond: #cdc8be;
+  --filet-voisin: #bfb9ad;
 }
 [data-palette="claire"] :is([data-surface="fond"], [data-surface="voisin"]) {
   --text: var(--encre);
   --text-soft: var(--gris-sombre);
   --accent: var(--accent-clair);
+  --bouton-fond: var(--accent-clair);
+  --bouton-fond-survol: #153c33;
+  --bouton-texte: var(--clair);
 }
 [data-palette="claire"] [data-surface="nuit"] {
   --rule: var(--filet-bandeau);
@@ -128,25 +126,25 @@
 .t-titre-5 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 400;
   font-optical-sizing: auto;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 .t-monument { font-size: var(--t-monument); }
 .t-division { font-size: var(--t-division); letter-spacing: -0.05em; margin-inline-start: -0.04em; }
 .t-titre-1 { font-size: var(--t-titre-1); }
 .t-titre-2 { font-size: var(--t-titre-2); }
-.t-titre-3 { font-size: var(--t-titre-3); line-height: 1.08; }
-.t-titre-4 { font-size: var(--t-titre-4); line-height: 1.18; letter-spacing: -0.015em; }
-.t-titre-5 { font-size: var(--t-titre-5); font-weight: 400; line-height: 1.3; letter-spacing: -0.005em; }
+.t-titre-3 { font-size: var(--t-titre-3); line-height: 1.12; letter-spacing: -0.02em; }
+/* Les deux derniers niveaux passent en linéale : la structure se lit, le titre reste éditorial. */
+.t-titre-4 { font: 600 var(--t-titre-4) / 1.28 var(--font-sans); letter-spacing: -0.012em; }
+.t-titre-5 { font: 600 var(--t-titre-5) / 1.4 var(--font-sans); letter-spacing: -0.005em; }
 .t-surtitre {
   margin: 0 0 1.25rem;
   color: var(--accent);
   font: 600 var(--t-surtitre) / 1.5 var(--font-sans);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 .t-legende { font-size: var(--t-legende); line-height: 1.5; }
 .t-appel { font-size: var(--t-appel); line-height: 1.5; text-wrap: pretty; }

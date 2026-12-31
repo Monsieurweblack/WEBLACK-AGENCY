@@ -1,25 +1,26 @@
 ---
-/** Appel de fin de page : une action principale vers le parcours utile, une seconde au besoin. */
+/** Appel de fin de page : une action vers le formulaire, à la bonne catégorie ; une seconde au besoin. */
 import Section from "../system/Section.astro";
 import Button from "../system/Button.astro";
-import { useTranslations, type Lang } from "../../i18n/utils";
-import { insecable, startPath, type StartIntent, type StartParams } from "../../lib/offers";
+import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
+import { contactPath, insecable } from "../../lib/offers";
+import type { ContactCategory } from "../../../functions/lib/inquiryOptions.ts";
 
 interface Props {
   lang: Lang;
   title?: string;
   lead?: string;
-  intent?: Exclude<StartIntent, "talent">;
-  params?: StartParams;
-  /** Ajoute « Rejoindre le réseau » en action secondaire. */
-  join?: boolean;
+  label?: string;
+  category?: ContactCategory;
+  /** Ajoute « Découvrir notre approche » en action secondaire. */
+  approach?: boolean;
   from?: string;
 }
-const { lang, intent = "project", params, join = false, from, ...copy } = Astro.props;
+const { lang, category = "partnership", approach = false, from, ...copy } = Astro.props;
 const t = useTranslations(lang);
-const title = copy.title ?? (lang === "fr" ? "Un projet à réaliser ?" : "A project to make happen?");
-const lead = copy.lead ?? (lang === "fr" ? "Dites où il en est et ce qui lui manque. Une référence vous est attribuée dès l’envoi." : "Tell us where it stands and what it is missing. A reference is issued as soon as you send it.");
-const label = { project: t("nav.propose"), opportunity: t("nav.opportunity"), organisation: t("nav.organisation") }[intent];
+const fr = lang === "fr";
+const title = copy.title ?? (fr ? "Construire un programme ensemble." : "Let’s build a programme together.");
+const lead = copy.lead ?? (fr ? "Fondation, institution, agence de coopération : présentez-nous votre priorité. Nous étudions le cadre qui peut y répondre." : "Foundation, institution or development agency: tell us your priority. We will study the framework that could address it.");
 ---
 
 <Section surface="bandeau">
@@ -29,28 +30,35 @@ const label = { project: t("nav.propose"), opportunity: t("nav.opportunity"), or
       <p class="t-appel t-doux">{insecable(lead)}</p>
     </div>
     <p class="actions">
-      <Button href={startPath(lang, intent, { from, ...params })} data-cta-division={intent} data-cta-location="footer">{label}</Button>
-      {join && <Button href={startPath(lang, "talent")} variant="contour">{t("nav.join")}</Button>}
+      <Button href={contactPath(lang, { category, from })} data-cta-division={category} data-cta-location="footer">{copy.label ?? t("nav.partnership")}</Button>
+      {approach && <Button href={localizedPath(lang, "/expertises")} variant="contour">{fr ? "Découvrir notre approche" : "Explore our approach"}</Button>}
     </p>
   </div>
 </Section>
 
 <style>
   .appel {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) auto;
     align-items: end;
-    justify-content: space-between;
     gap: 2rem 4rem;
   }
+  .t-titre-2 {
+    max-width: 14em;
+  }
   .t-appel {
-    max-width: 34rem;
-    margin: 1rem 0 0;
+    max-width: 36rem;
+    margin: 1.25rem 0 0;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.9rem;
     margin: 0;
+  }
+  @media (max-width: 860px) {
+    .appel {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

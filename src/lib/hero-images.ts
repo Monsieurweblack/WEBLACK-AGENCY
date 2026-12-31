@@ -55,12 +55,4 @@ export const PAGE_IMAGES = {
     alt: { fr: "Mannequin en robe drapée sur le podium de ZÉ DÉFILÉ, devant le public.", en: "Model in a draped gown on the ZÉ DÉFILÉ runway, facing the audience." },
     legende: { fr: "ZÉ DÉFILÉ by WAXFASHION, Paris", en: "ZÉ DÉFILÉ by WAXFASHION, Paris" },
   },
-  organisations: {
-    src: "/photos/ze-defile-by-waxfashion-gallery-1.jpg",
-    width: 1068,
-    height: 1068,
-    position: "50% 50%",
-    alt: { fr: "Prise de parole sur la scène de ZÉ DÉFILÉ by WAXFASHION, sous un plafond fleuri.", en: "Address on the ZÉ DÉFILÉ by WAXFASHION stage, beneath a floral ceiling." },
-    legende: { fr: "ZÉ DÉFILÉ by WAXFASHION, Paris", en: "ZÉ DÉFILÉ by WAXFASHION, Paris" },
-  },
 } as const;

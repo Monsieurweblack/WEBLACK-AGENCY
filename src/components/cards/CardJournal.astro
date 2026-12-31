@@ -4,6 +4,7 @@ import { localizedPath, useTranslations, type Lang, type UiKey } from "../../i18
 import { intlTagFor } from "../../i18n/locales";
 import { readingTime } from "../../lib/reading-time";
 import type { JournalEntry } from "../../lib/content";
+import { themeOf } from "../../lib/journal-themes";
 
 interface Props {
   lang: Lang;
@@ -20,7 +21,7 @@ const date = article.data.publishDate.toLocaleDateString(intlTagFor(lang), {
   month: "long",
   year: "numeric",
 });
-const categoryLabel = t(`journal.category.${article.data.category}` as UiKey) ?? article.data.category;
+const categoryLabel = t(`journal.theme.${themeOf(article)}` as UiKey);
 ---
 
 <a
