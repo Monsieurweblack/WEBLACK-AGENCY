@@ -23,8 +23,10 @@ interface Props {
 const { lang } = Astro.props;
 const l =
   lang === "fr"
-    ? { label: "Entrée du site WEBLACK", sound: "Son d’ambiance", claim: "Là où le geste devient métier", enter: "Entrer" }
-    : { label: "WEBLACK site entrance", sound: "Ambient sound", claim: "Where gesture becomes craft", enter: "Enter" };
+    ? { label: "Entrée du site WEBLACK", sound: "Son d’ambiance", enter: "Entrer" }
+    : { label: "WEBLACK site entrance", sound: "Ambient sound", enter: "Enter" };
+/** Signature de la marque, en anglais dans les deux langues. */
+const claim = "Where Art and Culture Meet Luxury";
 const pieces = Object.values(TRACE).map((points) => `M${points.map((point) => point.join(" ")).join("L")}Z`);
 ---
 
@@ -69,7 +71,7 @@ const pieces = Object.values(TRACE).map((points) => `M${points.map((point) => po
     </div>
 
     <div class="seuil">
-      <p class="phrase">{l.claim}</p>
+      <p class="phrase" lang="en">{claim}</p>
       <button type="button" class="entrer" data-gate-enter>{l.enter}</button>
     </div>
   </div>
