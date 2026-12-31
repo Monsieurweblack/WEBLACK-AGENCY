@@ -1,6 +1,6 @@
 /**
  * Sas d'entrée de l'accueil (Gate.astro, qui l'ouvre avant le premier
- * affichage) : le son d'ambiance, puis la sortie. L'événement natif `close`
+ * affichage) : le film de fond, le son d'ambiance, puis la sortie. L'événement natif `close`
  * du dialogue est le signal de départ de l'accueil.
  */
 interface Ambiance {
@@ -63,6 +63,29 @@ export function initGate(): void {
   const gate = document.querySelector<HTMLDialogElement>("[data-gate]");
   if (!gate?.open) return gate?.remove();
 
+  // L'affiche suffit au premier affichage : le film ne part qu'une fois la page chargée.
+  const video = gate.querySelector<HTMLVideoElement>("[data-gate-video]");
+  const link = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const frugal = matchMedia("(prefers-reduced-motion: reduce)").matches || link?.saveData === true || /2g|3g/.test(link?.effectiveType ?? "");
+  const play = () => {
+    if (!video || !gate.open) return;
+    const files = matchMedia("(max-width: 900px)").matches ? video.dataset.petit : video.dataset.grand;
+    // WebM d'abord, MP4 en secours : le navigateur passe seul au suivant s'il ne sait pas lire le premier.
+    for (const src of files?.split(" ") ?? []) {
+      const source = document.createElement("source");
+      source.src = src;
+      source.type = src.endsWith(".webm") ? "video/webm" : "video/mp4";
+      video.append(source);
+    }
+    video.muted = true;
+    video.load();
+    video.play().catch(() => {}); // lecture refusée : l'affiche reste
+  };
+  if (!frugal) {
+    if (document.readyState === "complete") play();
+    else addEventListener("load", play, { once: true });
+  }
+
   const sound = gate.querySelector<HTMLButtonElement>("[data-gate-sound]");
   let ambiance: Ambiance | undefined;
   // Son indisponible : pas de réglage sans effet. La place reste, la composition ne bouge pas.
@@ -104,6 +127,7 @@ export function initGate(): void {
     sessionStorage.setItem("weblack-sas", "1"); // fermeture forcée par le navigateur (second Échap)
     document.removeEventListener("visibilitychange", hush);
     ambiance?.stop();
+    video?.pause();
     gate.remove();
   }, { once: true });
 }

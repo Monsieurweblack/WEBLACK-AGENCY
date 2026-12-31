@@ -1,7 +1,7 @@
 ---
 /**
- * Sas d'entrée de l'accueil, montré une fois par session : un mur noir mat,
- * le W du logo en métal brossé, le réglage du son et une seule action.
+ * Sas d'entrée de l'accueil, montré une fois par session : un film en
+ * fond, le W du logo en métal brossé, le réglage du son et une seule action.
  *
  * Un vrai <dialog> modal : focus retenu, page inerte derrière, Échap pour
  * entrer, et rien (consentement, lettre) ne passe au-dessus. Il est fermé
@@ -10,10 +10,14 @@
  * Le contenu de l'accueil reste entier dans le document derrière lui.
  *
  * Le W reprend les contours relevés sur le logo (scripts/core/trace.ts).
- * Le mur est une texture calculée, pas une photographie.
+ * Le film vient d'une banque d'images libre de droits, étalonné à la charte.
  */
 import "../../styles/system.css";
-import wall from "../../assets/sas/mur.avif?url";
+import poster from "../../assets/video/sas-poster.avif?url";
+import webm720 from "../../assets/video/sas-720.webm?url";
+import webm1080 from "../../assets/video/sas-1080.webm?url";
+import mp4720 from "../../assets/video/sas-720.mp4?url";
+import mp41080 from "../../assets/video/sas-1080.mp4?url";
 import { TRACE } from "../../scripts/core/trace";
 import type { Lang } from "../../i18n/utils";
 
@@ -31,7 +35,17 @@ const pieces = Object.values(TRACE).map((points) => `M${points.map((point) => po
 ---
 
 <dialog class="sas" data-gate data-surface="nuit" aria-label={l.label} tabindex="-1">
-  <div class="mur" data-gate-wall={wall}></div>
+  <video
+    muted
+    loop
+    playsinline
+    preload="none"
+    tabindex="-1"
+    aria-hidden="true"
+    data-gate-video
+    data-poster={poster}
+    data-petit={`${webm720} ${mp4720}`}
+    data-grand={`${webm1080} ${mp41080}`}></video>
   <div class="contenu">
     <button type="button" class="son" role="switch" aria-checked="false" aria-label={l.sound} data-gate-sound>
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
@@ -82,8 +96,8 @@ const pieces = Object.values(TRACE).map((points) => `M${points.map((point) => po
     try {
       var gate = document.querySelector("[data-gate]");
       if (sessionStorage.getItem("weblack-sas") || location.hash) return;
-      var wall = gate.querySelector("[data-gate-wall]");
-      wall.style.backgroundImage = 'url("' + wall.dataset.gateWall + '")';
+      var video = gate.querySelector("[data-gate-video]");
+      video.poster = video.dataset.poster;
       gate.showModal();
       gate.focus();
     } catch (e) {}
@@ -109,13 +123,18 @@ const pieces = Object.values(TRACE).map((points) => `M${points.map((point) => po
     overflow: hidden auto;
     outline: none;
   }
-  /* La lumière tombe au centre du mur et s'éteint avant les bords. */
-  .mur {
+  /* Assez présent pour se voir, assez sombre pour que la marque et le texte restent lisibles. */
+  video {
     position: fixed;
     inset: 0;
-    background: center / cover no-repeat;
-    opacity: 0.75;
-    mask-image: radial-gradient(75% 80% at 50% 42%, #000 0%, transparent 100%);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 66% 50%;
+    opacity: 0.5;
+  }
+  @media (max-aspect-ratio: 1) {
+    video { object-position: 77% 50%; }
   }
   .contenu {
     position: relative;
