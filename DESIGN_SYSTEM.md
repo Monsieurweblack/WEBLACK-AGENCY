@@ -47,6 +47,10 @@ Corps secondaire : 16 px au moins (`--text-sm`). Légendes : 13 px au moins (`--
 
 Palette sombre : noir, ou ivoire quand la barre passe sur une surface claire. Palette claire : toujours bleu nuit.
 
+## Sas d'entrée
+
+Accueil seulement, une fois par session (`Gate.astro`, `scripts/gate.ts`). « WEBLACK » seul, une phrase, une action. Pas de réglage du son tant que le site n'a pas d'audio.
+
 ## Espaces
 
 `densite="vide"` pour une phrase, `"lecture"` pour un contenu, `"plein"` pour une image bord à bord. Deux sections voisines n'ont jamais la même composition.

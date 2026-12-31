@@ -1,0 +1,123 @@
+---
+/**
+ * Sas d'entrée de l'accueil, montré une fois par session.
+ *
+ * Un vrai <dialog> modal : focus retenu, page inerte derrière, Échap pour
+ * entrer, et rien (consentement, lettre) ne passe au-dessus. Il est fermé
+ * dans le HTML et ouvert par le script en ligne ci-dessous : sans JavaScript,
+ * au rechargement ou sur un lien vers une ancre, il n'apparaît jamais.
+ * Le contenu de l'accueil reste entier dans le document derrière lui.
+ *
+ * Le film vient d'une banque d'images libre de droits, étalonné à la charte.
+ */
+import "../../styles/system.css";
+import { Image } from "astro:assets";
+import Button from "../system/Button.astro";
+import icon from "../../assets/logo/weblack-icon-gold-1024.png";
+import poster from "../../assets/video/sas-poster.avif?url";
+import webm720 from "../../assets/video/sas-720.webm?url";
+import webm1080 from "../../assets/video/sas-1080.webm?url";
+import mp4720 from "../../assets/video/sas-720.mp4?url";
+import mp41080 from "../../assets/video/sas-1080.mp4?url";
+import type { Lang } from "../../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const l =
+  lang === "fr"
+    ? { label: "Entrée du site WEBLACK", claim: "Là où le geste devient métier", enter: "Entrer" }
+    : { label: "WEBLACK site entrance", claim: "Where gesture becomes craft", enter: "Enter" };
+---
+
+<dialog class="sas" data-gate data-surface="nuit" aria-label={l.label}>
+  <video
+    muted
+    loop
+    playsinline
+    preload="none"
+    tabindex="-1"
+    aria-hidden="true"
+    data-gate-video
+    data-poster={poster}
+    data-webm-720={webm720}
+    data-webm-1080={webm1080}
+    data-mp4-720={mp4720}
+    data-mp4-1080={mp41080}></video>
+  <div class="contenu">
+    <Image src={icon} alt="" width={200} height={200} densities={[1, 2]} loading="lazy" />
+    <p class="nom">WEBLACK</p>
+    <p class="t-appel">{l.claim}</p>
+    <Button data-gate-enter autofocus>{l.enter}</Button>
+  </div>
+</dialog>
+{/* Avant le premier affichage de la suite. Stockage refusé : pas de sas, plutôt qu'un sas à chaque page. */}
+<script is:inline>
+  (function () {
+    try {
+      var gate = document.querySelector("[data-gate]");
+      if (sessionStorage.getItem("weblack-sas") || location.hash) return;
+      var video = gate.querySelector("video");
+      video.poster = video.dataset.poster;
+      gate.showModal();
+    } catch (e) {}
+  })();
+</script>
+
+<script>
+  import { initGate } from "../../scripts/gate";
+  initGate();
+</script>
+
+<style>
+  .sas {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--surface);
+    color: var(--text);
+    overflow: hidden auto;
+  }
+  video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 66% 50%;
+    opacity: 0.45;
+  }
+  .contenu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+  }
+  .contenu :global(img) {
+    width: clamp(4.5rem, 22vh, 12.5rem);
+    height: auto;
+  }
+  .nom {
+    margin: clamp(0.75rem, 3vh, 1.5rem) 0 0.75rem;
+    font: 300 var(--t-titre-2) / 1 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .contenu :global(.bouton) {
+    margin-top: clamp(1rem, 4.5vh, 2.5rem);
+  }
+  /* La page ne défile pas derrière le sas, et ne se décale pas quand il part. */
+  :global(html:has([data-gate][open])) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+    background-color: var(--nuit);
+  }
+</style>

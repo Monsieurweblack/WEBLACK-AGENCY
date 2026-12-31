@@ -5,6 +5,7 @@
  * final. Projets, portrait et actualités viennent de Sanity.
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Gate from "../sections/Gate.astro";
 import TalentsAppNotice from "../sections/TalentsAppNotice.astro";
 import LivePriority from "../sections/LivePriority.astro";
 import ProjectCase from "../sections/ProjectCase.astro";
@@ -124,6 +125,7 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
 ---
 
 <BaseLayout lang={lang} description={t("seo.default.description")} image={hero.src} imageAlt={heroAlt} lcpImage={{ src: hero.src, width: hero.width, sizes: hero.sizes }} footerLetter={false}>
+  <Gate lang={lang} />
   <section class="hero" data-surface="fond" data-section="promesse">
     <div class="promesse">
       <p class="t-surtitre">{l.eyebrow}</p>
@@ -246,7 +248,10 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
 
 <script>
   import { initHeroVideo } from "../../scripts/hero-video";
-  initHeroVideo();
+  // Pas de film derrière le sas : celui de l'accueil part quand il se ferme.
+  const gate = document.querySelector<HTMLDialogElement>("[data-gate]");
+  if (gate?.open) gate.addEventListener("close", initHeroVideo, { once: true });
+  else initHeroVideo();
   const list = document.querySelector("[data-open-list]");
   for (const row of list?.querySelectorAll<HTMLElement>("[data-deadline]") ?? []) if (Date.now() > Date.parse(row.dataset.deadline!)) row.remove();
   if (list && !list.children.length) {
