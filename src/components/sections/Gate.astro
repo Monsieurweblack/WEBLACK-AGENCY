@@ -1,6 +1,7 @@
 ---
 /**
- * Sas d'entrée de l'accueil, montré une fois par session.
+ * Sas d'entrée de l'accueil, montré une fois par session : un mur noir mat,
+ * le W du logo en métal brossé, le réglage du son et une seule action.
  *
  * Un vrai <dialog> modal : focus retenu, page inerte derrière, Échap pour
  * entrer, et rien (consentement, lettre) ne passe au-dessus. Il est fermé
@@ -8,17 +9,12 @@
  * au rechargement ou sur un lien vers une ancre, il n'apparaît jamais.
  * Le contenu de l'accueil reste entier dans le document derrière lui.
  *
- * Le film vient d'une banque d'images libre de droits, étalonné à la charte.
+ * Le W reprend les contours relevés sur le logo (scripts/core/trace.ts).
+ * Le mur est une texture calculée, pas une photographie.
  */
 import "../../styles/system.css";
-import { Image } from "astro:assets";
-import Button from "../system/Button.astro";
-import icon from "../../assets/logo/weblack-icon-gold-1024.png";
-import poster from "../../assets/video/sas-poster.avif?url";
-import webm720 from "../../assets/video/sas-720.webm?url";
-import webm1080 from "../../assets/video/sas-1080.webm?url";
-import mp4720 from "../../assets/video/sas-720.mp4?url";
-import mp41080 from "../../assets/video/sas-1080.mp4?url";
+import wall from "../../assets/sas/mur.avif?url";
+import { TRACE } from "../../scripts/core/trace";
 import type { Lang } from "../../i18n/utils";
 
 interface Props {
@@ -27,29 +23,55 @@ interface Props {
 const { lang } = Astro.props;
 const l =
   lang === "fr"
-    ? { label: "Entrée du site WEBLACK", claim: "Là où le geste devient métier", enter: "Entrer" }
-    : { label: "WEBLACK site entrance", claim: "Where gesture becomes craft", enter: "Enter" };
+    ? { label: "Entrée du site WEBLACK", sound: "Son d’ambiance", claim: "Là où le geste devient métier", enter: "Entrer" }
+    : { label: "WEBLACK site entrance", sound: "Ambient sound", claim: "Where gesture becomes craft", enter: "Enter" };
+const pieces = Object.values(TRACE).map((points) => `M${points.map((point) => point.join(" ")).join("L")}Z`);
 ---
 
-<dialog class="sas" data-gate data-surface="nuit" aria-label={l.label}>
-  <video
-    muted
-    loop
-    playsinline
-    preload="none"
-    tabindex="-1"
-    aria-hidden="true"
-    data-gate-video
-    data-poster={poster}
-    data-webm-720={webm720}
-    data-webm-1080={webm1080}
-    data-mp4-720={mp4720}
-    data-mp4-1080={mp41080}></video>
+<dialog class="sas" data-gate data-surface="nuit" aria-label={l.label} tabindex="-1">
+  <div class="mur" data-gate-wall={wall}></div>
   <div class="contenu">
-    <Image src={icon} alt="" width={200} height={200} densities={[1, 2]} loading="lazy" />
-    <p class="nom">WEBLACK</p>
-    <p class="t-appel">{l.claim}</p>
-    <Button data-gate-enter autofocus>{l.enter}</Button>
+    <button type="button" class="son" role="switch" aria-checked="false" aria-label={l.sound} data-gate-sound>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M3.5 9v6h4l5.5 4.5v-15L7.5 9z"></path>
+        <path class="ondes" d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.8a7.4 7.4 0 0 1 0 10.4"></path>
+      </svg>
+      <span class="pilule" aria-hidden="true"><span>ON</span><span>OFF</span></span>
+    </button>
+
+    <div class="marque">
+      <svg viewBox="66 20 940 908" aria-hidden="true">
+        <defs>
+          <linearGradient id="sas-metal" gradientUnits="userSpaceOnUse" x1="120" y1="80" x2="860" y2="900">
+            <stop class="clair" offset="0"></stop>
+            <stop class="franc" offset="0.3"></stop>
+            <stop class="clair" offset="0.5"></stop>
+            <stop class="sombre" offset="0.74"></stop>
+            <stop class="franc" offset="1"></stop>
+          </linearGradient>
+          <linearGradient id="sas-disque" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="currentColor" stop-opacity="0.12"></stop>
+            <stop offset="0.55" stop-color="currentColor" stop-opacity="0.02"></stop>
+            <stop offset="1" stop-color="currentColor" stop-opacity="0.07"></stop>
+          </linearGradient>
+          <linearGradient id="sas-lame">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
+            <stop offset="0.5" stop-color="#fff" stop-opacity="0.6"></stop>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+          </linearGradient>
+          <clipPath id="sas-w">{pieces.map((d) => <path d={d} />)}</clipPath>
+        </defs>
+        <circle cx="520" cy="474" r="443" fill="url(#sas-disque)" stroke="currentColor" stroke-opacity="0.28" stroke-width="2"></circle>
+        <g class="pieces" fill="url(#sas-metal)">{pieces.map((d) => <path d={d} />)}</g>
+        <g clip-path="url(#sas-w)"><rect class="lame" x="-420" y="0" width="300" height="1000" fill="url(#sas-lame)"></rect></g>
+      </svg>
+      <p class="nom">WEBLACK</p>
+    </div>
+
+    <div class="seuil">
+      <p class="phrase">{l.claim}</p>
+      <button type="button" class="entrer" data-gate-enter>{l.enter}</button>
+    </div>
   </div>
 </dialog>
 {/* Avant le premier affichage de la suite. Stockage refusé : pas de sas, plutôt qu'un sas à chaque page. */}
@@ -58,9 +80,10 @@ const l =
     try {
       var gate = document.querySelector("[data-gate]");
       if (sessionStorage.getItem("weblack-sas") || location.hash) return;
-      var video = gate.querySelector("video");
-      video.poster = video.dataset.poster;
+      var wall = gate.querySelector("[data-gate-wall]");
+      wall.style.backgroundImage = 'url("' + wall.dataset.gateWall + '")';
       gate.showModal();
+      gate.focus();
     } catch (e) {}
   })();
 </script>
@@ -82,38 +105,150 @@ const l =
     background-color: var(--surface);
     color: var(--text);
     overflow: hidden auto;
+    outline: none;
   }
-  video {
+  /* La lumière tombe au centre du mur et s'éteint avant les bords. */
+  .mur {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 66% 50%;
-    opacity: 0.45;
+    background: center / cover no-repeat;
+    opacity: 0.75;
+    mask-image: radial-gradient(75% 80% at 50% 42%, #000 0%, transparent 100%);
   }
   .contenu {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    gap: clamp(1rem, 3vh, 2rem);
     min-height: 100%;
-    padding: 1.25rem 1.5rem;
+    padding: clamp(1rem, 4.5vh, 2.75rem) 1.5rem clamp(1.25rem, 7vh, 4rem);
     text-align: center;
   }
-  .contenu :global(img) {
-    width: clamp(4.5rem, 22vh, 12.5rem);
+
+  .son {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    border: 0;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .ondes {
+    opacity: 0;
+    transition: opacity var(--duree-reponse) ease;
+  }
+  .son[aria-checked="true"] .ondes {
+    opacity: 1;
+  }
+  .pilule {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 5.875rem;
+    height: 2rem;
+    border: 1px solid color-mix(in srgb, var(--text) 65%, transparent);
+    border-radius: 999px;
+    font: 500 0.8125rem / 1 var(--font-sans);
+  }
+  .pilule::before {
+    content: "";
+    position: absolute;
+    inset: -1px -1px -1px 50%;
+    border-radius: 999px;
+    background-color: var(--text);
+    transition: translate 420ms var(--ease-signature);
+  }
+  .son[aria-checked="true"] .pilule::before {
+    translate: calc(-100% + 1px) 0;
+  }
+  .pilule span {
+    position: relative;
+    align-self: center;
+    transition: color var(--duree-reponse) ease;
+  }
+  .son[aria-checked="false"] .pilule span:last-child,
+  .son[aria-checked="true"] .pilule span:first-child {
+    color: var(--surface);
+  }
+
+  .marque {
+    align-self: center;
+  }
+  .marque svg {
+    display: block;
+    width: clamp(5.5rem, 27vh, 15rem);
     height: auto;
+    margin-inline: auto;
+    filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.65));
   }
+  .clair { stop-color: color-mix(in srgb, var(--accent) 55%, #fff); }
+  .franc { stop-color: var(--accent); }
+  .sombre { stop-color: color-mix(in srgb, var(--accent) 68%, #000); }
   .nom {
-    margin: clamp(0.75rem, 3vh, 1.5rem) 0 0.75rem;
-    font: 300 var(--t-titre-2) / 1 var(--font-display);
-    letter-spacing: -0.03em;
+    margin: clamp(0.75rem, 3.5vh, 2rem) 0 0;
+    background: linear-gradient(100deg, var(--text) 25%, color-mix(in srgb, var(--text) 55%, var(--surface)) 100%);
+    background-clip: text;
+    color: transparent;
+    font: 400 clamp(1.75rem, 6.5vh, 3.75rem) / 1.1 var(--font-display);
+    letter-spacing: 0.06em;
+    text-indent: 0.06em;
   }
-  .contenu :global(.bouton) {
-    margin-top: clamp(1rem, 4.5vh, 2.5rem);
+
+  .phrase {
+    max-width: 22rem;
+    margin: 0;
+    color: var(--text-soft);
+    font: 400 clamp(0.9375rem, 2.2vh, 1.125rem) / 1.5 var(--font-sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-wrap: balance;
   }
+  .entrer {
+    min-width: 8.5rem;
+    min-height: 2.75rem;
+    margin-top: clamp(0.875rem, 3vh, 1.75rem);
+    padding: 0 2.25rem;
+    border: 1px solid var(--text);
+    border-radius: 999px;
+    background-color: var(--text);
+    color: var(--surface);
+    font: 500 0.875rem / 1 var(--font-sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 420ms var(--ease-signature),
+      color 420ms var(--ease-signature);
+  }
+  .entrer:hover {
+    background-color: transparent;
+    color: var(--text);
+  }
+  .entrer:focus-visible,
+  .son:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 5px;
+    border-radius: 999px;
+  }
+
+  /* Un seul passage de lumière sur le métal, à l'ouverture. */
+  @media (prefers-reduced-motion: no-preference) {
+    .lame {
+      transform: skewX(-20deg);
+      animation: sas-lame 2400ms 500ms var(--ease-signature) both;
+    }
+    @keyframes sas-lame {
+      to { transform: translateX(1900px) skewX(-20deg); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pilule::before { transition: none; }
+  }
+
   /* La page ne défile pas derrière le sas, et ne se décale pas quand il part. */
   :global(html:has([data-gate][open])) {
     overflow: hidden;

@@ -248,7 +248,7 @@ const heroCaption = film ? film.caption[lang] : l.heroCaption;
 
 <script>
   import { initHeroVideo } from "../../scripts/hero-video";
-  // Pas de film derrière le sas : celui de l'accueil part quand il se ferme.
+  // Le film de l'accueil attend la fermeture du sas.
   const gate = document.querySelector<HTMLDialogElement>("[data-gate]");
   if (gate?.open) gate.addEventListener("close", initHeroVideo, { once: true });
   else initHeroVideo();

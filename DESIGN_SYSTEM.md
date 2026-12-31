@@ -49,7 +49,7 @@ Palette sombre : noir, ou ivoire quand la barre passe sur une surface claire. Pa
 
 ## Sas d'entrée
 
-Accueil seulement, une fois par session (`Gate.astro`, `scripts/gate.ts`). « WEBLACK » seul, une phrase, une action. Pas de réglage du son tant que le site n'a pas d'audio.
+Accueil seulement, une fois par session (`Gate.astro`, `scripts/gate.ts`). « WEBLACK » seul, une phrase, une action. Mur noir mat, W du logo en métal, réglage du son en pilule (coupé par défaut) : l'ambiance est calculée par le navigateur et s'éteint en entrant. Seul endroit où les commandes sont arrondies.
 
 ## Espaces
 
