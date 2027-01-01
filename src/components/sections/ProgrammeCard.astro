@@ -1,6 +1,9 @@
 ---
 import "../../styles/system.css";
 import Button from "../system/Button.astro";
+import RemoteImage from "../media/RemoteImage.astro";
+import { PROGRAMME_PHOTO } from "../../lib/photos";
+import { photoCaption } from "../../lib/photo-captions";
 import { PROGRAMME } from "../../lib/programme";
 import { insecable } from "../../lib/offers";
 import { localizedPath, type Lang } from "../../i18n/utils";
@@ -12,7 +15,7 @@ const { lang } = Astro.props;
 const p = PROGRAMME[lang];
 ---
 
-<div class="programme">
+<div class="programme" data-vt>
   <div>
     <p class="statut">{p.status}</p>
     <h2 class="t-titre-2">{p.name}</h2>
@@ -20,6 +23,10 @@ const p = PROGRAMME[lang];
     <p class="t-doux">{insecable(p.statusText)}</p>
     <Button href={localizedPath(lang, "/programmes/creative-enterprise-programme")}>{lang === "fr" ? "Découvrir le programme pilote" : "Explore the pilot programme"}</Button>
   </div>
+  <figure>
+    <div class="photo-cadre" data-unveil data-vt-cadre><RemoteImage src={PROGRAMME_PHOTO.src} alt={PROGRAMME_PHOTO.alt[lang]} width={PROGRAMME_PHOTO.width} height={PROGRAMME_PHOTO.height} sizes="(max-width: 900px) 100vw, 45vw" /></div>
+    <figcaption>{photoCaption(PROGRAMME_PHOTO.src, lang)}</figcaption>
+  </figure>
   <dl class="carte">
     {
       p.facts.map((fact) => (
@@ -35,9 +42,28 @@ const p = PROGRAMME[lang];
 <style>
   .programme {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: 3rem clamp(2rem, 7vw, 7rem);
-    align-items: end;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  figure {
+    margin: 0;
+  }
+  .photo-cadre {
+    aspect-ratio: 3 / 2;
+  }
+  .photo-cadre :global(:is(figure, picture)) {
+    display: block;
+    height: 100%;
+    margin: 0;
+  }
+  .photo-cadre :global(img) {
+    object-position: 50% 40%;
+  }
+  figcaption {
+    padding-top: 0.75rem;
+    color: var(--text-soft);
+    font-size: var(--t-legende);
   }
   .statut {
     display: inline-block;
@@ -57,8 +83,10 @@ const p = PROGRAMME[lang];
     margin: 1rem 0 2rem;
   }
   dl {
+    grid-column: 1 / -1;
     display: grid;
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1.25rem clamp(1.5rem, 3vw, 3rem);
     margin: 0;
   }
   dt {

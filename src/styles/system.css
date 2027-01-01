@@ -72,6 +72,7 @@
 /* Carte entièrement cliquable : un seul lien annoncé, étendu à toute la surface. */
 .carte:has(> .lien-carte, > * > .lien-carte) {
   position: relative;
+  isolation: isolate;
   transition:
     box-shadow var(--duree-geste) var(--ease-signature),
     transform var(--duree-geste) var(--ease-signature);
@@ -80,17 +81,39 @@
   box-shadow: var(--ombre-survol);
   transform: translateY(-3px);
 }
+/* Souris : la carte s'incline vers le curseur, qui l'éclaire ; l'ombre part à l'opposé (interactions.ts). */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .carte:has(.lien-carte)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--r-carte);
+    background: radial-gradient(26rem circle at var(--lx, 50%) var(--ly, 0%), color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity var(--duree-geste) ease;
+  }
+  .carte:has(.lien-carte):hover::before { opacity: 1; }
+  .carte[style*="--ix"]:has(.lien-carte):hover {
+    transform: perspective(62rem) rotateX(calc(var(--iy) * -2.6deg)) rotateY(calc(var(--ix) * 2.6deg)) translateY(-3px);
+    box-shadow: var(--ombre-survol), calc(var(--ix) * -14px) calc(var(--iy) * -10px + 18px) 36px rgb(29 28 26 / 8%);
+    transition-duration: 240ms;
+  }
+}
 .lien-carte { color: inherit; text-decoration: none; }
 .lien-carte::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-carte); }
 .lien-carte:focus-visible { outline: none; }
 .carte:has(.lien-carte:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .carte .suite-carte { margin-top: auto; padding-top: 1.5rem; font-weight: 600; }
-.carte .suite-carte::after { content: " \203A" / ""; display: inline-block; margin-inline-start: 0.3em; transition: translate var(--duree-reponse) ease; }
-.carte:hover .suite-carte::after { translate: 0.2em 0; }
+.carte .suite-carte::after { content: " \203A" / ""; display: inline-block; margin-inline-start: 0.3em; transition: translate var(--duree-geste) var(--ressort); }
+.carte:hover .suite-carte::after { translate: 0.35em 0; }
 .cartes > .carte:has(.suite-carte) { display: flex; flex-direction: column; }
 
 /* Photographie : coins arrondis partout, jamais de dégradé posé dessus. */
-.photo-cadre { overflow: hidden; border-radius: var(--r-image); background: var(--voisin); }
+.photo-cadre { overflow: clip; min-height: 0; border-radius: var(--r-image); background: var(--voisin); }
+
+/* Photographie en tête d'une carte : même marge que le texte, format constant. */
+.carte > .photo-cadre { aspect-ratio: 3 / 2; margin-bottom: 1.5rem; border-radius: calc(var(--r-carte) * 0.7); }
 
 /* Liste de faits : un point discret, pas de filet. */
 .points { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }

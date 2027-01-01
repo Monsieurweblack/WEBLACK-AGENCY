@@ -1,3 +1,6 @@
+import { reducedMotion } from "../motion/preferences";
+import { SIGNATURE_EASING, revealKeyframes } from "../motion/tokens";
+
 let initialized = false;
 
 export function initJournalFilter() {
@@ -10,7 +13,19 @@ export function initJournalFilter() {
 
   const buttons = filterBar.querySelectorAll<HTMLButtonElement>("[data-filter]");
   const cards = grid.querySelectorAll<HTMLElement>("[data-category]");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /** Le trait glisse de l'ancien filtre au nouveau ; la bordure du bouton reste l'état réel. */
+  function slide(before: DOMRect | undefined) {
+    const active = filterBar!.querySelector<HTMLElement>('[aria-current="true"]');
+    const after = active?.getBoundingClientRect();
+    if (!active || !before || !after || reducedMotion() || (before.left === after.left && before.top === after.top)) return;
+    const line = document.createElement("span");
+    line.className = "trait-filtre";
+    line.setAttribute("aria-hidden", "true");
+    active.append(line);
+    const from = `translate(${before.left - after.left}px, ${before.top - after.top}px) scaleX(${before.width / after.width})`;
+    line.animate([{ transform: from }, { transform: "none" }], { duration: 450, easing: SIGNATURE_EASING }).finished.finally(() => line.remove());
+  }
 
   function applyFilter(category: string) {
     const revealed: HTMLElement[] = [];
@@ -21,16 +36,11 @@ export function initJournalFilter() {
       if (match && wasHidden) revealed.push(card);
     });
 
-    if (revealed.length && !reduceMotion) {
-      import("gsap").then(({ gsap }) => {
-        gsap.fromTo(
-          revealed,
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.5, stagger: 0.04, ease: "power2.out" },
-        );
-      });
+    if (!reducedMotion()) {
+      revealed.forEach((card, index) => card.animate(revealKeyframes, { duration: 500, delay: Math.min(index, 6) * 40, easing: SIGNATURE_EASING, fill: "backwards" }));
     }
 
+    const before = filterBar!.querySelector('[aria-current="true"]')?.getBoundingClientRect();
     buttons.forEach((button) => {
       const isActive = button.dataset.filter === category;
       button.classList.toggle("border-(--color-accent)", isActive);
@@ -39,6 +49,7 @@ export function initJournalFilter() {
       button.classList.toggle("text-(--color-paper)/70", !isActive);
       button.setAttribute("aria-current", isActive ? "true" : "false");
     });
+    slide(before);
   }
 
   buttons.forEach((button) => {

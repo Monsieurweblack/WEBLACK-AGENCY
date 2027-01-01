@@ -20,9 +20,12 @@ const { href, class: className, ...rest } = Astro.props;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.35em;
     font-weight: 500;
+    background: linear-gradient(var(--accent), var(--accent)) 0 calc(100% - 0.6rem) / 0 2px no-repeat;
+    transition: background-size var(--duree-geste) var(--ease-signature);
   }
+  /* Le trait fin est toujours là ; au survol, un trait plus franc se dessine dessus. */
   .lien:hover {
-    text-decoration-thickness: 2px;
+    background-size: 100% 2px;
   }
   .lien:focus-visible {
     outline: 2px solid var(--accent);

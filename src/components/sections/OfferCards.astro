@@ -17,7 +17,7 @@ const offers = OFFERS[lang].filter((offer) => !cles || cles.includes(offer.key))
 <ul class:list={["cartes offres", { cinq: offers.length === 5 }]}>
   {
     offers.map((offer) => (
-      <li class="carte">
+      <li class="carte" data-vt>
         <p class="question">{insecable(offer.question)}</p>
         <Titre class="t-titre-4">
           <a class="lien-carte" href={localizedPath(lang, OFFER_ROUTES[offer.key])}>{offer.name}</a>

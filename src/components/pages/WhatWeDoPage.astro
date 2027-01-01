@@ -10,7 +10,7 @@ import TextLink from "../system/TextLink.astro";
 import { localizedPath, type Lang } from "../../i18n/utils";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { insecable } from "../../lib/offers";
-import { SERVICE_PHOTOS } from "../../lib/services";
+import { PHOTOS, PHOTO_NOTE } from "../../lib/photos";
 import { photoCaption } from "../../lib/photo-captions";
 
 interface Props {
@@ -18,7 +18,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const fr = lang === "fr";
-const { alt, ...photo } = SERVICE_PHOTOS[0]!;
+const { alt, ...photo } = PHOTOS.invites;
 const image = { ...photo, alt: alt[lang], legende: photoCaption(photo.src, lang) };
 const l = fr
   ? {
@@ -53,6 +53,7 @@ const l = fr
   <Section surface="voisin" id="services">
     <h2 class="t-titre-2">{l.services}</h2>
     <ServiceCards lang={lang} />
+    <p class="t-legende t-doux note-photos">{insecable(PHOTO_NOTE[lang])}</p>
   </Section>
 
   <Section surface="lecture" id={fr ? "methode" : "method"}>
@@ -70,6 +71,9 @@ const l = fr
 </BaseLayout>
 
 <style>
+  .note-photos {
+    margin: 1.5rem 0 0;
+  }
   .t-appel {
     max-width: 40rem;
     margin: 1.25rem 0 1rem;

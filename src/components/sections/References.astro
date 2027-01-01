@@ -12,20 +12,22 @@ interface Props {
   lang: Lang;
   /** Photographie déjà montrée dans la page. */
   sauf?: string;
+  /** L'une sous l'autre, à côté d'un titre qui reste à l'écran. */
+  pile?: boolean;
 }
-const { lang, sauf } = Astro.props;
+const { lang, sauf, pile = false } = Astro.props;
 const t = useTranslations(lang);
 const work = await getEntriesByLang("work", lang);
 const projects = PROJECT_ORDER.flatMap((key) => work.find((entry) => entry.data.slug.includes(key)) ?? []);
 ---
 
-<ul class="references">
+<ul class:list={["references", { pile }]}>
   {
     projects.map((entry) => {
       const photo = projectPhoto(entry, sauf);
       return (
-        <li>
-          <div class="cadre">
+        <li data-vt>
+          <div class="cadre" data-unveil data-vt-cadre>
             {isPosterPhoto(photo.url) ? (
               <DocumentPhoto src={photo.url} alt="" width={photo.width ?? 1068} height={photo.height ?? 1068} year={entry.data.year} place={entry.data.location.city} />
             ) : (
@@ -56,12 +58,17 @@ const projects = PROJECT_ORDER.flatMap((key) => work.find((entry) => entry.data.
     padding: 0;
     list-style: none;
   }
+  .pile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 6rem);
+    margin-top: 0;
+  }
   li {
     position: relative;
   }
   .cadre {
     aspect-ratio: 3 / 2;
-    overflow: hidden;
+    overflow: clip;
     border-radius: var(--r-image);
     background: var(--voisin);
   }

@@ -185,47 +185,50 @@ const lcpPreload = lcpPreloads.length > 0;
       } catch (e) {}
     </script>
     {/*
-      Continuité couverture → étude de cas (voir motion.css, « work-media »).
-      Le nom de transition est posé au dernier moment, sur UN seul élément :
-      dans l'ancienne page, la couverture visible du lien cliqué
-      (pageswap) ; dans la nouvelle, le bandeau [data-vt-hero] (pagereveal,
-      avant le premier rendu — d'où un script classique dans le <head>). Un
-      nom écrit en dur dans les gabarits se retrouverait en double dès que
-      deux cartes du même projet cohabitent, et le navigateur annulerait la
-      transition. Sans support : rien ne se passe, navigation ordinaire.
+      Transitions entre pages (motion.css) : l'image et le titre d'une carte
+      deviennent ceux de la page ouverte, et y reviennent au retour. Une carte
+      porte [data-vt] ; l'ouverture d'une page, [data-vt-image] et
+      [data-vt-titre]. Les noms sont posés au dernier moment, sur ce qui est à
+      l'écran : écrits en dur, ils seraient en double et le navigateur
+      annulerait la transition. Script classique dans le <head> : pagereveal
+      part avant le premier rendu. Sans support, navigation ordinaire.
     */}
     <script is:inline>
       (function () {
-        var NAME = "work-media";
-        var WORK = /\/(projets|projects)\/[^/]+\/?$/;
         var path = function (url) {
           return new URL(url, location.href).pathname.replace(/\/$/, "");
         };
-        addEventListener("pageswap", function (event) {
-          if (!event.viewTransition || !event.activation) return;
-          var target = event.activation.entry.url;
-          if (!WORK.test(path(target))) return;
-          var links = document.querySelectorAll("a[href]");
-          for (var i = 0; i < links.length; i++) {
-            var media = links[i].querySelector("figure");
-            if (!media || path(links[i].href) !== path(target)) continue;
-            var box = media.getBoundingClientRect();
-            if (box.bottom <= 0 || box.top >= innerHeight) continue;
-            media.style.viewTransitionName = NAME;
-            event.viewTransition.finished.finally(function () {
-              media.style.viewTransitionName = "";
+        var visible = function (element) {
+          if (!element) return false;
+          var box = element.getBoundingClientRect();
+          return box.width > 0 && box.bottom > 0 && box.top < innerHeight;
+        };
+        var share = function (transition, url) {
+          var named = [];
+          var name = function (element, value) {
+            if (!visible(element)) return;
+            element.style.viewTransitionName = value;
+            named.push(element);
+          };
+          var card = [].find.call(document.querySelectorAll("[data-vt]"), function (item) {
+            var link = item.matches("a") ? item : item.querySelector("a[href]");
+            return url && link && path(link.href) === path(url) && visible(link);
+          });
+          var root = card || document;
+          name(root.querySelector(card ? "[data-vt-cadre]" : "[data-vt-image]"), "page-image");
+          name(root.querySelector(card ? "h2, h3, h4" : "[data-vt-titre]"), "page-title");
+          transition.finished.finally(function () {
+            named.forEach(function (element) {
+              element.style.viewTransitionName = "";
             });
-            return;
-          }
+          });
+        };
+        addEventListener("pageswap", function (event) {
+          if (event.viewTransition && event.activation) share(event.viewTransition, event.activation.entry.url);
         });
         addEventListener("pagereveal", function (event) {
-          if (!event.viewTransition) return;
-          var hero = document.querySelector("[data-vt-hero]");
-          if (!hero) return;
-          hero.style.viewTransitionName = NAME;
-          event.viewTransition.finished.finally(function () {
-            hero.style.viewTransitionName = "";
-          });
+          var from = window.navigation && navigation.activation && navigation.activation.from;
+          if (event.viewTransition) share(event.viewTransition, from && from.url);
         });
       })();
     </script>
@@ -262,7 +265,17 @@ const lcpPreload = lcpPreloads.length > 0;
     <ConsentBanner lang={lang} />
     <script>
       import { initServiceCtaTracking } from "../scripts/analytics";
+      import { initChoreography } from "../scripts/motion/choreography";
+      import { initInteractions } from "../scripts/motion/interactions";
       initServiceCtaTracking();
+      initChoreography();
+      initInteractions();
+      // Animations liées au défilement (motion.css) : après le chargement, quand le navigateur est au repos.
+      const followScroll = () => {
+        const start = () => document.documentElement.toggleAttribute("data-defile", true);
+        "requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200);
+      };
+      document.readyState === "complete" ? followScroll() : addEventListener("load", followScroll, { once: true });
     </script>
     {showMalya && <MalyaLauncher lang={lang} />}
     {

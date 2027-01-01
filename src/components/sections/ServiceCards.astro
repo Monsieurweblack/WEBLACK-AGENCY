@@ -1,13 +1,14 @@
 ---
 import "../../styles/system.css";
-import { SERVICES } from "../../lib/services";
+import CardPhoto from "../media/CardPhoto.astro";
+import { SERVICES, SERVICE_PHOTOS } from "../../lib/services";
 import { insecable } from "../../lib/offers";
 import { localizedPath, type Lang } from "../../i18n/utils";
 /** Les quatre expertises : ce que c'est, ce que l'institution reçoit. Toute la carte mène à la page. */
 interface Props {
   lang: Lang;
   niveau?: "h2" | "h3";
-  /** Sans les livrables, quand la page ne fait que les annoncer. */
+  /** Sans photographies ni livrables, quand la page ne fait que les annoncer. */
   bref?: boolean;
 }
 const { lang, niveau: Titre = "h3", bref = false } = Astro.props;
@@ -16,8 +17,9 @@ const fr = lang === "fr";
 
 <ul class="cartes deux">
   {
-    SERVICES[lang].map((service) => (
-      <li class="carte">
+    SERVICES[lang].map((service, index) => (
+      <li class="carte" data-vt>
+        {!bref && <CardPhoto lang={lang} photo={SERVICE_PHOTOS[index]!} sizes="(max-width: 860px) 100vw, 45vw" />}
         <Titre class="t-titre-3">
           <a class="lien-carte" href={localizedPath(lang, service.route)}>{service.name}</a>
         </Titre>

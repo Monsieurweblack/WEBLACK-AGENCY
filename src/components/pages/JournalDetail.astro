@@ -67,13 +67,13 @@ const structuredData = {
 
 <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />
 
-<article class="bg-(--color-ink)">
+<article class="bg-(--color-ink)" data-long>
   <div class="mx-auto max-w-3xl px-6 pb-10 pt-28 md:px-10">
     <Breadcrumb lang={lang} title={article.data.title} />
     <p class="label-tracked mt-8 text-(--color-accent)">
       {categoryLabel}{formatLabel && <span class="text-(--color-paper)/70"> · {formatLabel}</span>}
     </p>
-    <h1 class="font-display mt-4 text-4xl text-(--color-paper) sm:text-5xl">
+    <h1 data-vt-titre class="font-display mt-4 text-4xl text-(--color-paper) sm:text-5xl">
       {article.data.title}
     </h1>
     <p class="mt-6 text-lg text-(--color-paper)/70">{article.data.excerpt}</p>
@@ -104,7 +104,7 @@ const structuredData = {
     />
   </div>
 
-  <div class="mx-auto aspect-[16/9] w-[90vw] max-w-5xl overflow-hidden rounded-(--r-image) bg-(--color-ink-soft)">
+  <div data-vt-image class="mx-auto aspect-[16/9] w-[90vw] max-w-5xl overflow-clip rounded-(--r-image) bg-(--color-ink-soft)">
     <RemoteImage
       src={article.data.coverImage.url}
       alt={article.data.coverImage.alt}

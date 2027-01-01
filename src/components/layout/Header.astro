@@ -381,6 +381,20 @@ const { onAir } = await getMoment(lang);
     opacity: 1;
     transition-delay: 0s;
   }
+  /* Les rubriques arrivent l'une après l'autre ; fermé, le panneau s'efface d'un bloc. */
+  @media (prefers-reduced-motion: no-preference) {
+    #site-menu:not([inert]) > nav > ul > li,
+    #site-menu:not([inert]) > .menu-contact {
+      animation: rubrique 520ms var(--ease-signature) backwards;
+      animation-delay: calc(min(sibling-index(), 9) * 35ms);
+    }
+  }
+  @keyframes rubrique {
+    from {
+      transform: translateY(1.25rem);
+      opacity: 0;
+    }
+  }
   #site-menu li {
     border-bottom: 1px solid var(--rule);
   }

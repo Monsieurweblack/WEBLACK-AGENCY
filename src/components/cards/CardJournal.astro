@@ -27,10 +27,11 @@ const categoryLabel = t(`journal.theme.${themeOf(article)}` as UiKey);
 <a
   href={href}
   class:list={["group block", wide && "sm:grid sm:grid-cols-2 sm:items-center sm:gap-8"]}
+  data-vt
   data-reveal
   data-reveal-delay={String((index % 3) * 0.08)}
 >
-  <div class:list={["min-w-0 overflow-hidden rounded-(--r-image) bg-(--color-ink-soft)", wide ? "aspect-[4/3] sm:aspect-[16/11]" : "aspect-[4/3]"]}>
+  <div data-vt-cadre class:list={["min-w-0 overflow-hidden rounded-(--r-image) bg-(--color-ink-soft)", wide ? "aspect-[4/3] sm:aspect-[16/11]" : "aspect-[4/3]"]}>
     <RemoteImage
       src={article.data.coverImage.url}
       alt={article.data.coverImage.alt}

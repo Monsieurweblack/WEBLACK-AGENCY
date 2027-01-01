@@ -28,7 +28,7 @@ const Tag = href ? "a" : "button";
     cursor: pointer;
     transition:
       background-color var(--duree-reponse) ease,
-      transform var(--duree-reponse) ease;
+      transform var(--duree-geste) var(--ressort);
   }
   .plein {
     background-color: var(--bouton-fond);
@@ -47,7 +47,7 @@ const Tag = href ? "a" : "button";
     content: "\203A" / "";
     font-size: 1.3em;
     line-height: 0.8;
-    transition: translate var(--duree-reponse) ease;
+    transition: translate var(--duree-geste) var(--ressort);
   }
   .contour:hover {
     text-decoration: underline;
@@ -55,10 +55,15 @@ const Tag = href ? "a" : "button";
     text-underline-offset: 0.35em;
   }
   .contour:hover::after {
-    translate: 0.2em 0;
+    translate: 0.35em 0;
   }
-  .bouton:active {
-    transform: scale(0.98);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .plein:not(:disabled):hover {
+      transform: scale(1.025);
+    }
+  }
+  .bouton:not(:disabled):active {
+    transform: scale(0.97);
   }
   .bouton:focus-visible {
     outline: 2px solid var(--accent);

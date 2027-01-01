@@ -13,8 +13,8 @@ const { lang, work, index = 0 } = Astro.props;
 const href = localizedPath(lang, `/projets/${work.data.slug}`);
 ---
 
-<a href={href} class="group block" data-reveal data-reveal-delay={String((index % 3) * 0.08)}>
-  <div class="aspect-[4/3] overflow-hidden rounded-(--r-image) bg-(--color-ink-soft)">
+<a href={href} class="group block" data-vt data-reveal data-reveal-delay={String((index % 3) * 0.08)}>
+  <div data-vt-cadre class="aspect-[4/3] overflow-hidden rounded-(--r-image) bg-(--color-ink-soft)">
     <RemoteImage
       src={work.data.coverImage.url}
       alt={work.data.coverImage.alt}

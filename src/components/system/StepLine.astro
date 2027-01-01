@@ -1,18 +1,25 @@
 ---
 import "../../styles/system.css";
+import CardPhoto from "../media/CardPhoto.astro";
+import type { Lang } from "../../i18n/utils";
+import type { Photo } from "../../lib/photos";
 import { insecable } from "../../lib/offers";
 /** Étapes d'un vrai déroulé : des cartes numérotées, dans l'ordre de lecture. Le numéro est celui de la liste. */
 interface Props {
   items: readonly { title: string; body: string; when?: string; output?: string }[];
   niveau?: "h3" | "h4";
+  /** Une photographie par étape, dans l'ordre ; demande `lang` pour les textes alternatifs. */
+  photos?: readonly Photo[];
+  lang?: Lang;
 }
-const { items, niveau: Titre = "h3" } = Astro.props;
+const { items, niveau: Titre = "h3", photos, lang = "fr" } = Astro.props;
 ---
 
-<ol class="fil" style={`--n:${items.length}`}>
+<ol class:list={["fil", { illustre: photos }]} style={`--n:${items.length}`}>
   {
-    items.map((item) => (
+    items.map((item, index) => (
       <li>
+        {photos?.[index] && <CardPhoto lang={lang} photo={photos[index]} />}
         {item.when && <p class="quand">{item.when}</p>}
         <Titre class="t-titre-4">{insecable(item.title)}</Titre>
         <p class="t-doux">{insecable(item.body)}</p>
@@ -53,6 +60,19 @@ const { items, niveau: Titre = "h3" } = Astro.props;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
+  .illustre li {
+    display: flex;
+    flex-direction: column;
+  }
+  .illustre li::before {
+    margin-bottom: 0.5rem;
+  }
+  .illustre :global(.photo-cadre) {
+    order: -1;
+    aspect-ratio: 3 / 2;
+    margin-bottom: 1.5rem;
+    border-radius: calc(var(--r-carte) * 0.7);
+  }
   p {
     margin: 0.6rem 0 0;
   }
@@ -75,16 +95,16 @@ const { items, niveau: Titre = "h3" } = Astro.props;
     .fil[style*="--n"] {
       --colonnes: 1;
     }
-    li {
+    .fil:not(.illustre) li {
       display: grid;
       grid-template-columns: 1.75rem minmax(0, 1fr);
     }
-    li::before {
+    .fil:not(.illustre) li::before {
       grid-row: 1 / span 9;
       margin: 0;
       line-height: 1.45;
     }
-    li > :global(*) {
+    .fil:not(.illustre) li > :global(*) {
       grid-column: 2;
     }
   }

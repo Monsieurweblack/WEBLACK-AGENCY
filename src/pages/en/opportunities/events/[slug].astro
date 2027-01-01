@@ -36,8 +36,3 @@ const relatedLive = await getLiveForEvent(event.slug, lang);
 <BaseLayout lang={lang} title={event.eventName} description={description}>
   <AgendaDetail lang={lang} event={event} relatedLive={relatedLive} archived={archived} />
 </BaseLayout>
-
-<script>
-  import { initScrollChoreography } from "../../../../scripts/gsap/scroll-choreography";
-  initScrollChoreography();
-</script>

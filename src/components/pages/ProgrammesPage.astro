@@ -11,7 +11,7 @@ import type { Lang } from "../../i18n/utils";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { insecable } from "../../lib/offers";
 import { CYCLE, NEXT_STEPS, PERSPECTIVE } from "../../lib/programme";
-import { SERVICE_PHOTOS } from "../../lib/services";
+import { CYCLE_PHOTOS, PHOTOS, PHOTO_NOTE } from "../../lib/photos";
 import { photoCaption } from "../../lib/photo-captions";
 
 interface Props {
@@ -19,7 +19,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const fr = lang === "fr";
-const { alt, ...photo } = SERVICE_PHOTOS[1]!;
+const { alt, ...photo } = PHOTOS.satin;
 const image = { ...photo, alt: alt[lang], legende: photoCaption(photo.src, lang) };
 const l = fr
   ? {
@@ -55,7 +55,8 @@ const l = fr
 
   <Section surface="lecture" id={fr ? "methode" : "method"}>
     <h2 class="t-titre-2">{l.method}</h2>
-    <StepLine items={CYCLE[lang]} />
+    <StepLine items={CYCLE[lang]} photos={CYCLE_PHOTOS} lang={lang} />
+    <p class="t-legende t-doux note-photos">{insecable(PHOTO_NOTE[lang])}</p>
   </Section>
 
   <Section surface="fond" id="perspective">
@@ -96,6 +97,9 @@ const l = fr
 </BaseLayout>
 
 <style>
+  .note-photos {
+    margin: 1.5rem 0 0;
+  }
   .duo {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);

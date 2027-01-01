@@ -10,6 +10,9 @@ import { useTranslations, type Lang } from "../../i18n/utils";
 import { DOCUMENTS } from "../../lib/dossier";
 import { contactPath, insecable } from "../../lib/offers";
 import { NEXT_STEPS, PROGRAMME } from "../../lib/programme";
+import { PROGRAMME_PHOTO } from "../../lib/photos";
+import { photoCaption } from "../../lib/photo-captions";
+import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 
 interface Props {
   lang: Lang;
@@ -18,14 +21,16 @@ const { lang } = Astro.props;
 const fr = lang === "fr";
 const p = PROGRAMME[lang];
 const t = useTranslations(lang);
+const { alt, ...photo } = PROGRAMME_PHOTO;
+const image = { ...photo, alt: alt[lang], legende: photoCaption(photo.src, lang) };
 const note = DOCUMENTS[lang].find((item) => item.key === "pilot-note")!;
 const l = fr
   ? { markers: [{ value: "15 entreprises", label: "Créateurs, marques émergentes, artisans et ateliers" }, { value: "6 mois", label: "Du diagnostic au bilan remis à l’institution" }, { value: "4 temps", label: "Diagnostic, structuration, offre et marché, mise en relation" }], objectives: "Objectifs.", who: "À qui il s’adresse.", selection: "La sélection.", structure: "Six mois, quatre temps.", delivery: "Le mode d’accompagnement.", outputs: "Les livrables attendus.", monitoring: "Suivi et évaluation.", monitoringText: "Les résultats seront présentés avec leurs limites.", partnership: "Le modèle de partenariat.", readiness: "Où en est le modèle.", next: "La prochaine étape.", cta: "Étudier ce programme avec nous." }
   : { markers: [{ value: "15 businesses", label: "Designers, emerging brands, artisans and workshops" }, { value: "6 months", label: "From diagnosis to the report given to the institution" }, { value: "4 phases", label: "Diagnosis, structuring, offer and market, connections" }], objectives: "Objectives.", who: "Who it is for.", selection: "Selection.", structure: "Six months, four phases.", delivery: "How support is delivered.", outputs: "Expected outputs.", monitoring: "Monitoring and evaluation.", monitoringText: "Results will be presented with their limitations.", partnership: "The partnership model.", readiness: "Where the model stands.", next: "The next step.", cta: "Explore this programme with us." };
 ---
 
-<BaseLayout lang={lang} title={p.seoTitle} description={p.seoDescription}>
-  <PageHead lang={lang} surtitre={p.status} titre={p.name} texte={p.subtitle} fil={p.name} reperes={l.markers}>
+<BaseLayout lang={lang} title={p.seoTitle} description={p.seoDescription} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES }}>
+  <PageHead lang={lang} surtitre={p.status} titre={p.name} texte={p.subtitle} fil={p.name} image={image} reperes={l.markers}>
     <div class="actions-page">
       <Button href={contactPath(lang, { category: "partnership", from: "programmes" })} data-cta-division="partnership" data-cta-location="hero">{t("nav.partnership")}</Button>
       <Button href={note.file} variant="contour" download data-document={note.key}>{fr ? "Télécharger la note (PDF)" : "Download the note (PDF)"}</Button>
@@ -147,7 +152,7 @@ const l = fr
 </BaseLayout>
 
 <style>
-  ul,
+  ul:not(.cartes),
   ol,
   dl,
   dd {

@@ -2,6 +2,7 @@
 import "../../styles/system.css";
 import Breadcrumb from "./Breadcrumb.astro";
 import RemoteImage from "../media/RemoteImage.astro";
+import AmbientFilm from "../media/AmbientFilm.astro";
 import DocumentPhoto from "../media/DocumentPhoto.astro";
 import Markers, { type Marker } from "./Markers.astro";
 import type { Lang } from "../../i18n/utils";
@@ -17,19 +18,23 @@ interface Props {
   /** Libellé du dernier maillon du fil, si la page n'est pas une rubrique. */
   fil?: string;
   image?: { src: string; alt: string; width: number; height: number; legende?: string; position?: string; document?: { year: string | number; place: string } };
+  /** L'image devient l'affiche du film de la Nuit du Textile Africain. */
+  film?: boolean;
   /** Sans image : deux à quatre faits établis, composés en grand. Un contenu propre passe par le slot « cote ». */
   reperes?: readonly Marker[];
 }
-const { lang, surtitre, titre, texte, fil, image, reperes } = Astro.props;
+const { lang, surtitre, titre, texte, fil, image, reperes, film = false } = Astro.props;
 const cote = Astro.slots.has("cote");
+// Le titre de la carte qui mène ici : nom de l'expertise ou de l'offre au-dessus de la promesse, sinon le titre lui-même.
+const nomEnSurtitre = surtitre !== undefined && surtitre === fil;
 ---
 
 <header class:list={["tete-page", { laterale: cote }]} data-surface="fond">
   <Breadcrumb lang={lang} title={fil} />
   <div class="promesse">
     <div>
-      {surtitre && <p class="t-surtitre">{insecable(surtitre)}</p>}
-      <h1 class="t-titre-1">{insecable(titre)}</h1>
+      {surtitre && <p class="t-surtitre" data-vt-titre={nomEnSurtitre ? "" : undefined}>{insecable(surtitre)}</p>}
+      <h1 class="t-titre-1" data-vt-titre={nomEnSurtitre ? undefined : ""}>{insecable(titre)}</h1>
       {cote && texte && <p class="t-appel t-doux">{insecable(texte)}</p>}
     </div>
     {cote ? (
@@ -44,9 +49,11 @@ const cote = Astro.slots.has("cote");
   {
     image && (
       <figure>
-        <div class:list={["cadre", { documentaire: image.document }]} style={`--position:${image.position ?? "50% 50%"}`}>
+        <div class:list={["cadre", { documentaire: image.document }]} data-vt-image data-scene style={`--position:${image.position ?? "50% 50%"}`}>
           {image.document ? (
             <DocumentPhoto {...image.document} src={image.src} alt={image.alt} width={image.width} height={image.height} loading="eager" />
+          ) : film ? (
+            <AmbientFilm lang={lang}><RemoteImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={HEAD_IMAGE_SIZES} loading="eager" fetchpriority="high" /></AmbientFilm>
           ) : (
             <RemoteImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={HEAD_IMAGE_SIZES} loading="eager" fetchpriority="high" />
           )}
@@ -99,7 +106,7 @@ const cote = Astro.slots.has("cote");
     aspect-ratio: 21 / 9;
     max-height: 66svh;
     width: 100%;
-    overflow: hidden;
+    overflow: clip;
     border-radius: var(--r-image);
     background: var(--voisin);
   }

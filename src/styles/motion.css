@@ -1,145 +1,215 @@
 /*
- * Système de mouvement WEBLACK — « le métier ».
+ * Système de mouvement WEBLACK. Chaque geste a une fonction :
+ *   ouvrir      le sas et sa sortie vers l'accueil (Gate.astro) ;
+ *   orienter    les transitions entre pages : logo, titre et image partagés ;
+ *   révéler     titres, blocs et nombres, une fois (choreography.ts) ;
+ *               photographies, par un masque arrondi ([data-unveil]) ;
+ *   accompagner la lecture : parcours épinglé, progression des pages longues ;
+ *   répondre    au geste : inclinaison et lumière des cartes (interactions.ts).
  *
- * Une narration, peu de gestes, chacun avec une fonction :
- *   installer   la scène de l'accueil, liée au défilement (WeblackCore.astro) ;
- *   orienter    la transition entre pages (View Transitions) ;
- *   révéler     chaque bloc une fois, à son arrivée ([data-reveal]) ; chaque
- *               photographie découverte par un rideau qui se lève
- *               ([data-unveil]) — scroll-choreography.ts ;
- *   accompagner la lecture : profondeur des photographies ([data-depth]), liée
- *               au défilement, donc sans coût tant qu'on ne défile pas.
- *
- * Règles du système :
- *   - une seule courbe, --ease-signature (@theme), trois durées ci-dessous ;
- *   - opacity, transform, translate, scale uniquement — des propriétés que le
- *     GPU compose sans repeindre ni relancer la mise en page ;
- *   - une animation s'arrête quand elle a joué ; aucune boucle infinie
- *     décorative ;
- *   - prefers-reduced-motion: reduce coupe tout (règle globale de
- *     global.css, et chaque bloc ci-dessous sous no-preference) ;
- *   - aucun contenu n'est masqué sans que l'animation qui le révèle ne soit
- *     garantie de tourner (pas d'état initial caché posé « en attendant » un
- *     script).
+ * Règles : transform, opacity et clip-path seulement ; aucune boucle décorative,
+ * hors film d'ambiance que l'on peut arrêter ; prefers-reduced-motion coupe
+ * tout ; rien n'est masqué si l'animation qui révèle n'est pas garantie.
  */
 
 :root {
   --motion-fast: 240ms;
   --motion-base: 800ms;
   --motion-slow: 1300ms;
+  /* Retour élastique léger. Repli sans linear() : la courbe commune. */
+  --ressort: var(--ease-signature);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ressort: linear(0, 0.35 11%, 0.78 21%, 1.02 31%, 1.065 38%, 1.05 46%, 1.008 60%, 0.993 72%, 1);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /*
-   * 1 — Transitions entre pages. View Transitions inter-documents : la
-   * navigation reste une vraie navigation (historique, analytics, scripts de
-   * page, SEO intacts), le navigateur se charge seulement du fondu. Sans
-   * support (Firefox aujourd'hui), navigation ordinaire. L'en-tête porte son
-   * propre nom : il reste immobile pendant que la page change sous lui.
-   * La couverture d'une étude de cas devient le bandeau de sa page
-   * (« work-media », nommé au moment du clic par view-transitions.ts —
-   * jamais en dur, un nom en double annulerait la transition).
-   */
+  /* Entre pages : une vraie navigation, le navigateur ne fait que la relier. Aucun rideau, aucune attente ajoutée. */
   @view-transition {
     navigation: auto;
   }
-
   #site-header {
     view-transition-name: site-header;
   }
-
   ::view-transition-old(root) {
-    animation: vt-leave var(--motion-fast) var(--ease-signature) both;
+    animation: vt-leave 180ms ease both;
   }
-
   ::view-transition-new(root) {
-    animation: vt-enter 560ms var(--ease-signature) both;
+    animation: vt-enter 420ms var(--ease-signature) both;
   }
-
-  ::view-transition-group(work-media) {
-    animation-duration: 720ms;
+  ::view-transition-group(*) {
+    animation-duration: 520ms;
     animation-timing-function: var(--ease-signature);
   }
-
-}
-
-/*
- * Rideau photographique ([data-unveil]). L'état « pending » n'est posé que
- * par scroll-choreography.ts, sur un cadre encore sous l'écran : sans script,
- * ou en mouvement réduit, la photographie est simplement là. Le rideau se
- * lève (transform), la photo se pose (transform) : aucune repeinture.
- * `scale` reste libre pour les survols (utilitaires group-hover:scale-*).
- */
-[data-unveil] {
-  position: relative;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-unveil]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: var(--color-ink);
-    transform: scaleY(0);
-    transform-origin: 50% 0%;
-    transition: transform 1100ms var(--ease-signature);
-    pointer-events: none;
+  ::view-transition-group(page-image) {
+    overflow: clip;
+    border-radius: var(--r-image);
   }
-
-  [data-unveil] img {
-    transition:
-      transform 1600ms var(--ease-signature),
-      scale 700ms var(--ease-signature),
-      filter 700ms var(--ease-signature);
+  ::view-transition-old(page-image),
+  ::view-transition-new(page-image) {
+    height: 100%;
+    object-fit: cover;
   }
-
-  [data-unveil="pending"]::after {
-    transform: scaleY(1);
-    transition: none;
+  /* Deux tailles de texte se relaient sans s'étirer. */
+  ::view-transition-old(page-title),
+  ::view-transition-new(page-title) {
+    width: auto;
+    height: auto;
   }
-
-  [data-unveil="pending"] img {
-    transform: scale(1.14);
-    transition: none;
+  ::view-transition-old(page-title) {
+    animation-duration: 160ms;
+  }
+  ::view-transition-new(page-title) {
+    animation-duration: 420ms;
   }
 }
 
 /*
- * Animations liées au défilement (animation-timeline) — calculées par le
- * compositeur, inertes tant qu'on ne défile pas. Elles s'écrivent TOUJOURS
- * en propriétés détaillées, sans animation-delay / -iteration-count /
- * -direction / -play-state : avec le jeu complet, le minifieur CSS les
- * fusionne en un raccourci « animation: … --timeline » que Chrome rejette
- * (animation-timeline ne se déclare pas dans le raccourci), et la règle
- * entière est ignorée sans erreur — c'est ce qui avait désactivé le fil d'or
- * et les dévoilements d'image en production (constaté le 2026-11-04).
- * Sans support (Firefox, Safari ancien) : photographies et texte immobiles,
- * entièrement visibles.
+ * Animations liées au défilement : calculées par le compositeur, inertes tant
+ * qu'on ne défile pas. Elles s'écrivent TOUJOURS en propriétés détaillées, sans
+ * animation-delay, -iteration-count, -direction ni -play-state : avec le jeu
+ * complet, le minifieur les fusionne en un raccourci que Chrome rejette. Sans
+ * support : tout est immobile et visible.
  */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* Profondeur : la photographie (le <figure> de RemoteImage) glisse plus lentement que son cadre. */
-    [data-depth] > figure {
-      animation-name: depth-drift;
+    /* [data-defile] est posé par BaseLayout une fois la page chargée et au repos : lier une animation au
+       défilement dès le premier affichage oblige le navigateur à refaire toute la mise en page. */
+    /* Photographie découverte par un masque arrondi ; l'image se pose à l'intérieur. */
+    [data-defile] [data-unveil] {
+      view-timeline-name: --cadre;
+      animation-name: masque;
       animation-timing-function: linear;
       animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
+      animation-timeline: --cadre;
+      animation-range: entry 0% entry 85%;
     }
-
+    [data-defile] [data-unveil] img {
+      animation-name: pose;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --cadre;
+      animation-range: entry 0% cover 50%;
+    }
+    /* Ouverture : l'image recule à peine quand la page défile. */
+    [data-defile] [data-scene] :is(img, video) {
+      animation-name: recul;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    /* Parcours en quatre temps : la section se fixe, chaque étape se pose quand son tour vient. Grand écran seulement. */
+    @media (min-width: 1101px) and (min-height: 700px) {
+      [data-parcours] {
+        height: 230vh;
+      }
+      [data-defile] [data-parcours] {
+        view-timeline-name: --parcours;
+      }
+      [data-parcours] > div {
+        position: sticky;
+        top: var(--header-h);
+        display: grid;
+        align-content: center;
+        height: calc(100svh - var(--header-h));
+      }
+      [data-parcours] li {
+        position: relative;
+      }
+      [data-defile] [data-parcours] li {
+        animation-name: etape;
+        animation-timing-function: ease-out;
+        animation-fill-mode: both;
+        animation-timeline: --parcours;
+      }
+      [data-defile] [data-parcours] li::after {
+        content: "";
+        position: absolute;
+        inset: 0 1.875rem auto;
+        height: 2px;
+        background: var(--accent);
+        transform-origin: left center;
+        animation-name: progression;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --parcours;
+      }
+      [data-defile] [data-parcours] li:nth-child(1), [data-defile] [data-parcours] li:nth-child(1)::after { animation-range: contain 0% contain 24%; }
+      [data-defile] [data-parcours] li:nth-child(2), [data-defile] [data-parcours] li:nth-child(2)::after { animation-range: contain 24% contain 48%; }
+      [data-defile] [data-parcours] li:nth-child(3), [data-defile] [data-parcours] li:nth-child(3)::after { animation-range: contain 48% contain 72%; }
+      [data-defile] [data-parcours] li:nth-child(4), [data-defile] [data-parcours] li:nth-child(4)::after { animation-range: contain 72% contain 96%; }
+    }
+    /* Pages longues : progression de lecture, sous l'en-tête. */
+    [data-defile] body:has(main > section:nth-of-type(6), main > .defer-render, [data-long]) #site-header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: left center;
+      animation-name: progression;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+    }
   }
 }
-
-@keyframes depth-drift {
+@keyframes masque {
   from {
-    transform: translateY(-6%) scale(1.14);
+    clip-path: inset(9% 6% round 3rem);
   }
   to {
-    transform: translateY(6%) scale(1.14);
+    clip-path: inset(0% 0% round var(--r-image));
+  }
+}
+@keyframes pose {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes recul {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(5%) scale(1.1);
+  }
+}
+@keyframes etape {
+  from {
+    transform: translateY(2.5rem);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes progression {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
+/* Profondeur des images d'ouverture : quelques pixels vers le curseur. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  [data-scene] img {
+    transition:
+      translate var(--duree-geste) var(--ease-signature),
+      scale var(--duree-geste) var(--ease-signature);
+  }
+  [data-scene][style*="--ix"] img {
+    translate: calc(var(--ix) * -8px) calc(var(--iy) * -6px);
+    scale: 1.03;
+  }
+}
 
 /*
  * Micro-interactions. Appui : les appels à l'action principaux ([data-press])
@@ -203,16 +273,28 @@ button[aria-busy="true"]::before {
 @keyframes vt-leave {
   to {
     opacity: 0;
-    transform: translateY(-1.5vh);
   }
 }
 
 @keyframes vt-enter {
   from {
     opacity: 0;
-    transform: translateY(2.5vh);
+    transform: translateY(1.25rem);
   }
 }
 
 
 
+
+/* Filtre du Journal : trait de passage (journal-filter.ts), posé sur la bordure du bouton actif. */
+#journal-filter [data-filter] {
+  position: relative;
+}
+.trait-filtre {
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--color-accent);
+  transform-origin: left center;
+  pointer-events: none;
+}
