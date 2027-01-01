@@ -108,6 +108,7 @@ const l = fr
       <p class="avis" hidden data-offline role="status">{insecable(c.offline)} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
 
       <form id="contact-form" method="post" action="/api/business-inquiry" novalidate data-config={JSON.stringify(config)}>
+        <p class="avancement" hidden data-progress data-text={fr ? "Champs obligatoires : {n} sur {total}" : "Required fields: {n} of {total}"}><span></span><i aria-hidden="true"></i></p>
         <div class="erreurs" hidden data-error-summary role="alert" tabindex="-1">
           <p>{insecable(c.errorSummary)}</p>
           <ul data-error-list></ul>
@@ -278,6 +279,19 @@ const l = fr
   }
   .erreurs :global(a) {
     color: inherit;
+  }
+  .avancement {
+    margin: 0 0 2rem;
+    color: var(--text-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .avancement i {
+    display: block;
+    height: 3px;
+    margin-top: 0.6rem;
+    border-radius: var(--r-pilule);
+    background: linear-gradient(var(--accent), var(--accent)) 0 0 / calc(var(--part, 0) * 100%) 100% no-repeat var(--rule);
+    transition: background-size var(--duree-geste) var(--ease-signature);
   }
   .leurre {
     position: absolute;

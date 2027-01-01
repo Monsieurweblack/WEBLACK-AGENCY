@@ -154,10 +154,23 @@ export function initContactForm() {
     return errors.length === 0;
   }
 
+  /** Avancement : champs obligatoires affichés et correctement remplis. Lu à l'écran, pas annoncé à chaque frappe. */
+  const progress = form.querySelector<HTMLElement>("[data-progress]")!;
+  function paintProgress() {
+    const required = names().filter((name) => fieldOf(name)!.querySelector(".requis:not([hidden])"));
+    const done = required.filter((name) => !check(name)).length;
+    progress.querySelector("span")!.textContent = progress.dataset.text!.replace("{n}", String(done)).replace("{total}", String(required.length));
+    progress.style.setProperty("--part", String(done / required.length));
+    progress.hidden = false;
+  }
+  paintProgress();
+
   form.addEventListener("input", (event) => {
     const { name } = event.target as HTMLInputElement;
     if (name) clearError(name);
+    paintProgress();
   });
+  form.addEventListener("change", paintProgress);
   // Un champ rempli puis quitté est vérifié aussitôt ; un champ vide attend l'envoi.
   form.addEventListener("focusout", (event) => {
     const { name } = event.target as HTMLInputElement;
