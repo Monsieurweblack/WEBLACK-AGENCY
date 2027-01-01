@@ -1,0 +1,28 @@
+---
+/** Photographie en tête d'une carte : masque au défilement, et image partagée avec la page que la carte ouvre. */
+import RemoteImage from "./RemoteImage.astro";
+import type { Lang } from "../../i18n/utils";
+import type { Photo } from "../../lib/photos";
+
+interface Props {
+  lang: Lang;
+  photo: Photo;
+  sizes?: string;
+}
+const { lang, photo, sizes = "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" } = Astro.props;
+---
+
+<div class="photo-cadre" data-unveil data-vt-cadre style={`--position:${photo.position ?? "50% 50%"}`}>
+  <RemoteImage src={photo.src} alt={photo.alt[lang]} width={photo.width} height={photo.height} sizes={sizes} />
+</div>
+
+<style>
+  div :global(:is(figure, picture)) {
+    display: block;
+    height: 100%;
+    margin: 0;
+  }
+  div :global(img) {
+    object-position: var(--position);
+  }
+</style>

@@ -1,17 +1,16 @@
 /**
- * Boucle muette de l'accueil. La photo reste l'image d'ouverture (et le
- * premier affichage mesuré) ; le film n'est demandé qu'une fois la page
- * chargée. Mouvement réduit, économie de données ou réseau lent : rien n'est
- * téléchargé, le bouton permet de le lancer.
+ * Films d'ambiance (AmbientFilm.astro) : boucle muette, demandée une fois la
+ * page chargée, en pause hors écran. Mouvement réduit,
+ * économie de données ou réseau lent : rien n'est téléchargé, la photographie
+ * reste et le bouton permet de lancer le film.
  */
-export function initHeroVideo(): void {
-  const video = document.querySelector<HTMLVideoElement>("[data-hero-video]");
-  const button = document.querySelector<HTMLButtonElement>("[data-hero-toggle]");
-  if (!video || !button) return;
+import { frugal } from "./preferences";
 
-  const link = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  const frugal = matchMedia("(prefers-reduced-motion: reduce)").matches || link?.saveData === true || /2g|3g/.test(link?.effectiveType ?? "");
-  let wanted = !frugal;
+function init(root: HTMLElement): void {
+  const video = root.querySelector("video");
+  const button = root.querySelector("button");
+  if (!video || !button) return;
+  let wanted = !frugal();
   let visible = true;
 
   const paint = () => {
@@ -23,7 +22,7 @@ export function initHeroVideo(): void {
     if (!wanted || !visible) return video.pause();
     if (!video.src) {
       video.muted = true;
-      video.src = (matchMedia("(max-width: 900px)").matches ? video.dataset.large : video.dataset.carre) ?? "";
+      video.src = (matchMedia("(max-width: 900px)").matches ? video.dataset.mobile : video.dataset.bureau) ?? "";
     }
     // Lecture refusée (économie d'énergie sur iPhone, par exemple) : la photo reste, le bouton propose la lecture.
     video.play().catch((error: DOMException) => {
@@ -40,15 +39,19 @@ export function initHeroVideo(): void {
     wanted = !wanted;
     sync();
   });
-  new IntersectionObserver(([entry]) => {
-    visible = entry?.isIntersecting ?? true;
-    if (video.src) sync();
-  }).observe(video);
 
   const start = () => {
+    paint(); // le nom du bouton existe avant le bouton
     button.hidden = false;
-    sync();
+    new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? true;
+      sync();
+    }).observe(video);
   };
   if (document.readyState === "complete") start();
   else addEventListener("load", start, { once: true });
+}
+
+export function initAmbientFilms(): void {
+  document.querySelectorAll<HTMLElement>("[data-film]").forEach(init);
 }

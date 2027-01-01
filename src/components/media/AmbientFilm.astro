@@ -1,0 +1,86 @@
+---
+/**
+ * Film d'ambiance : la photographie (slot) s'affiche d'abord et reste l'affiche ;
+ * la boucle muette ne se charge qu'après la page (scripts/motion/ambient-film.ts).
+ * Mouvement réduit, économie de données ou réseau lent : la photographie seule,
+ * et le bouton pour lancer le film. Remplit le cadre qui le reçoit.
+ *
+ * Film : sept plans du défilé de la Nuit du Textile Africain, Bamako, 2024.
+ */
+import type { Lang } from "../../i18n/utils";
+import bureau from "../../assets/video/film-nta-bureau.mp4?url";
+import mobile from "../../assets/video/film-nta-mobile.mp4?url";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const l = lang === "fr" ? { play: "Lire le film", pause: "Mettre le film en pause" } : { play: "Play the film", pause: "Pause the film" };
+---
+
+<div class="film" data-film>
+  <slot />
+  <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-bureau={bureau} data-mobile={mobile}></video>
+  <button type="button" hidden data-play={l.play} data-pause={l.pause}>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <path class="lire" d="M8 5.5v13l10.500-6.500z"></path>
+      <path class="pause" d="M7.500 5.500h3v13h-3zM13.500 5.500h3v13h-3z"></path>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .film {
+    position: relative;
+    height: 100%;
+  }
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    opacity: 0;
+    filter: var(--etalonnage);
+    transition: opacity var(--duree-geste) ease;
+  }
+  video[data-prete] {
+    opacity: 1;
+  }
+  button {
+    position: absolute;
+    right: clamp(0.75rem, 1.5vw, 1.25rem);
+    bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--carte);
+    color: var(--encre);
+    cursor: pointer;
+    transition: transform var(--duree-geste) var(--ressort);
+  }
+  button[hidden] {
+    display: none;
+  }
+  button:active {
+    transform: scale(0.92);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--carte);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--encre);
+  }
+  button[data-lecture] .lire,
+  button:not([data-lecture]) .pause {
+    display: none;
+  }
+</style>
+
+<script>
+  import { initAmbientFilms } from "../../scripts/motion/ambient-film";
+  initAmbientFilms();
+</script>
