@@ -86,6 +86,8 @@ export interface ContentIdAlias {
 export const CONTENT_ID_ALIASES: ContentIdAlias[] = [
   { type: "work", slugs: { fr: "nuit-du-textile-africain-nta", en: "nuit-du-textile-africain-bamako" } },
   { type: "work", slugs: { fr: "ze-defile-by-waxfashion", en: "ze-defile-by-waxfashion-paris" } },
+  // Adresses françaises et anglaises d'un même article (lib/text-fixes.ts, JOURNAL_SLUGS).
+  { type: "journal", slugs: { fr: "nouvelle-generation-de-marques", en: "new-generation-of-brands" } },
 ];
 
 /**

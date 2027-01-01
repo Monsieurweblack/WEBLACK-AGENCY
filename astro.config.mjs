@@ -1,5 +1,6 @@
 // @ts-check
 import fs from 'node:fs';
+import { journalSlug } from './src/lib/text-fixes.ts';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
@@ -52,13 +53,12 @@ const SITEMAP_ROUTES = {
   journal: { fr: '/journal/', en: '/en/journal/' },
   work: { fr: '/projets/', en: '/en/projects/' },
   talent: { fr: '/talents/', en: '/en/talents/' },
-  boutiqueProduct: { fr: '/showroom/', en: '/en/showroom/' },
   event: { fr: '/opportunites/rendez-vous/', en: '/en/opportunities/events/' },
   opportunity: { fr: '/opportunites/', en: '/en/opportunities/' },
   live: { fr: '/opportunites/replays/', en: '/en/opportunities/replays/' },
 };
 /** Pages de rubrique datées par leur contenu le plus récent. */
-const SITEMAP_INDEXES = new Set(['journal', 'work', 'boutiqueProduct']);
+const SITEMAP_INDEXES = new Set(['journal', 'work']);
 
 async function loadContentLastmodByPath() {
   const env = loadEnv();
@@ -84,7 +84,7 @@ async function loadContentLastmodByPath() {
       // Sans champ `lang`, un même document sert les deux langues.
       for (const lang of /** @type {const} */ (['fr', 'en'])) {
         if (doc.lang && doc.lang !== lang) continue;
-        map.set(`${routes[lang]}${doc.slug}/`, doc._updatedAt);
+        map.set(`${routes[lang]}${doc._type === 'journal' ? journalSlug(doc.slug, lang) : doc.slug}/`, doc._updatedAt);
         const latest = map.get(routes[lang]);
         if (SITEMAP_INDEXES.has(doc._type) && (!latest || latest < doc._updatedAt)) map.set(routes[lang], doc._updatedAt);
       }

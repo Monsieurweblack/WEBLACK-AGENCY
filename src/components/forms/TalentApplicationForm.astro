@@ -1073,26 +1073,14 @@ const pictograms: Record<string, string> = {
     color: color-mix(in srgb, var(--color-paper) 70%, transparent);
   }
 
-  /* — Navigation : toujours à portée de pouce sur téléphone — */
+  /* — Navigation : sous les champs, jamais par-dessus — */
   .application-nav {
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
     margin-top: 3rem;
     display: flex;
     align-items: center;
     gap: 1.25rem;
     border-top: 1px solid var(--color-line);
-    background: color-mix(in srgb, var(--color-ink) 94%, transparent);
-    padding-block: 1rem calc(1rem + env(safe-area-inset-bottom));
-  }
-
-  @media (min-width: 1024px) {
-    .application-nav {
-      position: static;
-      padding-block: 2rem 0;
-      background: none;
-    }
+    padding-block: 1.5rem calc(1rem + env(safe-area-inset-bottom));
   }
 
   .application-success {

@@ -22,6 +22,7 @@ import { fileURLToPath } from "url";
 import { createClient } from "@sanity/client";
 import { LOCALE_CODES } from "../src/i18n/locales.ts";
 import { resolveContentId, CONTENT_ID_ALIASES } from "../src/lib/content-graph.ts";
+import { journalSlug } from "../src/lib/text-fixes.ts";
 import { isEmpty, classifyImageUrl, isKnownWorkSlug, computeExitCode } from "./lib/content-checks.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -95,7 +96,8 @@ const PROJECTION = `{
   seo, featured
 }`;
 
-const docs = await client.fetch(`*[_type in ["talent","work","journal","partners"]]${PROJECTION}`);
+// Les adresses publiques du Journal peuvent différer du slug saisi (src/lib/text-fixes.ts) : on contrôle celles du site.
+const docs = (await client.fetch(`*[_type in ["talent","work","journal","partners"]]${PROJECTION}`)).map((doc) => (doc._type === "journal" ? { ...doc, slug: journalSlug(doc.slug, doc.lang) } : doc));
 
 let draftSlugsByTypeLang = null;
 if (draftClient) {

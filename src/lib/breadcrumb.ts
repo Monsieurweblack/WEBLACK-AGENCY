@@ -12,7 +12,6 @@ const LABELS: Record<string, UiKey> = {
   "/journal": "nav.journal",
   "/a-propos": "nav.about",
   "/contact": "nav.contact",
-  "/showroom": "nav.showroom",
   "/candidater": "nav.join",
   "/mentions-legales": "footer.mentions",
   "/politique-de-confidentialite": "footer.privacy",

@@ -18,6 +18,20 @@ const PHRASES: [string, string][] = [
   ["Model casting aligned with WEBLACK standards", "Set design concept"],
   ["Show staging and technical production", "Staging and running of the show"],
   ["Increased press coverage", "Stronger press and social media coverage"],
+  // Journal : titres et phrases de l'ancien positionnement (agence à trois pôles).
+  ["L’agence WEBLACK en partenariat avec La Nuit du Textile Africain à Bamako (Mali)", "WEBLACK partenaire de la Nuit du Textile Africain à Bamako"],
+  ["Mode, patrimoine, stratégie et rayonnement international : l’agence WEBLACK annonce son partenariat avec la Nuit du Textile Africain, une collaboration qui entend accompagner le développement d’un rendez-vous désormais inscrit dans le paysage des industries créatives africaines.", "WEBLACK annonce son partenariat avec la Nuit du Textile Africain, rendez-vous consacré au textile et à la création, pour une mission de conseil et de communication."],
+  ["WEBLACK présent sur un rendez-vous incontournable du paysage des industries créatives africaines.", "Le partenariat entre WEBLACK et la Nuit du Textile Africain à Bamako : une mission de conseil et de communication au service du textile et de la création."],
+  ["WEBLACK accompagne La Nuit Textile Africain à Bamako", "WEBLACK et la Nuit du Textile Africain à Bamako"],
+  ["WEBLACK, agence spécialisée dans la communication, la direction artistique, le branding et la production d’événements liés aux industries créatives.", "WEBLACK, pour une mission de conseil et de communication."],
+  ["Agence dédiée à la communication, au branding, à la direction artistique et à la production événementielle, WEBLACK accompagne", "WEBLACK accompagne"],
+  ["Avec ce partenariat, l’agence souhaite", "Avec ce partenariat, WEBLACK souhaite"],
+  ["une agence qui revendique son expertise dans la construction d’images, de récits et d’expériences", "une structure de conseil en stratégie et en communication"],
+  ["WEBLACK Consulting accompagne une nouvelle génération de marques", "Accompagner une nouvelle génération de marques de mode"],
+  ["Le pôle Consulting de WEBLACK élargit son portefeuille de marques accompagnées vers l’international.", "WEBLACK accompagne des marques de mode dans leur structuration et leur développement à l’international."],
+  ["dans leur structuration business et leur passage à l’international", "dans leur structuration et leur développement à l’international"],
+  ["WEBLACK Consulting supports a new generation of brands", "Supporting a new generation of fashion brands"],
+  ["WEBLACK’s Consulting division expands its portfolio of supported brands toward international markets.", "WEBLACK supports fashion brands in structuring their business and developing internationally."],
 ];
 
 /** Apostrophe droite entre deux lettres (ou après une lettre) → courbe. Les guillemets d'attributs HTML ne sont pas concernés. */
@@ -53,3 +67,16 @@ export function cityName<T extends string | undefined>(city: T, lang: "fr" | "en
   const pair = CITIES.find((names) => (names as readonly string[]).includes(city ?? ""));
   return (pair ? pair[lang === "en" ? 1 : 0] : city) as T;
 }
+
+/**
+ * Adresses publiques du Journal quand le slug saisi dans Sanity porte l'ancien
+ * positionnement : [slug du Studio, langue, adresse publiée]. Chaque ancienne
+ * adresse a sa 301 dans public/_redirects.
+ */
+export const JOURNAL_SLUGS: [string, "fr" | "en", string][] = [
+  ["l-agence-weblack-annonce-un-partenariat-avec-la-nuit-du-textile-africain-une-nouvelle-ambition-pour-la-creation-africaine", "fr", "partenariat-nuit-du-textile-africain"],
+  ["weblack-consulting-nouvelle-generation-marques", "fr", "nouvelle-generation-de-marques"],
+  ["weblack-consulting-nouvelle-generation-marques", "en", "new-generation-of-brands"],
+];
+
+export const journalSlug = (slug: string, lang: string): string => JOURNAL_SLUGS.find(([from, l]) => from === slug && l === lang)?.[2] ?? slug;

@@ -67,5 +67,3 @@ export const PENDING: PendingData = {
   projectLetters: {},
 };
 
-/** Showroom : recherche, filtres et tri n'apparaissent qu'à partir de ce nombre de références. */
-export const SHOWROOM_FILTERS_FROM = 6;

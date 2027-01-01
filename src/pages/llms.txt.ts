@@ -104,8 +104,7 @@ ${PERSPECTIVE.fr.map((item) => `- ${item.title} (${item.stage.toLowerCase()}) : 
 - [Programmes](${SITE}/programmes/) — la méthode et le programme pilote.
 - [Impact et analyses](${SITE}/impact/) — suivi et évaluation ; aucun résultat de programme publié à ce jour.
 - [Références](${SITE}/projets/) — missions de conseil et de communication documentées.
-- [Opportunités](${SITE}/opportunites/) — opportunités ouvertes et rendez-vous repérés.
-- [Showroom](${SITE}/showroom/) — pièces de créateurs, sur demande.
+- [Appels et rendez-vous](${SITE}/opportunites/) — appels à candidatures ouverts, s’il y en a, et rendez-vous professionnels repérés.
 - [Journal](${SITE}/journal/) — analyses et reportages. Flux RSS : ${SITE}/journal/rss.xml
 - [Entreprises et talents](${SITE}/talents/) — registre privé, secondaire, distinct des programmes.
 - [Candidater](${SITE}/candidater/) — candidature des talents, dès 18 ans.

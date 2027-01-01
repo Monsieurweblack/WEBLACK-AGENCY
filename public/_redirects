@@ -72,8 +72,8 @@
 /about/                                            /a-propos/  301
 /selected-work                                     /projets/  301
 /selected-work/                                    /projets/  301
-/boutique                                          /showroom/  301
-/boutique/                                         /showroom/  301
+/boutique                                          /projets/  302
+/boutique/                                         /projets/  302
 /agenda                                            /opportunites/  301
 /agenda/                                           /opportunites/  301
 /opportunities                                     /opportunites/  301
@@ -94,8 +94,8 @@
 # Les mêmes, anglais
 /en/selected-work                                  /en/projects/  301
 /en/selected-work/                                 /en/projects/  301
-/en/boutique                                       /en/showroom/  301
-/en/boutique/                                      /en/showroom/  301
+/en/boutique                                       /en/projects/  302
+/en/boutique/                                      /en/projects/  302
 /en/agenda                                         /en/opportunities/  301
 /en/agenda/                                        /en/opportunities/  301
 /en/live                                           /en/opportunities/  301
@@ -160,8 +160,23 @@
 
 # TEMPORAIRE (302), validé le 2026-11-04 : la version anglaise de l'annonce NTA
 # n'existe qu'en brouillon. À RETIRER dès qu'elle est publiée.
-/en/journal/partenariat-nuit-du-textile-africain   /journal/l-agence-weblack-annonce-un-partenariat-avec-la-nuit-du-textile-africain-une-nouvelle-ambition-pour-la-creation-africaine/  302
-/en/journal/partenariat-nuit-du-textile-africain/  /journal/l-agence-weblack-annonce-un-partenariat-avec-la-nuit-du-textile-africain-une-nouvelle-ambition-pour-la-creation-africaine/  302
+/en/journal/partenariat-nuit-du-textile-africain   /journal/partenariat-nuit-du-textile-africain/  302
+/en/journal/partenariat-nuit-du-textile-africain/  /journal/partenariat-nuit-du-textile-africain/  302
+
+# Journal : adresses de l'ancien positionnement (src/lib/text-fixes.ts, JOURNAL_SLUGS)
+/journal/l-agence-weblack-annonce-un-partenariat-avec-la-nuit-du-textile-africain-une-nouvelle-ambition-pour-la-creation-africaine   /journal/partenariat-nuit-du-textile-africain/  301
+/journal/l-agence-weblack-annonce-un-partenariat-avec-la-nuit-du-textile-africain-une-nouvelle-ambition-pour-la-creation-africaine/  /journal/partenariat-nuit-du-textile-africain/  301
+/journal/weblack-consulting-nouvelle-generation-marques      /journal/nouvelle-generation-de-marques/  301
+/journal/weblack-consulting-nouvelle-generation-marques/     /journal/nouvelle-generation-de-marques/  301
+/en/journal/weblack-consulting-nouvelle-generation-marques   /en/journal/new-generation-of-brands/  301
+/en/journal/weblack-consulting-nouvelle-generation-marques/  /en/journal/new-generation-of-brands/  301
+
+# Showroom retiré de la navigation publique le 2027-01-01 (fiche et galerie incohérentes) : voir DONNEES-A-FOURNIR.md.
+# 302 : l'adresse peut revenir si l'inventaire est confirmé.
+/showroom                                          /projets/  302
+/showroom/                                         /projets/  302
+/en/showroom                                       /en/projects/  302
+/en/showroom/                                      /en/projects/  302
 
 # --- Règles à variable (:slug, *) ---
 /en-ce-moment/rendez-vous/:slug                    /opportunites/rendez-vous/:slug/  301
@@ -184,10 +199,6 @@
 /en/talent/:slug/                                  /en/talents/:slug/?v=2  301
 /selected-work/:slug                               /projets/:slug/  301
 /selected-work/:slug/                              /projets/:slug/  301
-/boutique/collection/:slug                         /showroom/collection/:slug/  301
-/boutique/collection/:slug/                        /showroom/collection/:slug/  301
-/boutique/:slug                                    /showroom/:slug/  301
-/boutique/:slug/                                   /showroom/:slug/  301
 /agenda/:slug                                      /opportunites/rendez-vous/:slug/  301
 /agenda/:slug/                                     /opportunites/rendez-vous/:slug/  301
 /opportunities/:slug                               /opportunites/:slug/  301
@@ -197,14 +208,14 @@
 /live/:slug/                                       /opportunites/replays/:slug/  301
 /en/selected-work/:slug                            /en/projects/:slug/  301
 /en/selected-work/:slug/                           /en/projects/:slug/  301
-/en/boutique/collection/:slug                      /en/showroom/collection/:slug/  301
-/en/boutique/collection/:slug/                     /en/showroom/collection/:slug/  301
-/en/boutique/:slug                                 /en/showroom/:slug/  301
-/en/boutique/:slug/                                /en/showroom/:slug/  301
 /en/agenda/:slug                                   /en/opportunities/events/:slug/  301
 /en/agenda/:slug/                                  /en/opportunities/events/:slug/  301
 /en/live/:slug/calendar.ics                        /en/opportunities/replays/:slug/calendar.ics  301
 /en/live/:slug                                     /en/opportunities/replays/:slug/  301
 /en/live/:slug/                                    /en/opportunities/replays/:slug/  301
+/showroom/*                                        /projets/  302
+/boutique/*                                        /projets/  302
+/en/showroom/*                                     /en/projects/  302
+/en/boutique/*                                     /en/projects/  302
 /nb/*                                              /en/:splat  301
 /zh/*                                              /en/:splat  301

@@ -1,9 +1,9 @@
 ---
 /**
- * Candidater — la candidature au registre de talents. Le formulaire est là dès
- * le premier écran ; viennent ensuite ce qu'il faut préparer, le dossier PDF
- * et le texte de conformité. Critères et protections sont écrits une seule
- * fois, sur la page Talents. Aucun délai ni sélection promis.
+ * Candidater — la candidature au registre privé de talents. Ce qu'il faut
+ * préparer est annoncé avant la première étape ; viennent ensuite le
+ * formulaire, le dossier PDF et le texte de conformité. Critères et
+ * protections sont écrits une seule fois, sur la page Entreprises et talents.
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import RemoteImage from "../media/RemoteImage.astro";
@@ -33,42 +33,44 @@ const image = settings.welcomeImage
 
 const l = fr
   ? {
-      eyebrow: "Registre de talents",
-      title: "Candidature en ligne pour talents créatifs",
-      description: "Le registre de talents WEBLACK : cinq étapes en ligne pour présenter votre travail, votre projet et ce que vous cherchez. Dès 18 ans, sans créer de compte.",
+      eyebrow: "Registre privé de talents",
+      title: "Candidature au registre privé de talents",
+      description: "Déposer un dossier au registre privé de WEBLACK : cinq étapes en ligne, dès 18 ans, sans créer de compte. Distinct des programmes.",
       h1: "Déposer une candidature",
-      lead: "Présentez votre travail, dites ce que vous cherchez. Cinq étapes, dès 18 ans, sans créer de compte.",
-      ready: "À préparer",
+      lead: "Cinq étapes, dès 18 ans, sans créer de compte. Ce dossier rejoint un registre privé, distinct des programmes, et n’ouvre droit ni à une publication ni à un engagement.",
+      ready: "À préparer avant de commencer",
       readyItems: [
+        "Vos coordonnées, votre date de naissance, votre discipline, votre expérience, vos langues et votre mobilité : ces informations sont obligatoires.",
         "Un lien vers votre portfolio, ou quelques images de votre travail.",
-        "Pour les mannequins et modèles, trois photos récentes : portrait, profil et en pied, habillé·e.",
-        "Quelques lignes sur votre projet ou votre ambition.",
+        "Pour les mannequins et modèles, trois photos récentes, obligatoires : portrait, profil et en pied, habillé·e.",
+        "Quelques lignes, obligatoires, sur votre projet ou votre ambition.",
       ],
       protection: "Lire ce qui vous protège",
       space: "Suivre une candidature déjà déposée",
-      casting: "Vous cherchez des talents pour un projet",
+      casting: "Poser une question",
       questions: "Questions fréquentes",
       legal: "Vos données",
-      legalText: "Le fonctionnement de la plateforme de candidature WEBLACK TALENTS, l’archivage dans Google Drive et vos droits sont décrits en détail.",
+      legalText: "Le fonctionnement de la candidature en ligne, l’archivage dans Google Drive et vos droits sont décrits en détail.",
     }
   : {
-      eyebrow: "Talent register",
-      title: "Online application for creative talent",
-      description: "The WEBLACK talent register: five online steps to present your work, your project and what you are looking for. From age 18, no account needed.",
+      eyebrow: "Private talent register",
+      title: "Application to the private talent register",
+      description: "Submit a file to WEBLACK’s private register: five online steps, from age 18, no account needed. Separate from the programmes.",
       h1: "Submit an application",
-      lead: "Present your work and say what you are looking for. Five steps, from age 18, no account needed.",
-      ready: "Have ready",
+      lead: "Five steps, from age 18, no account needed. Your file joins a private register, separate from the programmes, and gives no right to publication or engagement.",
+      ready: "Have ready before you start",
       readyItems: [
+        "Your contact details, date of birth, discipline, experience, languages and mobility: this information is required.",
         "A link to your portfolio, or a few images of your work.",
-        "For models, three recent photos: portrait, profile and full length, clothed.",
-        "A few lines about your project or ambition.",
+        "For models, three recent photos, required: portrait, profile and full length, clothed.",
+        "A few lines, required, about your project or ambition.",
       ],
       protection: "Read what protects you",
       space: "Follow an application already submitted",
-      casting: "You are looking for talent for a project",
+      casting: "Ask a question",
       questions: "Frequently asked questions",
       legal: "Your data",
-      legalText: "How the WEBLACK TALENTS application platform works, archiving in Google Drive and your rights are described in detail.",
+      legalText: "How the online application works, archiving in Google Drive and your rights are described in detail.",
     };
 ---
 
@@ -78,6 +80,8 @@ const l = fr
     <p class="t-surtitre">{l.eyebrow}</p>
     <h1 class="t-titre-3">{l.h1}</h1>
     <p class="t-doux">{insecable(l.lead)}</p>
+    <h2 class="t-titre-5">{l.ready}</h2>
+    <ul class="traits">{l.readyItems.map((item) => <li>{insecable(item)}</li>)}</ul>
   </header>
 
   <section id="candidature" class="scroll-mt-[var(--header-h,6rem)] border-t border-(--color-line) bg-(--color-ink) pb-20 pt-10 md:pb-28">
@@ -99,9 +103,7 @@ const l = fr
         <RemoteImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 860px) 100vw, 42vw" />
       </figure>
       <div>
-        <h2 class="t-titre-3">{l.ready}</h2>
         <p class="t-texte">{insecable(t("talentApplication.welcome.selection"))}</p>
-        <ul class="traits">{l.readyItems.map((item) => <li>{insecable(item)}</li>)}</ul>
         <p class="liens">
           <TextLink href={`${localizedPath(lang, "/talents")}#protection`}>{l.protection}</TextLink>
           <TextLink href={localizedPath(lang, "/espace")}>{l.space}</TextLink>
@@ -151,6 +153,12 @@ const l = fr
   }
   .tete .t-surtitre {
     margin-top: 1rem;
+  }
+  .tete h2 {
+    margin: 1.5rem 0 0.75rem;
+  }
+  .tete .traits {
+    max-width: 52rem;
   }
   .tete p {
     max-width: 44rem;

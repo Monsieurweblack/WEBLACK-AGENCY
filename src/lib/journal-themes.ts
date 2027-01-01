@@ -12,10 +12,11 @@ export type JournalTheme = (typeof JOURNAL_THEMES)[number];
 /** Début du slug, commun aux versions française et anglaise. */
 const BY_SLUG: [string, JournalTheme][] = [
   ["nordic-fashion-industry-summit", "fashion-industry"],
-  ["l-agence-weblack-annonce-un-partenariat", "cultural-cooperation"],
+  ["partenariat-nuit-du-textile-africain", "cultural-cooperation"],
   ["crise-du-luxe", "market-development"],
   ["ze-defile", "fashion-industry"],
-  ["weblack-consulting", "entrepreneurship"],
+  ["nouvelle-generation-de-marques", "entrepreneurship"],
+  ["new-generation-of-brands", "entrepreneurship"],
 ];
 const BY_CATEGORY: Record<string, JournalTheme> = {
   news: "industry-insights",

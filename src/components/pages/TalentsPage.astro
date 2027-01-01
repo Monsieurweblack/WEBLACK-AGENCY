@@ -1,9 +1,8 @@
 ---
 /**
- * Registre de talents (activité secondaire, distincte des programmes) : les critères, l'annuaire, puis ce qui protège — le seul
- * endroit du site où les garanties sont écrites en entier, avant la
- * candidature. L'annuaire ne montre que des profils publiables (accord écrit
- * daté, lib/talents.ts) ; ses filtres n'apparaissent qu'avec des profils.
+ * Entreprises et talents : registre privé et secondaire, distinct des programmes.
+ * L'annuaire n'existe qu'avec des profils publiables (accord écrit daté,
+ * lib/talents.ts) ; sans eux, rien n'en est dit.
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import JsonLd from "../layout/JsonLd.astro";
@@ -33,17 +32,16 @@ const image = { ...photo, alt: alt[lang], legende: photo.legende[lang] };
 const casting = contactPath(lang, { category: "general", from: "talents" });
 const l = fr
   ? {
-      title: "Registre de talents créatifs",
-      description: "Mannequins, créateurs, artistes, photographes, stylistes : les critères du registre WEBLACK, les profils publiés avec accord écrit et la candidature en ligne.",
-      eyebrow: "Registre de talents",
-      h1: "Un registre de professionnels de la création.",
-      lead: "Mannequins, créateurs, artistes, photographes, stylistes et autres profils créatifs. Le registre complète notre activité d’opérateur : il est distinct de nos programmes et n’y donne pas accès d’office. Chaque profil est publié avec l’accord écrit de la personne.",
+      title: "Entreprises et talents : le registre privé",
+      description: "Le registre privé de WEBLACK : à qui il s’adresse, ce qu’il permet, ce qu’il ne garantit pas et comment vos données sont protégées.",
+      eyebrow: "Entreprises et talents",
+      h1: "Un registre privé, distinct de nos programmes.",
+      lead: "Mannequins, créateurs, artistes, photographes, stylistes et autres professionnels de la création peuvent y déposer leur dossier. Le registre est une activité secondaire de WEBLACK : y figurer ne donne accès ni à un programme, ni à une publication, ni à une mise en relation.",
       casting: "Contacter WEBLACK",
-      criteria: "Comment entrer au registre.",
-      criteriaItems: ["La qualité et la singularité du travail.", "La fiabilité et l’exactitude des informations.", "L’envie de collaborer et de faire circuler."],
-      selection: "La sélection est curatée : candidater ne garantit ni sélection, ni représentation, ni engagement.",
+      criteria: "Ce que nous regardons.",
+      criteriaItems: ["La qualité et la singularité du travail.", "La fiabilité et l’exactitude des informations.", "La clarté du projet ou de la demande."],
+      selection: "Déposer un dossier ne garantit ni sélection, ni représentation, ni engagement.",
       directory: "Les profils publiés.",
-      empty: "Le registre se constitue. Les premiers profils seront publiés ici, avec l’accord écrit de chaque talent.",
       filters: { label: "Filtrer les talents", discipline: "Discipline", place: "Ville ou pays", language: "Langue", availability: "Disponibilité", all: "Toutes", allPlaces: "Partout", reset: "Tout afficher" },
       count: "{n} profil affiché",
       counts: "{n} profils affichés",
@@ -51,27 +49,30 @@ const l = fr
       protection: "Ce qui vous protège.",
       protectionText:
         "Candidater ne coûte rien. Vos photos et votre profil ne sont publiés qu’avec votre accord écrit. Vous pouvez demander l’effacement de votre dossier à tout moment. WEBLACK ne finance pas la participation des talents aux événements et ne garantit ni représentation ni engagement : chaque collaboration est étudiée, puis proposée et contractualisée au cas par cas.",
+      business: "Vous dirigez une entreprise créative.",
+      businessText: "Les programmes s’adressent aux marques, ateliers et PME créatives. Aucun appel à candidatures n’est ouvert : le programme modèle attend son institution partenaire. Un appel, s’il s’ouvre, sera publié avec ses critères et sa date limite.",
+      businessProgramme: "Lire le programme modèle",
+      businessCalls: "Voir les appels et rendez-vous",
+      expert: "Proposer son expertise",
       privacy: "Vos données et vos droits",
       space: "Suivre une candidature déjà déposée",
       faq: "Questions fréquentes",
       items: [
         { question: "Qui peut candidater ?", answer: "Toute personne de 18 ans et plus, où qu’elle vive : mannequins, créateurs, artistes, photographes, stylistes et autres profils créatifs. Les débutants sont les bienvenus." },
         { question: "La candidature vaut-elle représentation ?", answer: "Non. Chaque dossier est étudié ; une représentation fait l’objet d’un accord distinct, écrit, au cas par cas." },
-        { question: "Pourquoi ne voit-on pas encore de talents sur cette page ?", answer: "Parce qu’aucun profil n’est publié sans l’accord écrit de la personne, et que le registre se constitue." },
       ],
     }
   : {
-      title: "Creative talent register",
-      description: "Models, designers, artists, photographers, stylists: the WEBLACK register’s criteria, profiles published with written consent, and the online application.",
-      eyebrow: "Talent register",
-      h1: "A register of creative professionals.",
-      lead: "Models, designers, artists, photographers, stylists and other creative profiles. The register complements our work as an operator: it is separate from our programmes and gives no automatic access to them. Each profile is published with the person’s written consent.",
+      title: "Businesses and talent: the private register",
+      description: "WEBLACK’s private register: who it is for, what it allows, what it does not guarantee, and how your data is protected.",
+      eyebrow: "Businesses and talent",
+      h1: "A private register, separate from our programmes.",
+      lead: "Models, designers, artists, photographers, stylists and other creative professionals may submit their file. The register is a secondary WEBLACK activity: being listed gives access to neither a programme, nor publication, nor an introduction.",
       casting: "Contact WEBLACK",
-      criteria: "How to join the register.",
-      criteriaItems: ["The quality and singularity of the work.", "Reliability, and accurate information.", "A wish to collaborate and to pass things on."],
-      selection: "The selection is curated: applying guarantees neither selection, nor representation, nor engagement.",
+      criteria: "What we look at.",
+      criteriaItems: ["The quality and singularity of the work.", "Reliability, and accurate information.", "A clear project or request."],
+      selection: "Submitting a file guarantees neither selection, nor representation, nor engagement.",
       directory: "Published profiles.",
-      empty: "The register is taking shape. The first profiles will be published here, with each talent’s written consent.",
       filters: { label: "Filter the talent", discipline: "Discipline", place: "City or country", language: "Language", availability: "Availability", all: "All", allPlaces: "Everywhere", reset: "Show all" },
       count: "{n} profile shown",
       counts: "{n} profiles shown",
@@ -79,16 +80,20 @@ const l = fr
       protection: "What protects you.",
       protectionText:
         "Applying is free. Your photos and your profile are only published with your written consent. You can ask for your file to be erased at any time. WEBLACK does not fund talent’s participation in events and guarantees neither representation nor engagement: each collaboration is reviewed, then offered and contracted case by case.",
+      business: "You run a creative business.",
+      businessText: "The programmes are intended for creative brands, workshops and small businesses. No call for applications is open: the model programme is awaiting its partner institution. If a call opens, it will be published with its criteria and deadline.",
+      businessProgramme: "Read the model programme",
+      businessCalls: "See calls and events",
+      expert: "Offer your expertise",
       privacy: "Your data and your rights",
       space: "Follow an application already submitted",
       faq: "Frequent questions",
       items: [
         { question: "Who can apply?", answer: "Anyone aged 18 or over, wherever they live: models, designers, artists, photographers, stylists and other creative profiles. Beginners are welcome." },
         { question: "Does applying mean being represented?", answer: "No. Each application is reviewed; representation is the subject of a separate written agreement, case by case." },
-        { question: "Why is there no talent on this page yet?", answer: "Because no profile is published without the person’s written consent, and the register is taking shape." },
       ],
     };
-const faq = talents.length > 0 ? l.items.slice(0, 2) : l.items;
+const faq = l.items;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const collection = collectionSchema({
   lang,
@@ -127,12 +132,9 @@ const filters = [
     </div>
   </Section>
 
+  {talents.length > 0 && (
   <Section surface="voisin" id={fr ? "annuaire" : "directory"}>
     <h2 class="t-titre-2">{l.directory}</h2>
-    {
-      talents.length === 0 ? (
-        <p class="t-appel vide">{insecable(l.empty)}</p>
-      ) : (
         <div data-directory data-count={l.count} data-counts={l.counts}>
           <form class="filtres" aria-label={l.filters.label}>
             {filters.map((filter) => (
@@ -163,8 +165,21 @@ const filters = [
           </ul>
           <p class="t-appel vide" data-directory-none hidden>{l.none}</p>
         </div>
-      )
-    }
+  </Section>
+  )}
+
+  <Section surface="voisin" id={fr ? "entreprises" : "businesses"}>
+    <div class="duo">
+      <h2 class="t-titre-2">{insecable(l.business)}</h2>
+      <div>
+        <p class="t-texte">{insecable(l.businessText)}</p>
+        <p class="liens">
+          <TextLink href={localizedPath(lang, "/programmes/creative-enterprise-programme")}>{l.businessProgramme}</TextLink>
+          <TextLink href={localizedPath(lang, "/opportunites")}>{l.businessCalls}</TextLink>
+          <TextLink href={contactPath(lang, { category: "expert", from: "talents" })}>{l.expert}</TextLink>
+        </p>
+      </div>
+    </div>
   </Section>
 
   <Section surface="fond" id="protection">
