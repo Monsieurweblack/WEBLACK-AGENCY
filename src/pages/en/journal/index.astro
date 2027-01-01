@@ -17,6 +17,9 @@ const lang = "en" as const;
 const t = useTranslations(lang);
 const articles = sortByDateDesc(await getEntriesByLang("journal", lang));
 
+/** Articles publiés en français seulement : on le dit au lieu de laisser croire à une liste complète. */
+const frenchOnly = (await getEntriesByLang("journal", "fr")).length - articles.length;
+
 const featuredFirst = articles.find((a) => a.data.featured) ?? articles[0];
 const rest = articles.filter((a) => a !== featuredFirst);
 
@@ -95,8 +98,7 @@ const collection = collectionSchema({
         categories.length > 0 && rest.length >= FILTERS_FROM && (
           <div
             id="journal-filter"
-            class="mt-8 flex gap-x-8 gap-y-2 overflow-x-auto border-b border-(--color-line)"
-            style="scrollbar-width:none"
+            class="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-b border-(--color-line)"
           >
             <button
               type="button"
@@ -140,6 +142,11 @@ const collection = collectionSchema({
           <p class="text-(--color-paper)/75">{t("journal.empty")}</p>
         ) : null
       }
+      {frenchOnly > 0 && (
+        <p class="mt-14 text-(--color-paper)/75">
+          Some articles are published in French only. <a href={localizedPath("fr", "/journal")} hreflang="fr" class="text-(--color-accent) underline underline-offset-4">View the Journal in French</a>
+        </p>
+      )}
       <p class="mt-14 border-t border-(--color-line) pt-6">
         <a href={localizedPath(lang, "/journal/rss.xml")} class="inline-flex min-h-11 items-center text-(--color-paper)/75 underline underline-offset-4 hover:text-(--color-accent)">{t("footer.rss")}</a>
       </p>

@@ -1,21 +1,22 @@
 ---
 /**
- * En-tête : sept rubriques, une action (« Échanger sur un partenariat »),
- * l'affichage clair ou sombre et la langue. Pendant la saisie d'un
- * formulaire (`reduit`), il se réduit à la marque, à la langue et au menu.
+ * En-tête : sept rubriques (Expertises ouvre ses quatre pages), la recherche,
+ * le téléphone, l'affichage clair ou sombre, la langue et une action.
+ * Pendant la saisie d'un formulaire (`reduit`), il se réduit aux outils et au menu.
  *
  * Toujours sur un fond plein : charbon, ou blanc chaud quand la barre passe
  * sur une surface claire (nav.ts suit la surface). Affichage clair : charbon.
- * Sous 1280 px, les rubriques et l'action passent dans le menu.
+ * Sous 1280 px, les rubriques passent dans le menu.
  */
 import "../../styles/system.css";
 import { Image } from "astro:assets";
 import symbole from "../../assets/logo/weblack-symbol-clean.png";
-import { useTranslations, localizedPath, resolveTranslations, type Lang, type TranslationMap } from "../../i18n/utils";
+import { useTranslations, localizedPath, resolveTranslations, switchLocalePath, otherLocales, type Lang, type TranslationMap } from "../../i18n/utils";
 import { LOCALES } from "../../i18n/locales";
 import { getMoment } from "../../lib/content";
 import { CONTACT_PHONE } from "../../lib/contact";
 import { contactPath } from "../../lib/offers";
+import { SERVICES } from "../../lib/services";
 
 interface Props {
   lang: Lang;
@@ -29,22 +30,27 @@ const t = useTranslations(lang);
 const currentPath = Astro.url.pathname;
 const items = (
   [
-    ["nav.home", "/"],
-    ["nav.about", "/a-propos"],
     ["nav.services", "/expertises"],
     ["nav.programmes", "/programmes"],
+    ["nav.selectedwork", "/projets"],
     ["nav.impact", "/impact"],
     ["nav.journal", "/journal"],
+    ["nav.about", "/a-propos"],
     ["nav.contact", "/contact"],
   ] as const
 ).map(([label, route]) => {
   const href = localizedPath(lang, route);
   // « page » sur la rubrique elle-même, « true » sur ses pages filles : l'état actif reste visible en profondeur.
-  const current = currentPath === href ? ("page" as const) : route !== "/" && currentPath.startsWith(href) ? ("true" as const) : undefined;
-  return { label: t(label), href, current };
+  const current = currentPath === href ? ("page" as const) : currentPath.startsWith(href) ? ("true" as const) : undefined;
+  const sub = route === "/expertises" ? SERVICES[lang].map((service) => ({ label: service.name, href: localizedPath(lang, service.route) })) : [];
+  return { label: t(label), href, current, sub };
 });
 const partenariat = contactPath(lang, { category: "partnership", from: "header" });
-const [other] = resolveTranslations(lang, currentPath, translations);
+const [translated] = resolveTranslations(lang, currentPath, translations);
+// Page sans équivalent (article non traduit) : on mène à la rubrique dans l'autre langue, en le disant.
+const otherLang = otherLocales(lang)[0];
+const other = translated ?? { lang: otherLang, path: switchLocalePath(`${currentPath.split("/").slice(0, lang === "fr" ? 2 : 3).join("/")}/`, otherLang) };
+const otherLabel = translated ? t("nav.language") : t("nav.languageSection");
 const { onAir } = await getMoment(lang);
 ---
 
@@ -58,8 +64,18 @@ const { onAir } = await getMoment(lang);
     <nav class="rubriques" aria-label={t("nav.ariaLabel")}>
       <ul>
         {items.map((item) => (
-          <li>
+          <li class:list={{ groupe: item.sub.length > 0 }} data-submenu={item.sub.length > 0 ? "" : undefined}>
             <a href={item.href} aria-current={item.current}>{item.label}</a>
+            {item.sub.length > 0 && (
+              <>
+                <button type="button" aria-expanded="false" aria-controls="sous-menu" aria-label={t("nav.submenu")}>
+                  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
+                </button>
+                <ul id="sous-menu">
+                  {item.sub.map((entry) => <li><a href={entry.href} aria-current={currentPath === entry.href ? "page" : undefined}>{entry.label}</a></li>)}
+                </ul>
+              </>
+            )}
           </li>
         ))}
       </ul>
@@ -67,10 +83,14 @@ const { onAir } = await getMoment(lang);
 
     <div class="actions">
       {onAir && <a class="direct" href={localizedPath(lang, `/opportunites/replays/${onAir.slug}`)}>{t("live.header.onair")}</a>}
-      {other && (
-        <a class="langue" href={other.path} hreflang={LOCALES[other.lang].htmlLang} aria-label={`${other.lang.toUpperCase()}, ${t("nav.language").toLowerCase()}`}>{other.lang.toUpperCase()}</a>
-      )}
-      <button type="button" class="palette" data-palette-toggle aria-pressed="false" aria-label={t("nav.palette")} title={t("nav.palette")}>
+      <button type="button" class="outil recherche" data-search-trigger aria-haspopup="dialog" aria-controls="search-panel" aria-label={t("search.trigger")} title={t("search.trigger")}>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m19.5 19.5-4.15-4.15" stroke-linecap="round" /></svg>
+      </button>
+      <a class="outil telephone" href={CONTACT_PHONE.href} aria-label={`${t("nav.call")}, ${CONTACT_PHONE.label}`} title={`${t("nav.call")} : ${CONTACT_PHONE.label}`}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.6l1.7 4.6-2.2 1.6a12.6 12.6 0 0 0 6.2 6.2l1.6-2.2 4.6 1.7V19a1.9 1.9 0 0 1-2 1.9C10.600 20.300 3.700 13.400 3.100 5.500A1.900 1.900 0 0 1 5 3.500Z" /></svg>
+      </a>
+      <a class="langue" href={other.path} hreflang={LOCALES[other.lang].htmlLang} aria-label={`${other.lang.toUpperCase()}, ${otherLabel}`} title={otherLabel}>{other.lang.toUpperCase()}</a>
+      <button type="button" class="outil palette" data-palette-toggle data-to-light={t("nav.palette")} data-to-dark={t("nav.paletteDark")} aria-label={t("nav.palette")} title={t("nav.palette")}>
         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" /></svg>
       </button>
       <a class="appel" href={partenariat}>{t("nav.partnership")}</a>
@@ -91,8 +111,18 @@ const { onAir } = await getMoment(lang);
   <nav aria-label={t("nav.ariaLabel")}>
     <ul>
       {items.map((item) => (
-        <li>
+        <li data-submenu={item.sub.length > 0 ? "" : undefined}>
           <a href={item.href} aria-current={item.current}>{item.label}</a>
+          {item.sub.length > 0 && (
+            <>
+              <button type="button" aria-expanded="false" aria-controls="sous-menu-mobile" aria-label={t("nav.submenu")}>
+                <svg viewBox="0 0 12 12" width="18" height="18" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.25" /></svg>
+              </button>
+              <ul id="sous-menu-mobile">
+                {item.sub.map((entry) => <li><a href={entry.href} aria-current={currentPath === entry.href ? "page" : undefined}>{entry.label}</a></li>)}
+              </ul>
+            </>
+          )}
         </li>
       ))}
     </ul>
@@ -101,13 +131,14 @@ const { onAir } = await getMoment(lang);
     <a class="menu-plein" href={partenariat}>{t("nav.partnership")}</a>
     <p>
       <a href={CONTACT_PHONE.href} aria-label={`${t("nav.call")}, ${CONTACT_PHONE.label}`}>{CONTACT_PHONE.label}</a>
-      {other && <a href={other.path} hreflang={LOCALES[other.lang].htmlLang} lang={LOCALES[other.lang].htmlLang}>{LOCALES[other.lang].nativeName}</a>}
+      <button type="button" data-search-trigger aria-haspopup="dialog" aria-controls="search-panel">{t("search.trigger")}</button>
+      <a href={other.path} hreflang={LOCALES[other.lang].htmlLang} lang={LOCALES[other.lang].htmlLang} title={otherLabel}>{LOCALES[other.lang].nativeName}</a>
     </p>
   </div>
 </div>
 
 <style>
-  /* Empilement : 80 préférences · 78 lettre · 76 en-tête · 75 menu · 70 consentement. */
+  /* Empilement : 80 préférences · 76 en-tête · 75 menu · 70 consentement. */
   #site-header {
     --fond: var(--nuit);
     --encre: var(--clair);
@@ -137,6 +168,12 @@ const { onAir } = await getMoment(lang);
   :global(:root:not([data-palette="claire"])) #site-header[data-tone="clair"] .marque :global(img) {
     filter: invert(0.9);
   }
+  /* Fond et textes changent de ton dans la même image : une transition les ferait se croiser, illisibles. */
+  #site-header,
+  #site-header .rubriques,
+  #site-header :is(.marque, .rubriques a, .rubriques button, .outil, .langue, #menu-trigger) {
+    transition: none;
+  }
   .barre {
     display: flex;
     align-items: center;
@@ -159,6 +196,7 @@ const { onAir } = await getMoment(lang);
   .marque {
     display: inline-flex;
     align-items: center;
+    flex: none;
     gap: 0.7rem;
     min-height: 2.75rem;
     font: 600 1.0625rem / 1 var(--font-sans);
@@ -166,7 +204,47 @@ const { onAir } = await getMoment(lang);
   }
   .rubriques ul {
     display: flex;
-    gap: clamp(1.1rem, 1.6vw, 2rem);
+    gap: clamp(1rem, 1.35vw, 1.9rem);
+  }
+  .groupe {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .groupe > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    min-height: 2.75rem;
+    color: inherit;
+    cursor: pointer;
+  }
+  .groupe > button svg {
+    transition: rotate var(--duree-reponse) ease;
+  }
+  .rubriques .groupe > ul {
+    position: absolute;
+    top: 100%;
+    left: -1.25rem;
+    display: grid;
+    gap: 0;
+    min-width: 21rem;
+    padding: 0.5rem 1.25rem 0.75rem;
+    border: 1px solid var(--filet);
+    background-color: var(--fond);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--duree-reponse) ease, visibility 0s var(--duree-reponse);
+  }
+  .rubriques .groupe:not([data-ferme]):hover > ul,
+  .rubriques .groupe[data-ouvert] > ul {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+  [data-ouvert] > button svg {
+    rotate: 180deg;
   }
   .rubriques a,
   .langue,
@@ -189,13 +267,13 @@ const { onAir } = await getMoment(lang);
   .actions {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.25rem;
   }
   .langue {
     justify-content: center;
     min-width: 2.75rem;
   }
-  .palette {
+  .outil {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -207,10 +285,10 @@ const { onAir } = await getMoment(lang);
   .palette svg {
     transition: rotate var(--duree-reponse) ease;
   }
-  .palette:hover {
+  .outil:hover {
     color: var(--trait);
   }
-  .palette[aria-pressed="true"] svg {
+  :global([data-palette="claire"]) .palette svg {
     rotate: 180deg;
   }
   @media (scripting: none) {
@@ -280,7 +358,7 @@ const { onAir } = await getMoment(lang);
   }
   #site-header a:focus-visible,
   #site-header button:focus-visible,
-  #site-menu a:focus-visible {
+  #site-menu :is(a, button):focus-visible {
     outline: 2px solid var(--trait, var(--accent-vif));
     outline-offset: 3px;
   }
@@ -327,6 +405,33 @@ const { onAir } = await getMoment(lang);
     min-height: 3.25rem;
     font: 400 1.625rem / 1.2 var(--font-display);
   }
+  #site-menu [data-submenu] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  #site-menu [data-submenu] > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3.25rem;
+    color: inherit;
+    cursor: pointer;
+  }
+  #site-menu li ul {
+    display: none;
+    grid-column: 1 / -1;
+    padding-bottom: 0.75rem;
+  }
+  #site-menu [data-ouvert] > ul {
+    display: block;
+  }
+  #site-menu li li {
+    border: 0;
+  }
+  #site-menu li li a {
+    min-height: 2.75rem;
+    font: 400 1.0625rem / 1.3 var(--font-sans);
+  }
   #site-menu li a[aria-current] {
     text-decoration: underline;
     text-decoration-color: var(--accent);
@@ -344,15 +449,19 @@ const { onAir } = await getMoment(lang);
   }
   .menu-contact p {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
+    gap: 0 1.5rem;
     margin: 0;
   }
-  .menu-contact p a {
+  .menu-contact p :is(a, button) {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
+    color: inherit;
     text-decoration: underline;
     text-underline-offset: 0.3em;
+    cursor: pointer;
   }
 
   @media (max-width: 359px) {
@@ -374,6 +483,55 @@ const { onAir } = await getMoment(lang);
     }
   }
   @media (max-width: 639px) {
+    .barre {
+      gap: 0.25rem;
+    }
+    .actions {
+      gap: 0;
+    }
+    .outil,
+    .langue {
+      min-width: 2.5rem;
+    }
+    .barres {
+      display: none;
+    }
+  }
+  @media (max-width: 359px) {
+    .actions .recherche {
+      display: none;
+    }
+  }
+  @media (min-width: 1280px) and (max-width: 1499px) {
+    .barre {
+      gap: 1rem;
+    }
+    .rubriques ul {
+      gap: 0.9rem;
+    }
+    .rubriques a,
+    .langue,
+    .appel {
+      font-size: 0.875rem;
+    }
+    .actions {
+      gap: 0;
+    }
+    .outil,
+    .langue {
+      min-width: 2.5rem;
+    }
+    .appel {
+      padding-inline: 0.85rem;
+    }
+  }
+  /* Entre 680 et 768 px, l'action passe avant le téléphone ; en dessous, les deux sont dans le menu. */
+  @media (max-width: 767px) {
+    .telephone {
+      display: none;
+    }
+  }
+  @media (max-width: 679px) {
     .appel {
       display: none;
     }

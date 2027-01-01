@@ -21,11 +21,18 @@ function stored() {
 export function initPalette() {
   const button = document.querySelector<HTMLButtonElement>("[data-palette-toggle]");
   if (!button) return;
-  const apply = (value: string | null) => button.setAttribute("aria-pressed", String(window.weblackPalette?.(value) ?? false));
+  let light = false;
+  // Le nom du bouton dit ce qu'il fera : il change avec l'affichage.
+  const apply = (value: string | null) => {
+    light = window.weblackPalette?.(value) ?? false;
+    const label = (light ? button.dataset.toDark : button.dataset.toLight) ?? "";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  };
 
   apply(stored());
   button.addEventListener("click", () => {
-    const next = button.getAttribute("aria-pressed") === "true" ? "sombre" : "claire";
+    const next = light ? "sombre" : "claire";
     apply(next);
     try {
       localStorage.setItem(KEY, next);

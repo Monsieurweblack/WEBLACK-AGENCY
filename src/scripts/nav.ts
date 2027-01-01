@@ -72,6 +72,28 @@ export function initNav() {
   }
 
   trigger.addEventListener("click", () => setOpen(!isOpen));
+  // La recherche s'ouvre par-dessus la page : le menu se referme d'abord.
+  for (const search of document.querySelectorAll("#site-header [data-search-trigger], #site-menu [data-search-trigger]")) search.addEventListener("click", () => isOpen && setOpen(false));
+
+  // Sous-menu des expertises : survol (CSS), clic, toucher et clavier.
+  for (const group of document.querySelectorAll<HTMLElement>("[data-submenu]")) {
+    const button = group.querySelector<HTMLButtonElement>(":scope > button")!;
+    const toggle = (open: boolean) => {
+      group.toggleAttribute("data-ouvert", open);
+      button.setAttribute("aria-expanded", String(open));
+    };
+    button.addEventListener("click", () => toggle(!group.hasAttribute("data-ouvert")));
+    if (!header.contains(group)) continue;
+    group.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      toggle(false);
+      group.setAttribute("data-ferme", "");
+      button.focus();
+    });
+    group.addEventListener("pointerleave", () => group.removeAttribute("data-ferme"));
+    group.addEventListener("focusout", (event) => !group.contains(event.relatedTarget as Node | null) && toggle(false));
+    document.addEventListener("pointerdown", (event) => !group.contains(event.target as Node) && toggle(false));
+  }
   panel.addEventListener("click", (event) => {
     if ((event.target as Element).closest("a")) setOpen(false);
   });

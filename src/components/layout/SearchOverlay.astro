@@ -3,10 +3,9 @@ import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
 
 interface Props {
   lang: Lang;
-  class?: string;
 }
 
-const { lang, class: className = "inline-flex" } = Astro.props;
+const { lang } = Astro.props;
 const t = useTranslations(lang);
 const indexUrl = localizedPath(lang, "/search-index.json");
 ---
@@ -14,15 +13,15 @@ const indexUrl = localizedPath(lang, "/search-index.json");
 <button
   type="button"
   data-search-trigger
-  aria-label={t("search.trigger")}
   aria-haspopup="dialog"
   aria-controls="search-panel"
-  class:list={["h-11 w-11 items-center justify-center text-(--color-paper) transition-colors duration-300 hover:text-(--color-accent)", className]}
+  class="inline-flex min-h-11 items-center gap-2 text-(--color-paper)/75 hover:text-(--color-accent)"
 >
   <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
     <circle cx="10.8" cy="10.8" r="6.3" />
     <path d="m19.5 19.5-4.15-4.15" stroke-linecap="round" />
   </svg>
+  {t("search.trigger")}
 </button>
 
 <div
@@ -36,7 +35,7 @@ const indexUrl = localizedPath(lang, "/search-index.json");
   data-type-journal={t("search.type.journal")}
   data-type-work={t("search.type.work")}
   data-type-talent={t("search.type.talent")}
-  class="nuit fixed inset-0 z-[60] flex flex-col items-center bg-(--color-ink)/97 pt-28 opacity-0 pointer-events-none px-6 backdrop-blur-sm transition-opacity duration-200 sm:pt-36 md:px-10"
+  class="nuit fixed inset-0 z-[60] flex flex-col items-center bg-(--color-ink) pt-28 opacity-0 pointer-events-none px-6 transition-opacity duration-200 sm:pt-36 md:px-10"
   aria-hidden="true"
   inert
 >
@@ -65,7 +64,7 @@ const indexUrl = localizedPath(lang, "/search-index.json");
         </svg>
       </button>
     </div>
-    <p id="search-hint" class="mt-4 text-sm text-(--color-paper)/70">{t("search.hint")}</p>
+    <p id="search-hint" role="status" class="mt-4 text-sm text-(--color-paper)/70">{t("search.hint")}</p>
     <ul id="search-results" class="mt-2 max-h-[60vh] space-y-1 overflow-y-auto"></ul>
   </div>
 </div>

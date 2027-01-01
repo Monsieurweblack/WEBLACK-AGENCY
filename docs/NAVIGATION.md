@@ -1,0 +1,97 @@
+# Inventaire de la navigation
+
+État au 1er janvier 2027, relevé sur le site construit. Captures : `docs/captures/`.
+
+## Menu principal (bureau et mobile, même ordre)
+
+| FR | Adresse | EN | Adresse |
+|---|---|---|---|
+| Expertises (ouvre les quatre pages) | `/expertises/` | Expertise | `/en/what-we-do/` |
+| Programmes | `/programmes/` | Programmes | `/en/programmes/` |
+| Références | `/projets/` | References | `/en/projects/` |
+| Impact & analyses | `/impact/` | Impact & Insights | `/en/impact-insights/` |
+| Journal | `/journal/` | Journal | `/en/journal/` |
+| À propos | `/a-propos/` | About | `/en/about/` |
+| Contact | `/contact/` | Contact | `/en/contact/` |
+
+Règle des libellés anglais : la traduction directe du libellé français, au même nombre, sauf « expertise », indénombrable en anglais.
+
+Le logo mène à l'accueil. Outils : recherche, téléphone, langue, affichage clair ou sombre, puis « Discuter d’un programme » / « Discuss a programme ».
+
+| Largeur | Ce qui change |
+|---|---|
+| 1280 px et plus | Rubriques dans la barre |
+| 768 à 1279 px | Rubriques dans le menu ; outils et action dans la barre |
+| 680 à 767 px | Le téléphone passe dans le menu |
+| 360 à 679 px | Téléphone et action dans le menu |
+| Moins de 360 px | La recherche passe aussi dans le menu |
+
+Le menu mobile contient les sept rubriques, les quatre expertises (à déplier), l'action, le téléphone, la recherche et l'autre langue.
+
+## Pied de page
+
+| Colonne | Liens |
+|---|---|
+| WEBLACK | Les sept rubriques |
+| Expertises | Les quatre expertises |
+| Autres accès | Proposer son expertise, Appels et rendez-vous, Entreprises et talents, Déposer une candidature |
+| La lettre WEBLACK | Inscription |
+| Suivre WEBLACK | Facebook, Instagram, WhatsApp, Rechercher |
+| Barre légale | Mentions légales, Politique de confidentialité, Préférences de confidentialité |
+
+Pas de bouton « retour en haut » : l'en-tête est fixe.
+
+## Langue
+
+Le sélecteur mène à la page équivalente. Un article publié dans une seule langue mène au Journal de l'autre langue ; l'infobulle et la page le disent.
+
+## Appels à l'action vers Contact
+
+Une intention, une catégorie : institution qui cherche un cadre, `partnership` ; programme déjà identifié, `commission` ; expert, `expert` ; le reste, `general`. Colonne de gauche : nombre de pages ou d'emplacements.
+
+```text
+2	/contact/?category=commission&from=expertises « Accompagner des entreprises »
+2	/contact/?category=commission&from=expertises « Concevoir un programme »
+2	/contact/?category=commission&from=expertises « Confier un pilotage »
+2	/contact/?category=commission&from=expertises « Ouvrir un accès aux marchés »
+1	/contact/?category=commission&from=programmes « Commander un programme »
+1	/contact/?category=expert&from=about « Proposer son expertise »
+63	/contact/?category=expert&from=footer « Proposer son expertise »
+1	/contact/?category=expert&from=home « Proposer son expertise »
+1	/contact/?category=expert&from=talents « Proposer son expertise »
+2	/contact/?category=general&from=opportunities « Signaler un appel ou un rendez-vous »
+1	/contact/?category=general&from=talent « Poser une question »
+2	/contact/?category=general&from=talents « Contacter WEBLACK »
+1	/contact/?category=partnership « Discuter d’un programme »
+2	/contact/?category=partnership&from=about « Discuter d’un programme »
+1	/contact/?category=partnership&from=expertises « Discuter d’un programme »
+126	/contact/?category=partnership&from=header « Discuter d’un programme »
+2	/contact/?category=partnership&from=home « Discuter d’un programme »
+1	/contact/?category=partnership&from=impact « Discuter d’un programme »
+6	/contact/?category=partnership&from=journal « Discuter d’un programme »
+2	/contact/?category=partnership&from=programmes « Discuter d’un programme »
+3	/contact/?category=partnership&from=work « Discuter d’un programme »
+63	/contact/?from=footer « Contact »
+2	/en/contact/?category=commission&from=expertises « Commission programme management »
+2	/en/contact/?category=commission&from=expertises « Design a programme »
+2	/en/contact/?category=commission&from=expertises « Open access to markets »
+2	/en/contact/?category=commission&from=expertises « Support creative businesses »
+1	/en/contact/?category=commission&from=programmes « Commission a programme »
+1	/en/contact/?category=expert&from=about « Offer your expertise »
+61	/en/contact/?category=expert&from=footer « Offer your expertise »
+1	/en/contact/?category=expert&from=home « Offer your expertise »
+1	/en/contact/?category=expert&from=talents « Offer your expertise »
+2	/en/contact/?category=general&from=opportunities « Report a call or an event »
+1	/en/contact/?category=general&from=talent « Ask a question »
+2	/en/contact/?category=general&from=talents « Contact WEBLACK »
+1	/en/contact/?category=partnership « Discuss a programme »
+2	/en/contact/?category=partnership&from=about « Discuss a programme »
+1	/en/contact/?category=partnership&from=expertises « Discuss a programme »
+122	/en/contact/?category=partnership&from=header « Discuss a programme »
+2	/en/contact/?category=partnership&from=home « Discuss a programme »
+1	/en/contact/?category=partnership&from=impact « Discuss a programme »
+4	/en/contact/?category=partnership&from=journal « Discuss a programme »
+2	/en/contact/?category=partnership&from=programmes « Discuss a programme »
+3	/en/contact/?category=partnership&from=work « Discuss a programme »
+61	/en/contact/?from=footer « Contact »
+```

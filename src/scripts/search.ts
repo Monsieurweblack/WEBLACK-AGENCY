@@ -5,6 +5,9 @@ interface SearchEntry {
   type: "page" | "journal" | "work" | "talent";
 }
 
+/** Sans accents ni casse : « reference » trouve « Référence ». */
+const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").replace(/[’']/g, " ").toLowerCase();
+
 let initialized = false;
 
 export function initSearch() {
@@ -45,6 +48,8 @@ export function initSearch() {
     talent: dom.panel.dataset.typeTalent || "",
   };
 
+  const hintText = dom.hint.textContent ?? "";
+  let opener: HTMLElement | null = null;
   let entries: SearchEntry[] | null = null;
   let loading: Promise<SearchEntry[]> | null = null;
 
@@ -86,21 +91,26 @@ export function initSearch() {
   }
 
   function runSearch(query: string) {
-    const trimmed = query.trim().toLowerCase();
-    if (!trimmed) {
+    const words = fold(query).split(/\s+/).filter(Boolean);
+    if (!words.length) {
       dom.resultsList.innerHTML = "";
+      dom.hint.textContent = hintText;
       dom.hint.classList.remove("hidden");
       return;
     }
     loadIndex().then((data) => {
-      const matches = data.filter(
-        (entry) => entry.title.toLowerCase().includes(trimmed) || entry.description.toLowerCase().includes(trimmed),
-      );
+      // Réponse arrivée après une nouvelle frappe ou une fermeture : ignorée.
+      if (dom.input.value !== query) return;
+      const inTitle = (entry: SearchEntry) => words.every((word) => fold(entry.title).includes(word));
+      const matches = data
+        .filter((entry) => words.every((word) => fold(`${entry.title} ${entry.description}`).includes(word)))
+        .sort((a, b) => Number(inTitle(b)) - Number(inTitle(a)));
       renderResults(matches);
     });
   }
 
   function openSearch() {
+    opener = document.activeElement as HTMLElement | null;
     dom.panel.classList.remove("pointer-events-none");
     dom.panel.classList.add("opacity-100");
     dom.panel.removeAttribute("inert");
@@ -120,7 +130,11 @@ export function initSearch() {
     document.body.style.overflow = "";
     dom.input.value = "";
     dom.resultsList.innerHTML = "";
+    dom.hint.textContent = hintText;
     dom.hint.classList.remove("hidden");
+    // Retour au bouton d'ouverture ; s'il a disparu avec le menu, au bouton du menu.
+    const target = opener?.getClientRects().length && !opener.closest("[inert]") ? opener : document.getElementById("menu-trigger");
+    target?.focus();
   }
 
   triggers.forEach((trigger) => trigger.addEventListener("click", openSearch));
@@ -136,6 +150,14 @@ export function initSearch() {
       isOpen ? closeSearch() : openSearch();
       return;
     }
-    if (event.key === "Escape" && isOpen) closeSearch();
+    if (!isOpen) return;
+    if (event.key === "Escape") return closeSearch();
+    if (event.key !== "Tab") return;
+    const stops = [...dom.panel.querySelectorAll<HTMLElement>("input, button, a[href]")];
+    const edge = event.shiftKey ? 0 : stops.length - 1;
+    const index = stops.indexOf(document.activeElement as HTMLElement);
+    if (index !== -1 && index !== edge) return;
+    event.preventDefault();
+    stops[event.shiftKey ? stops.length - 1 : 0]?.focus();
   });
 }

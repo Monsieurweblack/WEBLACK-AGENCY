@@ -16,8 +16,27 @@ export interface MomentItem {
   place?: string;
   /** « Organisé par WEBLACK », « Repéré par WEBLACK », « Replay »… */
   badge: string;
+  /** Rendez-vous : famille et fin, pour filtrer et retirer la ligne une fois passée. */
+  event?: { kind: EventKind; month: string; end: string };
   /** Annonces : lues à la requête par functions/lib/opportunities.ts. */
   opportunity?: { slug: string; status: string; deadline: string };
+}
+
+/** Les types saisis sont libres et bilingues ; cinq familles suffisent au filtre. */
+export const EVENT_KINDS = {
+  exhibition: { fr: "Expositions", en: "Exhibitions" },
+  trade: { fr: "Mode, salons et foires", en: "Fashion, trade shows and fairs" },
+  festival: { fr: "Festivals", en: "Festivals" },
+  talk: { fr: "Conférences et ateliers", en: "Talks and workshops" },
+  stage: { fr: "Spectacles et concerts", en: "Performances and concerts" },
+} as const;
+export type EventKind = keyof typeof EVENT_KINDS;
+export function eventKind(type = ""): EventKind {
+  if (/fashion week|salon|fair|foire/i.test(type)) return "trade";
+  if (/festival/i.test(type)) return "festival";
+  if (/talk|workshop|conf[ée]rence|table ronde|atelier/i.test(type)) return "talk";
+  if (/exhibition|exposition/i.test(type)) return "exhibition";
+  return "stage";
 }
 
 const COPY = {
@@ -30,10 +49,12 @@ export const eventBadge = (event: AgendaEventData, lang: Lang): string => (event
 export function eventItem(event: AgendaEventData, lang: Lang): MomentItem {
   return {
     href: localizedPath(lang, `/opportunites/rendez-vous/${event.slug}`),
-    title: insecable(event.eventName),
+    // Titres saisis librement : majuscule initiale à l’affichage.
+    title: insecable(event.eventName.charAt(0).toUpperCase() + event.eventName.slice(1)),
     date: dateRange(event, lang, COPY[lang].to),
     place: placeLine(event),
     badge: eventBadge(event, lang),
+    event: { kind: eventKind(event.eventType), month: event.startDate.slice(0, 7), end: event.endDate || event.startDate },
   };
 }
 

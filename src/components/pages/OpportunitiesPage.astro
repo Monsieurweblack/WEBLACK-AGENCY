@@ -1,9 +1,10 @@
 ---
 /**
- * Opportunités : les annonces ouvertes, puis le radar « Repéré par WEBLACK »
- * (des rendez-vous, pas des candidatures), les replays et les archives.
- * Une annonce dont la date limite passe entre deux constructions du site est
- * retirée à la lecture de la page ; sa fiche est clôturée par le serveur.
+ * Appels et rendez-vous, en trois parties distinctes : les appels ouverts, les
+ * rendez-vous à venir (filtrés par type et par mois), les archives (repliées).
+ * Sans appel ouvert, la page ne se présente pas comme une liste d'appels.
+ * Ce qui expire entre deux constructions est retiré à la lecture de la page ;
+ * la fiche d'une annonce est clôturée par le serveur.
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import NewsletterForm from "../forms/NewsletterForm.astro";
@@ -14,7 +15,8 @@ import Section from "../system/Section.astro";
 import TextLink from "../system/TextLink.astro";
 import { useTranslations, type Lang } from "../../i18n/utils";
 import { getArchivedAgendaEvents, getMoment, getOpportunities } from "../../lib/content";
-import { eventItem, liveItem, opportunityItem } from "../../lib/moment-items";
+import { EVENT_KINDS, eventItem, liveItem, opportunityItem, type EventKind } from "../../lib/moment-items";
+import { monthLabel } from "../../lib/agenda-format";
 import { isClosed } from "../../lib/opportunities";
 import { contactPath, insecable } from "../../lib/offers";
 
@@ -32,53 +34,68 @@ const past = [
 ];
 const l = fr
   ? {
-      title: "Opportunités pour talents créatifs",
-      description: "Appels, castings, résidences, commandes et mentorats ouverts aux talents créatifs, avec leur date limite et leurs conditions. Et les rendez-vous repérés.",
-      eyebrow: "Opportunités",
-      propose: "Proposer une opportunité",
-      h1: "Appels ouverts et rendez-vous professionnels.",
-      lead: "Appels, castings, résidences, commandes, collaborations, mentorats : chaque opportunité publiée indique qui la propose, pour qui, jusqu’à quand, et dans quelles conditions.",
-      open: "Opportunités ouvertes.",
-      empty: "Aucune opportunité ouverte pour le moment. Les prochaines seront publiées ici et annoncées dans la lettre WEBLACK.",
+      title: open.length ? "Appels ouverts et rendez-vous professionnels" : "Rendez-vous professionnels des industries créatives",
+      description: "Les appels à candidatures ouverts, quand il y en a, et les rendez-vous professionnels repérés par WEBLACK : dates, lieux et sources vérifiés.",
+      eyebrow: "Appels et rendez-vous",
+      propose: "Signaler un appel ou un rendez-vous",
+      h1: open.length ? "Appels ouverts et rendez-vous professionnels." : "Rendez-vous professionnels.",
+      lead: "Une veille tenue par WEBLACK. Elle est distincte de ses programmes, dont aucun appel à candidatures n’est ouvert à ce jour.",
+      open: "Appels ouverts",
+      empty: "Aucun appel n’est ouvert actuellement. Lorsqu’un appel est publié, il indique qui le propose, pour qui, jusqu’à quand et à quelles conditions.",
       facts: { type: "Type", organisation: "Proposée par", place: "Lieu", disciplines: "Pour qui", deadline: "Date limite", terms: "Conditions", status: "Statut" },
       statusOpen: "Ouverte",
       termsOnRequest: "Communiquées sur demande, depuis la fiche",
       respond: "Lire l’annonce et répondre",
-      radar: "Repéré par WEBLACK.",
-      radarText: "Un radar de rendez-vous, vérifiés à la source. Ce ne sont pas des candidatures : chaque événement garde ses propres modalités.",
-      radarEmpty: "Aucun rendez-vous repéré en ce moment.",
+      radar: "Rendez-vous à venir",
+      radarText: "Organisés par des tiers, vérifiés à la source. Ce ne sont pas des candidatures : chaque événement garde ses propres modalités.",
+      radarEmpty: "Aucun rendez-vous à venir n’est repéré.",
+      filterKind: "Type",
+      filterMonth: "Début",
+      all: "Tous",
+      shown: "{n} rendez-vous",
+      more: "Afficher plus",
+      pastCount: "Voir les archives ({n})",
       live: "En direct maintenant",
       replays: "Replays",
       letterTitle: "Recevoir la lettre",
-      letterText: "Les prochaines opportunités vous parviennent par e-mail.",
-      offerTitle: "Vous proposez une opportunité ?",
-      offerText: "Commande, lieu, résidence, mentorat : proposez-la. Elle est publiée après examen par WEBLACK.",
+      letterText: t("newsletter.intro"),
+      offerTitle: "Vous organisez un appel ou un rendez-vous ?",
+      offerText: "Signalez-le. Il n’est publié qu’après vérification par WEBLACK.",
       past: "Archives",
     }
   : {
-      title: "Opportunities for creative talent",
-      description: "Calls, castings, residencies, commissions and mentoring open to creative talent, each with its deadline and terms. Plus the events we have spotted.",
-      eyebrow: "Opportunities",
-      propose: "Offer an opportunity",
-      h1: "Open calls and industry dates.",
-      lead: "Calls, castings, residencies, commissions, collaborations, mentoring: each published opportunity states who is offering it, for whom, until when, and on what terms.",
-      open: "Open opportunities.",
-      empty: "No open opportunities at the moment. The next ones will be published here and announced in the WEBLACK letter.",
+      title: open.length ? "Open calls and industry events" : "Creative industries events",
+      description: "Open calls for applications, when there are any, and the industry events WEBLACK has spotted: dates, places and sources checked.",
+      eyebrow: "Calls and events",
+      propose: "Report a call or an event",
+      h1: open.length ? "Open calls and industry events." : "Industry events.",
+      lead: "A watch kept by WEBLACK. It is separate from its programmes, none of which has a call for applications open to date.",
+      open: "Open calls",
+      empty: "No call is currently open. When a call is published, it states who is offering it, for whom, until when and on what terms.",
       facts: { type: "Type", organisation: "Offered by", place: "Place", disciplines: "For whom", deadline: "Deadline", terms: "Terms", status: "Status" },
       statusOpen: "Open",
       termsOnRequest: "Shared on request, from the listing",
       respond: "Read the listing and reply",
-      radar: "Spotted by WEBLACK.",
-      radarText: "A radar of events, checked at the source. These are not applications: each event keeps its own terms.",
-      radarEmpty: "No events spotted at the moment.",
+      radar: "Upcoming events",
+      radarText: "Organised by third parties, checked at the source. These are not applications: each event keeps its own terms.",
+      radarEmpty: "No upcoming event has been spotted.",
+      filterKind: "Type",
+      filterMonth: "Starts",
+      all: "All",
+      shown: "{n} events",
+      more: "Show more",
+      pastCount: "View the archive ({n})",
       live: "Live now",
       replays: "Replays",
       letterTitle: "Get the letter",
-      letterText: "The next opportunities reach you by email.",
-      offerTitle: "Are you offering an opportunity?",
-      offerText: "Commission, venue, residency, mentoring: offer it. It is published after review by WEBLACK.",
+      letterText: t("newsletter.intro"),
+      offerTitle: "Are you organising a call or an event?",
+      offerText: "Report it. It is published only after WEBLACK has checked it.",
       past: "Archive",
     };
+const rows = moment.events.map((event) => eventItem(event, lang));
+const kinds = [...new Set(rows.map((row) => row.event!.kind))] as EventKind[];
+const months = [...new Set(rows.map((row) => row.event!.month))].sort();
 const ids = fr ? { open: "ouvertes", radar: "rendez-vous" } : { open: "open", radar: "events" };
 ---
 
@@ -140,7 +157,34 @@ const ids = fr ? { open: "ouvertes", radar: "rendez-vous" } : { open: "open", ra
       <h2 class="t-titre-2">{l.radar}</h2>
       <p class="t-texte t-doux">{insecable(l.radarText)}</p>
     </div>
-    {moment.events.length > 0 ? <ul>{moment.events.map((event) => <MomentRow {...eventItem(event, lang)} />)}</ul> : <p>{l.radarEmpty}</p>}
+    {
+      rows.length > 0 ? (
+        <div data-events data-shown={l.shown}>
+          <form class="filtres" aria-label={l.radar} hidden>
+            <label>
+              <span>{l.filterKind}</span>
+              <select name="kind" class="form-input">
+                <option value="">{l.all}</option>
+                {kinds.map((kind) => <option value={kind}>{EVENT_KINDS[kind][lang]}</option>)}
+              </select>
+            </label>
+            <label>
+              <span>{l.filterMonth}</span>
+              <select name="month" class="form-input">
+                <option value="">{l.all}</option>
+                {months.map((month) => <option value={month}>{monthLabel(`${month}-01`, lang)}</option>)}
+              </select>
+            </label>
+            <p role="status" data-status></p>
+          </form>
+          <ul>{rows.map((row) => <MomentRow {...row} />)}</ul>
+          <button type="button" class="suite" data-more hidden>{l.more}</button>
+          <p data-empty hidden>{l.radarEmpty}</p>
+        </div>
+      ) : (
+        <p>{l.radarEmpty}</p>
+      )
+    }
     {
       moment.replays.length > 0 && (
         <div class="replays" id="replays">
@@ -170,13 +214,18 @@ const ids = fr ? { open: "ouvertes", radar: "rendez-vous" } : { open: "open", ra
     past.length > 0 && (
       <Section surface="fond" id="archives">
         <h2 class="t-titre-3">{l.past}</h2>
-        <ul class="archives">{past.map((item) => <MomentRow {...item} opportunity={undefined} />)}</ul>
+        <details>
+          <summary>{l.pastCount.replace("{n}", String(past.length))}</summary>
+          <ul class="archives">{past.map((item) => <MomentRow {...item} opportunity={undefined} />)}</ul>
+        </details>
       </Section>
     )
   }
 </BaseLayout>
 
 <script>
+  import { initEvents } from "../../scripts/filters/events";
+  initEvents();
   const list = document.querySelector("[data-open-list]");
   for (const row of list?.querySelectorAll<HTMLElement>("[data-deadline]") ?? []) if (Date.now() > Date.parse(row.dataset.deadline!)) row.remove();
   if (list && !list.children.length) {
@@ -229,6 +278,41 @@ const ids = fr ? { open: "ouvertes", radar: "rendez-vous" } : { open: "open", ra
   }
   .tete p {
     margin: 0;
+  }
+  .filtres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem 2rem;
+    align-items: end;
+    margin-bottom: 2rem;
+  }
+  .filtres span,
+  .filtres p {
+    color: var(--text-soft);
+    font-size: var(--t-cartel);
+  }
+  .filtres p {
+    margin: 0 0 0.75rem;
+  }
+  .suite,
+  summary {
+    min-height: 2.75rem;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+  }
+  .suite {
+    margin-top: 1.5rem;
+  }
+  summary {
+    display: list-item;
+    margin-top: 1rem;
+    padding-block: 0.6rem;
+  }
+  [hidden] {
+    display: none;
   }
   .replays {
     margin-top: 4rem;

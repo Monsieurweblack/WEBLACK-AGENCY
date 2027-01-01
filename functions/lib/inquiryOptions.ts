@@ -169,7 +169,7 @@ export const INQUIRY_LIMITS = {
 } as const;
 
 /** Points d'entrée connus (paramètre ?from=) — toute autre valeur est enregistrée comme "other". */
-export const ENTRY_POINTS = ["home", "talent", "creative", "consulting", "contact", "work", "header", "footer", "about", "showroom", "moment", "journal", "projects", "opportunities", "organisations", "expertises", "programmes", "impact", "founder", "start", "malya", "other"] as const;
+export const ENTRY_POINTS = ["home", "talent", "creative", "consulting", "contact", "work", "header", "footer", "about", "showroom", "moment", "journal", "projects", "opportunities", "organisations", "expertises", "programmes", "impact", "founder", "start", "malya", "talents", "search", "other"] as const;
 
 /** Conservation d'une demande après sa dernière mise à jour (politique de confidentialité). */
 export const INQUIRY_RETENTION_DAYS = 3 * 365;

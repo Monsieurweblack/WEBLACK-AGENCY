@@ -55,7 +55,7 @@ const lang = "fr" as const;
   author={article.data.author}
   section={useTranslations(article.data.lang)(`journal.theme.${themeOf(article)}` as UiKey)}
 >
-  <JournalDetail lang={lang} article={article} />
+  <JournalDetail lang={lang} article={article} translated={Object.keys(translations).length > 0} />
 </BaseLayout>
 
 <script>

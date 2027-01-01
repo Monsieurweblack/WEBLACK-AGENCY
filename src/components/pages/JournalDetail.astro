@@ -4,7 +4,6 @@ import CardJournal from "../cards/CardJournal.astro";
 import CtaContact from "../sections/CtaContact.astro";
 import Breadcrumb from "../system/Breadcrumb.astro";
 import ShareButtons from "../layout/ShareButtons.astro";
-import CommentSection from "../sections/CommentSection.astro";
 import type { JournalEntry } from "../../lib/content";
 import { getEntriesByLang, sortByDateDesc } from "../../lib/content";
 import { themeOf } from "../../lib/journal-themes";
@@ -15,9 +14,11 @@ import { LOCALES, intlTagFor } from "../../i18n/locales";
 interface Props {
   lang: Lang;
   article: JournalEntry;
+  /** Faux : l'article n'existe que dans cette langue, et la page le dit. */
+  translated?: boolean;
 }
 
-const { lang, article } = Astro.props;
+const { lang, article, translated = true } = Astro.props;
 const t = useTranslations(lang);
 const date = article.data.publishDate.toLocaleDateString(intlTagFor(lang), {
   day: "numeric",
@@ -84,6 +85,13 @@ const structuredData = {
       <time datetime={article.data.publishDate.toISOString()}>{date}</time>
     </div>
 
+    {!translated && (
+      <p class="mt-4 text-sm text-(--color-paper)/70">
+        {lang === "fr" ? "Cet article n’est publié qu’en français." : "This article is published in English only."}{" "}
+        <a href={localizedPath(lang === "fr" ? "en" : "fr", "/journal")} hreflang={lang === "fr" ? "en" : "fr"} lang={lang === "fr" ? "en" : "fr"} class="text-(--color-accent) underline underline-offset-4">{lang === "fr" ? "View the Journal in English" : "Voir le Journal en français"}</a>
+      </p>
+    )}
+
     <ShareButtons
       lang={lang}
       url={canonicalUrl}
@@ -121,13 +129,6 @@ const structuredData = {
       </li>
     </ul>
   </aside>
-
-  <CommentSection
-    lang={lang}
-    articleTitle={article.data.title}
-    articleUrl={canonicalUrl}
-    comments={article.data.comments}
-  />
 
   {related.length > 0 && (
     <div class="mx-auto max-w-(--container-content) border-t border-(--color-line) px-6 py-16 md:px-10 md:py-20">

@@ -528,7 +528,7 @@
    */
   .defer-render {
     content-visibility: auto;
-    contain-intrinsic-size: auto 1400px;
+    contain-intrinsic-size: auto 1280px;
   }
 
   .defer-media [data-after-lcp] img {

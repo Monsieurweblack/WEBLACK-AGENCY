@@ -21,15 +21,17 @@ const { lang, siteSettings, letter = true } = Astro.props;
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
 
-/** Trois listes : la structure, ses expertises, les ressources. Le légal a sa propre barre. */
+/** Trois listes : les rubriques, les expertises, les accès secondaires. Le légal a sa propre barre. */
 const columns = [
   {
     title: t("footer.institutional"),
     links: [
-      [t("nav.about"), localizedPath(lang, "/a-propos")],
+      [t("nav.services"), localizedPath(lang, "/expertises")],
       [t("nav.programmes"), localizedPath(lang, "/programmes")],
-      [t("nav.impact"), localizedPath(lang, "/impact")],
       [t("nav.selectedwork"), localizedPath(lang, "/projets")],
+      [t("nav.impact"), localizedPath(lang, "/impact")],
+      [t("nav.journal"), localizedPath(lang, "/journal")],
+      [t("nav.about"), localizedPath(lang, "/a-propos")],
       [t("nav.contact"), contactPath(lang, { from: "footer" })],
     ],
   },
@@ -38,13 +40,12 @@ const columns = [
     links: SERVICES[lang].map((service) => [service.name, localizedPath(lang, service.route)]),
   },
   {
-    title: t("footer.resources"),
+    title: t("footer.access"),
     links: [
-      [t("nav.journal"), localizedPath(lang, "/journal")],
+      [t("nav.expert"), contactPath(lang, { category: "expert", from: "footer" })],
       [t("nav.opportunities"), localizedPath(lang, "/opportunites")],
       [t("nav.talent"), localizedPath(lang, "/talents")],
       [t("nav.join"), localizedPath(lang, "/candidater")],
-      [t("nav.showroom"), localizedPath(lang, "/showroom")],
     ],
   },
 ];
@@ -56,13 +57,6 @@ const columns = [
       <p class="signature">{t("footer.tagline")}</p>
       <p class="t-doux">{t("footer.since")}</p>
       <p class="directs"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><a href={CONTACT_PHONE.href}>{CONTACT_PHONE.label}</a></p>
-      {letter && (
-        <>
-          <p class="titre-lettre">{t("newsletter.title")}</p>
-          <p class="t-doux">{t("newsletter.intro")}</p>
-          <NewsletterForm lang={lang} />
-        </>
-      )}
     </div>
     {
       columns.map((column) => (
@@ -81,8 +75,18 @@ const columns = [
   </div>
 
   <div class="liens">
-    <SocialLinks siteSettings={siteSettings} />
-    <SearchOverlay lang={lang} class="inline-flex" />
+    {letter && (
+      <div class="inscription">
+        <h2 class="t-surtitre">{t("newsletter.title")}</h2>
+        <p class="t-doux">{t("newsletter.intro")}</p>
+        <NewsletterForm lang={lang} />
+      </div>
+    )}
+    <div>
+      <h2 class="t-surtitre">{t("footer.follow")}</h2>
+      <SocialLinks siteSettings={siteSettings} class="-ms-3" />
+      <SearchOverlay lang={lang} />
+    </div>
   </div>
 
   <nav class="legal" data-surface="bandeau" aria-label={t("footer.legal")}>
@@ -113,10 +117,6 @@ const columns = [
   .signature {
     font: 400 1.7rem / 1.2 var(--font-display);
     letter-spacing: -0.015em;
-  }
-  .haut .titre-lettre {
-    margin: 2.5rem 0 0;
-    font-weight: 600;
   }
   ul {
     margin: 0;
@@ -163,12 +163,17 @@ const columns = [
     overflow-wrap: anywhere;
   }
   .liens {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem 3rem;
-    padding: 1rem var(--marge) 2.5rem;
+    display: grid;
+    grid-template-columns: 5fr 7.2fr;
+    gap: 2rem;
+    padding: 2.5rem var(--marge);
+    border-top: 1px solid var(--rule);
+  }
+  .inscription {
+    max-width: 26rem;
+  }
+  .inscription p {
+    margin: 0.5rem 0 0;
   }
   .legal {
     position: relative;
@@ -194,6 +199,9 @@ const columns = [
     }
     .lettre {
       grid-column: 1 / -1;
+    }
+    .liens {
+      grid-template-columns: 1fr;
     }
   }
 </style>

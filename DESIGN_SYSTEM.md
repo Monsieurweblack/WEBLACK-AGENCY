@@ -1,6 +1,6 @@
 # DESIGN_SYSTEM — WEBLACK
 
-**Mise à jour du 31 décembre 2026 : opérateur de programmes.** Palette charbon, blanc chaud, terre d'ombre et un seul accent vert-de-gris ; l'or n'est plus une couleur d'interface. Il reste dans le sas d'entrée, isolé dans `src/styles/sas.css` et inchangé.
+**Mise à jour du 31 décembre 2026 : opérateur de programmes.** Palette charbon, blanc chaud, terre d'ombre et un seul accent vert-de-gris ; l'or n'est plus une couleur d'interface. Le sas d'entrée a été retiré le 1er janvier 2027.
 
 Direction validée le 26 décembre 2026 : **une forme, trois ouvertures** (depuis le même jour : le W du logo, à la demande du fondateur, à la place du bloc). Ce document dit comment l'appliquer. Les valeurs font foi dans le code : `src/styles/system.css`.
 
@@ -47,11 +47,7 @@ Corps secondaire : 16 px au moins (`--text-sm`). Légendes : 13 px au moins (`--
 
 ## En-tête
 
-Charbon, ou blanc chaud quand la barre passe sur une surface claire. Sept entrées et une seule action, « Échanger sur un partenariat ». Menu replié sous 1280 px.
-
-## Sas d'entrée
-
-Accueil seulement, une fois par session (`Gate.astro`, `scripts/gate.ts`). « WEBLACK » seul, une phrase, une action. Film assombri en fond, W du logo en métal, réglage du son en pilule (coupé par défaut) : l'ambiance est calculée par le navigateur et s'éteint en entrant. Seul endroit où les commandes sont arrondies.
+Charbon, ou blanc chaud quand la barre passe sur une surface claire. Sept rubriques, dont Expertises qui ouvre ses quatre pages (survol, clic, toucher, clavier), puis recherche, téléphone, langue, affichage et une seule action, « Discuter d’un programme ». Menu replié sous 1280 px. Inventaire complet : `docs/NAVIGATION.md`.
 
 ## Espaces
 
@@ -79,7 +75,7 @@ Accueil seulement, une fois par session (`Gate.astro`, `scripts/gate.ts`). « WE
 
 - Photographies réelles des missions, avec légende (événement, ville). Pas de banque d'images illustrant l'Afrique, pas de motif décoratif, pas de logo tiers mis en avant.
 - Icônes : trait simple, seulement pour une commande (recherche, menu, réseaux). Jamais pour illustrer une idée.
-- Mouvement en CSS, bref, désactivé avec `prefers-reduced-motion`. Aucune vidéo automatique hors du sas.
+- Mouvement en CSS, bref, désactivé avec `prefers-reduced-motion`. Aucune vidéo automatique.
 
 Le composant `Eyebrow` prévu dans l'architecture n'est pas créé : la direction rend ces petits labels exceptionnels, un composant les aurait rendus automatiques.
 

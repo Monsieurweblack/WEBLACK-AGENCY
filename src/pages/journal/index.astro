@@ -95,8 +95,7 @@ const collection = collectionSchema({
         categories.length > 0 && rest.length >= FILTERS_FROM && (
           <div
             id="journal-filter"
-            class="mt-8 flex gap-x-8 gap-y-2 overflow-x-auto border-b border-(--color-line)"
-            style="scrollbar-width:none"
+            class="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-b border-(--color-line)"
           >
             <button
               type="button"
