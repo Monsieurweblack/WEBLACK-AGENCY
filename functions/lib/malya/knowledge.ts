@@ -45,7 +45,7 @@ export const SEED: KnowledgeEntry[] = [
     title: { fr: "WEBLACK, qui nous sommes", en: "WEBLACK, who we are" },
     text: {
       fr: "WEBLACK est un opérateur de programmes pour les industries créatives, structure indépendante fondée en 2010 par Deo-Gratias Kpodo. Il conçoit, coordonne et met en œuvre des programmes de développement pour la mode, le design et l’artisanat. C’est une entreprise de services, ni une ONG, ni un distributeur de subventions.",
-      en: "WEBLACK is a creative industry programme operator, an independent company founded in 2010 by Deo-Gratias Kpodo. It designs, coordinates and implements development programmes for fashion, design and craft. It is a services company, neither an NGO nor a grant distributor.",
+      en: "WEBLACK is a programme operator for the creative industries, an independent company founded in 2010 by Deo-Gratias Kpodo. It designs, coordinates and implements development programmes for fashion, design and craft. It is a services company, neither an NGO nor a grant distributor.",
     },
     keywords: ["weblack", "operateur", "operator", "agence", "agency", "fondee", "founded", "2010", "fondateur", "founder", "kpodo", "qui", "who", "about", "propos"],
     source: BRIEF, author: "WEBLACK (Deo-Gratias Kpodo)", consultedAt: REPOSITIONED, verifiedAt: REPOSITIONED, nextReviewAt: "2027-06-30", lang: "fr", validation: "human-validated", reliability: "verified", provenance: PROVENANCE_OPERATOR,

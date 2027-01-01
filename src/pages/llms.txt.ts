@@ -20,7 +20,7 @@
  */
 import { getEntriesByLang, sortByDateDesc, getAllPublicAgendaEvents, getOpportunities } from "../lib/content";
 import { isClosed } from "../lib/opportunities";
-import { PROGRAMME } from "../lib/programme";
+import { CYCLE, PERSPECTIVE, PROGRAMME } from "../lib/programme";
 import { SERVICES } from "../lib/services";
 import { localizedPath } from "../i18n/utils";
 
@@ -84,27 +84,30 @@ Zone : base en France ; Afrique de l’Ouest francophone, première région
 d’intervention. WEBLACK est une entreprise de services, ni une ONG, ni un
 distributeur de subventions.
 
-## Programme proposé
+## Programme pilote proposé
 
 - [${PROGRAMME.fr.name}](${SITE}/programmes/creative-enterprise-programme/) — ${PROGRAMME.fr.status}. ${PROGRAMME.fr.statusText}
 
-## La méthode — WEBLACK Perspective
+## La méthode
 
-Potentiel (identifier), Talent (développer), Valeur (structurer),
-Opportunité (connecter), Impact (construire une pertinence durable).
+${CYCLE.fr.map((step, index) => `${index + 1}. ${step.title}. ${step.body}`).join("\n")}
+
+La Perspective WEBLACK oriente les décisions à chaque moment :
+
+${PERSPECTIVE.fr.map((item) => `- ${item.title} (${item.stage.toLowerCase()}) : ${item.body}`).join("\n")}
 
 ## Pages principales
 
-- [À propos](${SITE}/a-propos/) — mission, vision, fonctionnement, réseau d’experts, direction.
+- [À propos](${SITE}/a-propos/) — mission, vision, fonctionnement, experts, direction.
 - [Deo-Gratias Kpodo](${SITE}/deo-gratias-kpodo/) — fondateur.
-- [Expertises](${SITE}/expertises/) — les quatre services et la méthode.
-- [Programmes](${SITE}/programmes/) — la méthode et le modèle proposé.
+- [Expertises](${SITE}/expertises/) — les quatre expertises.
+- [Programmes](${SITE}/programmes/) — la méthode et le programme pilote.
 - [Impact et analyses](${SITE}/impact/) — suivi et évaluation ; aucun résultat de programme publié à ce jour.
 - [Références](${SITE}/projets/) — missions de conseil et de communication documentées.
 - [Opportunités](${SITE}/opportunites/) — opportunités ouvertes et rendez-vous repérés.
 - [Showroom](${SITE}/showroom/) — pièces de créateurs, sur demande.
 - [Journal](${SITE}/journal/) — analyses et reportages. Flux RSS : ${SITE}/journal/rss.xml
-- [Registre de talents](${SITE}/talents/) — activité secondaire, distincte des programmes.
+- [Entreprises et talents](${SITE}/talents/) — registre privé, secondaire, distinct des programmes.
 - [Candidater](${SITE}/candidater/) — candidature des talents, dès 18 ans.
 - [Contact](${SITE}/contact/) — partenariat, commande de programme, coopération, expertise, demande générale.
 - [Mentions légales](${SITE}/mentions-legales/)
