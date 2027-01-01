@@ -71,7 +71,7 @@ Titres en demi-gras, interlettrage serré. Pas de sérif, d'italique doré, de t
 
 ### Film d'ambiance
 
-`AmbientFilm`, deux montages muets de 8,8 s. `atelier` (accueil, sas) : du podium de la Nuit du Textile Africain à l'atelier de la Maison Marie Kaba, son commanditaire, et retour. `defile` (fiche de référence) : sept plans du défilé de Bamako, 2024. `atelier` est monté depuis les rushes 4K (HLG ramené en couleurs standard) : 1280 × 720 (1,7 Mo) et 576 × 720 (0,9 Mo), ce dernier pour les téléphones tenus droits. `defile` : 960 × 540 (1,5 Mo) et 560 × 420 (0,6 Mo). La photographie est l'affiche et l'image LCP ; le film se charge après la page, s'arrête hors écran et porte un bouton pause. Mouvement réduit, économie de données ou réseau lent : la photographie seule.
+`AmbientFilm`, deux montages muets de 9,2 s. `atelier` (accueil, sas) : du podium de la Nuit du Textile Africain à l'atelier de la Maison Marie Kaba, son commanditaire, et retour. `defile` (fiche de référence) : sept plans du défilé de Bamako, 2024. Les deux films sont montés en Full HD depuis les rushes 4K du défilé et le film Full HD de l’atelier (HLG ramené en couleurs standard, ralenti léger à 25 i/s) : 1920 × 1080 pour les grands écrans, 1080 × 1350 pour les téléphones tenus droits. Deux formats : AV1 (3,7 à 5,2 Mo) si le navigateur le lit, H.264 (4,5 à 7,2 Mo) sinon. Chargés après la page ; rien n'est téléchargé en économie de données, réseau lent ou mouvement réduit La photographie est l'affiche et l'image LCP ; le film se charge après la page, s'arrête hors écran et porte un bouton pause. Mouvement réduit, économie de données ou réseau lent : la photographie seule.
 
 ### Sas d'ouverture
 

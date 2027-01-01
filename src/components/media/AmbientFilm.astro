@@ -9,23 +9,31 @@
  * du Textile Africain. « defile » : sept plans du défilé de Bamako, 2024.
  */
 import type { Lang } from "../../i18n/utils";
-import atelierBureau from "../../assets/video/film-atelier-podium-bureau.mp4?url";
-import atelierMobile from "../../assets/video/film-atelier-podium-mobile.mp4?url";
-import defileBureau from "../../assets/video/film-nta-bureau.mp4?url";
-import defileMobile from "../../assets/video/film-nta-mobile.mp4?url";
+import atelierBureau from "../../assets/video/film-atelier-bureau.mp4?url";
+import atelierBureauAv1 from "../../assets/video/film-atelier-bureau.av1.mp4?url";
+import atelierMobile from "../../assets/video/film-atelier-mobile.mp4?url";
+import atelierMobileAv1 from "../../assets/video/film-atelier-mobile.av1.mp4?url";
+import defileBureau from "../../assets/video/film-defile-bureau.mp4?url";
+import defileBureauAv1 from "../../assets/video/film-defile-bureau.av1.mp4?url";
+import defileMobile from "../../assets/video/film-defile-mobile.mp4?url";
+import defileMobileAv1 from "../../assets/video/film-defile-mobile.av1.mp4?url";
 
 interface Props {
   lang: Lang;
   film?: "atelier" | "defile";
 }
 const { lang, film = "defile" } = Astro.props;
-const [bureau, mobile] = film === "atelier" ? [atelierBureau, atelierMobile] : [defileBureau, defileMobile];
+// AV1 si le navigateur sait le lire (plus léger à netteté égale), H.264 sinon.
+const sources =
+  film === "atelier"
+    ? { "data-bureau": atelierBureau, "data-bureau-av1": atelierBureauAv1, "data-mobile": atelierMobile, "data-mobile-av1": atelierMobileAv1 }
+    : { "data-bureau": defileBureau, "data-bureau-av1": defileBureauAv1, "data-mobile": defileMobile, "data-mobile-av1": defileMobileAv1 };
 const l = lang === "fr" ? { play: "Lire le film", pause: "Mettre le film en pause" } : { play: "Play the film", pause: "Pause the film" };
 ---
 
 <div class="film" data-film>
   <slot />
-  <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-bureau={bureau} data-mobile={mobile}></video>
+  <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" {...sources}></video>
   <button type="button" hidden data-play={l.play} data-pause={l.pause}>
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
       <path class="lire" d="M8 5.5v13l10.500-6.500z"></path>
