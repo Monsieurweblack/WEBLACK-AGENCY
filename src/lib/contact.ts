@@ -28,6 +28,29 @@ interface PendingData {
   projectQuotes: Record<string, { text: Record<Lang, string>; author: string; role: Record<Lang, string> }[]>;
   /** « À partir de », par offre (clé "besoin.service", ex. "production.campaign"), ex. { fr: "2 000 €", en: "€2,000" }. */
   startingPrices: Record<string, Record<Lang, string>>;
+  /** Programme pilote : rien n'est affiché tant que la valeur est vide (DONNEES-A-FOURNIR.md). */
+  pilot: {
+    budgetScenarios: Record<Lang, string>[];
+    launchCalendar: Partial<Record<Lang, string>>;
+    coveredCosts: Record<Lang, string>[];
+    selectionCommittee: Record<Lang, string>[];
+    participantProtection: Partial<Record<Lang, string>>;
+  };
+  /** À propos : structures préparées, non publiées. */
+  about: {
+    founderTrack: Record<Lang, string>[];
+    expertCategories: Record<Lang, string>[];
+    expertProfiles: { name: string; role: Record<Lang, string>; consentDate: string }[];
+    localPartners: { name: string; country: string; consentDate: string }[];
+    governance: Partial<Record<Lang, string>>;
+    financialManagement: Partial<Record<Lang, string>>;
+    compliance: Partial<Record<Lang, string>>;
+    participantProtection: Partial<Record<Lang, string>>;
+    institutionalReferences: { name: string; consentDate: string }[];
+  };
+  /** Logos et lettres de référence autorisés, par mission (clé de lib/projects.ts). */
+  projectLogos: Record<string, { src: string; alt: string }[]>;
+  projectLetters: Record<string, { author: string; date: string }[]>;
 }
 
 export const PENDING: PendingData = {
@@ -38,6 +61,10 @@ export const PENDING: PendingData = {
   projectFigures: {},
   projectQuotes: {},
   startingPrices: {},
+  pilot: { budgetScenarios: [], launchCalendar: {}, coveredCosts: [], selectionCommittee: [], participantProtection: {} },
+  about: { founderTrack: [], expertCategories: [], expertProfiles: [], localPartners: [], governance: {}, financialManagement: {}, compliance: {}, participantProtection: {}, institutionalReferences: [] },
+  projectLogos: {},
+  projectLetters: {},
 };
 
 /** Showroom : recherche, filtres et tri n'apparaissent qu'à partir de ce nombre de références. */

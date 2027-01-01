@@ -3,12 +3,11 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import JsonLd from "../layout/JsonLd.astro";
 import CtaContact from "../sections/CtaContact.astro";
-import ServiceCards from "../sections/ServiceCards.astro";
 import Button from "../system/Button.astro";
 import PageHead from "../system/PageHead.astro";
 import Section from "../system/Section.astro";
 import StepLine from "../system/StepLine.astro";
-import type { Lang } from "../../i18n/utils";
+import { localizedPath, type Lang } from "../../i18n/utils";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { contactPath, insecable } from "../../lib/offers";
 import { SERVICES, SERVICE_PHOTOS } from "../../lib/services";
@@ -24,7 +23,7 @@ const { alt, ...photo } = SERVICE_PHOTOS[index]!;
 const image = { ...photo, alt: alt[lang] };
 const l = fr
   ? { eyebrow: "Expertise", problem: "Le problème.", objective: "L’objectif", scope: "Ce que couvre la mission.", method: "La méthode.", deliverables: "Ce que vous recevez.", value: "Ce que l’institution y gagne.", engagement: "Comment nous travaillons.", others: "Les autres expertises." }
-  : { eyebrow: "What We Do", problem: "The problem.", objective: "The objective", scope: "What the assignment covers.", method: "The method.", deliverables: "What you receive.", value: "What the institution gains.", engagement: "How we work together.", others: "Our other areas of expertise." };
+  : { eyebrow: "Expertise", problem: "The problem.", objective: "The objective", scope: "What the assignment covers.", method: "The method.", deliverables: "What you receive.", value: "What the institution gains.", engagement: "How we work together.", others: "Our other areas of expertise." };
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const schema = {
   "@context": "https://schema.org",
@@ -93,12 +92,14 @@ const schema = {
     </div>
   </Section>
 
-  <CtaContact lang={lang} from="expertises" category="commission" label={s.cta} />
+  <CtaContact lang={lang} from="expertises" category="commission" label={s.cta} title={s.ctaTitle} lead={s.ctaLead} />
 
-  <Section surface="fond" id="expertises">
-    <h2 class="t-titre-3">{l.others}</h2>
-    <ServiceCards lang={lang} sauf={s.route} />
-  </Section>
+  <nav class="autres" aria-labelledby="autres-expertises" data-surface="fond">
+    <h2 id="autres-expertises" class="t-titre-5">{l.others}</h2>
+    <ul>
+      {SERVICES[lang].filter((other) => other.route !== s.route).map((other) => <li><a href={localizedPath(lang, other.route)}>{other.name}</a></li>)}
+    </ul>
+  </nav>
 </BaseLayout>
 
 <style>
@@ -159,7 +160,33 @@ const schema = {
   .engagement {
     margin-top: var(--e-lecture);
   }
+  .autres {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 0.75rem clamp(2rem, 5vw, 5rem);
+    align-items: baseline;
+    padding: clamp(2rem, 4vw, 3rem) var(--marge);
+  }
+  .autres ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2.5rem;
+  }
+  .autres a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+  .autres a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
   @media (max-width: 860px) {
+    .autres,
     .duo,
     .engagement,
     .deux,

@@ -2,7 +2,7 @@
 /** Appel de fin de page : une action vers le formulaire, à la bonne catégorie ; une seconde au besoin. */
 import Section from "../system/Section.astro";
 import Button from "../system/Button.astro";
-import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
+import { useTranslations, type Lang } from "../../i18n/utils";
 import { contactPath, insecable } from "../../lib/offers";
 import type { ContactCategory } from "../../../functions/lib/inquiryOptions.ts";
 
@@ -12,15 +12,32 @@ interface Props {
   lead?: string;
   label?: string;
   category?: ContactCategory;
-  /** Ajoute « Découvrir notre approche » en action secondaire. */
-  approach?: boolean;
   from?: string;
 }
-const { lang, category = "partnership", approach = false, from, ...copy } = Astro.props;
+const { lang, category = "partnership", from, ...copy } = Astro.props;
 const t = useTranslations(lang);
 const fr = lang === "fr";
-const title = copy.title ?? (fr ? "Construire un programme ensemble." : "Let’s build a programme together.");
-const lead = copy.lead ?? (fr ? "Fondation, institution, agence de coopération : présentez-nous votre priorité. Nous étudions le cadre qui peut y répondre." : "Foundation, institution or development agency: tell us your priority. We will study the framework that could address it.");
+/** Une seule intention, dite selon ce que la page vient d'exposer. */
+const BY_PAGE: Record<string, [string, string]> = fr
+  ? {
+      home: ["Construire un programme ensemble.", "Présentez-nous votre priorité. Nous étudions le cadre qui peut y répondre."],
+      expertises: ["Une expertise, ou un programme entier.", "Dites-nous où vous en êtes : une priorité à cadrer, un programme à écrire ou une exécution à confier."],
+      programmes: ["Adapter ce modèle à votre priorité.", "Un autre pays, un autre secteur ou une autre durée : nous étudions ce que votre contexte demande."],
+      work: ["Une mission à confier, un programme à construire.", "Exposez le contexte et l’échéance. Nous précisons le rôle que WEBLACK pourrait y tenir."],
+      impact: ["Définir ce qui sera mesuré.", "Les indicateurs se fixent avant le lancement. Parlons-en dès la conception de votre programme."],
+      about: ["Faire connaissance.", "Présentez-nous votre institution et ses priorités pour les industries créatives."],
+    }
+  : {
+      home: ["Let’s build a programme together.", "Tell us your priority. We will study the framework that could address it."],
+      expertises: ["One area of expertise, or an entire programme.", "Tell us where you stand: a priority to scope, a programme to write or delivery to entrust."],
+      programmes: ["Adapt this model to your priority.", "Another country, sector or duration: we will study what your context requires."],
+      work: ["An assignment to entrust, a programme to build.", "Set out the context and timeframe. We will clarify the role WEBLACK could play."],
+      impact: ["Define what will be measured.", "Indicators are set before launch. Let’s discuss them while your programme is being designed."],
+      about: ["Getting to know each other.", "Tell us about your institution and its priorities for the creative industries."],
+    };
+const words = BY_PAGE[from ?? "home"] ?? BY_PAGE.home!;
+const title = copy.title ?? words[0];
+const lead = copy.lead ?? words[1];
 ---
 
 <Section surface="bandeau">
@@ -31,7 +48,6 @@ const lead = copy.lead ?? (fr ? "Fondation, institution, agence de coopération 
     </div>
     <p class="actions">
       <Button href={contactPath(lang, { category, from })} data-cta-division={category} data-cta-location="footer">{copy.label ?? t("nav.partnership")}</Button>
-      {approach && <Button href={localizedPath(lang, "/expertises")} variant="contour">{fr ? "Découvrir notre approche" : "Explore our approach"}</Button>}
     </p>
   </div>
 </Section>

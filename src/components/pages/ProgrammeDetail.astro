@@ -1,14 +1,14 @@
 ---
-/** Le programme proposé, en entier. Sa mention « modèle proposé » ouvre la page (voir src/lib/programme.ts). */
+/** Le programme proposé, en entier. Son statut ouvre la page, une seule fois (voir src/lib/programme.ts). */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CtaContact from "../sections/CtaContact.astro";
 import Button from "../system/Button.astro";
 import PageHead from "../system/PageHead.astro";
 import Section from "../system/Section.astro";
 import StepLine from "../system/StepLine.astro";
-import type { Lang } from "../../i18n/utils";
+import { useTranslations, type Lang } from "../../i18n/utils";
 import { contactPath, insecable } from "../../lib/offers";
-import { PROGRAMME } from "../../lib/programme";
+import { NEXT_STEPS, PROGRAMME } from "../../lib/programme";
 
 interface Props {
   lang: Lang;
@@ -16,15 +16,16 @@ interface Props {
 const { lang } = Astro.props;
 const fr = lang === "fr";
 const p = PROGRAMME[lang];
+const t = useTranslations(lang);
 const l = fr
-  ? { objectives: "Objectifs.", who: "À qui il s’adresse.", selection: "La sélection.", structure: "Six mois, quatre temps.", delivery: "Le mode d’accompagnement.", outputs: "Les livrables attendus.", monitoring: "Suivi et évaluation.", monitoringText: "Les résultats seront publiés avec leurs limites. Aucun résultat n’est annoncé avant la réalisation du programme.", partnership: "Le modèle de partenariat.", cta: "Étudier ce programme avec nous." }
-  : { objectives: "Objectives.", who: "Who it is for.", selection: "Selection.", structure: "Six months, four phases.", delivery: "How support is delivered.", outputs: "Expected outputs.", monitoring: "Monitoring and evaluation.", monitoringText: "Results will be published with their limitations. No result is announced before the programme has been delivered.", partnership: "The partnership model.", cta: "Explore this programme with us." };
+  ? { objectives: "Objectifs.", who: "À qui il s’adresse.", selection: "La sélection.", structure: "Six mois, quatre temps.", delivery: "Le mode d’accompagnement.", outputs: "Les livrables attendus.", monitoring: "Suivi et évaluation.", monitoringText: "Les résultats seront présentés avec leurs limites.", partnership: "Le modèle de partenariat.", readiness: "Où en est le modèle.", next: "La prochaine étape.", cta: "Étudier ce programme avec nous." }
+  : { objectives: "Objectives.", who: "Who it is for.", selection: "Selection.", structure: "Six months, four phases.", delivery: "How support is delivered.", outputs: "Expected outputs.", monitoring: "Monitoring and evaluation.", monitoringText: "Results will be presented with their limitations.", partnership: "The partnership model.", readiness: "Where the model stands.", next: "The next step.", cta: "Explore this programme with us." };
 ---
 
 <BaseLayout lang={lang} title={p.seoTitle} description={p.seoDescription}>
   <PageHead lang={lang} surtitre={p.status} titre={p.name} texte={p.subtitle} fil={p.name}>
     <div class="actions-page">
-      <Button href={contactPath(lang, { category: "partnership", from: "programmes" })} data-cta-division="partnership" data-cta-location="hero">{fr ? "Échanger sur un partenariat" : "Discuss a partnership"}</Button>
+      <Button href={contactPath(lang, { category: "partnership", from: "programmes" })} data-cta-division="partnership" data-cta-location="hero">{t("nav.partnership")}</Button>
     </div>
   </PageHead>
 
@@ -117,7 +118,26 @@ const l = fr
         ))
       }
     </dl>
-    <p class="note">{insecable(p.partnershipNote)}</p>
+  </Section>
+
+  <Section surface="fond" id={fr ? "etat" : "status-of-model"}>
+    <h2 class="t-titre-2">{l.readiness}</h2>
+    <ul class="grille">
+      {
+        p.readiness.map((column) => (
+          <li>
+            <h3 class="t-titre-4">{column.title}</h3>
+            <ul class="tirets">{column.items.map((item) => <li>{insecable(item)}</li>)}</ul>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  {/* Scénarios budgétaires, calendrier, coûts pris en charge, comité, protection des participants : PENDING (lib/contact.ts), rien n'est affiché. */}
+  <Section surface="lecture" id={fr ? "prochaine-etape" : "next-step"}>
+    <h2 class="t-titre-2">{l.next}</h2>
+    <StepLine items={NEXT_STEPS[lang]} />
   </Section>
 
   <CtaContact lang={lang} from="programmes" title={l.cta} />
@@ -181,6 +201,9 @@ const l = fr
   .tirets li {
     padding-inline-start: 1.5rem;
     background: linear-gradient(var(--accent), var(--accent)) 0 0.75em / 0.75rem 2px no-repeat;
+  }
+  .grille .tirets {
+    margin-top: 1rem;
   }
   .roles {
     display: grid;

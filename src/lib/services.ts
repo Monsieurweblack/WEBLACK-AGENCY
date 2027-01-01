@@ -1,5 +1,5 @@
 /**
- * Les quatre services de WEBLACK, une seule source : accueil, Expertises,
+ * Les quatre expertises de WEBLACK, une seule source : accueil, Expertises,
  * pages de service, données structurées, llms.txt et recherche.
  *
  * Rien ici n'affirme un résultat, un client ou un programme livré : ce sont
@@ -33,6 +33,9 @@ export interface Service {
   value: { title: string; body: string }[];
   engagement: string;
   cta: string;
+  /** Appel de fin de page, propre à l'expertise. */
+  ctaTitle: string;
+  ctaLead: string;
 }
 
 export const SERVICE_ROUTES = ["/expertises/ingenierie", "/expertises/entreprises", "/expertises/marches", "/expertises/pilotage"] as const;
@@ -73,6 +76,8 @@ const fr: Service[] = [
     ],
     engagement: "Une mission de conception s’ouvre par un échange de cadrage. Son périmètre, son calendrier et ses honoraires sont fixés par écrit avant tout démarrage.",
     cta: "Concevoir un programme",
+    ctaTitle: "Partir de votre priorité.",
+    ctaLead: "Décrivez le public, le territoire et l’échéance. Nous étudions ce qu’un dossier de programme devrait contenir.",
   },
   {
     route: SERVICE_ROUTES[1],
@@ -107,8 +112,10 @@ const fr: Service[] = [
       { title: "Des compétences qui restent", body: "Les outils sont remis aux entreprises et utilisables après la fin du programme." },
       { title: "Un accompagnement de métier", body: "Les intervenants sont choisis pour leur pratique de la mode, du design ou de l’artisanat." },
     ],
-    engagement: "Ce service se déploie auprès d’une cohorte définie avec l’institution. L’effectif, la durée et le pays sont arrêtés ensemble, selon le budget et les objectifs.",
+    engagement: "Cette expertise se déploie auprès d’une cohorte définie avec l’institution. L’effectif, la durée et le pays sont arrêtés ensemble, selon le budget et les objectifs.",
     cta: "Accompagner des entreprises",
+    ctaTitle: "Définir la cohorte à accompagner.",
+    ctaLead: "Indiquez la filière, la zone et le profil des entreprises visées. Nous étudions le parcours qui leur conviendrait.",
   },
   {
     route: SERVICE_ROUTES[2],
@@ -142,15 +149,17 @@ const fr: Service[] = [
       { title: "Un suivi documenté", body: "L’institution sait ce que chaque mise en relation a permis, ou non." },
       { title: "Une promesse honnête", body: "WEBLACK organise l’accès au marché ; aucune vente n’est garantie." },
     ],
-    engagement: "Ce service complète un programme existant ou en constitue la dernière phase. Il peut aussi faire l’objet d’une mission autonome.",
+    engagement: "Cette expertise complète un programme existant ou en constitue la dernière phase. Elle peut aussi faire l’objet d’une mission autonome.",
     cta: "Ouvrir un accès aux marchés",
+    ctaTitle: "Préparer les prochaines rencontres.",
+    ctaLead: "Dites-nous quelles entreprises et quels marchés vous souhaitez rapprocher. Nous étudions le travail de préparation nécessaire.",
   },
   {
     route: SERVICE_ROUTES[3],
     name: "Pilotage de programmes et mesure d’impact",
     summary: "Coordonner la mise en œuvre, suivre les engagements, rendre compte et évaluer ce que le programme a changé.",
     seoTitle: "Pilotage de programmes et mesure d’impact",
-    seoDescription: "Coordination opérationnelle, suivi budgétaire, reporting et évaluation de programmes de développement pour la mode, le design et l’artisanat.",
+    seoDescription: "Coordination opérationnelle, suivi budgétaire, rapports et évaluation de programmes de développement pour la mode, le design et l’artisanat.",
     h1: "Piloter, rendre compte, évaluer.",
     lead: "Nous assurons la mise en œuvre d’un programme pour le compte de l’institution qui le finance, et nous documentons ses résultats avec la même exigence que ses activités.",
     problem: [
@@ -163,7 +172,7 @@ const fr: Service[] = [
       "Appel à candidatures et sélection des participants",
       "Mobilisation et encadrement des intervenants",
       "Suivi budgétaire et administratif",
-      "Collecte de données, suivi et reporting",
+      "Collecte de données, suivi et rapports",
       "Évaluation finale et capitalisation",
     ],
     method: [
@@ -180,6 +189,8 @@ const fr: Service[] = [
     ],
     engagement: "WEBLACK peut piloter un programme qu’elle a conçu ou reprendre un programme déjà défini par l’institution, après une revue de faisabilité.",
     cta: "Confier un pilotage",
+    ctaTitle: "Confier l’exécution d’un programme.",
+    ctaLead: "Présentez le programme, son calendrier et ses obligations. Nous en étudions la faisabilité avant tout engagement.",
   },
 ];
 
@@ -219,6 +230,8 @@ const en: Service[] = [
     ],
     engagement: "A design assignment opens with a scoping conversation. Scope, calendar and fees are agreed in writing before any work begins.",
     cta: "Design a programme",
+    ctaTitle: "Start from your priority.",
+    ctaLead: "Describe the audience, the territory and the timeframe. We will study what a programme file should contain.",
   },
   {
     route: SERVICE_ROUTES[1],
@@ -253,8 +266,10 @@ const en: Service[] = [
       { title: "Skills that remain", body: "Tools are handed over and stay usable once the programme ends." },
       { title: "Support grounded in the trade", body: "Contributors are chosen for their practice in fashion, design or craft." },
     ],
-    engagement: "The service is delivered to a cohort defined with the institution. Size, duration and country are agreed together, in line with budget and objectives.",
+    engagement: "This expertise is delivered to a cohort defined with the institution. Size, duration and country are agreed together, in line with budget and objectives.",
     cta: "Support creative businesses",
+    ctaTitle: "Define the cohort to support.",
+    ctaLead: "Tell us the sector, the region and the kind of businesses concerned. We will study the pathway that would suit them.",
   },
   {
     route: SERVICE_ROUTES[2],
@@ -288,8 +303,10 @@ const en: Service[] = [
       { title: "Documented follow-up", body: "The institution knows what each introduction led to, or did not." },
       { title: "An honest commitment", body: "WEBLACK organises access to markets. It does not guarantee sales." },
     ],
-    engagement: "The service can complement an existing programme, form its final phase or be commissioned on its own.",
+    engagement: "This expertise can complement an existing programme, form its final phase or be commissioned on its own.",
     cta: "Open access to markets",
+    ctaTitle: "Prepare the next meetings.",
+    ctaLead: "Tell us which businesses and which markets you wish to bring together. We will study the preparation required.",
   },
   {
     route: SERVICE_ROUTES[3],
@@ -326,6 +343,8 @@ const en: Service[] = [
     ],
     engagement: "WEBLACK can manage a programme it has designed, or take on one already defined by the institution after a feasibility review.",
     cta: "Commission programme management",
+    ctaTitle: "Entrust the delivery of a programme.",
+    ctaLead: "Present the programme, its schedule and its obligations. We will study its feasibility before any commitment.",
   },
 ];
 

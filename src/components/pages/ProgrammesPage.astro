@@ -1,5 +1,5 @@
 ---
-/** Programmes : notre manière de construire un programme, puis le modèle proposé. Aucun programme réalisé n'est annoncé. */
+/** Programmes : la méthode (seule version du site), la Perspective appliquée, le programme pilote, la prochaine étape. */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CtaContact from "../sections/CtaContact.astro";
 import ProgrammeCard from "../sections/ProgrammeCard.astro";
@@ -10,7 +10,7 @@ import TextLink from "../system/TextLink.astro";
 import { localizedPath, type Lang } from "../../i18n/utils";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { insecable } from "../../lib/offers";
-import { CYCLE } from "../../lib/programme";
+import { CYCLE, NEXT_STEPS, PERSPECTIVE } from "../../lib/programme";
 import { SERVICE_PHOTOS } from "../../lib/services";
 
 interface Props {
@@ -28,13 +28,9 @@ const l = fr
       h1: "Un parcours complet, du diagnostic au marché.",
       lead: "Un programme relie des étapes trop souvent séparées : former, structurer, vendre et mesurer. Voici notre méthode et le modèle que nous proposons aux institutions.",
       method: "Six étapes, un même fil.",
-      principles: "Ce que nous tenons pour acquis.",
-      principleItems: [
-        { title: "Partir de l’entreprise", body: "Le contenu répond à un diagnostic, non à un catalogue de formations." },
-        { title: "Choisir ouvertement", body: "Les critères de sélection sont publiés avant l’ouverture des candidatures." },
-        { title: "Mesurer dès le début", body: "Sans point de départ, aucun résultat ne peut être établi." },
-        { title: "Rendre compte", body: "Le partenaire reçoit aussi ce qui n’a pas fonctionné." },
-      ],
+      perspective: "La Perspective WEBLACK, appliquée.",
+      perspectiveText: "Cinq repères orientent nos décisions à chaque moment d’un programme.",
+      next: "La prochaine étape.",
       custom: "Un programme sur mesure.",
       customText: "Le modèle ci-dessus est un point de départ. Un autre pays, un autre secteur ou une autre durée appellent un programme conçu pour eux.",
       customLink: "Ingénierie de programmes",
@@ -46,13 +42,9 @@ const l = fr
       h1: "A complete pathway, from diagnosis to market.",
       lead: "A programme joins steps that are too often kept apart: training, structuring, selling and measuring. Here is our method, and the model we propose to institutions.",
       method: "Six stages, one thread.",
-      principles: "What we hold to.",
-      principleItems: [
-        { title: "Start from the business", body: "Content answers a diagnosis, not a training catalogue." },
-        { title: "Select openly", body: "Selection criteria are published before applications open." },
-        { title: "Measure from day one", body: "Without a baseline, no result can be established." },
-        { title: "Report in full", body: "The partner also hears about what did not work." },
-      ],
+      perspective: "The WEBLACK Perspective, applied.",
+      perspectiveText: "Five reference points guide our decisions at each stage of a programme.",
+      next: "The next step.",
       custom: "A programme made to measure.",
       customText: "The model above is a starting point. Another country, sector or duration calls for a programme designed around it.",
       customLink: "Programme Design & Engineering",
@@ -67,22 +59,27 @@ const l = fr
     <StepLine items={CYCLE[lang]} />
   </Section>
 
-  <Section surface="fond" id="programme">
-    <ProgrammeCard lang={lang} />
+  <Section surface="fond" id="perspective">
+    <div class="duo">
+      <div>
+        <h2 class="t-titre-2">{insecable(l.perspective)}</h2>
+        <p class="t-appel t-doux">{insecable(l.perspectiveText)}</p>
+      </div>
+      <dl>
+        {
+          PERSPECTIVE[lang].map((item) => (
+            <div>
+              <dt><span class="t-titre-4">{item.title}</span><span class="moment">{item.stage}</span></dt>
+              <dd class="t-doux">{insecable(item.body)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
   </Section>
 
-  <Section surface="voisin" id={fr ? "principes" : "principles"}>
-    <h2 class="t-titre-2">{l.principles}</h2>
-    <ul>
-      {
-        l.principleItems.map((item) => (
-          <li>
-            <h3 class="t-titre-4">{item.title}</h3>
-            <p class="t-doux">{insecable(item.body)}</p>
-          </li>
-        ))
-      }
-    </ul>
+  <Section surface="voisin" id="programme">
+    <ProgrammeCard lang={lang} />
   </Section>
 
   <Section surface="lecture" id={fr ? "sur-mesure" : "bespoke"}>
@@ -91,23 +88,53 @@ const l = fr
     <TextLink href={localizedPath(lang, "/expertises/ingenierie")}>{l.customLink}</TextLink>
   </Section>
 
+  <Section surface="fond" id={fr ? "prochaine-etape" : "next-step"}>
+    <h2 class="t-titre-2">{l.next}</h2>
+    <StepLine items={NEXT_STEPS[lang]} />
+  </Section>
+
   <CtaContact lang={lang} from="programmes" category="commission" label={fr ? "Commander un programme" : "Commission a programme"} />
 </BaseLayout>
 
 <style>
-  ul {
+  .duo {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
-    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2.5rem clamp(2rem, 7vw, 7rem);
   }
-  li p {
-    margin: 0.6rem 0 0;
+  dl,
+  dd {
+    margin: 0;
+  }
+  dl {
+    display: grid;
+    gap: 1.75rem;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 0.35rem 2rem;
+    align-items: baseline;
+  }
+  dt span {
+    display: block;
+  }
+  .moment {
+    color: var(--accent);
+    font-weight: 600;
   }
   .t-appel {
     max-width: 40rem;
     margin: 1.25rem 0 1rem;
+  }
+  @media (max-width: 860px) {
+    .duo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    dl div {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

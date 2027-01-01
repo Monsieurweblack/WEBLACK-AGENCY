@@ -1,16 +1,15 @@
 ---
-/** Expertises : l'approche, les quatre services, la méthode, le modèle de partenariat, le déroulé d'une mission. */
+/** Expertises : les quatre expertises, puis qui fait quoi. La méthode n'est écrite que sur Programmes. */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CtaContact from "../sections/CtaContact.astro";
 import PartnershipModel from "../sections/PartnershipModel.astro";
 import ServiceCards from "../sections/ServiceCards.astro";
 import PageHead from "../system/PageHead.astro";
 import Section from "../system/Section.astro";
-import StepLine from "../system/StepLine.astro";
-import type { Lang } from "../../i18n/utils";
+import TextLink from "../system/TextLink.astro";
+import { localizedPath, type Lang } from "../../i18n/utils";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { insecable } from "../../lib/offers";
-import { CYCLE } from "../../lib/programme";
 import { SERVICE_PHOTOS } from "../../lib/services";
 
 interface Props {
@@ -26,36 +25,24 @@ const l = fr
       description: "Conception de programmes, développement des entreprises créatives, accès aux marchés, pilotage et mesure d’impact : les quatre expertises de WEBLACK.",
       eyebrow: "Expertises",
       h1: "Des programmes conçus pour durer après leur dernière session.",
-      lead: "WEBLACK intervient pour des institutions qui souhaitent renforcer la mode, le design et l’artisanat. Nous pouvons prendre en charge un programme entier ou l’une de ses phases.",
+      lead: "WEBLACK intervient pour des institutions qui souhaitent renforcer la mode, le design et l’artisanat. Un programme entier peut nous être confié, ou l’une de ses phases.",
       services: "Quatre expertises.",
-      method: "Une méthode en six temps.",
-      methodText: "Les services se combinent autour d’un même déroulé, de la lecture de la filière à la transmission des enseignements.",
+      method: "Une même méthode.",
+      methodText: "Les quatre expertises se combinent autour d’un déroulé unique, du diagnostic de la filière à l’évaluation.",
+      methodLink: "Lire les six étapes",
       model: "Qui fait quoi.",
-      start: "Comment une mission commence.",
-      startItems: [
-        { title: "Échange de cadrage", body: "Vous présentez votre priorité, votre territoire et vos contraintes. L’échange n’engage aucune des parties." },
-        { title: "Note de cadrage", body: "Nous reformulons le besoin, signalons les hypothèses à vérifier et proposons un périmètre." },
-        { title: "Proposition", body: "Méthode, livrables, calendrier, équipe mobilisée et honoraires sont réunis dans un document écrit." },
-        { title: "Contrat et lancement", body: "La gouvernance et le suivi sont fixés avant la première activité." },
-      ],
     }
   : {
-      title: "What We Do: programme design and management",
+      title: "Expertise: programme design and management",
       description: "Programme design, creative enterprise development, market access, programme management and impact: WEBLACK’s four areas of expertise.",
-      eyebrow: "What We Do",
+      eyebrow: "Expertise",
       h1: "Programmes built to outlast their final session.",
       lead: "WEBLACK works for institutions that want to strengthen fashion, design and craft. We can take on an entire programme or one of its phases.",
       services: "Four areas of expertise.",
-      method: "A method in six stages.",
-      methodText: "Our services combine around one sequence, from reading the sector to passing on what was learned.",
+      method: "One shared method.",
+      methodText: "The four areas of expertise combine around a single sequence, from sector diagnosis to evaluation.",
+      methodLink: "Read the six stages",
       model: "Who does what.",
-      start: "How an assignment begins.",
-      startItems: [
-        { title: "Scoping conversation", body: "You present your priority, territory and constraints. The conversation commits neither party." },
-        { title: "Scoping note", body: "We restate the need, flag assumptions to verify and suggest a scope." },
-        { title: "Proposal", body: "Method, deliverables, calendar, team and fees are set out in one written document." },
-        { title: "Contract and launch", body: "Governance and monitoring are agreed before the first activity." },
-      ],
     };
 ---
 
@@ -70,17 +57,12 @@ const l = fr
   <Section surface="lecture" id={fr ? "methode" : "method"}>
     <h2 class="t-titre-2">{l.method}</h2>
     <p class="t-appel t-doux">{insecable(l.methodText)}</p>
-    <StepLine items={CYCLE[lang]} />
+    <TextLink href={`${localizedPath(lang, "/programmes")}#${fr ? "methode" : "method"}`}>{l.methodLink}</TextLink>
   </Section>
 
   <Section surface="fond" id={fr ? "partenariat" : "partnership"}>
     <h2 class="t-titre-2">{l.model}</h2>
     <PartnershipModel lang={lang} />
-  </Section>
-
-  <Section surface="lecture" id={fr ? "demarrer" : "getting-started"}>
-    <h2 class="t-titre-2">{l.start}</h2>
-    <StepLine items={l.startItems} />
   </Section>
 
   <CtaContact lang={lang} from="expertises" />
@@ -89,6 +71,6 @@ const l = fr
 <style>
   .t-appel {
     max-width: 40rem;
-    margin: 1.25rem 0 0;
+    margin: 1.25rem 0 1rem;
   }
 </style>

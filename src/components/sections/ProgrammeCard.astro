@@ -4,7 +4,7 @@ import Button from "../system/Button.astro";
 import { PROGRAMME } from "../../lib/programme";
 import { insecable } from "../../lib/offers";
 import { localizedPath, type Lang } from "../../i18n/utils";
-/** Le programme signature, toujours sous sa mention « modèle proposé ». */
+/** Le programme signature, présenté comme un pilote qui cherche son institution partenaire. */
 interface Props {
   lang: Lang;
 }
@@ -18,7 +18,7 @@ const p = PROGRAMME[lang];
     <h2 class="t-titre-2">{p.name}</h2>
     <p class="t-appel">{insecable(p.subtitle)}</p>
     <p class="t-doux">{insecable(p.statusText)}</p>
-    <Button href={localizedPath(lang, "/programmes/creative-enterprise-programme")}>{lang === "fr" ? "Voir le programme" : "View the programme"}</Button>
+    <Button href={localizedPath(lang, "/programmes/creative-enterprise-programme")}>{lang === "fr" ? "Découvrir le programme pilote" : "Explore the pilot programme"}</Button>
   </div>
   <dl>
     {
