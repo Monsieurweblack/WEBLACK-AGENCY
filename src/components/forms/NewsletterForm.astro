@@ -22,7 +22,7 @@ const t = useTranslations(lang);
   et la société se demandent plus tard, quand la relation existe.
 
   Le formulaire est un vrai <form> avec une action : sans JavaScript il
-  envoie tout de même la requête et la page se recharge sur la réponse. Le
+  envoie tout de même la requête et reçoit une page de réponse. Le
   script ci-dessous ne fait qu'intercepter pour éviter ce rechargement.
 */}
 <form
@@ -34,7 +34,6 @@ const t = useTranslations(lang);
   data-copy-invalid={t("newsletter.invalid")}
   data-copy-sending={t("newsletter.sending")}
   data-copy-success={t("newsletter.success")}
-  data-copy-already={t("newsletter.already")}
   data-copy-unconfigured={t("newsletter.unconfigured")}
   data-copy-error={t("newsletter.error")}
 >
@@ -50,6 +49,8 @@ const t = useTranslations(lang);
       class="form-input"
     />
   </label>
+
+  <input type="hidden" name="lang" value={lang} />
 
   {/*
     Leurre anti-robot. Hors flux, invisible, retiré de l'ordre de tabulation
@@ -94,6 +95,9 @@ const t = useTranslations(lang);
     </a>
   </p>
 </form>
+<p class="mt-4 text-sm" data-newsletter-closed hidden>
+  {t("newsletter.closed")} <a href={`${localizedPath(lang, "/journal")}rss.xml`} class="underline underline-offset-4">{t("newsletter.rss")}</a>
+</p>
 
 <script>
   import { initNewsletterForm } from "../../scripts/forms/newsletter";

@@ -65,7 +65,7 @@ export function trackEvent(name: ConversionEvent, params: Record<string, string 
     }
     sentOnce.add(key);
     try {
-      if (name.endsWith("_success")) sessionStorage.setItem(`weblack-ev:${key}`, "1");
+      if (name.endsWith("_success") && analyticsConsented()) sessionStorage.setItem(`weblack-ev:${key}`, "1");
     } catch {
       /* idem */
     }
@@ -118,7 +118,8 @@ export function captureOrigin(): Origin {
     origin = ref && !ref.endsWith("weblack.fr") && !ref.endsWith("pages.dev") ? { channel: clean(ref) ?? "referral" } : { channel: "direct" };
   }
   try {
-    sessionStorage.setItem(ORIGIN_KEY, JSON.stringify(origin));
+    // Rien n'est écrit dans le navigateur sans accord ; l'origine vaut alors pour cette page seulement.
+    if (analyticsConsented()) sessionStorage.setItem(ORIGIN_KEY, JSON.stringify(origin));
   } catch {
     /* stockage indisponible : l'origine vaut pour cette page */
   }

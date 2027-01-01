@@ -31,13 +31,13 @@ function trackEvent(name: "talent_application_start" | "talent_application_succe
   if (trackedOnce.has(key)) return;
   trackedOnce.add(key);
   try {
+    const consent = JSON.parse(localStorage.getItem("weblack-consent") ?? "null") as { analytics?: unknown } | null;
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (consent?.analytics !== true || typeof gtag !== "function") return;
     if (name.endsWith("_success")) {
       if (sessionStorage.getItem(`weblack-ev:${key}`)) return;
       sessionStorage.setItem(`weblack-ev:${key}`, "1");
     }
-    const consent = JSON.parse(localStorage.getItem("weblack-consent") ?? "null") as { analytics?: unknown } | null;
-    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
-    if (consent?.analytics !== true || typeof gtag !== "function") return;
     gtag("event", name, { division: params.division, language: document.documentElement.lang || undefined });
   } catch {
     /* stockage illisible : pas de consentement établi, rien n'est émis */

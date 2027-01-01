@@ -88,3 +88,12 @@
   --duree-reponse: 220ms;
   --duree-geste: 700ms;
 }
+
+/* Très petits écrans et zoom 400 % : un mot long reste dans la marge. */
+@media (max-width: 22rem) {
+  :root {
+    --t-monument: 2.375rem;
+    --t-titre-1: 2.25rem;
+    --t-titre-2: 1.75rem;
+  }
+}

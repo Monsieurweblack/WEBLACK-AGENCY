@@ -121,6 +121,8 @@ npm run preview  # prévisualiser le build de production
 
 Node.js 22+ est requis (`engines.node` dans `package.json`).
 
+Sauvegarde, retour en arrière, comptes, DNS et alertes : `docs/EXPLOITATION.md`.
+
 ## Contrôles avant mise en ligne
 
 | Commande | Ce qu'elle vérifie |
@@ -128,6 +130,8 @@ Node.js 22+ est requis (`engines.node` dans `package.json`).
 | `npx astro check` | Types |
 | `npm test` | Tests unitaires |
 | `npm run build` | Construction et contrôle des pages publiques |
+| `npm run check:budgets` | Poids des pages, lancé après chaque compilation |
+| `npm run documents` | Refait les PDF à télécharger ; `npm test` signale un PDF en retard |
 | `npm run audit:site` | Liens et ancres, titres, metas, canonicals, hreflang, sitemap, redirections, sur `dist/` |
 
 **Domaine canonique** : `https://weblack.fr`. `www` est renvoyé en 301 par `functions/_middleware.ts`.

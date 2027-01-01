@@ -1,134 +1,55 @@
 /**
- * Inscription à la newsletter — fonction Cloudflare Pages.
- *
- * Le site est statique : il n'a pas de serveur pour recevoir un formulaire.
- * Les autres formulaires du site contournent ce point en construisant un
- * lien `mailto:`, ce qui convient pour une prise de contact mais pas pour
- * une inscription — personne ne veut ouvrir son client mail pour donner son
- * adresse, et rien ne se retrouverait dans une liste exploitable.
- *
- * Les fonctions Pages s'exécutent sans rien changer à la sortie statique
- * d'Astro : ce fichier devient l'URL /api/newsletter au déploiement. C'est
- * ce qui permet à la clé Resend de rester côté serveur ; appelée depuis le
- * navigateur, elle serait lisible par n'importe qui.
- *
- * L'inscription alimente la MÊME audience Resend que celle vers laquelle le
- * moteur éditorial expédie ses digests (NEWSLETTER_AUDIENCE_ID) : un seul
- * endroit où vit la liste, pas deux.
+ * Inscription à la lettre : première étape. L'adresse reçoit un lien de
+ * confirmation ; elle n'est inscrite qu'une fois ce lien validé
+ * (newsletter/confirm.ts). Même réponse pour une adresse déjà inscrite : rien
+ * ne révèle qui figure dans la liste.
  */
+import { json } from "../lib/json.ts";
+import { checkRateLimit } from "../lib/rateLimit.ts";
+import { writesAllowed } from "../lib/environment.ts";
+import { sha256 } from "../lib/member.ts";
+import { configured, newsletterPage, PAGE, requestSubscription, type NewsletterEnv } from "../lib/newsletter.ts";
 
-/**
- * Le contrat d'une fonction Pages, déclaré ici plutôt qu'importé.
- *
- * `PagesFunction` vit dans @cloudflare/workers-types. Installer ce paquet
- * entier pour trois noms de types alourdirait les dépendances du projet
- * sans rien apporter au build : Cloudflare ne regarde que le nom de
- * l'export, pas son type.
- */
-interface PagesContext {
-  request: Request;
-  env: Env;
-}
+const MAX_BODY_BYTES = 4 * 1024;
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"]);
 
-type PagesHandler = (context: PagesContext) => Promise<Response>;
+/** Le service est-il en état de fonctionner ? Un booléen, jamais une clé. */
+export const onRequestGet: PagesFunction<NewsletterEnv> = async ({ request, env }) => json({ configured: configured(env) && writesAllowed(env, request) }, 200);
 
-interface Env {
-  /** Même clé que le moteur d'envoi. À définir dans les variables d'environnement Cloudflare Pages, jamais dans le dépôt. */
-  NEWSLETTER_API_KEY?: string;
-  /** L'audience Resend qui reçoit les digests. */
-  NEWSLETTER_AUDIENCE_ID?: string;
-}
+export const onRequestPost: PagesFunction<NewsletterEnv> = async ({ request, env }) => {
+  // Sans JavaScript, le formulaire poste directement : la réponse est alors une page.
+  const plain = !(request.headers.get("Content-Type") ?? "").includes("application/json");
+  let lang: "fr" | "en" = "fr";
+  const answer = (body: Record<string, unknown>, status: number) => (plain ? newsletterPage(lang, status, ...PAGE[lang][body.ok ? "sent" : "refused"]) : json(body, status));
 
-interface Payload {
-  email?: unknown;
-  /** Champ leurre : rempli par un robot, vide chez un humain. */
-  company?: unknown;
-  lang?: unknown;
-}
-
-/**
- * Validation volontairement simple. Une expression rationnelle ne prouve
- * pas qu'une adresse existe — seul un envoi le fait. Elle écarte les fautes
- * de frappe évidentes, et c'est tout ce qu'on lui demande.
- */
-function looksLikeEmail(value: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) && value.length <= 254;
-}
-
-function json(body: Record<string, unknown>, status: number): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      // Rien ici n'est mis en cache : chaque inscription est un acte unique.
-      "Cache-Control": "no-store",
-    },
-  });
-}
-
-/**
- * Le service est-il en état de fonctionner ?
- *
- * La fenêtre d'inscription interroge cette adresse avant de s'afficher.
- * Interrompre un visiteur pour lui répondre ensuite « service indisponible »
- * est pire que ne rien lui proposer : tant que les variables ne sont pas
- * définies, la fenêtre ne s'arme pas.
- *
- * Aucun secret ne transite : la réponse est un booléen, jamais une clé ni
- * un identifiant d'audience.
- */
-export const onRequestGet: PagesHandler = async ({ env }) =>
-  json({ configured: Boolean(env.NEWSLETTER_API_KEY && env.NEWSLETTER_AUDIENCE_ID) }, 200);
-
-export const onRequestPost: PagesHandler = async ({ request, env }) => {
-  let payload: Payload;
+  let payload: { email?: unknown; company?: unknown; lang?: unknown };
   try {
-    payload = (await request.json()) as Payload;
+    const text = await request.text();
+    if (text.length > MAX_BODY_BYTES) return answer({ ok: false, reason: "too_large" }, 413);
+    payload = plain ? Object.fromEntries(new URLSearchParams(text)) : JSON.parse(text);
+    if (typeof payload !== "object" || payload === null) throw new Error("invalid");
   } catch {
-    return json({ ok: false, reason: "invalid" }, 400);
+    return answer({ ok: false, reason: "invalid" }, 400);
   }
+  lang = payload.lang === "en" ? "en" : "fr";
 
-  // Le leurre est traité comme un succès côté robot : lui répondre « refusé »
-  // lui apprendrait à le contourner.
-  if (typeof payload.company === "string" && payload.company.trim() !== "") {
-    return json({ ok: true }, 200);
-  }
+  // Leurre rempli par un robot : même réponse qu'un succès.
+  if (typeof payload.company === "string" && payload.company.trim() !== "") return answer({ ok: true }, 200);
 
   const email = typeof payload.email === "string" ? payload.email.trim().toLowerCase() : "";
-  if (!looksLikeEmail(email)) return json({ ok: false, reason: "invalid" }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) return answer({ ok: false, reason: "invalid" }, 400);
+  if (!configured(env) || !writesAllowed(env, request)) return answer({ ok: false, reason: "unconfigured" }, 503);
 
-  // Sans configuration, on le DIT. Répondre « merci, vous êtes inscrit »
-  // alors que rien n'est enregistré serait un mensonge à l'utilisateur, et
-  // une liste d'abonnés qui n'existe pas.
-  if (!env.NEWSLETTER_API_KEY || !env.NEWSLETTER_AUDIENCE_ID) {
-    return json({ ok: false, reason: "unconfigured" }, 503);
-  }
+  const rate = await checkRateLimit(env.PHOTOS, request, "newsletter", 5, 60 * 60);
+  if (!rate.allowed) return answer({ ok: false, reason: "rate_limited" }, 429);
+  // Trois liens par adresse et par heure : personne ne peut inonder la boîte d'un tiers.
+  const emailKey = `ratelimit:newsletter-email:${(await sha256(email)).slice(0, 24)}`;
+  const sent = Number((await env.PHOTOS.get(emailKey)) ?? "0");
+  if (sent >= 3) return answer({ ok: true }, 200);
+  await env.PHOTOS.put(emailKey, String(sent + 1), { expirationTtl: 60 * 60 });
 
-  let response: Response;
-  try {
-    response = await fetch(`https://api.resend.com/audiences/${env.NEWSLETTER_AUDIENCE_ID}/contacts`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.NEWSLETTER_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email, unsubscribed: false }),
-    });
-  } catch {
-    return json({ ok: false, reason: "provider" }, 502);
-  }
-
-  if (response.ok) return json({ ok: true }, 200);
-
-  // Une adresse déjà présente n'est pas une erreur pour qui s'inscrit : il
-  // voulait être sur la liste, il y est. On le remercie sans le corriger.
-  if (response.status === 409 || response.status === 422) return json({ ok: true, already: true }, 200);
-
-  // Le corps de la réponse peut renvoyer des détails de la requête. Il n'est
-  // ni transmis au navigateur ni journalisé : la clé ne doit fuir nulle part.
-  return json({ ok: false, reason: "provider" }, 502);
+  const url = new URL(request.url);
+  const result = await requestSubscription(env, url.origin, email, lang);
+  if (!result.ok) return answer({ ok: false, reason: "provider" }, 502);
+  return answer(LOCAL_HOSTS.has(url.hostname) ? { ok: true, devLink: result.link } : { ok: true }, 200);
 };
-
-// Seul POST est exporté : Cloudflare Pages répond 405 de lui-même aux autres
-// méthodes. Ajouter un `onRequest` générique à côté intercepterait tout et
-// court-circuiterait ce handler.

@@ -36,7 +36,6 @@ function setUp(form: HTMLFormElement) {
     invalid: form.dataset.copyInvalid ?? "",
     sending: form.dataset.copySending ?? "",
     success: form.dataset.copySuccess ?? "",
-    already: form.dataset.copyAlready ?? "",
     unconfigured: form.dataset.copyUnconfigured ?? "",
     error: form.dataset.copyError ?? "",
   };
@@ -47,6 +46,23 @@ function setUp(form: HTMLFormElement) {
     if (tone) status!.dataset.tone = tone;
     else delete status!.dataset.tone;
   }
+
+  // Tant que le service n'est pas configuré, le formulaire cède la place à une
+  // phrase exacte. Question posée seulement à l'approche du pied de page.
+  const closed = form.parentElement?.querySelector<HTMLElement>("[data-newsletter-closed]");
+  if (closed)
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      fetch(form.action, { headers: { Accept: "application/json" } })
+        .then((response) => (response.ok ? (response.json() as Promise<{ configured?: boolean }>) : undefined))
+        .then((state) => {
+          if (state?.configured !== false) return;
+          form.hidden = true;
+          closed.hidden = false;
+        })
+        .catch(() => undefined);
+    }, { rootMargin: "200px" }).observe(form);
 
   const valid = () => input!.validity.valid && input!.value.trim() !== "";
 
@@ -100,11 +116,11 @@ function setUp(form: HTMLFormElement) {
           lang: document.documentElement.lang || "fr",
         }),
       });
-      const data = (await response.json().catch(() => ({}))) as { ok?: boolean; already?: boolean; reason?: string };
+      const data = (await response.json().catch(() => ({}))) as { ok?: boolean; reason?: string };
 
       if (data.ok) {
         form.dataset.state = "success";
-        say(data.already ? copy.already : copy.success, "success");
+        say(copy.success, "success");
         // Le champ disparaît une fois l'inscription prise : le laisser
         // rempli invite à recommencer.
         input.value = "";

@@ -54,7 +54,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         Le site est hébergé par Cloudflare (Cloudflare Pages). Comme tout hébergeur, Cloudflare traite l’adresse IP et les
         informations techniques de la requête pour délivrer les pages et protéger le site contre les abus. Les images
         éditoriales sont servies par le réseau de diffusion de Sanity (cdn.sanity.io), qui reçoit à ce titre l’adresse IP
-        du visiteur. Les polices de caractères sont hébergées par le site lui-même.
+        du visiteur. Le site utilise les polices déjà présentes sur votre appareil : aucune n’est téléchargée.
       </p>
 
       <h3>2.2 Demandes adressées par le formulaire de contact</h3>
@@ -64,7 +64,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         personnel). S’y ajoutent, selon la nature de la demande :
       </p>
       <ul>
-        <li>partenariat institutionnel ou commande de programme : nom de l’organisation et, facultatifs, secteurs, zone d’intervention et échéance ;</li>
+        <li>partenariat institutionnel ou commande de programme : nom de l’organisation et, facultatifs, offre envisagée, secteurs, zone d’intervention et échéance ;</li>
         <li>candidature d’expert : domaine d’expertise et, facultatifs, organisation, secteurs, zone d’intervention, échéance et liens professionnels ;</li>
         <li>presse et question générale : facultatifs, organisation, échéance et référence d’un profil.</li>
       </ul>
@@ -89,9 +89,11 @@ const mail = `mailto:${CONTACT_EMAIL}`;
 
       <h3>2.4 Lettre d’information</h3>
       <p>
-        Si vous vous inscrivez, votre adresse e-mail est ajoutée à la liste de diffusion gérée par notre prestataire
-        d’envoi Resend, sur la base de votre consentement. Elle sert uniquement à vous adresser la lettre d’information ;
-        vous pouvez vous désinscrire à tout moment, ce qui met fin à la conservation de votre adresse pour cette finalité.
+        Si vous demandez à recevoir la lettre, un lien de confirmation vous est envoyé. Votre adresse reste en attente
+        48 heures au plus, puis elle est effacée si vous ne confirmez pas. Une fois confirmée, elle est ajoutée à la liste de
+        diffusion gérée par notre prestataire d’envoi Resend, sur la base de votre consentement. Elle sert uniquement à vous adresser la lettre d’information ;
+        vous pouvez vous désinscrire à tout moment par le lien reçu lors de la confirmation ou en nous écrivant ; votre
+        adresse est alors retirée de la liste.
       </p>
 
       <h3>2.5 Candidatures WEBLACK TALENTS</h3>
@@ -141,11 +143,14 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         <li>
           Mesure d’audience : Google Analytics 4 n’est chargé qu’après votre consentement explicite, que vous pouvez
           retirer à tout moment depuis « Préférences de confidentialité » en pied de page. Sans consentement, aucune
-          donnée n’est transmise à Google Analytics.
+          donnée n’est transmise à Google Analytics. Avec votre accord sont comptés, outre les pages vues : l’ouverture et
+          l’envoi d’un formulaire, l’offre concernée, le téléchargement d’un document, une recherche sans résultat et une
+          page introuvable. Ni vos coordonnées, ni vos messages, ni les mots recherchés ne sont transmis.
         </li>
         <li>
-          Stockage local du navigateur (pas de cookie) : votre choix de consentement et votre préférence d’affichage
-          clair/sombre.
+          Stockage local du navigateur (pas de cookie) : votre choix de consentement et vos préférences d’affichage
+          (clair ou sombre, présentation du Journal). Avec votre accord à la mesure d’audience seulement, l’origine de
+          votre visite est retenue jusqu’à la fermeture de l’onglet.
         </li>
         <li>
           Administration : un cookie de session strictement nécessaire, réservé aux personnes habilitées qui se
@@ -262,7 +267,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         <li>Profil publié : retiré dès que la personne retire son accord, sur simple demande.</li>
         <li>Photographies envoyées mais non rattachées à une candidature : effacement automatique après deux heures.</li>
         <li>Compteurs anti-abus : une heure au plus. Session d’administration : 12 heures au plus.</li>
-        <li>Lettre d’information : jusqu’à la désinscription.</li>
+        <li>Lettre d’information : 48 heures au plus avant confirmation, puis jusqu’à la désinscription.</li>
         <li>Messages envoyés à l’adresse de contact : le temps nécessaire au traitement de la demande.</li>
         <li>
           Demandes adressées par le formulaire de contact : trois ans au plus après le dernier échange, suppression automatique au-delà ;

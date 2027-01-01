@@ -24,6 +24,29 @@ Aucun de ces éléments n'est affiché. « Emplacement » dit où il ira ; « d�
 | [Avenir du Showroom et inventaire réel] | Pages retirées le 1er janvier 2027, adresses redirigées vers Références. Données Sanity `boutiqueProduct` intactes, pages conservées dans l'historique Git | Fournir pièces, images, collections et accords, ou confirmer l'abandon |
 | [Contenu, cadence et archive de la lettre] | `newsletter.intro` (`src/i18n/ui.ts`) | Rythme tenable, premier numéro. Le site dit qu'aucune fréquence n'est annoncée |
 
+### Offres et dossier de capacité
+
+| Élément | Emplacement prévu | Décision attendue |
+|---|---|---|
+| [Durée, zone, effectif, calendrier et fourchette de budget de chaque offre] | `PENDING.offers` (`src/lib/contact.ts`) ; affichage à ajouter dans `OfferPage.astro` | Valider pour les cinq offres, ou confirmer qu'ils restent dans la proposition |
+| [Contenu des cinq offres : périmètre, étapes, livrables, indicateurs] | `src/lib/formats.ts` | Relire : ce sont des propositions rédigées d'après la méthode du site |
+| [Risques et réponses du pilote] | `src/lib/dossier.ts` | Relire |
+| [Politiques : protection des participants, anti-corruption, conflits d'intérêts, achats, contrôle financier, gestion des risques, suivi et évaluation] | Page Dossier de capacité, et PDF | Aucune n'existe dans le dépôt. Le site dit que ces points se conviennent avec l'institution. À rédiger, signer, puis publier |
+| [Gouvernance et gestion financière détaillées] | Même endroit | Qui décide, qui signe, qui contrôle |
+
+### Matrice de preuve
+
+Lignes publiées pour les deux missions : nature, commanditaire, rôle, livrables. Lignes masquées (`null` dans `proofMatrix`, `src/lib/projects.ts`) :
+
+| Élément | ZÉ DÉFILÉ by WAXFASHION, 2023 | Nuit du Textile Africain, 2024 |
+|---|---|---|
+| [Participants] | À fournir, avec source | À fournir, avec source |
+| [Résultats mesurés] | À fournir, avec source | À fournir, avec source |
+| [Couverture] | Revue de presse | Revue de presse |
+| [Citation] | Texte, auteur, accord écrit | Texte, auteur, accord écrit |
+| [Autorisations : nom, logo, images] | Accord écrit | Accord écrit |
+| [Référence joignable sur demande] | Accord de la personne ; le site ne promet rien avant | Accord de la personne |
+
 ### Références
 
 | Élément | État public | Décision attendue |
@@ -32,6 +55,7 @@ Aucun de ces éléments n'est affiché. « Emplacement » dit où il ira ; « d�
 | [ZÉ DÉFILÉ : « Retombées presse et réseaux sociaux renforcées »] | Retiré | Revue de presse ou chiffres |
 | [Nuit du Textile Africain : « Consolidation des partenariats »] | Retiré | Preuve |
 | [Nuit du Textile Africain : année] | 2024 | Des photographies datent de septembre 2025 : confirmer |
+| [`nta-remise-distinction.jpg`] | Montre une plaque datée 2025, alors que la référence publiée est 2024 | Dire si WEBLACK est aussi intervenue en 2025 |
 | [Année des photographies] | Affichée pour deux images seulement (`nta-defile-satin`, 2024, lisible sur le décor ; `ze-defile-by-waxfashion-gallery-1`, 2023). Les autres légendes donnent sujet et lieu (`src/lib/photo-captions.ts`) | Année de chaque prise de vue |
 | [Photographie de ZÉ DÉFILÉ 2023 sans affiche] | Vignette recadrée sur la personne au micro | Une photographie du podium ou des coulisses de 2023, en haute définition |
 | [`evenement-nuit-textile.jpg` : fileuse de coton] | Non affichée | Lieu, année, auteur et accord : l’image conviendrait au programme pilote |
@@ -43,9 +67,25 @@ Aucun de ces éléments n'est affiché. « Emplacement » dit où il ira ; « d�
 | Texte | Changement du 1er janvier 2027 |
 |---|---|
 | Mentions légales, FR et EN | Une seule date ; second paragraphe de propriété intellectuelle retiré (phrase sur la contrefaçon gardée) ; rubrique Showroom remplacée par « Registre et rendez-vous relayés » ; cookies décrits précisément |
+| Politique de confidentialité, FR et EN, second passage | Lettre confirmée par e-mail et durée de 48 heures ; offre envisagée ; événements mesurés ; polices du système |
 | Politique de confidentialité, FR et EN | Date ; catégories du formulaire ; commentaires et fenêtre de la lettre retirés, ces fonctions n'existant plus |
 | Notice du formulaire de candidature (Sanity, `talentApplicationSettings`) | Non modifiée : elle dit « L'AGENCE WEBLACK » et « WEBLACK AFRICA ». Elle doit être revue dans le Studio |
 | Pages `/candidater/protection-des-donnees/` et `/en/apply/data-protection/` | Titre « WEBLACK TALENTS — plateforme de candidature » gardé : c'est le nom déclaré à Google pour l'accès Drive. À changer des deux côtés en même temps |
+
+### Lettre, sécurité et continuité
+
+| Élément | Décision attendue |
+|---|---|
+| [Liste de la lettre dans Resend] | Créer la liste et la variable `NEWSLETTER_AUDIENCE_ID`. Sans elle, le site dit que l'inscription n'est pas ouverte |
+| [SPF et DMARC de weblack.fr, MX pour une adresse de domaine] | Absents du DNS public. Valeurs proposées dans `docs/EXPLOITATION.md` |
+| [Double authentification de l'administration] | Activer Cloudflare Access sur `/admin` et `/api/admin` |
+| [Double authentification, titulaires, adresses de secours et renouvellements] | À vérifier compte par compte |
+| [Export et restauration de la base de production] | Autoriser un essai ; il porte sur des données personnelles |
+| [Sonde de disponibilité et alertes] | Choisir un service et une adresse |
+| [Contrats avec Cloudflare, Resend, Google, Sanity ; registre des traitements ; durée de conservation dans GA4] | À réunir |
+| [Tests utilisateurs] | Recruter neuf personnes (`docs/PROTOCOLE-TESTS-UTILISATEURS.md`) |
+| [Suppléant de publication et fréquence de révision] | `docs/GOUVERNANCE-EDITORIALE.md` |
+| [Sous-titres et transcriptions] | À exiger pour toute vidéo ajoutée ; aucune vidéo publiée aujourd'hui |
 
 ### Comptes et contenus hors du dépôt
 
@@ -53,6 +93,7 @@ Aucun de ces éléments n'est affiché. « Emplacement » dit où il ira ; « d�
 |---|---|
 | [Page Facebook `weblackafricagency`] | Renommer la page chez Facebook, puis l'adresse dans `src/lib/social.ts` |
 | [Compte Instagram `weblack.africa`] | Garder ou renommer |
+| [Expéditeur des e-mails « WEBLACK TALENTS » (`RESEND_FROM`), signature d'e-mail, présentations et anciens PDF diffusés] | Harmoniser avec « WEBLACK » ; les PDF de candidature du site gardent le nom déclaré à Google |
 | [Articles du Journal en français seulement : « Crise du luxe » et Nuit du Textile Africain] | Traduire dans le Studio. En attendant, le site le dit et mène au Journal anglais |
 | [Titres d'événements saisis en français dans les fiches anglaises] | Noms d'origine gardés ; traduire dans le Studio si souhaité |
 | [Commentaires publics du Journal] | Retirés : aucun commentaire enregistré, aucune modération organisée. Dire si vous voulez les rétablir, et qui modère |

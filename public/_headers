@@ -47,7 +47,7 @@
   # gain de sécurité marginal (ce ne sont pas des vecteurs de script). À
   # retirer après un audit de contenu confirmant qu'aucun document Sanity ne
   # les référence plus.
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://cdn.sanity.io https://images.unsplash.com https://i.pinimg.com https://www.facebook.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://cdn.sanity.io https://images.unsplash.com https://i.pinimg.com https://www.facebook.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'
 
 # Assets empreintés par Astro : le nom change à chaque modification du
 # contenu, donc le cache peut être définitif. C'est la seule catégorie qui

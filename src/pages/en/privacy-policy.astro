@@ -51,8 +51,8 @@ const mail = `mailto:${CONTACT_EMAIL}`;
       <p>
         The website is hosted by Cloudflare (Cloudflare Pages). Like any host, Cloudflare processes the IP address and
         technical request information to deliver pages and protect the site against abuse. Editorial images are served by
-        Sanity’s content delivery network (cdn.sanity.io), which therefore receives the visitor’s IP address. Fonts are
-        hosted by the website itself.
+        Sanity’s content delivery network (cdn.sanity.io), which therefore receives the visitor’s IP address. The site uses the fonts already on your device: none
+        is downloaded.
       </p>
 
       <h3>2.2 Enquiries sent through the contact form</h3>
@@ -62,7 +62,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         nature of the enquiry, it also collects:
       </p>
       <ul>
-        <li>institutional partnership or programme commission: name of the organisation and, optionally, sectors, region of intervention and timeline;</li>
+        <li>institutional partnership or programme commission: name of the organisation and, optionally, the offer considered, sectors, region of intervention and timeline;</li>
         <li>expert application: area of expertise and, optionally, organisation, sectors, region of intervention, timeline and professional links;</li>
         <li>press and general enquiry: optionally, organisation, timeline and a profile reference.</li>
       </ul>
@@ -84,9 +84,10 @@ const mail = `mailto:${CONTACT_EMAIL}`;
 
       <h3>2.4 Newsletter</h3>
       <p>
-        If you subscribe, your email address is added to the mailing list managed by our email provider Resend, based on
-        your consent. It is used only to send you the newsletter; you can unsubscribe at any time, which ends the retention
-        of your address for this purpose.
+        If you ask to receive the newsletter, a confirmation link is sent to you. Your address is held for 48 hours at most,
+        then erased if you do not confirm. Once confirmed, it is added to the mailing list managed by our email provider
+        Resend, based on your consent. It is used only to send you the newsletter; you can unsubscribe at any time through the link
+        received on confirmation or by writing to us, and your address is then removed from the list.
       </p>
 
       <h3>2.5 WEBLACK TALENTS applications</h3>
@@ -136,9 +137,14 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         <li>
           Analytics: Google Analytics 4 is loaded only after your explicit consent, which you can withdraw at any time from
           "Privacy preferences" in the footer. Without consent, no data is sent to Google Analytics.
+          With your consent, and besides page views, the following are counted: opening and sending a form, the offer concerned,
+          downloading a document, a search without results and a page not found. Your contact details, your messages and the
+          words you search for are never sent.
         </li>
         <li>
-          Browser local storage (not cookies): your consent choice and your light/dark display preference.
+          Browser local storage (not cookies): your consent choice and your display preferences (light or dark,
+          Journal layout). Only if you agree to audience measurement, where your visit came from is kept until you close
+          the tab.
         </li>
         <li>
           Administration: a strictly necessary session cookie, only for authorised staff who sign in, valid for 12 hours
@@ -244,7 +250,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
         <li>Published profile: removed as soon as the person withdraws their agreement, on request.</li>
         <li>Photos uploaded but not attached to an application: deleted automatically after two hours.</li>
         <li>Abuse-prevention counters: one hour at most. Administration session: 12 hours at most.</li>
-        <li>Newsletter: until you unsubscribe.</li>
+        <li>Newsletter: 48 hours at most before confirmation, then until you unsubscribe.</li>
         <li>Messages sent to the contact address: as long as needed to handle the request.</li>
         <li>
           Enquiries sent through the contact form: up to three years after the last exchange, then deleted automatically;
