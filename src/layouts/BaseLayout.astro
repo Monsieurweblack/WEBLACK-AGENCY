@@ -260,6 +260,10 @@ const lcpPreload = lcpPreloads.length > 0;
     </main>
     <Footer lang={lang} siteSettings={siteSettings} letter={footerLetter} />
     <ConsentBanner lang={lang} />
+    <script>
+      import { initServiceCtaTracking } from "../scripts/analytics";
+      initServiceCtaTracking();
+    </script>
     {showMalya && <MalyaLauncher lang={lang} />}
     {
       /*

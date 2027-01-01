@@ -4,7 +4,7 @@
  * - La catégorie choisie montre ses champs et cache les autres : un champ caché
  *   n'est ni contrôlé ni envoyé. L'organisation est requise pour les demandes
  *   institutionnelles, facultative sinon.
- * - Présélection depuis l'URL (?category=, ?ref=, ?talent=, ?from=) ; une
+ * - Présélection depuis l'URL (?category=, ?offer=, ?ref=, ?talent=, ?from=) ; une
  *   valeur inconnue est ignorée ici et relue par le serveur.
  * - Canal d'origine : utm_source, sinon domaine référent, sinon « direct ».
  * - Confirmation et business_inquiry_success UNIQUEMENT sur réponse serveur ok
@@ -61,6 +61,9 @@ export function initContactForm() {
   const wanted = params.get("category");
   const preset = inputs("category").find((input) => input.value === wanted);
   if (preset) preset.checked = true;
+  const offer = form.querySelector<HTMLSelectElement>('[name="offer"]');
+  const offerWanted = params.get("offer");
+  if (offer && offerWanted && [...offer.options].some((option) => option.value === offerWanted)) offer.value = offerWanted;
   const own = new Set(Object.values(config.fields).flat());
   const names = () => [...form.querySelectorAll<HTMLElement>("[data-field]")].filter((field) => !field.closest("[hidden]")).map((field) => field.dataset.field!);
   function applyCategory() {
@@ -231,7 +234,7 @@ export function initContactForm() {
       form.hidden = true;
       success.querySelector("[data-reference]")!.textContent = data.reference;
       success.hidden = false;
-      trackEvent("business_inquiry_success", { division: category(), entry_point: entryPoint }, data.reference);
+      trackEvent("business_inquiry_success", { division: category(), entry_point: entryPoint, offer: offer?.closest("[hidden]") ? undefined : offer?.value }, data.reference);
       success.focus({ preventScroll: true });
       success.scrollIntoView({ behavior, block: "start" });
       return;

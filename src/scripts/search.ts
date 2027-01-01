@@ -1,3 +1,5 @@
+import { trackEvent } from "./analytics";
+
 interface SearchEntry {
   title: string;
   description: string;
@@ -69,6 +71,8 @@ export function initSearch() {
   function renderResults(matches: SearchEntry[]) {
     dom.resultsList.innerHTML = "";
     if (matches.length === 0) {
+      // Une recherche vide est comptée une fois par page, jamais les mots cherchés.
+      trackEvent("search_no_result", {}, "page");
       dom.hint.textContent = noResultsText;
       dom.hint.classList.remove("hidden");
       return;

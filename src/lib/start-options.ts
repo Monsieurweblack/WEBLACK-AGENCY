@@ -14,6 +14,7 @@ export const INTENT_LABELS: Record<L, Record<Intent, string>> = {
 
 export const BRIEF_OPTIONS = {
   fr: {
+    offer: { diagnosis: "Diagnostic créatif territorial ou sectoriel", design: "Sprint de conception de programme", pilot: "Programme pilote avec cohorte", market: "Mission d’accès aux marchés", evaluation: "Suivi, évaluation et capitalisation" },
     need: { casting: "Casting et mise en relation", production: "Création et production", consulting: "Conseil", partnership: "Partenariat", unsure: "Je ne sais pas encore" },
     sectors: { fashion: "Mode", design: "Design", craft: "Artisanat", entrepreneurship: "Entrepreneuriat créatif" },
     disciplines: { model: "Mannequinat", designer: "Création de mode", artist: "Arts visuels et scène", photographer: "Photographie", stylist: "Stylisme", other: "Autre discipline créative" },
@@ -27,6 +28,7 @@ export const BRIEF_OPTIONS = {
     budget: { under_5k: "Moins de 5 000 €", "5k_15k": "5 000 – 15 000 €", "15k_50k": "15 000 – 50 000 €", over_50k: "Plus de 50 000 €", to_define: "À définir ensemble" },
   },
   en: {
+    offer: { diagnosis: "Creative diagnosis of a territory or sector", design: "Programme design sprint", pilot: "Pilot programme with a cohort", market: "Market access assignment", evaluation: "Monitoring, evaluation and learning" },
     need: { casting: "Casting and introductions", production: "Creative and production", consulting: "Consulting", partnership: "Partnership", unsure: "Not sure yet" },
     sectors: { fashion: "Fashion", design: "Design", craft: "Craft", entrepreneurship: "Creative entrepreneurship" },
     disciplines: { model: "Modelling", designer: "Fashion design", artist: "Visual and performing arts", photographer: "Photography", stylist: "Styling", other: "Another creative discipline" },
@@ -43,6 +45,7 @@ export const BRIEF_OPTIONS = {
 
 export const DETAIL_LABELS: Record<L, Record<string, string>> = {
   fr: {
+    offer: "Offre envisagée",
     sectors: "Secteurs concernés",
     region: "Pays ou région d’intervention",
     expertise: "Domaine d’expertise",
@@ -60,6 +63,7 @@ export const DETAIL_LABELS: Record<L, Record<string, string>> = {
     conditions: "Conditions proposées",
   },
   en: {
+    offer: "Offer considered",
     sectors: "Sectors concerned",
     region: "Country or region of intervention",
     expertise: "Area of expertise",

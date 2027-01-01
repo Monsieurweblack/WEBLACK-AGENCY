@@ -1,0 +1,136 @@
+---
+/** Dossier de confiance : trois documents à télécharger et ce qu'ils contiennent, à partir des mêmes textes que le site. */
+import fs from "node:fs";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaContact from "../sections/CtaContact.astro";
+import ProofMatrix from "../sections/ProofMatrix.astro";
+import Button from "../system/Button.astro";
+import PageHead from "../system/PageHead.astro";
+import Section from "../system/Section.astro";
+import TextLink from "../system/TextLink.astro";
+import { localizedPath, type Lang } from "../../i18n/utils";
+import { DOCUMENTS, DOSSIER } from "../../lib/dossier";
+import { insecable } from "../../lib/offers";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fr = lang === "fr";
+const d = DOSSIER[lang];
+/** Poids réel du fichier publié : utile sur une connexion lente. */
+const weight = (file: string) => `PDF, ${Math.round(fs.statSync(`public${file}`).size / 1024).toLocaleString(fr ? "fr-FR" : "en-GB")} ${fr ? "Ko" : "KB"}`;
+const documents = DOCUMENTS[lang].map((item) => ({ ...item, weight: weight(item.file) }));
+const l = fr
+  ? { title: "Dossier de capacité", description: "Le dossier de capacité de WEBLACK, la note conceptuelle du programme pilote et une présentation de rendez-vous, à télécharger en français et en anglais.", eyebrow: "Dossier de capacité", h1: "De quoi instruire une collaboration.", lead: "Trois documents courts, à lire ou à transmettre en interne. Ils reprennent ce que publie ce site, sans rien y ajouter.", download: "Télécharger", documents: "Les documents.", governance: "Qui décide, qui répond.", compliance: "Ce qui se convient avant le lancement.", risks: "Les risques étudiés pour le pilote.", risk: "Risque", answer: "Réponse prévue", proof: "Ce que nos références établissent.", offers: "Les cinq offres", pilot: "Le programme pilote", method: "La méthode", cta: "Examiner ce dossier ensemble.", ctaLead: "Une question sur la méthode, les références ou le cadre contractuel : nous y répondons directement." }
+  : { title: "Capability statement", description: "WEBLACK’s capability statement, the pilot programme concept note and a meeting presentation, to download in English and French.", eyebrow: "Capability statement", h1: "What you need to assess a collaboration.", lead: "Three short documents to read or circulate internally. They restate what this site publishes and add nothing to it.", download: "Download", documents: "The documents.", governance: "Who decides, who answers.", compliance: "What is agreed before launch.", risks: "Risks considered for the pilot.", risk: "Risk", answer: "Planned response", proof: "What our references establish.", offers: "The five offers", pilot: "The pilot programme", method: "The method", cta: "Review this file together.", ctaLead: "A question about the method, the references or the contractual framework: we will answer it directly." };
+---
+
+<BaseLayout lang={lang} title={l.title} description={l.description}>
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead}>
+    <div class="actions-page">
+      <Button href={documents[0]!.file} download data-document="capacity">{fr ? "Télécharger le dossier" : "Download the statement"}</Button>
+    </div>
+  </PageHead>
+
+  <Section surface="fond" densite="plein" id="documents">
+    <h2 class="sr-only">{l.documents}</h2>
+    <ul class="cartes">
+      {
+        documents.map((item) => (
+          <li class="carte">
+            <h3 class="t-titre-3"><a class="lien-carte" href={item.file} download data-document={item.key}>{item.title}</a></h3>
+            <p class="t-doux">{insecable(item.summary)}</p>
+            <p class="suite-carte">{l.download} <span class="t-doux poids">{item.weight}</span></p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section surface="voisin" id={fr ? "gouvernance" : "governance"}>
+    <h2 class="t-titre-2">{l.governance}</h2>
+    <ul class="cartes">{d.governance.map((item) => <li class="carte"><h3 class="t-titre-4">{item.title}</h3><p class="t-doux">{insecable(item.body)}</p></li>)}</ul>
+    <div class="duo">
+      <h2 class="t-titre-3">{l.compliance}</h2>
+      <div>
+        <p class="t-texte">{insecable(d.compliance)}</p>
+        <ul class="points">{d.complianceItems.map((item) => <li>{insecable(item)}</li>)}</ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section surface="lecture" id={fr ? "preuves" : "proof"}>
+    <h2 class="t-titre-2">{l.proof}</h2>
+    <ProofMatrix lang={lang} />
+    <p class="liens"><TextLink href={localizedPath(lang, "/projets")}>{fr ? "Lire les études de cas" : "Read the case studies"}</TextLink></p>
+  </Section>
+
+  <Section surface="fond" id={fr ? "risques" : "risks"}>
+    <h2 class="t-titre-2">{l.risks}</h2>
+    <dl class="risques">{d.risks.map((item) => <div><dt class="t-titre-5">{insecable(item.risk)}</dt><dd class="t-doux">{insecable(item.answer)}</dd></div>)}</dl>
+    <p class="liens">
+      <TextLink href={localizedPath(lang, "/offres")}>{l.offers}</TextLink>
+      <TextLink href={localizedPath(lang, "/programmes/creative-enterprise-programme")}>{l.pilot}</TextLink>
+      <TextLink href={`${localizedPath(lang, "/programmes")}#${fr ? "methode" : "method"}`}>{l.method}</TextLink>
+    </p>
+  </Section>
+
+  <CtaContact lang={lang} from="dossier" title={l.cta} lead={l.ctaLead} />
+</BaseLayout>
+
+<style>
+  #documents {
+    padding: 0 var(--marge) var(--e-lecture);
+  }
+  #documents .cartes {
+    margin-top: 0;
+  }
+  .poids {
+    font-weight: 400;
+  }
+  .suite-carte {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .suite-carte::after {
+    content: none;
+  }
+  .duo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1.5rem clamp(2rem, 7vw, 7rem);
+    margin-top: var(--e-lecture);
+  }
+  .duo .t-texte {
+    max-width: 42rem;
+    margin: 0 0 1.25rem;
+  }
+  .risques {
+    display: grid;
+    gap: 1.5rem;
+    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+  }
+  .risques div {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 0.35rem clamp(2rem, 7vw, 7rem);
+    align-items: baseline;
+  }
+  dd {
+    margin: 0;
+  }
+  .liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    margin: 2rem 0 0;
+  }
+  @media (max-width: 760px) {
+    .duo,
+    .risques div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

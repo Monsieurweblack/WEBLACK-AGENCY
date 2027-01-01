@@ -7,8 +7,9 @@
  *    appel — un événement émis avant consentement partirait au chargement
  *    ultérieur de gtag.js ; on ne l'émet donc tout simplement pas.
  * 2. Aucune donnée personnelle : seuls des paramètres de LISTE FERMÉE sont
- *    transmis (division, prestation, emplacement, langue). Nom, e-mail,
- *    téléphone, message, photo, pays ou organisation ne passent jamais.
+ *    transmis (division, prestation, offre, document, emplacement, langue). Nom, e-mail,
+ *    téléphone, message, photo, pays, organisation ou mots cherchés ne
+ *    passent jamais.
  * 3. Pas de doublon : un événement « start » une fois par page vue et par
  *    division ; un « success » une fois par référence, même après un retour
  *    arrière ou un renvoi du même formulaire.
@@ -20,10 +21,13 @@ export type ConversionEvent =
   | "business_inquiry_start"
   | "business_inquiry_success"
   | "talent_application_start"
+  | "dossier_download"
+  | "search_no_result"
+  | "page_not_found"
   | "talent_application_success";
 
 /** Paramètres autorisés — rien d'autre ne franchit cette frontière. */
-const ALLOWED_PARAMS = new Set(["division", "service_type", "cta_location", "language", "entry_point"]);
+const ALLOWED_PARAMS = new Set(["division", "service_type", "cta_location", "language", "entry_point", "offer", "document"]);
 const SAFE_VALUE = /^[a-z0-9_-]{1,40}$/;
 
 const sentOnce = new Set<string>();
@@ -132,14 +136,19 @@ export function initServiceCtaTracking() {
   if (ctaBound) return;
   ctaBound = true;
   captureOrigin();
+  if (document.querySelector("[data-not-found]")) trackEvent("page_not_found", {}, "page");
   document.addEventListener(
     "click",
     (event) => {
-      const link = (event.target as Element | null)?.closest<HTMLElement>("[data-cta-division]");
+      const target = event.target as Element | null;
+      const file = target?.closest<HTMLElement>("[data-document]");
+      if (file) trackEvent("dossier_download", { document: file.dataset.document });
+      const link = target?.closest<HTMLElement>("[data-cta-division]");
       if (!link) return;
       trackEvent("service_cta_click", {
         division: link.dataset.ctaDivision,
         cta_location: link.dataset.ctaLocation,
+        offer: link.dataset.ctaOffer,
       });
     },
     { capture: true },

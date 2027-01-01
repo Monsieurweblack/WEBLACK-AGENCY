@@ -70,6 +70,9 @@ export const OFFERING = ["skills", "time", "venue", "equipment", "contacts", "me
 export const SUPPORT = ["direction", "production", "strategy", "partnerships", "representation", "unsure"] as const;
 export const OPPORTUNITY_KINDS = ["call", "casting", "residency", "commission", "collaboration", "mentoring", "venue", "other"] as const;
 
+/** Les cinq offres (src/lib/formats.ts) : la demande dit laquelle l’intéresse. */
+export const OFFER_KEYS = ["diagnosis", "design", "pilot", "market", "evaluation"] as const;
+
 export const SECTORS = ["fashion", "design", "craft", "entrepreneurship"] as const;
 
 /** Champ propre à une intention, enregistré tel quel dans `details` (JSON) : filtrable, jamais noyé dans un texte libre. */
@@ -82,6 +85,7 @@ export interface DetailField {
 }
 
 const SECTOR_FIELD = { name: "sectors", kind: "many", options: SECTORS } as const;
+const OFFER_FIELD = { name: "offer", kind: "one", options: OFFER_KEYS } as const;
 const REGION_FIELD = { name: "region", kind: "text", max: 120 } as const;
 
 export const DETAIL_FIELDS = {
@@ -104,8 +108,8 @@ export const DETAIL_FIELDS = {
     { name: "links", kind: "links" },
   ],
   organisation: [{ name: "need", kind: "one", options: NEEDS, required: true }],
-  partnership: [SECTOR_FIELD, REGION_FIELD],
-  commission: [SECTOR_FIELD, REGION_FIELD],
+  partnership: [OFFER_FIELD, SECTOR_FIELD, REGION_FIELD],
+  commission: [OFFER_FIELD, SECTOR_FIELD, REGION_FIELD],
   cooperation: [SECTOR_FIELD, REGION_FIELD],
   expert: [{ name: "expertise", kind: "text", max: 200, required: true }, SECTOR_FIELD, REGION_FIELD, { name: "links", kind: "links" }],
   press: [],
@@ -169,7 +173,7 @@ export const INQUIRY_LIMITS = {
 } as const;
 
 /** Points d'entrée connus (paramètre ?from=) — toute autre valeur est enregistrée comme "other". */
-export const ENTRY_POINTS = ["home", "talent", "creative", "consulting", "contact", "work", "header", "footer", "about", "showroom", "moment", "journal", "projects", "opportunities", "organisations", "expertises", "programmes", "impact", "founder", "start", "malya", "talents", "search", "other"] as const;
+export const ENTRY_POINTS = ["home", "talent", "creative", "consulting", "contact", "work", "header", "footer", "about", "showroom", "moment", "journal", "projects", "opportunities", "organisations", "expertises", "programmes", "offers", "dossier", "impact", "founder", "start", "malya", "talents", "search", "other"] as const;
 
 /** Conservation d'une demande après sa dernière mise à jour (politique de confidentialité). */
 export const INQUIRY_RETENTION_DAYS = 3 * 365;

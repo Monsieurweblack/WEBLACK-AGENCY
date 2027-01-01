@@ -105,3 +105,46 @@ export function withReference(entry: WorkEntry): WorkEntry {
   const { context, role, client, disciplines, deliverables, problem } = reference;
   return { ...entry, data: { ...entry.data, context, role, client, disciplines, results: deliverables, challenge: problem, creativeResponse: "" } };
 }
+
+/**
+ * Matrice de preuve : une ligne par question qu'une institution pose. Une
+ * case `null` n'est pas établie ; elle n'est jamais affichée et figure dans
+ * DONNEES-A-FOURNIR.md.
+ */
+export const PROOF_ROWS = ["nature", "frame", "role", "deliverables", "participants", "results", "coverage", "quote", "authorisation", "contact"] as const;
+export type ProofRow = (typeof PROOF_ROWS)[number];
+export const PROOF_LABELS: Record<Lang, Record<ProofRow, string>> = {
+  fr: { nature: "Nature", frame: "Commanditaire", role: "Rôle de WEBLACK", deliverables: "Livrables", participants: "Participants", results: "Résultats mesurés", coverage: "Couverture", quote: "Citation", authorisation: "Autorisations", contact: "Référence joignable" },
+  en: { nature: "Nature", frame: "Commissioner", role: "WEBLACK’s role", deliverables: "Deliverables", participants: "Participants", results: "Measured results", coverage: "Coverage", quote: "Quotation", authorisation: "Authorisations", contact: "Contactable reference" },
+};
+export interface Proof {
+  name: string;
+  place: string;
+  cells: Record<ProofRow, string | readonly string[] | null>;
+}
+const PROOF_HEAD: Record<(typeof KEYS)[number], { name: string; place: string }> = {
+  "ze-defile": { name: "ZÉ DÉFILÉ by WAXFASHION", place: "Paris, 2023" },
+  "nuit-du-textile": { name: "Nuit du Textile Africain", place: "Bamako, 2024" },
+};
+export function proofMatrix(lang: Lang): Proof[] {
+  return KEYS.map((key) => {
+    const { client, role, deliverables } = REFERENCES[key][lang];
+    return {
+      ...PROOF_HEAD[key],
+      cells: {
+        nature: lang === "fr" ? "Mission de conseil et de communication, antérieure au modèle d’opérateur" : "Advisory and communications assignment, predating the operator model",
+        frame: client,
+        role,
+        deliverables,
+        participants: null,
+        results: null,
+        coverage: null,
+        quote: null,
+        authorisation: null,
+        contact: null,
+      },
+    };
+  });
+}
+/** Lignes établies pour les deux missions : les seules publiées. */
+export const establishedRows = (matrix: Proof[]): ProofRow[] => PROOF_ROWS.filter((row) => matrix.every((proof) => proof.cells[row] !== null));

@@ -2,7 +2,7 @@
 /**
  * Accueil : un message par écran, une action principale. Ordre : promesse,
  * trois entrées (institution, expert, entreprise), programme en quatre temps,
- * constat, expertises, méthode et raisons, références, appel.
+ * constat, offres, expertises, méthode et raisons, références, appel.
  *
  * La présentation de WEBLACK TALENTS reste obligatoire ici : voir TalentsAppNotice.
  */
@@ -24,6 +24,8 @@ import { getLiveEntries, primaryLive } from "../../lib/content";
 import { contactPath, insecable } from "../../lib/offers";
 import { photoCaption } from "../../lib/photo-captions";
 import { PROGRAMME } from "../../lib/programme";
+import { CHALLENGES } from "../../lib/dossier";
+import OfferCards from "../sections/OfferCards.astro";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 
 interface Props {
@@ -53,12 +55,9 @@ const l = fr
       ],
       challenges: "Quatre difficultés reviennent.",
       challengesLead: "La mode, le design et l’artisanat rassemblent des professionnels accomplis dont l’activité demeure fragile.",
-      challengeItems: [
-        { title: "Des entreprises peu structurées", body: "Coûts, prix, trésorerie et organisation reposent souvent sur une seule personne, sans outil adapté." },
-        { title: "Des compétences à compléter", body: "La maîtrise du métier s’acquiert ; la gestion, la production en série et la vente s’apprennent rarement au même endroit." },
-        { title: "Des marchés difficiles d’accès", body: "Les acheteurs attendent des volumes, des délais et des documents que peu d’ateliers peuvent présenter." },
-        { title: "Des soutiens dispersés", body: "Une formation, un événement ou une aide ponctuelle produisent peu d’effet sans parcours ni suivi." },
-      ],
+      offers: "Cinq façons de commencer.",
+      offersText: "Partez de la question que se pose votre institution. Chaque offre a son périmètre et ses livrables.",
+      offersLink: "Comparer les offres",
       services: "Quatre expertises, un même programme.",
       servicesText: "Une institution peut nous confier l’ensemble d’un programme ou l’une de ses composantes.",
       method: "Une méthode, six étapes.",
@@ -100,12 +99,9 @@ const l = fr
       ],
       challenges: "Four difficulties recur.",
       challengesLead: "Fashion, design and craft are full of accomplished professionals whose businesses remain fragile.",
-      challengeItems: [
-        { title: "Businesses with little structure", body: "Costing, pricing, cash flow and organisation often rest on one person, without suitable tools." },
-        { title: "Skills left incomplete", body: "Trade skills are acquired over time. Management, batch production and selling are rarely taught in the same place." },
-        { title: "Markets that are hard to enter", body: "Buyers expect volumes, lead times and documentation that few workshops are able to offer." },
-        { title: "Support that is scattered", body: "A single course, event or grant achieves little without a pathway and follow-up." },
-      ],
+      offers: "Five ways to begin.",
+      offersText: "Start from the question your institution is asking. Each offer has its own scope and deliverables.",
+      offersLink: "Compare the offers",
       services: "Four areas of expertise, one programme.",
       servicesText: "An institution can entrust us with an entire programme, or with one of its components.",
       method: "One method, six stages.",
@@ -186,7 +182,7 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
       </div>
       <ul class="enjeux">
         {
-          l.challengeItems.map((item) => (
+          CHALLENGES[lang].map((item) => (
             <li>
               <h3 class="t-titre-4">{item.title}</h3>
               <p class="t-doux">{insecable(item.body)}</p>
@@ -197,7 +193,16 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
     </div>
   </Section>
 
-  <Section surface="fond" id="expertises">
+  <Section surface="fond" id={fr ? "offres" : "offers"}>
+    <div class="tete">
+      <h2 class="t-titre-2">{insecable(l.offers)}</h2>
+      <p class="t-appel t-doux">{insecable(l.offersText)}</p>
+    </div>
+    <OfferCards lang={lang} />
+    <p class="suite"><TextLink href={path("/offres")}>{l.offersLink}</TextLink></p>
+  </Section>
+
+  <Section surface="voisin" id="expertises">
     <div class="tete">
       <h2 class="t-titre-2">{insecable(l.services)}</h2>
       <p class="t-appel t-doux">{insecable(l.servicesText)}</p>
@@ -207,7 +212,7 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
   </div>
 
   <div class="defer-render">
-  <Section surface="voisin" id={fr ? "pourquoi" : "why"} data-after-lcp>
+  <Section surface="fond" id={fr ? "pourquoi" : "why"} data-after-lcp>
     <div class="raisons">
       <figure>
         <div class="photo-cadre"><RemoteImage src="/photos/nta-textiles-cover.jpg" alt={fr ? "Étoffes imprimées pliées et empilées." : "Folded and stacked printed fabrics."} width={1600} height={1067} sizes="(max-width: 900px) 100vw, 42vw" /></div>

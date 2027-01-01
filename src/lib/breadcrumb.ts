@@ -5,6 +5,8 @@ import { keyFor } from "../i18n/routes";
 const LABELS: Record<string, UiKey> = {
   "/expertises": "nav.services",
   "/programmes": "nav.programmes",
+  "/offres": "nav.offers",
+  "/dossier": "nav.dossier",
   "/impact": "nav.impact",
   "/talents": "nav.talent",
   "/projets": "nav.selectedwork",

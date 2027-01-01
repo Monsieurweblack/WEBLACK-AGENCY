@@ -4,6 +4,7 @@ import Section from "../system/Section.astro";
 import Button from "../system/Button.astro";
 import { useTranslations, type Lang } from "../../i18n/utils";
 import { contactPath, insecable } from "../../lib/offers";
+import type { OfferKey } from "../../lib/formats";
 import type { ContactCategory } from "../../../functions/lib/inquiryOptions.ts";
 
 interface Props {
@@ -13,8 +14,9 @@ interface Props {
   label?: string;
   category?: ContactCategory;
   from?: string;
+  offer?: OfferKey;
 }
-const { lang, category = "partnership", from, ...copy } = Astro.props;
+const { lang, category = "partnership", from, offer, ...copy } = Astro.props;
 const t = useTranslations(lang);
 const fr = lang === "fr";
 /** Une seule intention, dite selon ce que la page vient d'exposer. */
@@ -47,7 +49,7 @@ const lead = copy.lead ?? words[1];
       <p class="t-appel t-doux">{insecable(lead)}</p>
     </div>
     <p class="actions">
-      <Button href={contactPath(lang, { category, from })} data-cta-division={category} data-cta-location="footer">{copy.label ?? t("nav.partnership")}</Button>
+      <Button href={contactPath(lang, { category, offer, from })} data-cta-offer={offer} data-cta-division={category} data-cta-location="footer">{copy.label ?? t("nav.partnership")}</Button>
     </p>
   </div>
 </Section>

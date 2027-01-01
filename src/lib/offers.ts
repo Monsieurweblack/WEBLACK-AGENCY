@@ -1,10 +1,13 @@
 /** Lien vers le formulaire de contact, prérempli, et typographie des titres. */
 import { localizedPath } from "../i18n/paths.ts";
 import type { Lang } from "../i18n/ui.ts";
+import type { OfferKey } from "./formats.ts";
 import type { ContactCategory } from "../../functions/lib/inquiryOptions.ts";
 
 export interface ContactParams {
   category?: ContactCategory;
+  /** Offre concernée (lib/formats.ts). */
+  offer?: OfferKey;
   /** Pièce du Showroom ou talent concerné. */
   ref?: string;
   talent?: string;
@@ -17,7 +20,7 @@ export interface ContactParams {
  */
 export function contactPath(lang: Lang, params: ContactParams = {}): string {
   const search = new URLSearchParams();
-  for (const key of ["category", "ref", "talent", "from"] as const) {
+  for (const key of ["category", "offer", "ref", "talent", "from"] as const) {
     const value = params[key];
     if (value) search.set(key, value);
   }

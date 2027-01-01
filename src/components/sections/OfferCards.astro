@@ -1,0 +1,49 @@
+---
+import "../../styles/system.css";
+import { OFFERS, OFFER_ROUTES, type OfferKey } from "../../lib/formats";
+import { insecable } from "../../lib/offers";
+import { localizedPath, type Lang } from "../../i18n/utils";
+/** Les cinq offres : la question de l'institution d'abord, le format ensuite. */
+interface Props {
+  lang: Lang;
+  niveau?: "h2" | "h3";
+  /** Offres à montrer ; toutes par défaut. */
+  cles?: readonly OfferKey[];
+}
+const { lang, niveau: Titre = "h3", cles } = Astro.props;
+const offers = OFFERS[lang].filter((offer) => !cles || cles.includes(offer.key));
+---
+
+<ul class:list={["cartes offres", { cinq: offers.length === 5 }]}>
+  {
+    offers.map((offer) => (
+      <li class="carte">
+        <p class="question">{insecable(offer.question)}</p>
+        <Titre class="t-titre-4">
+          <a class="lien-carte" href={localizedPath(lang, OFFER_ROUTES[offer.key])}>{offer.name}</a>
+        </Titre>
+        <p class="t-doux">{insecable(offer.summary)}</p>
+        <p class="suite-carte" aria-hidden="true">{lang === "fr" ? "Voir l’offre" : "See this offer"}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .question {
+    margin: 0 0 0.75rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  @media (min-width: 1000px) {
+    .cinq {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .cinq > li {
+      grid-column: span 2;
+    }
+    .cinq > li:nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+  }
+</style>

@@ -28,6 +28,8 @@ interface PendingData {
   projectQuotes: Record<string, { text: Record<Lang, string>; author: string; role: Record<Lang, string> }[]>;
   /** « À partir de », par offre (clé "besoin.service", ex. "production.campaign"), ex. { fr: "2 000 €", en: "€2,000" }. */
   startingPrices: Record<string, Record<Lang, string>>;
+  /** Offres : durée, zone, effectif, calendrier et fourchette de budget, par clé (lib/formats.ts). Rien n'est affiché tant que c'est vide. */
+  offers: Partial<Record<string, { duration?: Record<Lang, string>; area?: Record<Lang, string>; cohort?: Record<Lang, string>; calendar?: Record<Lang, string>; budget?: Record<Lang, string> }>>;
   /** Programme pilote : rien n'est affiché tant que la valeur est vide (DONNEES-A-FOURNIR.md). */
   pilot: {
     budgetScenarios: Record<Lang, string>[];
@@ -61,6 +63,7 @@ export const PENDING: PendingData = {
   projectFigures: {},
   projectQuotes: {},
   startingPrices: {},
+  offers: {},
   pilot: { budgetScenarios: [], launchCalendar: {}, coveredCosts: [], selectionCommittee: [], participantProtection: {} },
   about: { founderTrack: [], expertCategories: [], expertProfiles: [], localPartners: [], governance: {}, financialManagement: {}, compliance: {}, participantProtection: {}, institutionalReferences: [] },
   projectLogos: {},

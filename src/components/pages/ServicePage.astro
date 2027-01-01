@@ -3,6 +3,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import JsonLd from "../layout/JsonLd.astro";
 import CtaContact from "../sections/CtaContact.astro";
+import OfferCards from "../sections/OfferCards.astro";
 import Button from "../system/Button.astro";
 import PageHead from "../system/PageHead.astro";
 import Section from "../system/Section.astro";
@@ -11,6 +12,7 @@ import { localizedPath, type Lang } from "../../i18n/utils";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { contactPath, insecable } from "../../lib/offers";
 import { SERVICES, SERVICE_PHOTOS } from "../../lib/services";
+import { OFFER_KEYS, OFFER_SERVICES } from "../../lib/formats";
 import { photoCaption } from "../../lib/photo-captions";
 
 interface Props {
@@ -23,8 +25,8 @@ const s = SERVICES[lang][index]!;
 const { alt, ...photo } = SERVICE_PHOTOS[index]!;
 const image = { ...photo, alt: alt[lang], legende: photoCaption(photo.src, lang) };
 const l = fr
-  ? { eyebrow: "Expertise", problem: "Le problème.", objective: "L’objectif", scope: "Ce que couvre la mission.", method: "La méthode.", deliverables: "Ce que vous recevez.", value: "Ce que l’institution y gagne.", engagement: "Comment nous travaillons.", others: "Les autres expertises." }
-  : { eyebrow: "Expertise", problem: "The problem.", objective: "The objective", scope: "What the assignment covers.", method: "The method.", deliverables: "What you receive.", value: "What the institution gains.", engagement: "How we work together.", others: "Our other areas of expertise." };
+  ? { eyebrow: "Expertise", problem: "Le problème.", objective: "L’objectif", scope: "Ce que couvre la mission.", method: "La méthode.", deliverables: "Ce que vous recevez.", value: "Ce que l’institution y gagne.", engagement: "Comment nous travaillons.", offers: "Dans quel format.", others: "Les autres expertises." }
+  : { eyebrow: "Expertise", problem: "The problem.", objective: "The objective", scope: "What the assignment covers.", method: "The method.", deliverables: "What you receive.", value: "What the institution gains.", engagement: "How we work together.", offers: "In which format.", others: "Our other areas of expertise." };
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const schema = {
   "@context": "https://schema.org",
@@ -91,6 +93,11 @@ const schema = {
       <h2 class="t-titre-3">{l.engagement}</h2>
       <p class="t-appel">{insecable(s.engagement)}</p>
     </div>
+  </Section>
+
+  <Section surface="lecture" id={fr ? "offres" : "offers"}>
+    <h2 class="t-titre-2">{l.offers}</h2>
+    <OfferCards lang={lang} cles={OFFER_KEYS.filter((key) => OFFER_SERVICES[key].includes(s.route))} />
   </Section>
 
   <CtaContact lang={lang} from="expertises" category="commission" label={s.cta} title={s.ctaTitle} lead={s.ctaLead} />

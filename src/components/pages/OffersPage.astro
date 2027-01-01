@@ -1,0 +1,60 @@
+---
+/** Les cinq offres, de la question posée au format qui y répond. */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaContact from "../sections/CtaContact.astro";
+import OfferCards from "../sections/OfferCards.astro";
+import PageHead from "../system/PageHead.astro";
+import Section from "../system/Section.astro";
+import StepLine from "../system/StepLine.astro";
+import TextLink from "../system/TextLink.astro";
+import { localizedPath, type Lang } from "../../i18n/utils";
+import { OFFER_TERMS } from "../../lib/formats";
+import { insecable } from "../../lib/offers";
+import { NEXT_STEPS } from "../../lib/programme";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fr = lang === "fr";
+const l = fr
+  ? { title: "Offres pour les institutions", description: "Cinq formats de mission pour les institutions : diagnostic, conception, programme pilote, accès aux marchés, suivi et évaluation.", eyebrow: "Offres", h1: "Cinq façons de travailler ensemble.", lead: "Partez de la question que vous vous posez. Chaque offre se suffit à elle-même ou prépare la suivante.", next: "Comment commencer.", dossier: "Un document à faire circuler.", dossierText: "Le dossier de capacité réunit ces offres, notre méthode et nos références, pour vos échanges internes.", dossierLink: "Voir le dossier" }
+  : { title: "Offers for institutions", description: "Five assignment formats for institutions: diagnosis, design, pilot programme, market access, monitoring and evaluation.", eyebrow: "Offers", h1: "Five ways to work together.", lead: "Start from the question you are asking. Each offer stands alone or prepares the next.", next: "How to begin.", dossier: "A document to circulate.", dossierText: "The capability statement brings together these offers, our method and our references for your internal discussions.", dossierLink: "See the statement" };
+---
+
+<BaseLayout lang={lang} title={l.title} description={l.description}>
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} />
+  <Section surface="fond" densite="plein" id={fr ? "formats" : "offer-list"}>
+    <OfferCards lang={lang} niveau="h2" />
+    <p class="t-doux conditions">{insecable(OFFER_TERMS[lang])}</p>
+  </Section>
+  <Section surface="voisin" id={fr ? "commencer" : "begin"}>
+    <h2 class="t-titre-2">{l.next}</h2>
+    <StepLine items={NEXT_STEPS[lang]} />
+  </Section>
+  <Section surface="lecture" id="dossier">
+    <h2 class="t-titre-3">{l.dossier}</h2>
+    <p class="t-appel t-doux">{insecable(l.dossierText)}</p>
+    <TextLink href={localizedPath(lang, "/dossier")}>{l.dossierLink}</TextLink>
+  </Section>
+  <CtaContact lang={lang} from="offers" category="commission" title={fr ? "Une question, une échéance." : "A question, a timeframe."} lead={fr ? "Dites-nous ce que vous cherchez à décider. Nous vous indiquons le format qui convient." : "Tell us what you are trying to decide. We will suggest the format that fits."} />
+</BaseLayout>
+
+<style>
+  #formats,
+  #offer-list {
+    padding: 0 var(--marge) var(--e-lecture);
+  }
+  #formats :global(.cartes),
+  #offer-list :global(.cartes) {
+    margin-top: 0;
+  }
+  .conditions {
+    max-width: 48rem;
+    margin: 2rem 0 0;
+  }
+  .t-appel {
+    max-width: 40rem;
+    margin: 1.25rem 0 1rem;
+  }
+</style>

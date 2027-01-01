@@ -1,0 +1,104 @@
+---
+import "../../styles/system.css";
+import { insecable } from "../../lib/offers";
+import { establishedRows, proofMatrix, PROOF_LABELS } from "../../lib/projects";
+import type { Lang } from "../../i18n/utils";
+/** Ce qui est établi pour les deux missions, ligne par ligne. Une ligne non établie n'apparaît pas. */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const matrix = proofMatrix(lang);
+const rows = establishedRows(matrix);
+const labels = PROOF_LABELS[lang];
+---
+
+<div class="carte matrice">
+  <table>
+    <caption class="sr-only">{lang === "fr" ? "Deux missions documentées : nature, commanditaire, rôle et livrables" : "Two documented assignments: nature, commissioner, role and deliverables"}</caption>
+    <thead>
+      <tr>
+        <td class="coin"></td>
+        {matrix.map((proof) => <th scope="col"><span class="t-titre-4">{proof.name}</span><span class="t-doux">{proof.place}</span></th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row">{labels[row]}</th>
+            {matrix.map((proof) => {
+              const cell = proof.cells[row]!;
+              return <td data-mission={proof.name}>{typeof cell === "string" ? insecable(cell) : <ul class="points">{cell.map((item) => <li>{insecable(item)}</li>)}</ul>}</td>;
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .matrice {
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: start;
+  }
+  th,
+  td {
+    padding: 1rem 1.25rem 1rem 0;
+    vertical-align: top;
+    text-align: start;
+  }
+  tbody tr {
+    border-top: 1px solid var(--rule);
+  }
+  thead span {
+    display: block;
+    font-weight: 400;
+  }
+  thead .t-titre-4 {
+    font-weight: 600;
+  }
+  tbody th {
+    width: 18%;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+  .coin {
+    width: 18%;
+  }
+  @media (max-width: 700px) {
+    thead {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    tr,
+    tbody th,
+    td {
+      display: block;
+      width: auto;
+    }
+    tbody tr:first-child {
+      border-top: 0;
+    }
+    tbody th {
+      padding-bottom: 0;
+    }
+    td {
+      padding-block: 0.5rem;
+    }
+    td::before {
+      content: attr(data-mission);
+      display: block;
+      font-weight: 600;
+    }
+  }
+</style>

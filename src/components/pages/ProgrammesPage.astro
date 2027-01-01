@@ -6,8 +6,8 @@ import ProgrammeCard from "../sections/ProgrammeCard.astro";
 import PageHead from "../system/PageHead.astro";
 import Section from "../system/Section.astro";
 import StepLine from "../system/StepLine.astro";
-import TextLink from "../system/TextLink.astro";
-import { localizedPath, type Lang } from "../../i18n/utils";
+import OfferCards from "../sections/OfferCards.astro";
+import type { Lang } from "../../i18n/utils";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { insecable } from "../../lib/offers";
 import { CYCLE, NEXT_STEPS, PERSPECTIVE } from "../../lib/programme";
@@ -32,9 +32,8 @@ const l = fr
       perspective: "La Perspective WEBLACK, appliquée.",
       perspectiveText: "Cinq repères orientent nos décisions à chaque moment d’un programme.",
       next: "La prochaine étape.",
-      custom: "Un programme sur mesure.",
-      customText: "Le modèle ci-dessus est un point de départ. Un autre pays, un autre secteur ou une autre durée appellent un programme conçu pour eux.",
-      customLink: "Ingénierie de programmes",
+      custom: "Par où commencer.",
+      customText: "Le pilote ci-dessus est un point de départ. Une autre question appelle un autre format, du diagnostic à l’évaluation.",
     }
   : {
       title: "Programmes for creative businesses",
@@ -46,9 +45,8 @@ const l = fr
       perspective: "The WEBLACK Perspective, applied.",
       perspectiveText: "Five reference points guide our decisions at each stage of a programme.",
       next: "The next step.",
-      custom: "A programme made to measure.",
-      customText: "The model above is a starting point. Another country, sector or duration calls for a programme designed around it.",
-      customLink: "Programme Design & Engineering",
+      custom: "Where to begin.",
+      customText: "The pilot above is a starting point. Another question calls for another format, from diagnosis to evaluation.",
     };
 ---
 
@@ -83,10 +81,10 @@ const l = fr
     <ProgrammeCard lang={lang} />
   </Section>
 
-  <Section surface="lecture" id={fr ? "sur-mesure" : "bespoke"}>
-    <h2 class="t-titre-3">{l.custom}</h2>
-    <p class="t-appel">{insecable(l.customText)}</p>
-    <TextLink href={localizedPath(lang, "/expertises/ingenierie")}>{l.customLink}</TextLink>
+  <Section surface="lecture" id={fr ? "offres" : "offers"}>
+    <h2 class="t-titre-2">{l.custom}</h2>
+    <p class="t-appel t-doux">{insecable(l.customText)}</p>
+    <OfferCards lang={lang} />
   </Section>
 
   <Section surface="fond" id={fr ? "prochaine-etape" : "next-step"}>

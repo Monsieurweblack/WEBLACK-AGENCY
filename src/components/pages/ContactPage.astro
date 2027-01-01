@@ -121,6 +121,7 @@ const l = fr
           <legend class="t-titre-3">{c.context}</legend>
           <div class="champs">
             <ContactField name="expertise" label={labels.expertise!} help={c.expertiseHelp} type="text" max={200} hidden />
+            <ContactField name="offer" label={labels.offer!} type="select" options={list("offer")} placeholder={c.selectPlaceholder} optional={c.optional} hidden />
             <ContactField name="sectors" label={labels.sectors!} help={c.several} type="checkbox" options={list("sectors")} optional={c.optional} />
             <ContactField name="description" label={c.description} help={c.descriptionHelp} type="long" min={INQUIRY_LIMITS.descriptionMin} max={INQUIRY_LIMITS.description} />
             <div class="paire">

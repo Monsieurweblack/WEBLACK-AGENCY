@@ -30,6 +30,8 @@ const l = fr
       eyebrow: "Références",
       h1: "Des missions documentées, un rôle précis.",
       lead: "Ces missions de conseil et de communication précèdent notre modèle d’opérateur de programmes. Pour chacune : le contexte, le rôle exact de WEBLACK et ce qui a été livré.",
+      dossier: "Une lecture côte à côte.",
+      dossierText: "Le dossier de capacité compare les deux missions ligne par ligne : commanditaire, rôle et livrables.",
       seeking: "Projets qui cherchent des collaborateurs.",
       until: "Jusqu’au",
       join: "Proposer sa collaboration",
@@ -40,6 +42,8 @@ const l = fr
       eyebrow: "References",
       h1: "Documented assignments, a precise role.",
       lead: "These advisory and communications assignments predate our programme operator model. For each: the context, WEBLACK’s exact role and what was delivered.",
+      dossier: "Side by side.",
+      dossierText: "The capability statement compares both assignments line by line: commissioner, role and deliverables.",
       seeking: "Projects looking for collaborators.",
       until: "Until",
       join: "Offer to collaborate",
@@ -82,10 +86,20 @@ const collection = collectionSchema({
     )
   }
 
+  <Section surface="lecture" id={fr ? "dossier" : "statement"}>
+    <h2 class="t-titre-3">{l.dossier}</h2>
+    <p class="t-appel t-doux dossier">{insecable(l.dossierText)}</p>
+    <TextLink href={localizedPath(lang, "/dossier")}>{t("nav.dossier")}</TextLink>
+  </Section>
+
   <CtaContact lang={lang} from="work" />
 </BaseLayout>
 
 <style>
+  .dossier {
+    max-width: 40rem;
+    margin: 1.25rem 0 1rem;
+  }
   .cas {
     display: grid;
     gap: clamp(4rem, 9vw, 8rem);

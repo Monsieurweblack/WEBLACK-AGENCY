@@ -21,6 +21,7 @@
 import { getEntriesByLang, sortByDateDesc, getAllPublicAgendaEvents, getOpportunities } from "../lib/content";
 import { isClosed } from "../lib/opportunities";
 import { CYCLE, PERSPECTIVE, PROGRAMME } from "../lib/programme";
+import { OFFERS, OFFER_ROUTES } from "../lib/formats";
 import { SERVICES } from "../lib/services";
 import { localizedPath } from "../i18n/utils";
 
@@ -76,6 +77,12 @@ Les adresses sont en français sur le site français, en anglais sur le site ang
 
 ${SERVICES.fr.map((service) => `- [${service.name}](${SITE}${localizedPath("fr", service.route)}) — ${service.summary}`).join("\n")}
 
+## Offres
+
+Cinq formats de mission proposés aux institutions :
+
+${OFFERS.fr.map((offer) => `- [${offer.name}](${SITE}${localizedPath("fr", OFFER_ROUTES[offer.key])}) — ${offer.summary}`).join("\n")}
+
 Clients : fondations privées, institutions culturelles, agences de coopération et
 de développement, organisations internationales, institutions publiques.
 Bénéficiaires : créateurs de mode, designers, marques émergentes, artisans,
@@ -102,6 +109,7 @@ ${PERSPECTIVE.fr.map((item) => `- ${item.title} (${item.stage.toLowerCase()}) : 
 - [Deo-Gratias Kpodo](${SITE}/deo-gratias-kpodo/) — fondateur.
 - [Expertises](${SITE}/expertises/) — les quatre expertises.
 - [Programmes](${SITE}/programmes/) — la méthode et le programme pilote.
+- [Dossier de capacité](${SITE}/dossier-de-capacite/) — dossier, note conceptuelle et présentation, en PDF.
 - [Impact et analyses](${SITE}/impact/) — suivi et évaluation ; aucun résultat de programme publié à ce jour.
 - [Références](${SITE}/projets/) — missions de conseil et de communication documentées.
 - [Appels et rendez-vous](${SITE}/opportunites/) — appels à candidatures ouverts, s’il y en a, et rendez-vous professionnels repérés.

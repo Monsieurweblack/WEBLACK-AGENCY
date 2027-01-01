@@ -7,7 +7,7 @@ const t = useTranslations(lang);
 ---
 
 <BaseLayout lang={lang} title="404" noindex>
-  <section class="flex min-h-[70vh] flex-col items-center justify-center bg-(--color-ink) px-6 text-center">
+  <section data-not-found class="flex min-h-[70vh] flex-col items-center justify-center bg-(--color-ink) px-6 text-center">
     <p class="label-tracked text-(--color-accent)">404</p>
     <h1 class="font-display mt-4 text-4xl text-(--color-paper) sm:text-5xl">
       {t("notFound.title")}

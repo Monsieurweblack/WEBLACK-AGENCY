@@ -1,0 +1,155 @@
+---
+/** Une offre : même gabarit pour les cinq. Textes : src/lib/formats.ts. Durée, zone, effectif et budget : PENDING.offers, rien n'est affiché. */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import JsonLd from "../layout/JsonLd.astro";
+import CtaContact from "../sections/CtaContact.astro";
+import OfferCards from "../sections/OfferCards.astro";
+import Button from "../system/Button.astro";
+import PageHead from "../system/PageHead.astro";
+import Section from "../system/Section.astro";
+import StepLine from "../system/StepLine.astro";
+import TextLink from "../system/TextLink.astro";
+import { localizedPath, type Lang } from "../../i18n/utils";
+import { OFFERS, OFFER_KEYS, OFFER_SERVICES, OFFER_TERMS, type OfferKey } from "../../lib/formats";
+import { contactPath, insecable } from "../../lib/offers";
+import { PROGRAMME } from "../../lib/programme";
+import { SERVICES } from "../../lib/services";
+
+interface Props {
+  lang: Lang;
+  offre: OfferKey;
+}
+const { lang, offre } = Astro.props;
+const fr = lang === "fr";
+const o = OFFERS[lang].find((item) => item.key === offre)!;
+const services = SERVICES[lang].filter((service) => OFFER_SERVICES[offre].includes(service.route));
+const contact = contactPath(lang, { category: "commission", offer: offre, from: "offers" });
+const l = fr
+  ? { audience: "Pour qui", problem: "Le problème traité", scope: "Ce que couvre la mission.", deliverables: "Ce que vous recevez.", steps: "Le déroulé.", indicators: "Ce qui se mesure.", prerequisites: "Ce qu’il faut réunir.", terms: "Ce qui se fixe ensemble.", links: "Pour aller plus loin", others: "Les autres offres.", lead: "Exposez le contexte et l’échéance. Nous répondons par un échange de cadrage." }
+  : { audience: "Who it is for", problem: "The problem addressed", scope: "What the assignment covers.", deliverables: "What you receive.", steps: "How it unfolds.", indicators: "What is measured.", prerequisites: "What needs to be in place.", terms: "What we agree together.", links: "Further reading", others: "The other offers.", lead: "Set out the context and timeframe. We reply with a scoping conversation." };
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${canonical}#service`,
+  name: o.name,
+  description: o.summary,
+  url: canonical,
+  audience: { "@type": "Audience", audienceType: o.audience },
+  provider: { "@id": `${new URL(fr ? "/" : "/en/", Astro.site)}#organization` },
+};
+---
+
+<BaseLayout lang={lang} title={o.seoTitle} description={o.seoDescription}>
+  <JsonLd data={schema} />
+  <PageHead lang={lang} surtitre={o.name} titre={o.question} texte={o.summary} fil={o.name}>
+    <div class="actions-page">
+      <Button href={contact} data-cta-division="commission" data-cta-location="hero" data-cta-offer={offre}>{o.cta}</Button>
+    </div>
+  </PageHead>
+
+  <Section surface="fond" densite="plein" id={fr ? "contexte" : "context"}>
+    <div class="cartes deux contexte">
+      <div class="carte">
+        <h2 class="t-surtitre">{l.problem}</h2>
+        <p class="t-titre-4">{insecable(o.problem)}</p>
+      </div>
+      <div class="carte">
+        <h2 class="t-surtitre">{l.audience}</h2>
+        <p class="t-titre-4">{insecable(o.audience)}</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section surface="lecture" id={fr ? "deroule" : "steps"}>
+    <h2 class="t-titre-2">{l.steps}</h2>
+    <StepLine items={o.steps} />
+  </Section>
+
+  <Section surface="voisin" id={fr ? "perimetre" : "scope"}>
+    <div class="quatre">
+      <div>
+        <h2 class="t-titre-3">{l.scope}</h2>
+        <ul class="points">{o.scope.map((item) => <li>{insecable(item)}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="t-titre-3">{l.deliverables}</h2>
+        <ul class="points">{o.deliverables.map((item) => <li>{insecable(item)}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="t-titre-3">{l.indicators}</h2>
+        <ul class="points">{o.indicators.map((item) => <li>{insecable(item)}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="t-titre-3">{l.prerequisites}</h2>
+        <ul class="points">{o.prerequisites.map((item) => <li>{insecable(item)}</li>)}</ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section surface="lecture" id={fr ? "conditions" : "terms"}>
+    <div class="duo">
+      <h2 class="t-titre-3">{l.terms}</h2>
+      <div>
+        <p class="t-appel">{insecable(OFFER_TERMS[lang])}</p>
+        <h3 class="t-titre-5">{l.links}</h3>
+        <p class="liens">
+          {services.map((service) => <TextLink href={localizedPath(lang, service.route)}>{service.name}</TextLink>)}
+          {offre === "pilot" && <TextLink href={localizedPath(lang, "/programmes/creative-enterprise-programme")}>{PROGRAMME[lang].name}</TextLink>}
+          <TextLink href={localizedPath(lang, "/dossier")}>{fr ? "Dossier de capacité" : "Capability statement"}</TextLink>
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <CtaContact lang={lang} from="offers" category="commission" offer={offre} label={o.cta} title={o.name} lead={l.lead} />
+
+  <Section surface="fond" id={fr ? "autres-offres" : "other-offers"}>
+    <h2 class="t-titre-3">{l.others}</h2>
+    <OfferCards lang={lang} cles={OFFER_KEYS.filter((key) => key !== offre)} />
+  </Section>
+</BaseLayout>
+
+<style>
+  #contexte,
+  #context {
+    padding: 0 var(--marge) var(--e-lecture);
+  }
+  .contexte {
+    margin-top: 0;
+  }
+  .contexte .t-titre-4 {
+    margin: 0.9rem 0 0;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: -0.014em;
+  }
+  .quatre {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, 40%)), 1fr));
+    gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 7vw, 7rem);
+  }
+  .points {
+    margin-top: 1.25rem;
+  }
+  .duo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1.5rem clamp(2rem, 7vw, 7rem);
+  }
+  .duo .t-appel {
+    max-width: 42rem;
+    margin: 0 0 2rem;
+  }
+  .liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    margin: 0.5rem 0 0;
+  }
+  @media (max-width: 860px) {
+    .duo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
