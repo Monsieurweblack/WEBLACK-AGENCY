@@ -109,7 +109,7 @@ ${PERSPECTIVE.fr.map((item) => `- ${item.title} (${item.stage.toLowerCase()}) : 
 - [Journal](${SITE}/journal/) — analyses et reportages. Flux RSS : ${SITE}/journal/rss.xml
 - [Entreprises et talents](${SITE}/talents/) — registre privé, secondaire, distinct des programmes.
 - [Candidater](${SITE}/candidater/) — candidature des talents, dès 18 ans.
-- [Contact](${SITE}/contact/) — partenariat, commande de programme, coopération, expertise, demande générale.
+- [Contact](${SITE}/contact/) — partenariat institutionnel, commande de programme, candidature d’expert, presse, question générale.
 - [Mentions légales](${SITE}/mentions-legales/)
 
 ## Références vérifiées

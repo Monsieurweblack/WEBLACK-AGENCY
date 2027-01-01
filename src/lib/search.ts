@@ -22,9 +22,9 @@ const STATIC_PAGES: Partial<Record<Lang, { path: string; title: string; descript
     { path: "/opportunites", title: "Opportunités", description: "Appels ouverts et rendez-vous repérés" },
     { path: "/talents", title: "Registre de talents", description: "Critères et profils publiés" },
     { path: "/candidater", title: "Déposer une candidature", description: "Candidature au registre de talents" },
-    { path: "/a-propos#engagements", title: "Engagements", description: "Personnes, culture, pratique" },
+    { path: "/a-propos#engagements", title: "Engagements", description: "Critères publics, décisions motivées, consentement" },
     { path: "/showroom", title: "Showroom", description: "Des pièces de créateurs, sur demande" },
-    { path: "/contact", title: "Contact", description: "Partenariat, programme, coopération, expertise" },
+    { path: "/contact", title: "Contact", description: "Partenariat, programme, expertise, presse" },
   ],
   en: [
     { path: "/", title: "Home", description: "Programme operator for the creative industries" },
@@ -38,9 +38,9 @@ const STATIC_PAGES: Partial<Record<Lang, { path: string; title: string; descript
     { path: "/opportunites", title: "Opportunities", description: "Open calls and dates we have spotted" },
     { path: "/talents", title: "Talent register", description: "Criteria and published profiles" },
     { path: "/candidater", title: "Submit an application", description: "Application to the talent register" },
-    { path: "/a-propos#engagements", title: "Commitments", description: "People, culture, practice" },
+    { path: "/a-propos#engagements", title: "Commitments", description: "Published criteria, reasoned decisions, consent" },
     { path: "/showroom", title: "Showroom", description: "Designers’ pieces, on request" },
-    { path: "/contact", title: "Contact", description: "Partnership, programme, cooperation, expertise" },
+    { path: "/contact", title: "Contact", description: "Partnership, programme, expertise, press" },
   ],
 };
 

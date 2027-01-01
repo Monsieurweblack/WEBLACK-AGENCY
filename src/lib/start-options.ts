@@ -8,8 +8,8 @@ import type { Details, Intent } from "../../functions/lib/inquiryOptions.ts";
 type L = "fr" | "en";
 
 export const INTENT_LABELS: Record<L, Record<Intent, string>> = {
-  fr: { project: "Porter un projet", opportunity: "Proposer une opportunité", organisation: "Représenter une organisation", partnership: "Partenariat institutionnel", commission: "Commande de programme", cooperation: "Proposition de coopération", expert: "Candidature d’expert", general: "Demande générale" },
-  en: { project: "Bring a project", opportunity: "Offer an opportunity", organisation: "Represent an organisation", partnership: "Institutional partnership", commission: "Programme commission", cooperation: "Cooperation proposal", expert: "Expert application", general: "General enquiry" },
+  fr: { project: "Porter un projet", opportunity: "Proposer une opportunité", organisation: "Représenter une organisation", partnership: "Partenariat institutionnel", commission: "Commande de programme", cooperation: "Proposition de coopération", expert: "Candidature d’expert", press: "Presse", general: "Question générale" },
+  en: { project: "Bring a project", opportunity: "Offer an opportunity", organisation: "Represent an organisation", partnership: "Institutional partnership", commission: "Programme commission", cooperation: "Cooperation proposal", expert: "Expert application", press: "Press", general: "General question" },
 };
 
 export const BRIEF_OPTIONS = {

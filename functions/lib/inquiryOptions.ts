@@ -36,11 +36,15 @@ export const SERVICES_BY_DIVISION = {
 } as const satisfies Record<Division, readonly string[]>;
 
 /** Ce que le visiteur est venu faire. Absent d'un envoi : ancien brief, donc « organisation ». */
-export const INTENTS = ["project", "opportunity", "organisation", "partnership", "commission", "cooperation", "expert", "general"] as const;
+export const INTENTS = ["project", "opportunity", "organisation", "partnership", "commission", "cooperation", "expert", "press", "general"] as const;
 export type Intent = (typeof INTENTS)[number];
 
-/** Les cinq catégories du formulaire de contact, dans l'ordre d'affichage. */
-export const CONTACT_CATEGORIES = ["partnership", "commission", "cooperation", "expert", "general"] as const satisfies readonly Intent[];
+/**
+ * Les cinq catégories du formulaire de contact, dans l'ordre d'affichage.
+ * « cooperation » n'est plus proposée : elle ne menait à aucun traitement
+ * distinct du partenariat. Les demandes déjà reçues restent lisibles.
+ */
+export const CONTACT_CATEGORIES = ["partnership", "commission", "expert", "press", "general"] as const satisfies readonly Intent[];
 export type ContactCategory = (typeof CONTACT_CATEGORIES)[number];
 /** Catégories qui engagent une structure : son nom est demandé. */
 export const ORGANISATION_REQUIRED: readonly Intent[] = ["organisation", "partnership", "commission", "cooperation"];
@@ -104,6 +108,7 @@ export const DETAIL_FIELDS = {
   commission: [SECTOR_FIELD, REGION_FIELD],
   cooperation: [SECTOR_FIELD, REGION_FIELD],
   expert: [{ name: "expertise", kind: "text", max: 200, required: true }, SECTOR_FIELD, REGION_FIELD, { name: "links", kind: "links" }],
+  press: [],
   general: [],
 } as const satisfies Record<Intent, readonly DetailField[]>;
 

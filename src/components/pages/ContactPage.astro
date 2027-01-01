@@ -47,12 +47,12 @@ const config = {
 };
 const l = fr
   ? {
-      title: "Contact : partenariat, programme, coopération",
-      description: "Partenariat institutionnel, commande de programme, coopération ou candidature d’expert : écrivez à WEBLACK par formulaire, e-mail ou téléphone.",
+      title: "Contact : partenariat, programme, expertise",
+      description: "Partenariat institutionnel, commande de programme, candidature d’expert ou presse : écrivez à WEBLACK par formulaire, e-mail ou téléphone.",
       eyebrow: "Contact",
       h1: "Parlons de votre priorité.",
       lead: "Quelques lignes suffisent pour commencer. Choisissez la nature de votre demande : elle détermine les informations utiles.",
-      talents: "Vous êtes un talent créatif et souhaitez rejoindre notre registre ?",
+      talents: "Vous êtes une entreprise créative ou un talent ? Le registre privé a son propre formulaire.",
       talentsLink: "Déposer une candidature",
       direct: "Nous joindre directement",
       phone: "Téléphone",
@@ -61,12 +61,12 @@ const l = fr
       whatsapp: "Écrire sur WhatsApp",
     }
   : {
-      title: "Contact: partnership, programme, cooperation",
-      description: "Institutional partnership, programme commission, cooperation or expert application: write to WEBLACK through a form, by email or by phone.",
+      title: "Contact: partnership, programme, expertise",
+      description: "Institutional partnership, programme commission, expert application or press: write to WEBLACK through a form, by email or by phone.",
       eyebrow: "Contact",
       h1: "Tell us your priority.",
       lead: "A few lines are enough to begin. Choose the nature of your enquiry: it determines what we need to know.",
-      talents: "Are you a creative talent wishing to join our register?",
+      talents: "Are you a creative business or a talent? The private register has its own form.",
       talentsLink: "Submit an application",
       direct: "Reach us directly",
       phone: "Phone",
@@ -124,6 +124,11 @@ const l = fr
         <div class="leurre" aria-hidden="true">
           <label for="website">Website</label>
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        {/* Budget : facultatif et non affiché tant que sa présence n'est pas décidée (DONNEES-A-FOURNIR.md). */}
+        <div class="apres">
+          <h2 class="t-titre-5">{c.after}</h2>
+          <ol>{c.afterItems.map((item) => <li>{insecable(item)}</li>)}</ol>
         </div>
         <p class="confidentialite">
           {insecable(c.privacy)} <TextLink href={localizedPath(lang, "/politique-de-confidentialite")}>{c.privacyLink}</TextLink>
@@ -206,6 +211,16 @@ const l = fr
   }
   form :global(:is(.champ, input, select, textarea)) {
     scroll-margin-top: calc(var(--header-h) + 3rem);
+  }
+  .apres {
+    margin: 3rem 0 0;
+  }
+  .apres ol {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0;
+    padding-inline-start: 1.25rem;
+    color: var(--text-soft);
   }
   .confidentialite {
     max-width: 44rem;
