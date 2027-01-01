@@ -1,0 +1,210 @@
+---
+/**
+ * Sas d'entrée de l'accueil : logo, phrase d'ouverture, film de l'accueil, son
+ * au choix. Montré à la première visite, puis après 90 jours d'absence.
+ *
+ * Un vrai <dialog> : focus retenu, Échap pour entrer. Il est fermé dans le HTML ;
+ * le script en ligne l'ouvre avant le premier affichage et lui prête la
+ * photographie du héros ([data-film]), rendue à la sortie : une seule image, un
+ * seul film, et une transition partagée vers l'accueil. Sans JavaScript, sur un
+ * lien profond, depuis une autre page du site ou pour un robot : pas de sas.
+ * Le contenu de l'accueil reste entier dans le document.
+ */
+import "../../styles/system.css";
+import { Image } from "astro:assets";
+import symbole from "../../assets/logo/weblack-symbol-clean.png";
+import type { Lang } from "../../i18n/utils";
+import { insecable } from "../../lib/offers";
+
+interface Props {
+  lang: Lang;
+  /** Première phrase du titre de l'accueil : la page la complète à la sortie. */
+  phrase: string;
+}
+const { lang, phrase } = Astro.props;
+const l =
+  lang === "fr"
+    ? { label: "Ouverture du site WEBLACK", sound: "Son d’ambiance", on: "activé", off: "coupé", enter: "Entrer", skip: "Passer" }
+    : { label: "WEBLACK site opening", sound: "Ambient sound", on: "on", off: "off", enter: "Enter", skip: "Skip" };
+---
+
+<dialog class="sas" data-gate data-surface="fond" aria-label={l.label} tabindex="-1">
+  <div class="contenu">
+    <div class="haut">
+      <p class="marque" data-gate-logo><Image src={symbole} alt="" width={40} height={39} densities={[1, 2]} loading="lazy" /><span>WEBLACK</span></p>
+      <a href="#main-content" data-gate-skip>{l.skip}</a>
+    </div>
+    <p class="t-monument" data-gate-phrase>{insecable(phrase)}</p>
+    <div class="photo-cadre" data-gate-cadre></div>
+    <div class="bas">
+      <button type="button" class="son" role="switch" aria-checked="false" data-gate-sound>
+        <span class="piste" aria-hidden="true"></span>
+        <span>{l.sound}</span>
+        <span class="etat" aria-hidden="true"><span>{l.off}</span><span>{l.on}</span></span>
+      </button>
+      <button type="button" class="entrer" data-gate-enter>{l.enter}</button>
+    </div>
+  </div>
+</dialog>
+{/* Avant le premier affichage. Stockage refusé : pas de sas, plutôt qu'un sas à chaque visite. */}
+<script is:inline>
+  (function () {
+    try {
+      var seen = Number(localStorage.getItem("weblack-sas"));
+      var inside = document.referrer && new URL(document.referrer).origin === location.origin;
+      var robot = /bot|crawl|spider|slurp|preview|externalhit|embed/i.test(navigator.userAgent);
+      if (Date.now() - seen < 90 * 864e5 || location.hash || location.search || inside || robot) return;
+      var gate = document.querySelector("[data-gate]");
+      gate.querySelector("[data-gate-cadre]").append(document.querySelector("[data-film]"));
+      gate.showModal();
+      gate.focus();
+    } catch (e) {}
+  })();
+</script>
+
+<script>
+  import { initGate } from "../../scripts/gate";
+  initGate();
+</script>
+
+<style>
+  .sas {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden auto;
+    outline: none;
+  }
+  .contenu {
+    display: grid;
+    grid-template-rows: auto auto minmax(12rem, 1fr) auto;
+    gap: clamp(1rem, 2.8vh, 2rem);
+    min-height: 100%;
+    padding: max(0.625rem, env(safe-area-inset-top)) var(--marge) max(1.25rem, env(safe-area-inset-bottom));
+  }
+  .haut,
+  .bas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .marque {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 2.75rem;
+    margin: 0;
+    font: 600 1.0625rem / 1 var(--font-sans);
+    letter-spacing: 0.06em;
+  }
+  :global(:root:not([data-palette="sombre"])) .marque :global(img) {
+    filter: invert(0.9);
+  }
+  .haut a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    color: inherit;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+  .t-monument {
+    padding-block: clamp(0.5rem, 3vh, 2.5rem) 0;
+  }
+  .photo-cadre {
+    position: relative;
+  }
+  /* Le film remplit la place restante : il ne décide jamais de la hauteur du sas. */
+  .sas .photo-cadre > :global([data-film]) {
+    position: absolute;
+    inset: 0;
+  }
+  .photo-cadre :global(:is(figure, picture)) {
+    display: block;
+    height: 100%;
+  }
+  .photo-cadre :global(img) {
+    object-position: 50% 42%;
+  }
+  .son {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+    min-height: 3rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 500 1rem / 1.2 var(--font-sans);
+    text-align: start;
+    cursor: pointer;
+  }
+  .piste {
+    width: 2.75rem;
+    height: 1.625rem;
+    padding: 0.1875rem;
+    border-radius: var(--r-pilule);
+    background: var(--contour);
+    transition: background-color var(--duree-reponse) ease;
+  }
+  .piste::after {
+    content: "";
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--carte);
+    transition: translate var(--duree-geste) var(--ressort);
+  }
+  .etat {
+    color: var(--text-soft);
+  }
+  @media (max-width: 480px) {
+    .etat {
+      display: none;
+    }
+  }
+  .son[aria-checked="true"] .piste {
+    background: var(--bouton-fond);
+  }
+  .son[aria-checked="true"] .piste::after {
+    translate: 1.125rem 0;
+  }
+  .son[aria-checked="true"] .etat > :first-child,
+  .son[aria-checked="false"] .etat > :last-child {
+    display: none;
+  }
+  .entrer {
+    min-height: 3.25rem;
+    padding: 0.5rem 2.25rem;
+    border: 0;
+    border-radius: var(--r-pilule);
+    background: var(--bouton-fond);
+    color: var(--bouton-texte);
+    font: 600 1.125rem / 1.2 var(--font-sans);
+    cursor: pointer;
+    transition:
+      background-color var(--duree-reponse) ease,
+      transform var(--duree-geste) var(--ressort);
+  }
+  .entrer:hover {
+    background: var(--bouton-fond-survol);
+  }
+  .entrer:active {
+    transform: scale(0.96);
+  }
+  :is(.haut a, .son, .entrer):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+</style>

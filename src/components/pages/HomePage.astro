@@ -1,6 +1,6 @@
 ---
 /**
- * Accueil : un message par écran, une action principale. Ordre : promesse,
+ * Accueil : un message par écran, une action principale. Ordre : sas (première visite), promesse et film,
  * trois entrées (institution, expert, entreprise), programme en quatre temps,
  * constat, offres, expertises, méthode et raisons, références, appel.
  *
@@ -13,6 +13,9 @@ import ServiceCards from "../sections/ServiceCards.astro";
 import ProgrammeCard from "../sections/ProgrammeCard.astro";
 import References from "../sections/References.astro";
 import CtaContact from "../sections/CtaContact.astro";
+import Gate from "../sections/Gate.astro";
+import AmbientFilm from "../media/AmbientFilm.astro";
+import CardPhoto from "../media/CardPhoto.astro";
 import RemoteImage from "../media/RemoteImage.astro";
 import Section from "../system/Section.astro";
 import TextLink from "../system/TextLink.astro";
@@ -24,6 +27,7 @@ import { getLiveEntries, primaryLive } from "../../lib/content";
 import { contactPath, insecable } from "../../lib/offers";
 import { photoCaption } from "../../lib/photo-captions";
 import { PROGRAMME } from "../../lib/programme";
+import { PHOTOS, PHOTO_NOTE } from "../../lib/photos";
 import { CHALLENGES } from "../../lib/dossier";
 import OfferCards from "../sections/OfferCards.astro";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
@@ -36,7 +40,8 @@ const t = useTranslations(lang);
 const fr = lang === "fr";
 const path = (key: string) => localizedPath(lang, key);
 const lives = await getLiveEntries(lang);
-const hero = { src: "/photos/nta-scene-invites.jpg", width: 1600, height: 1067, sizes: HEAD_IMAGE_SIZES };
+// Premier plan du film d'ouverture : la photographie et la boucle se relaient sans saut.
+const hero = { src: PHOTOS.satin.src, width: PHOTOS.satin.width, height: PHOTOS.satin.height, sizes: HEAD_IMAGE_SIZES };
 const phases = PROGRAMME[lang].phases.map(({ when, title, body, output }) => ({ when, title, body, output }));
 
 const l = fr
@@ -46,8 +51,8 @@ const l = fr
       lead: "WEBLACK conçoit et déploie, pour les institutions, des programmes qui renforcent les entreprises de mode, de design et d’artisanat, développent les compétences professionnelles et relient les talents aux opportunités économiques.",
       audience: "Pour les fondations, institutions culturelles, agences de coopération, organisations internationales et acteurs publics. Depuis la France, avec l’Afrique de l’Ouest francophone comme première zone d’intervention.",
       pilot: "Découvrir le programme pilote",
-      heroAlt: "Invités et créateurs réunis sur la scène de la Nuit du Textile Africain, en tenues tissées et imprimées.",
-            proof: [
+      heroAlt: "Mannequins en tenues de satin orange et de raphia sur un podium blanc.",
+      proof: [
         ["2010", "Année de fondation de WEBLACK par Deo-Gratias Kpodo."],
         ["Paris et Bamako", "Deux missions documentées, auprès d’événements de mode et de textile."],
         ["Trois secteurs", "La mode, le design et l’artisanat."],
@@ -90,8 +95,8 @@ const l = fr
       lead: "WEBLACK designs and delivers, for institutions, programmes that strengthen fashion, design and craft businesses, develop professional skills and connect talent to economic opportunities.",
       audience: "For foundations, cultural institutions, development agencies, international organisations and public bodies. Based in France, with francophone West Africa as our first region of intervention.",
       pilot: "Explore the pilot programme",
-      heroAlt: "Guests and designers gathered on stage at the Nuit du Textile Africain, in woven and printed garments.",
-            proof: [
+      heroAlt: "Models in orange satin and raffia garments on a white runway.",
+      proof: [
         ["2010", "The year Deo-Gratias Kpodo founded WEBLACK."],
         ["Paris and Bamako", "Two documented assignments, for fashion and textile events."],
         ["Three sectors", "Fashion, design and craft."],
@@ -128,13 +133,14 @@ const l = fr
       steps: "Six months, four phases.",
       register: "The register’s form.",
     };
+const doorPhotos = [PHOTOS.exposition, PHOTOS.parole, PHOTOS.podium];
 const doors = [contactPath(lang, { category: "partnership", from: "home" }), contactPath(lang, { category: "expert", from: "home" }), path("/talents")];
 ---
 
 <BaseLayout lang={lang} description={t("seo.default.description")} lcpImage={hero}>
   <section class="hero" data-surface="fond">
     <p class="t-surtitre">{l.eyebrow}</p>
-    <h1 class="t-monument">{insecable(l.h1)}</h1>
+    <h1 class="t-monument" data-vt-titre>{insecable(l.h1)}</h1>
     <div class="promesse">
       <p class="t-appel t-doux">{insecable(l.lead)}</p>
       <div class="actions">
@@ -143,10 +149,13 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
       </div>
     </div>
     <figure>
-      <div class="photo-cadre"><RemoteImage src={hero.src} alt={l.heroAlt} width={hero.width} height={hero.height} sizes={hero.sizes} loading="eager" fetchpriority="high" /></div>
+      <div class="photo-cadre" data-film-cadre data-scene data-vt-image>
+        <AmbientFilm lang={lang}><RemoteImage src={hero.src} alt={l.heroAlt} width={hero.width} height={hero.height} sizes={hero.sizes} loading="eager" fetchpriority="high" /></AmbientFilm>
+      </div>
       <figcaption>{photoCaption(hero.src, lang)}</figcaption>
     </figure>
   </section>
+  <Gate lang={lang} phrase={l.h1.split(". ")[0] + "."} />
 
   <Section surface="fond" densite="plein" id={fr ? "entrees" : "entry-points"}>
     <h2 class="t-titre-2">{l.doors}</h2>
@@ -154,6 +163,7 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
       {
         l.doorItems.map((item, index) => (
           <li class="carte">
+            <CardPhoto lang={lang} photo={doorPhotos[index]!} />
             <h3 class="t-titre-3">
               <a class="lien-carte" href={doors[index]}>{item.title}</a>
             </h3>
@@ -164,12 +174,17 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
       }
     </ul>
     <p class="t-doux publics">{insecable(l.audience)}</p>
+    <p class="t-legende t-doux note-photos">{insecable(PHOTO_NOTE[lang])}</p>
   </Section>
 
   <Section surface="voisin" id="programme">
     <ProgrammeCard lang={lang} />
-    <h3 class="t-titre-3 temps">{l.steps}</h3>
-    <StepLine items={phases} niveau="h4" />
+    <div class="temps" data-parcours>
+      <div>
+        <h3 class="t-titre-2">{l.steps}</h3>
+        <StepLine items={phases} niveau="h4" />
+      </div>
+    </div>
   </Section>
 
   {/* Loin de l'écran, ces blocs ne coûtent ni style ni mise en page (voir .defer-render). */}
@@ -215,7 +230,7 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
   <Section surface="fond" id={fr ? "pourquoi" : "why"} data-after-lcp>
     <div class="raisons">
       <figure>
-        <div class="photo-cadre"><RemoteImage src="/photos/nta-textiles-cover.jpg" alt={fr ? "Étoffes imprimées pliées et empilées." : "Folded and stacked printed fabrics."} width={1600} height={1067} sizes="(max-width: 900px) 100vw, 42vw" /></div>
+        <div class="photo-cadre" data-etoffe><RemoteImage src="/photos/nta-textiles-cover.jpg" alt={fr ? "Étoffes imprimées pliées et empilées." : "Folded and stacked printed fabrics."} width={1600} height={1067} sizes="(max-width: 900px) 100vw, 42vw" /></div>
         <figcaption>{photoCaption("/photos/nta-textiles-cover.jpg", lang)}</figcaption>
       </figure>
       <div>
@@ -243,12 +258,14 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
   </Section>
 
   <Section surface="lecture" id="references" data-after-lcp>
-    <div class="tete">
-      <h2 class="t-titre-2">{insecable(l.references)}</h2>
-      <p class="t-appel t-doux">{insecable(l.referencesText)}</p>
+    <div class="preuve">
+      <div>
+        <h2 class="t-titre-2">{insecable(l.references)}</h2>
+        <p class="t-appel t-doux">{insecable(l.referencesText)}</p>
+        <p class="suite"><TextLink href={path("/projets")}>{l.referencesLink}</TextLink></p>
+      </div>
+      <References lang={lang} sauf={hero.src} pile />
     </div>
-    <References lang={lang} sauf={hero.src} />
-    <p class="suite"><TextLink href={path("/projets")}>{l.referencesLink}</TextLink></p>
     <div class="preuves"><Markers items={l.proof.map(([value, label]) => ({ value: value!, label: label! }))} /></div>
   </Section>
 
@@ -266,6 +283,23 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
   </Section>
 </BaseLayout>
 
+<script>
+  import { frugal } from "../../scripts/motion/preferences";
+  // L'étoffe (WebGL) ne se charge qu'à l'approche du cadre ; la photographie suffit partout ailleurs.
+  const frame = document.querySelector<HTMLElement>("[data-etoffe]");
+  if (frame && !frugal()) {
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        near.disconnect();
+        void import("../../scripts/motion/etoffe").then(({ initEtoffe }) => initEtoffe(frame)).catch(() => undefined);
+      },
+      { rootMargin: "300px" },
+    );
+    near.observe(frame);
+  }
+</script>
+
 <style>
   ul:not(.cartes),
   dl {
@@ -278,10 +312,11 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
     margin: 0;
   }
   .hero {
-    padding: calc(var(--header-h) + clamp(2rem, 5.5vw, 5.5rem)) var(--marge) clamp(4rem, 7vw, 7rem);
+    padding: calc(var(--header-h) + clamp(1.75rem, 3vw, 3.25rem)) var(--marge) clamp(4rem, 7vw, 7rem);
   }
+  /* Une phrase par ligne sur grand écran : le film entre dans le premier écran. */
   h1 {
-    max-width: 13.5em;
+    font-size: clamp(2.625rem, 5.5vw, 6rem);
   }
   .promesse {
     display: grid;
@@ -301,7 +336,7 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
     gap: 0.5rem 1.5rem;
   }
   .hero figure {
-    margin-top: clamp(2.25rem, 4.5vw, 4.5rem);
+    margin-top: clamp(2rem, 3vw, 3rem);
   }
   .hero .photo-cadre {
     aspect-ratio: 2 / 1;
@@ -321,6 +356,30 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
   .hero .photo-cadre :global(img) {
     object-position: 50% 42%;
   }
+  [data-etoffe] {
+    position: relative;
+  }
+  [data-etoffe] :global(.etoffe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: var(--etalonnage);
+  }
+  /* Titre tenu à l'écran pendant que les deux missions défilent. */
+  .preuve {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 2.5rem clamp(2rem, 7vw, 7rem);
+  }
+  .preuve > div {
+    position: sticky;
+    top: calc(var(--header-h) + 3rem);
+  }
+  .preuve .t-appel {
+    margin: 1.25rem 0 0;
+  }
   figcaption {
     padding-top: 0.75rem;
     color: var(--text-soft);
@@ -333,6 +392,9 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
   .publics {
     max-width: 52rem;
     margin: 2rem 0 0;
+  }
+  .note-photos {
+    margin: 1rem 0 0;
   }
   .temps {
     margin-top: clamp(3.5rem, 6vw, 6rem);
@@ -410,8 +472,12 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
     }
     .duo,
     .tete,
+    .preuve,
     .raisons {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .preuve > div {
+      position: static;
     }
     .raisons .photo-cadre {
       aspect-ratio: 3 / 2;
