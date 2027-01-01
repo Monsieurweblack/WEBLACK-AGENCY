@@ -343,4 +343,4 @@ const en: Service[] = [
 export const SERVICES: Record<Lang, Service[]> = { fr, en };
 
 /** Photographies de projets réels ; la légende nomme le projet, jamais le service. */
-export const SERVICE_PHOTOS: Photo[] = [PHOTOS.exposition, PHOTOS.etoffes, PHOTOS.podium, PHOTOS.parole];
+export const SERVICE_PHOTOS: Photo[] = [PHOTOS.exposition, PHOTOS.machines, PHOTOS.podium, PHOTOS.parole];

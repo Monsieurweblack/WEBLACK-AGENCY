@@ -71,7 +71,7 @@ Titres en demi-gras, interlettrage serré. Pas de sérif, d'italique doré, de t
 
 ### Film d'ambiance
 
-`AmbientFilm` : sept plans du défilé de la Nuit du Textile Africain (Bamako, 2024), 8,8 s, muets, montés depuis les rushes fournis par le fondateur. Cadrages distincts : 960 × 540 (1,5 Mo) et 560 × 420 (0,6 Mo). La photographie est l'affiche et l'image LCP ; le film se charge après la page, s'arrête hors écran et porte un bouton pause. Mouvement réduit, économie de données ou réseau lent : la photographie seule.
+`AmbientFilm`, deux montages muets de 8,8 s. `atelier` (accueil, sas) : du podium de la Nuit du Textile Africain à l'atelier de la Maison Marie Kaba, son commanditaire, et retour. `defile` (fiche de référence) : sept plans du défilé de Bamako, 2024. Cadrages distincts : 960 × 540 (1,2 à 1,5 Mo) et 560 × 420 (0,5 à 0,6 Mo). La photographie est l'affiche et l'image LCP ; le film se charge après la page, s'arrête hors écran et porte un bouton pause. Mouvement réduit, économie de données ou réseau lent : la photographie seule.
 
 ### Sas d'ouverture
 

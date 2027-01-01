@@ -91,12 +91,13 @@ Lignes publiées pour les deux missions : nature, commanditaire, rôle, livrable
 
 | Élément | Emplacement prévu | Décision attendue |
 |---|---|---|
-| [Vidéo d'atelier, 6 à 12 s] | Accueil et sas : `src/assets/video/`, `AmbientFilm.astro` | Fournir des images d'un atelier réel. En attendant, le film montre le défilé de Bamako 2024, et sa légende le dit |
+| [Accord écrit de la Maison Marie Kaba : atelier filmé dans « Nouveau Locale MARIE KABA 04 »] | Accueil, sas, « Vous êtes », Expertises, Programmes : `film-atelier-podium-*.mp4`, `marie-kaba-atelier-*.jpg` | Confirmer par écrit l'usage des images, l'auteur du film et l'accord des personnes visibles dans « Visite de l'atelier » |
+| [Casting de ZÉ DÉFILÉ, Paris, 17 décembre 2023] | Programmes, étape « Sélectionner » | Non publié : âge et accord des candidats inconnus |
 | [Vidéos de processus, 15 à 45 s, sous-titrées FR et EN] | Programmes, une par étape | Aucune image d'étape de programme n'existe ; les étapes sont illustrées par des photographies des deux missions |
 | [Film de la Nuit du Textile Africain, 2024 : auteur, droits, consentement des mannequins et du public] | Accueil, sas, fiche de référence | Confirmer par écrit, ou demander le retrait |
 | [Photographies `nta-*`, `ze-defile-*`, `founder-*` : auteur, droits, consentements] | Toutes les pages | Confirmer par écrit ; créditer le photographe si l'accord l'exige |
 | [Couvertures de « Crise du luxe » et « Accompagner une nouvelle génération de marques de mode »] | Sanity, type `journal`, champ de couverture | Images de banque (Unsplash) saisies dans le Studio : les remplacer par des photographies liées au sujet |
-| [Atelier d'une entreprise, expert en séance, institution en réunion] | Accueil, « Vous êtes » | Fournir des photographies autorisées pour remplacer celles des événements |
+| [Expert en séance, institution en réunion de travail] | Accueil, « Vous êtes » | L'atelier est fourni ; ces deux situations restent illustrées par une visite et une prise de parole |
 | [Film « 7e Défilé », WaxFashion] | Références | Non publié : filigrane « WEBLACK AFRICA » et personnes identifiables. Fournir une version sans filigrane et les accords |
 | [VALIDATION JURIDIQUE À CONFIRMER] Date de passage par l'écran d'ouverture, gardée dans le navigateur | Politique de confidentialité 2.7, mentions légales | Relire la mention ajoutée en français et en anglais |
 

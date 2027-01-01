@@ -133,7 +133,7 @@ const l = fr
       steps: "Six months, four phases.",
       register: "The register’s form.",
     };
-const doorPhotos = [PHOTOS.exposition, PHOTOS.parole, PHOTOS.podium];
+const doorPhotos = [PHOTOS.visite, PHOTOS.parole, PHOTOS.machines];
 const doors = [contactPath(lang, { category: "partnership", from: "home" }), contactPath(lang, { category: "expert", from: "home" }), path("/talents")];
 ---
 
@@ -150,9 +150,9 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
     </div>
     <figure>
       <div class="photo-cadre" data-film-cadre data-scene data-vt-image>
-        <AmbientFilm lang={lang}><RemoteImage src={hero.src} alt={l.heroAlt} width={hero.width} height={hero.height} sizes={hero.sizes} loading="eager" fetchpriority="high" /></AmbientFilm>
+        <AmbientFilm lang={lang} film="atelier"><RemoteImage src={hero.src} alt={l.heroAlt} width={hero.width} height={hero.height} sizes={hero.sizes} loading="eager" fetchpriority="high" /></AmbientFilm>
       </div>
-      <figcaption>{photoCaption(hero.src, lang)}</figcaption>
+      <figcaption>{lang === "fr" ? "Nuit du Textile Africain, 2024, et atelier de la Maison Marie Kaba, Bamako" : "Nuit du Textile Africain, 2024, and the workshop of Maison Marie Kaba, Bamako"}</figcaption>
     </figure>
   </section>
   <Gate lang={lang} phrase={l.h1.split(". ")[0] + "."} />

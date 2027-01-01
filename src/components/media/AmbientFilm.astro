@@ -5,16 +5,21 @@
  * Mouvement réduit, économie de données ou réseau lent : la photographie seule,
  * et le bouton pour lancer le film. Remplit le cadre qui le reçoit.
  *
- * Film : sept plans du défilé de la Nuit du Textile Africain, Bamako, 2024.
+ * Deux films. « atelier » : de l'atelier de la Maison Marie Kaba au podium de la Nuit
+ * du Textile Africain. « defile » : sept plans du défilé de Bamako, 2024.
  */
 import type { Lang } from "../../i18n/utils";
-import bureau from "../../assets/video/film-nta-bureau.mp4?url";
-import mobile from "../../assets/video/film-nta-mobile.mp4?url";
+import atelierBureau from "../../assets/video/film-atelier-podium-bureau.mp4?url";
+import atelierMobile from "../../assets/video/film-atelier-podium-mobile.mp4?url";
+import defileBureau from "../../assets/video/film-nta-bureau.mp4?url";
+import defileMobile from "../../assets/video/film-nta-mobile.mp4?url";
 
 interface Props {
   lang: Lang;
+  film?: "atelier" | "defile";
 }
-const { lang } = Astro.props;
+const { lang, film = "defile" } = Astro.props;
+const [bureau, mobile] = film === "atelier" ? [atelierBureau, atelierMobile] : [defileBureau, defileMobile];
 const l = lang === "fr" ? { play: "Lire le film", pause: "Mettre le film en pause" } : { play: "Play the film", pause: "Pause the film" };
 ---
 

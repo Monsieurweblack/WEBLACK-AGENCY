@@ -9,6 +9,8 @@ type Caption = Record<Lang, string>;
 const NTA = "Nuit du Textile Africain, Bamako";
 const ZE = "ZÉ DÉFILÉ by WAXFASHION, Paris";
 
+const MK = "Maison Marie Kaba, Bamako";
+
 const CAPTIONS: Record<string, Caption> = {
   "nta-defile-satin": { fr: `Défilé, ${NTA}, 2024`, en: `Runway show, ${NTA}, 2024` },
   "nta-exposition-textiles": { fr: `Exposition de tenues, ${NTA}`, en: `Garment display, ${NTA}` },
@@ -17,6 +19,9 @@ const CAPTIONS: Record<string, Caption> = {
   "nta-remise-distinction": { fr: `Remise d’une distinction, ${NTA}`, en: `Award presentation, ${NTA}` },
   "nta-scene-invites": { fr: `Invités sur scène, ${NTA}`, en: `Guests on stage, ${NTA}` },
   "nta-partenariat-2026-cover": { fr: `Sur scène, ${NTA}`, en: `On stage, ${NTA}` },
+  "marie-kaba-atelier-machines": { fr: `Atelier de couture, ${MK}`, en: `Sewing workshop, ${MK}` },
+  "marie-kaba-atelier-broderie": { fr: `Brodeuse de l’atelier, ${MK}`, en: `Embroidery machine in the workshop, ${MK}` },
+  "marie-kaba-atelier-visite": { fr: `Visite de l’atelier, ${MK}`, en: `Workshop visit, ${MK}` },
   "ze-defile-2026-cover": { fr: `Sur le podium, ${ZE}`, en: `On the runway, ${ZE}` },
   "ze-defile-by-waxfashion-gallery-1": { fr: `Prise de parole, ${ZE}, 2023`, en: `On-stage address, ${ZE}, 2023` },
   "founder-ze-defile-stage": { fr: `Deo-Gratias Kpodo sur scène, ${ZE}`, en: `Deo-Gratias Kpodo on stage, ${ZE}` },
