@@ -42,8 +42,10 @@ export const TALENT_APPLICATION_IMAGE = {
   focus: "45% 30%",
 } as const;
 
-/** Photographie d'ouverture des pages (PageHead) : sous le titre sur grand écran, bandeau 3:2 sur téléphone. */
-export const HEAD_IMAGE_SIZES = "(max-width: 860px) 100vw, 90vw";
+/** Photographie d'ouverture des pages (PageHead) : d'un bord à l'autre de l'écran. */
+export const HEAD_IMAGE_SIZES = "100vw";
+/** Téléphone en portrait : le cadre est plus haut que large ; seule la partie visible est servie. */
+export const HEAD_CROP = { media: "(max-width: 860px) and (orientation: portrait)", aspect: 4 / 5, widths: [480, 800], sizes: "100vw" };
 
 /** Une photographie de projet réel par page. Les légendes ne donnent pas de date : elle vient des fiches projet. */
 export const PAGE_IMAGES = {
@@ -51,7 +53,7 @@ export const PAGE_IMAGES = {
     src: "/photos/ze-defile-2026-cover.jpg",
     width: 1600,
     height: 900,
-    position: "46% 50%",
+    position: "46% 14%",
     alt: { fr: "Mannequin en robe drapée sur le podium de ZÉ DÉFILÉ, devant le public.", en: "Model in a draped gown on the ZÉ DÉFILÉ runway, facing the audience." },
   },
 } as const;

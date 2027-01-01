@@ -46,7 +46,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
     surtitre={`${place}, ${work.data.year}`}
     texte={work.data.context}
     fil={work.data.title}
-    film={key === "nuit-du-textile"}
+    film={key === "nuit-du-textile" ? "defile" : undefined}
     image={{ src: photo.url, alt: photo.alt, width: photo.width ?? 1440, height: photo.height ?? 960, legende: photoCaption(photo.url, lang) ?? `${work.data.title}, ${place}`, document: isPosterPhoto(photo.url) ? { year: work.data.year, place } : undefined }}
   />
 

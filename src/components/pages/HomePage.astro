@@ -14,7 +14,7 @@ import ProgrammeCard from "../sections/ProgrammeCard.astro";
 import References from "../sections/References.astro";
 import CtaContact from "../sections/CtaContact.astro";
 import Gate from "../sections/Gate.astro";
-import AmbientFilm from "../media/AmbientFilm.astro";
+import PageHead from "../system/PageHead.astro";
 import CardPhoto from "../media/CardPhoto.astro";
 import RemoteImage from "../media/RemoteImage.astro";
 import Section from "../system/Section.astro";
@@ -30,7 +30,7 @@ import { PROGRAMME } from "../../lib/programme";
 import { PHOTOS, PHOTO_NOTE } from "../../lib/photos";
 import { CHALLENGES } from "../../lib/dossier";
 import OfferCards from "../sections/OfferCards.astro";
-import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { HEAD_CROP, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 
 interface Props {
   lang: Lang;
@@ -41,14 +41,14 @@ const fr = lang === "fr";
 const path = (key: string) => localizedPath(lang, key);
 const lives = await getLiveEntries(lang);
 // Premier plan du film d'ouverture : la photographie et la boucle se relaient sans saut.
-const hero = { src: PHOTOS.satin.src, width: PHOTOS.satin.width, height: PHOTOS.satin.height, sizes: HEAD_IMAGE_SIZES };
+const hero = { src: PHOTOS.satin.src, width: PHOTOS.satin.width, height: PHOTOS.satin.height, sizes: HEAD_IMAGE_SIZES, crop: HEAD_CROP };
 const phases = PROGRAMME[lang].phases.map(({ when, title, body, output }) => ({ when, title, body, output }));
 
 const l = fr
   ? {
       eyebrow: "Opérateur de programmes pour les industries créatives",
       h1: "Le savoir-\u2060faire est\u00a0là. L’entreprise reste à consolider.",
-      lead: "WEBLACK conçoit et déploie, pour les institutions, des programmes qui renforcent les entreprises de mode, de design et d’artisanat, développent les compétences professionnelles et relient les talents aux opportunités économiques.",
+      lead: "Pour les institutions, WEBLACK conçoit et déploie des programmes qui renforcent les entreprises de mode, de design et d’artisanat.",
       audience: "Pour les fondations, institutions culturelles, agences de coopération, organisations internationales et acteurs publics. Depuis la France, avec l’Afrique de l’Ouest francophone comme première zone d’intervention.",
       pilot: "Découvrir le programme pilote",
       heroAlt: "Mannequins en tenues de satin orange et de raphia sur un podium blanc.",
@@ -92,7 +92,7 @@ const l = fr
   : {
       eyebrow: "Programme operator for the creative industries",
       h1: "The craft is there. The business still needs strengthening.",
-      lead: "WEBLACK designs and delivers, for institutions, programmes that strengthen fashion, design and craft businesses, develop professional skills and connect talent to economic opportunities.",
+      lead: "For institutions, WEBLACK designs and delivers programmes that strengthen fashion, design and craft businesses.",
       audience: "For foundations, cultural institutions, development agencies, international organisations and public bodies. Based in France, with francophone West Africa as our first region of intervention.",
       pilot: "Explore the pilot programme",
       heroAlt: "Models in orange satin and raffia garments on a white runway.",
@@ -138,23 +138,12 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
 ---
 
 <BaseLayout lang={lang} description={t("seo.default.description")} lcpImage={hero}>
-  <section class="hero" data-surface="fond">
-    <p class="t-surtitre">{l.eyebrow}</p>
-    <h1 class="t-monument" data-vt-titre>{insecable(l.h1)}</h1>
-    <div class="promesse">
-      <p class="t-appel t-doux">{insecable(l.lead)}</p>
-      <div class="actions">
-        <Button href={contactPath(lang, { category: "partnership", from: "home" })} data-cta-division="partnership" data-cta-location="hero">{t("nav.partnership")}</Button>
-        <Button href={path("/programmes/creative-enterprise-programme")} variant="contour">{l.pilot}</Button>
-      </div>
+  <PageHead lang={lang} accueil={l.eyebrow} titre={l.h1} texte={l.lead} image={{ ...hero, alt: l.heroAlt, position: "50% 8%", legende: fr ? "Nuit du Textile Africain, 2024, et atelier de la Maison Marie Kaba, Bamako" : "Nuit du Textile Africain, 2024, and the workshop of Maison Marie Kaba, Bamako" }} film="atelier">
+    <div class="actions-page">
+      <Button href={contactPath(lang, { category: "partnership", from: "home" })} data-cta-division="partnership" data-cta-location="hero">{t("nav.partnership")}</Button>
+      <Button href={path("/programmes/creative-enterprise-programme")} variant="contour">{l.pilot}</Button>
     </div>
-    <figure>
-      <div class="photo-cadre" data-film-cadre data-scene data-vt-image>
-        <AmbientFilm lang={lang} film="atelier"><RemoteImage src={hero.src} alt={l.heroAlt} width={hero.width} height={hero.height} sizes={hero.sizes} loading="eager" fetchpriority="high" /></AmbientFilm>
-      </div>
-      <figcaption>{lang === "fr" ? "Nuit du Textile Africain, 2024, et atelier de la Maison Marie Kaba, Bamako" : "Nuit du Textile Africain, 2024, and the workshop of Maison Marie Kaba, Bamako"}</figcaption>
-    </figure>
-  </section>
+  </PageHead>
   <Gate lang={lang} phrase={l.h1.split(". ")[0] + "."} />
 
   <Section surface="fond" densite="plein" id={fr ? "entrees" : "entry-points"}>
@@ -311,38 +300,6 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
   dd {
     margin: 0;
   }
-  .hero {
-    padding: calc(var(--header-h) + clamp(1.75rem, 3vw, 3.25rem)) var(--marge) clamp(4rem, 7vw, 7rem);
-  }
-  /* Une phrase par ligne sur grand écran : le film entre dans le premier écran. */
-  h1 {
-    font-size: clamp(2.625rem, 5.5vw, 6rem);
-  }
-  .promesse {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) auto;
-    align-items: end;
-    gap: 1.75rem clamp(2rem, 6vw, 6rem);
-    margin-top: clamp(1.5rem, 2.6vw, 2.5rem);
-  }
-  .promesse .t-appel {
-    max-width: 42rem;
-    margin: 0;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.5rem;
-  }
-  .hero figure {
-    margin-top: clamp(2rem, 3vw, 3rem);
-  }
-  .hero .photo-cadre {
-    aspect-ratio: 2 / 1;
-    max-height: 82svh;
-    width: 100%;
-  }
   .photo-cadre :global(:is(figure, picture)) {
     display: block;
     height: 100%;
@@ -352,9 +309,6 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-  .hero .photo-cadre :global(img) {
-    object-position: 50% 42%;
   }
   [data-etoffe] {
     position: relative;
@@ -461,15 +415,7 @@ const doors = [contactPath(lang, { category: "partnership", from: "home" }), con
     align-items: baseline;
     gap: 0.35rem 2rem;
   }
-  @media (max-width: 1100px) {
-    .promesse {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
   @media (max-width: 900px) {
-    .hero .photo-cadre {
-      aspect-ratio: 4 / 3;
-    }
     .duo,
     .tete,
     .preuve,

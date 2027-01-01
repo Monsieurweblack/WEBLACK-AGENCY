@@ -56,7 +56,7 @@ Titres en demi-gras, interlettrage serré. Pas de sérif, d'italique doré, de t
 |---|---|
 | `Button` | `plein` : pilule ; `contour` : lien simple avec chevron |
 | `TextLink` | Souligné en permanence |
-| `PageHead` | Fil d'Ariane, un seul H1, action, puis image ou contenu |
+| `PageHead` | Image d'un bord à l'autre de l'écran, puis fil et légende sur une ligne, un H1 court en très grand, une phrase, l'action. Le nom de la rubrique n'est jamais répété au-dessus du titre |
 | `.cartes`, `.carte`, `.lien-carte` | Toute la carte est cliquable, un seul lien pour les lecteurs d'écran, retour au survol et au focus |
 | `StepLine` | Suite d'étapes, avec une photographie par étape si `photos` est donné |
 | `CardPhoto`, `AmbientFilm`, `Gate` | Photographie de carte, film d'ambiance, sas d'ouverture |
@@ -71,7 +71,7 @@ Titres en demi-gras, interlettrage serré. Pas de sérif, d'italique doré, de t
 
 ### Film d'ambiance
 
-`AmbientFilm`, deux montages muets de 8,8 s. `atelier` (accueil, sas) : du podium de la Nuit du Textile Africain à l'atelier de la Maison Marie Kaba, son commanditaire, et retour. `defile` (fiche de référence) : sept plans du défilé de Bamako, 2024. Cadrages distincts : 960 × 540 (1,2 à 1,5 Mo) et 560 × 420 (0,5 à 0,6 Mo). La photographie est l'affiche et l'image LCP ; le film se charge après la page, s'arrête hors écran et porte un bouton pause. Mouvement réduit, économie de données ou réseau lent : la photographie seule.
+`AmbientFilm`, deux montages muets de 8,8 s. `atelier` (accueil, sas) : du podium de la Nuit du Textile Africain à l'atelier de la Maison Marie Kaba, son commanditaire, et retour. `defile` (fiche de référence) : sept plans du défilé de Bamako, 2024. `atelier` est monté depuis les rushes 4K (HLG ramené en couleurs standard) : 1280 × 720 (1,7 Mo) et 576 × 720 (0,9 Mo), ce dernier pour les téléphones tenus droits. `defile` : 960 × 540 (1,5 Mo) et 560 × 420 (0,6 Mo). La photographie est l'affiche et l'image LCP ; le film se charge après la page, s'arrête hors écran et porte un bouton pause. Mouvement réduit, économie de données ou réseau lent : la photographie seule.
 
 ### Sas d'ouverture
 

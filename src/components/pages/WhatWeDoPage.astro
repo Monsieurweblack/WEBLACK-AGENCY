@@ -8,7 +8,7 @@ import PageHead from "../system/PageHead.astro";
 import Section from "../system/Section.astro";
 import TextLink from "../system/TextLink.astro";
 import { localizedPath, type Lang } from "../../i18n/utils";
-import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { HEAD_CROP, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { insecable } from "../../lib/offers";
 import { PHOTOS, PHOTO_NOTE } from "../../lib/photos";
 import { photoCaption } from "../../lib/photo-captions";
@@ -24,9 +24,8 @@ const l = fr
   ? {
       title: "Expertises : conception et pilotage de programmes",
       description: "Conception de programmes, développement des entreprises créatives, accès aux marchés, pilotage et mesure d’impact : les quatre expertises de WEBLACK.",
-      eyebrow: "Expertises",
-      h1: "Des programmes conçus pour durer après leur dernière session.",
-      lead: "WEBLACK intervient pour des institutions qui souhaitent renforcer la mode, le design et l’artisanat. Un programme entier peut nous être confié, ou l’une de ses phases.",
+      h1: "Des programmes conçus pour durer.",
+      lead: "Mode, design, artisanat : les institutions peuvent nous confier un programme entier, ou l’une de ses phases.",
       services: "Quatre expertises.",
       method: "Une même méthode.",
       methodText: "Les quatre expertises se combinent autour d’un déroulé unique, du diagnostic de la filière à l’évaluation.",
@@ -36,9 +35,8 @@ const l = fr
   : {
       title: "Expertise: programme design and management",
       description: "Programme design, creative enterprise development, market access, programme management and impact: WEBLACK’s four areas of expertise.",
-      eyebrow: "Expertise",
-      h1: "Programmes built to outlast their final session.",
-      lead: "WEBLACK works for institutions that want to strengthen fashion, design and craft. We can take on an entire programme or one of its phases.",
+      h1: "Programmes built to last.",
+      lead: "Fashion, design, craft: institutions can entrust us with an entire programme, or one of its phases.",
       services: "Four areas of expertise.",
       method: "One shared method.",
       methodText: "The four areas of expertise combine around a single sequence, from sector diagnosis to evaluation.",
@@ -47,8 +45,8 @@ const l = fr
     };
 ---
 
-<BaseLayout lang={lang} title={l.title} description={l.description} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES }}>
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} image={image} />
+<BaseLayout lang={lang} title={l.title} description={l.description} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES, crop: HEAD_CROP }}>
+  <PageHead lang={lang} titre={l.h1} texte={l.lead} image={image} />
 
   <Section surface="voisin" id="services">
     <h2 class="t-titre-2">{l.services}</h2>

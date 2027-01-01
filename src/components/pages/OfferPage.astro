@@ -42,7 +42,7 @@ const schema = {
 
 <BaseLayout lang={lang} title={o.seoTitle} description={o.seoDescription}>
   <JsonLd data={schema} />
-  <PageHead lang={lang} surtitre={o.name} titre={o.question} texte={o.summary} fil={o.name}>
+  <PageHead lang={lang} titre={o.question} texte={o.summary} fil={o.name}>
     <div class="actions-page">
       <Button href={contact} data-cta-division="commission" data-cta-location="hero" data-cta-offer={offre}>{o.cta}</Button>
     </div>

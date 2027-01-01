@@ -22,7 +22,7 @@ function init(root: HTMLElement): void {
     if (!wanted || !visible) return video.pause();
     if (!video.src) {
       video.muted = true;
-      video.src = (matchMedia("(max-width: 900px)").matches ? video.dataset.mobile : video.dataset.bureau) ?? "";
+      video.src = (matchMedia("(max-width: 900px) and (orientation: portrait)").matches ? video.dataset.mobile : video.dataset.bureau) ?? "";
     }
     // Lecture refusée (économie d'énergie sur iPhone, par exemple) : la photo reste, le bouton propose la lecture.
     video.play().catch((error: DOMException) => {

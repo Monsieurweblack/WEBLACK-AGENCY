@@ -36,7 +36,6 @@ const l = fr
   ? {
       title: open.length ? "Appels ouverts et rendez-vous professionnels" : "Rendez-vous professionnels des industries créatives",
       description: "Les appels à candidatures ouverts, quand il y en a, et les rendez-vous professionnels repérés par WEBLACK : dates, lieux et sources vérifiés.",
-      eyebrow: "Appels et rendez-vous",
       propose: "Signaler un appel ou un rendez-vous",
       h1: open.length ? "Appels ouverts et rendez-vous professionnels." : "Rendez-vous professionnels.",
       lead: "Une veille tenue par WEBLACK. Elle est distincte de ses programmes, dont aucun appel à candidatures n’est ouvert à ce jour.",
@@ -66,7 +65,6 @@ const l = fr
   : {
       title: open.length ? "Open calls and industry events" : "Creative industries events",
       description: "Open calls for applications, when there are any, and the industry events WEBLACK has spotted: dates, places and sources checked.",
-      eyebrow: "Calls and events",
       propose: "Report a call or an event",
       h1: open.length ? "Open calls and industry events." : "Industry events.",
       lead: "A watch kept by WEBLACK. It is separate from its programmes, none of which has a call for applications open to date.",
@@ -106,7 +104,7 @@ const ids = fr ? { open: "ouvertes", radar: "rendez-vous" } : { open: "open", ra
 ---
 
 <BaseLayout lang={lang} title={l.title} description={l.description} footerLetter={false}>
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} reperes={markers}>
+  <PageHead lang={lang} titre={l.h1} texte={l.lead} reperes={markers}>
     <div class="actions-page">
       <Button href={contactPath(lang, { category: "general", from: "opportunities" })}>{l.propose}</Button>
       <TextLink href={fr ? "#lettre" : "#letter"}>{t("newsletter.submit")}</TextLink>

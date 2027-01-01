@@ -44,7 +44,7 @@ const collection = collectionSchema({
 
 <BaseLayout lang={lang} title={t("journal.seo.title")} description={t("journal.seo.description")}>
   <JsonLd data={collection} />
-  <PageHead lang={lang} surtitre={t("journal.hero.eyebrow")} titre={t("journal.hero.title")} texte={t("journal.hero.lead")} />
+  <PageHead lang={lang} titre={t("journal.hero.title")} texte={t("journal.hero.lead")} />
 
   {
     featuredFirst && (

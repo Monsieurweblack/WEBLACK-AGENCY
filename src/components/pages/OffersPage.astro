@@ -9,6 +9,9 @@ import StepLine from "../system/StepLine.astro";
 import TextLink from "../system/TextLink.astro";
 import { localizedPath, type Lang } from "../../i18n/utils";
 import { OFFER_TERMS } from "../../lib/formats";
+import { HEAD_CROP, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { photoCaption } from "../../lib/photo-captions";
+import { PHOTOS } from "../../lib/photos";
 import { insecable } from "../../lib/offers";
 import { NEXT_STEPS } from "../../lib/programme";
 
@@ -17,13 +20,15 @@ interface Props {
 }
 const { lang } = Astro.props;
 const fr = lang === "fr";
+const { alt, ...photo } = PHOTOS.broderie;
+const image = { ...photo, alt: alt[lang], legende: photoCaption(photo.src, lang) };
 const l = fr
-  ? { title: "Offres pour les institutions", description: "Cinq formats de mission pour les institutions : diagnostic, conception, programme pilote, accès aux marchés, suivi et évaluation.", eyebrow: "Offres", h1: "Cinq façons de travailler ensemble.", lead: "Partez de la question que vous vous posez. Chaque offre se suffit à elle-même ou prépare la suivante.", next: "Comment commencer.", dossier: "Un document à faire circuler.", dossierText: "Le dossier de capacité réunit ces offres, notre méthode et nos références, pour vos échanges internes.", dossierLink: "Voir le dossier" }
-  : { title: "Offers for institutions", description: "Five assignment formats for institutions: diagnosis, design, pilot programme, market access, monitoring and evaluation.", eyebrow: "Offers", h1: "Five ways to work together.", lead: "Start from the question you are asking. Each offer stands alone or prepares the next.", next: "How to begin.", dossier: "A document to circulate.", dossierText: "The capability statement brings together these offers, our method and our references for your internal discussions.", dossierLink: "See the statement" };
+  ? { title: "Offres pour les institutions", description: "Cinq formats de mission pour les institutions : diagnostic, conception, programme pilote, accès aux marchés, suivi et évaluation.", h1: "Cinq façons de travailler ensemble.", lead: "Partez de la question que vous vous posez. Chaque offre se suffit à elle-même ou prépare la suivante.", next: "Comment commencer.", dossier: "Un document à faire circuler.", dossierText: "Le dossier de capacité réunit ces offres, notre méthode et nos références, pour vos échanges internes.", dossierLink: "Voir le dossier" }
+  : { title: "Offers for institutions", description: "Five assignment formats for institutions: diagnosis, design, pilot programme, market access, monitoring and evaluation.", h1: "Five ways to work together.", lead: "Start from the question you are asking. Each offer stands alone or prepares the next.", next: "How to begin.", dossier: "A document to circulate.", dossierText: "The capability statement brings together these offers, our method and our references for your internal discussions.", dossierLink: "See the statement" };
 ---
 
-<BaseLayout lang={lang} title={l.title} description={l.description}>
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} />
+<BaseLayout lang={lang} title={l.title} description={l.description} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES, crop: HEAD_CROP }}>
+  <PageHead lang={lang} titre={l.h1} texte={l.lead} image={image} />
   <Section surface="fond" densite="plein" id={fr ? "formats" : "offer-list"}>
     <OfferCards lang={lang} niveau="h2" />
     <p class="t-doux conditions">{insecable(OFFER_TERMS[lang])}</p>

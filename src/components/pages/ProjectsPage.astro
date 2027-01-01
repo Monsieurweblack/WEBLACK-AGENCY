@@ -4,6 +4,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import JsonLd from "../layout/JsonLd.astro";
 import CtaContact from "../sections/CtaContact.astro";
 import ProjectCase from "../sections/ProjectCase.astro";
+import { HEAD_CROP, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { photoCaption } from "../../lib/photo-captions";
+import { PHOTOS } from "../../lib/photos";
 import PageHead from "../system/PageHead.astro";
 import Section from "../system/Section.astro";
 import TextLink from "../system/TextLink.astro";
@@ -19,6 +22,8 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const fr = lang === "fr";
+const { alt, ...photo } = PHOTOS.indigo;
+const image = { ...photo, alt: alt[lang], legende: photoCaption(photo.src, lang) };
 const entries = await getEntriesByLang("work", lang);
 const rank = (slug: string) => PROJECT_ORDER.findIndex((key) => slug.includes(key)) + 1 || PROJECT_ORDER.length + 1;
 const work = sortByDateDesc(entries).sort((a, b) => rank(a.data.slug) - rank(b.data.slug));
@@ -27,9 +32,8 @@ const l = fr
   ? {
       title: "Références : missions documentées",
       description: "Missions de conseil et de communication menées par WEBLACK : contexte, rôle exact et livrables. ZÉ DÉFILÉ à Paris, Nuit du Textile Africain à Bamako.",
-      eyebrow: "Références",
-      h1: "Des missions documentées, un rôle précis.",
-      lead: "Ces missions de conseil et de communication précèdent notre modèle d’opérateur de programmes. Pour chacune : le contexte, le rôle exact de WEBLACK et ce qui a été livré.",
+      h1: "Des missions réelles, un rôle précis.",
+      lead: "Des missions de conseil et de communication, antérieures à notre modèle d’opérateur de programmes.",
       dossier: "Une lecture côte à côte.",
       dossierText: "Le dossier de capacité compare les deux missions ligne par ligne : commanditaire, rôle et livrables.",
       seeking: "Projets qui cherchent des collaborateurs.",
@@ -39,9 +43,8 @@ const l = fr
   : {
       title: "References: documented assignments",
       description: "Advisory and communications assignments carried out by WEBLACK: context, exact role and deliverables. ZÉ DÉFILÉ in Paris, Nuit du Textile Africain in Bamako.",
-      eyebrow: "References",
-      h1: "Documented assignments, a precise role.",
-      lead: "These advisory and communications assignments predate our programme operator model. For each: the context, WEBLACK’s exact role and what was delivered.",
+      h1: "Real assignments, a precise role.",
+      lead: "Advisory and communications assignments that predate our programme operator model.",
       dossier: "Side by side.",
       dossierText: "The capability statement compares both assignments line by line: commissioner, role and deliverables.",
       seeking: "Projects looking for collaborators.",
@@ -57,9 +60,9 @@ const collection = collectionSchema({
 });
 ---
 
-<BaseLayout lang={lang} title={l.title} description={l.description} image={work[0] && projectPhoto(work[0]).url}>
+<BaseLayout lang={lang} title={l.title} description={l.description} image={work[0] && projectPhoto(work[0]).url} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES, crop: HEAD_CROP }}>
   {collection && <JsonLd data={collection} />}
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} reperes={work.slice(0, 2).map(({ data }) => ({ value: `${data.location.city}, ${data.year}`, label: data.title }))} />
+  <PageHead lang={lang} titre={l.h1} texte={l.lead} image={image} reperes={work.slice(0, 2).map(({ data }) => ({ value: `${data.location.city}, ${data.year}`, label: data.title }))} />
 
   <Section surface="voisin">
     <div class="cas">{work.map((entry, index) => <ProjectCase lang={lang} work={entry} niveau="h2" inverse={index % 2 === 1} />)}</div>

@@ -14,7 +14,7 @@ import TextLink from "../system/TextLink.astro";
 import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
 import { getEntriesByLang } from "../../lib/content";
 import { photoCaption } from "../../lib/photo-captions";
-import { PAGE_IMAGES, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { PAGE_IMAGES, HEAD_CROP, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { contactPath, insecable } from "../../lib/offers";
 import { BRIEF_OPTIONS } from "../../lib/start-options";
 import { collectionSchema, faqSchema } from "../../lib/structured-data";
@@ -35,13 +35,12 @@ const l = fr
   ? {
       title: "Entreprises et talents : le registre privé",
       description: "Le registre privé de WEBLACK : à qui il s’adresse, ce qu’il permet, ce qu’il ne garantit pas et comment vos données sont protégées.",
-      eyebrow: "Entreprises et talents",
-      h1: "Un registre privé, distinct de nos programmes.",
-      lead: "Mannequins, créateurs, artistes, photographes, stylistes et autres professionnels de la création peuvent y déposer leur dossier. Le registre est une activité secondaire de WEBLACK : y figurer ne donne accès ni à un programme, ni à une publication, ni à une mise en relation.",
+      h1: "Présentez-nous votre travail.",
+      lead: "Créateurs, mannequins, artistes, photographes, stylistes : déposez votre dossier dans notre registre privé.",
       casting: "Contacter WEBLACK",
       criteria: "Ce que nous regardons.",
       criteriaItems: ["La qualité et la singularité du travail.", "La fiabilité et l’exactitude des informations.", "La clarté du projet ou de la demande."],
-      selection: "Déposer un dossier ne garantit ni sélection, ni représentation, ni engagement.",
+      selection: "Le registre est une activité secondaire de WEBLACK, distincte de ses programmes. Y déposer un dossier ne garantit ni sélection, ni représentation, ni engagement, et ne donne accès ni à un programme, ni à une publication, ni à une mise en relation.",
       directory: "Les profils publiés.",
       filters: { label: "Filtrer les talents", discipline: "Discipline", place: "Ville ou pays", language: "Langue", availability: "Disponibilité", all: "Toutes", allPlaces: "Partout", reset: "Tout afficher" },
       count: "{n} profil affiché",
@@ -66,13 +65,12 @@ const l = fr
   : {
       title: "Businesses and talent: the private register",
       description: "WEBLACK’s private register: who it is for, what it allows, what it does not guarantee, and how your data is protected.",
-      eyebrow: "Businesses and talent",
-      h1: "A private register, separate from our programmes.",
-      lead: "Models, designers, artists, photographers, stylists and other creative professionals may submit their file. The register is a secondary WEBLACK activity: being listed gives access to neither a programme, nor publication, nor an introduction.",
+      h1: "Show us your work.",
+      lead: "Designers, models, artists, photographers, stylists: submit your file to our private register.",
       casting: "Contact WEBLACK",
       criteria: "What we look at.",
       criteriaItems: ["The quality and singularity of the work.", "Reliability, and accurate information.", "A clear project or request."],
-      selection: "Submitting a file guarantees neither selection, nor representation, nor engagement.",
+      selection: "The register is a secondary WEBLACK activity, separate from its programmes. Submitting a file guarantees neither selection, nor representation, nor engagement, and gives access to neither a programme, nor publication, nor an introduction.",
       directory: "Published profiles.",
       filters: { label: "Filter the talent", discipline: "Discipline", place: "City or country", language: "Language", availability: "Availability", all: "All", allPlaces: "Everywhere", reset: "Show all" },
       count: "{n} profile shown",
@@ -113,10 +111,10 @@ const filters = [
 ];
 ---
 
-<BaseLayout lang={lang} title={l.title} description={l.description} image={photo.src} imageAlt={image.alt} lcpImage={{ src: photo.src, width: photo.width, sizes: HEAD_IMAGE_SIZES }}>
+<BaseLayout lang={lang} title={l.title} description={l.description} image={photo.src} imageAlt={image.alt} lcpImage={{ src: photo.src, width: photo.width, sizes: HEAD_IMAGE_SIZES, crop: HEAD_CROP }}>
   <JsonLd data={faqSchema(faq, canonical, lang)} />
   {collection && <JsonLd data={collection} />}
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} image={image}>
+  <PageHead lang={lang} titre={l.h1} texte={l.lead} image={image}>
     <div class="actions-page">
       <Button href={localizedPath(lang, "/candidater")}>{t("nav.join")}</Button>
       <Button href={casting} variant="contour">{l.casting}</Button>

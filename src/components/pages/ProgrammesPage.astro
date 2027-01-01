@@ -8,7 +8,7 @@ import Section from "../system/Section.astro";
 import StepLine from "../system/StepLine.astro";
 import OfferCards from "../sections/OfferCards.astro";
 import type { Lang } from "../../i18n/utils";
-import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { HEAD_CROP, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { insecable } from "../../lib/offers";
 import { CYCLE, NEXT_STEPS, PERSPECTIVE } from "../../lib/programme";
 import { CYCLE_PHOTOS, PHOTOS, PHOTO_NOTE } from "../../lib/photos";
@@ -19,15 +19,14 @@ interface Props {
 }
 const { lang } = Astro.props;
 const fr = lang === "fr";
-const { alt, ...photo } = PHOTOS.satin;
+const { alt, ...photo } = PHOTOS.exposition;
 const image = { ...photo, alt: alt[lang], legende: photoCaption(photo.src, lang) };
 const l = fr
   ? {
       title: "Programmes pour les entreprises créatives",
       description: "Comment WEBLACK construit ses programmes pour la mode, le design et l’artisanat, et le modèle de six mois proposé aux institutions partenaires.",
-      eyebrow: "Programmes",
-      h1: "Un parcours complet, du diagnostic au marché.",
-      lead: "Un programme relie des étapes trop souvent séparées : former, structurer, vendre et mesurer. Voici notre méthode et le modèle que nous proposons aux institutions.",
+      h1: "Du diagnostic au marché.",
+      lead: "Former, structurer, vendre, mesurer : un seul parcours au lieu d’étapes séparées.",
       method: "Six étapes, un même fil.",
       perspective: "La Perspective WEBLACK, appliquée.",
       perspectiveText: "Cinq repères orientent nos décisions à chaque moment d’un programme.",
@@ -38,9 +37,8 @@ const l = fr
   : {
       title: "Programmes for creative businesses",
       description: "How WEBLACK builds programmes for fashion, design and craft, and the six-month model it proposes to partner institutions.",
-      eyebrow: "Programmes",
-      h1: "A complete pathway, from diagnosis to market.",
-      lead: "A programme joins steps that are too often kept apart: training, structuring, selling and measuring. Here is our method, and the model we propose to institutions.",
+      h1: "From diagnosis to market.",
+      lead: "Training, structuring, selling, measuring: one pathway instead of separate steps.",
       method: "Six stages, one thread.",
       perspective: "The WEBLACK Perspective, applied.",
       perspectiveText: "Five reference points guide our decisions at each stage of a programme.",
@@ -50,8 +48,8 @@ const l = fr
     };
 ---
 
-<BaseLayout lang={lang} title={l.title} description={l.description} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES }}>
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} image={image} />
+<BaseLayout lang={lang} title={l.title} description={l.description} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES, crop: HEAD_CROP }}>
+  <PageHead lang={lang} titre={l.h1} texte={l.lead} image={image} />
 
   <Section surface="lecture" id={fr ? "methode" : "method"}>
     <h2 class="t-titre-2">{l.method}</h2>

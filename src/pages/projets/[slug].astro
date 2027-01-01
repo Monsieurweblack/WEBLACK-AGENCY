@@ -5,7 +5,7 @@ import { useTranslations, localizedPath, type TranslationMap } from "../../i18n/
 import { getEntriesByLang } from "../../lib/content";
 import { resolveContentId } from "../../lib/content-graph";
 import { projectPhoto } from "../../lib/projects";
-import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { HEAD_CROP, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 
 /**
  * FR and EN slugs of the same project can differ (NTA, ZÉ DÉFILÉ): the
@@ -36,7 +36,7 @@ const photo = projectPhoto(work);
   image={photo.url}
   imageAlt={photo.alt}
   translations={translations}
-  lcpImage={{ src: photo.url, width: photo.width ?? 1440, sizes: HEAD_IMAGE_SIZES }}
+  lcpImage={{ src: photo.url, width: photo.width ?? 1440, sizes: HEAD_IMAGE_SIZES, crop: HEAD_CROP }}
 >
   <WorkDetail lang={lang} work={work} />
 </BaseLayout>

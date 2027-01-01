@@ -13,6 +13,7 @@ const MK = "Maison Marie Kaba, Bamako";
 
 const CAPTIONS: Record<string, Caption> = {
   "nta-defile-satin": { fr: `Défilé, ${NTA}, 2024`, en: `Runway show, ${NTA}, 2024` },
+  "nta-defile-indigo": { fr: `Défilé, ${NTA}, 2024`, en: `Runway show, ${NTA}, 2024` },
   "nta-exposition-textiles": { fr: `Exposition de tenues, ${NTA}`, en: `Garment display, ${NTA}` },
   "nta-textiles-cover": { fr: `Étoffes imprimées, ${NTA}`, en: `Printed fabrics, ${NTA}` },
   "nta-prise-de-parole": { fr: `Prise de parole, ${NTA}`, en: `Address, ${NTA}` },

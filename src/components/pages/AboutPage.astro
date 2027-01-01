@@ -17,7 +17,7 @@ import { localizedPath, useTranslations, type Lang, type UiKey } from "../../i18
 import { getEntriesByLang, getTeamMembers } from "../../lib/content";
 import { photoCaption } from "../../lib/photo-captions";
 import { PROJECT_ORDER } from "../../lib/projects";
-import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { HEAD_CROP, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { contactPath, insecable } from "../../lib/offers";
 
 interface Props {
@@ -42,9 +42,8 @@ const l = fr
   ? {
       title: "À propos : opérateur de programmes indépendant",
       description: "WEBLACK, structure indépendante fondée en 2010, conçoit et met en œuvre des programmes pour les industries créatives. Mission, vision, méthode et direction.",
-      eyebrow: "À propos",
-      h1: "Une structure indépendante au service des industries créatives.",
-      lead: "Fondée en 2010, WEBLACK conçoit, coordonne et met en œuvre des programmes de développement pour la mode, le design et l’artisanat.",
+      h1: "Indépendants depuis 2010.",
+      lead: "WEBLACK conçoit, coordonne et met en œuvre des programmes de développement pour la mode, le design et l’artisanat.",
       who: "Qui nous sommes.",
       whoText: [
         "WEBLACK est une entreprise de services professionnels. Des institutions nous confient la conception et la conduite de programmes destinés aux entreprises créatives.",
@@ -91,9 +90,8 @@ const l = fr
   : {
       title: "About: an independent programme operator",
       description: "WEBLACK, an independent company founded in 2010, designs and implements programmes for the creative industries. Mission, vision, method and leadership.",
-      eyebrow: "About",
-      h1: "An independent company serving the creative industries.",
-      lead: "Founded in 2010, WEBLACK designs, coordinates and implements development programmes for fashion, design and craft.",
+      h1: "Independent since 2010.",
+      lead: "WEBLACK designs, coordinates and implements development programmes for fashion, design and craft.",
       who: "Who we are.",
       whoText: [
         "WEBLACK is a professional services company. Institutions entrust us with designing and running programmes for creative businesses.",
@@ -140,8 +138,8 @@ const l = fr
 const k = (key: string) => insecable(t(key as UiKey));
 ---
 
-<BaseLayout lang={lang} title={l.title} description={l.description} image={stage.src} imageAlt={stage.alt} lcpImage={{ src: stage.src, width: stage.width, sizes: HEAD_IMAGE_SIZES }}>
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} image={stage} />
+<BaseLayout lang={lang} title={l.title} description={l.description} image={stage.src} imageAlt={stage.alt} lcpImage={{ src: stage.src, width: stage.width, sizes: HEAD_IMAGE_SIZES, crop: HEAD_CROP }}>
+  <PageHead lang={lang} titre={l.h1} texte={l.lead} image={stage} />
 
   <Section surface="lecture" id={fr ? "qui-nous-sommes" : "who-we-are"}>
     <div class="duo">

@@ -9,7 +9,7 @@ import PageHead from "../system/PageHead.astro";
 import Section from "../system/Section.astro";
 import StepLine from "../system/StepLine.astro";
 import { localizedPath, type Lang } from "../../i18n/utils";
-import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { HEAD_CROP, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { contactPath, insecable } from "../../lib/offers";
 import { SERVICES, SERVICE_PHOTOS } from "../../lib/services";
 import { OFFER_KEYS, OFFER_SERVICES } from "../../lib/formats";
@@ -25,8 +25,8 @@ const s = SERVICES[lang][index]!;
 const { alt, ...photo } = SERVICE_PHOTOS[index]!;
 const image = { ...photo, alt: alt[lang], legende: photoCaption(photo.src, lang) };
 const l = fr
-  ? { eyebrow: "Expertise", problem: "Le problème.", objective: "L’objectif", scope: "Ce que couvre la mission.", method: "La méthode.", deliverables: "Ce que vous recevez.", value: "Ce que l’institution y gagne.", engagement: "Comment nous travaillons.", offers: "Dans quel format.", others: "Les autres expertises." }
-  : { eyebrow: "Expertise", problem: "The problem.", objective: "The objective", scope: "What the assignment covers.", method: "The method.", deliverables: "What you receive.", value: "What the institution gains.", engagement: "How we work together.", offers: "In which format.", others: "Our other areas of expertise." };
+  ? { problem: "Le problème.", objective: "L’objectif", scope: "Ce que couvre la mission.", method: "La méthode.", deliverables: "Ce que vous recevez.", value: "Ce que l’institution y gagne.", engagement: "Comment nous travaillons.", offers: "Dans quel format.", others: "Les autres expertises." }
+  : { problem: "The problem.", objective: "The objective", scope: "What the assignment covers.", method: "The method.", deliverables: "What you receive.", value: "What the institution gains.", engagement: "How we work together.", offers: "In which format.", others: "Our other areas of expertise." };
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const schema = {
   "@context": "https://schema.org",
@@ -39,9 +39,9 @@ const schema = {
 };
 ---
 
-<BaseLayout lang={lang} title={s.seoTitle} description={s.seoDescription} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES }}>
+<BaseLayout lang={lang} title={s.seoTitle} description={s.seoDescription} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES, crop: HEAD_CROP }}>
   <JsonLd data={schema} />
-  <PageHead lang={lang} surtitre={s.name} titre={s.h1} texte={s.lead} fil={s.name} image={image}>
+  <PageHead lang={lang} titre={s.h1} texte={s.lead} fil={s.name} image={image}>
     <div class="actions-page">
       <Button href={contactPath(lang, { category: "commission", from: "expertises" })} data-cta-division="commission" data-cta-location="hero">{s.cta}</Button>
     </div>

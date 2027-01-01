@@ -49,7 +49,6 @@ const l = fr
   ? {
       title: "Contact : partenariat, programme, expertise",
       description: "Partenariat institutionnel, commande de programme, candidature d’expert ou presse : écrivez à WEBLACK par formulaire, e-mail ou téléphone.",
-      eyebrow: "Contact",
       h1: "Parlons de votre priorité.",
       lead: "Quelques lignes suffisent pour commencer. Choisissez la nature de votre demande : elle détermine les informations utiles.",
       talents: "Vous êtes une entreprise créative ou un talent ? Le registre privé a son propre formulaire.",
@@ -63,7 +62,6 @@ const l = fr
   : {
       title: "Contact: partnership, programme, expertise",
       description: "Institutional partnership, programme commission, expert application or press: write to WEBLACK through a form, by email or by phone.",
-      eyebrow: "Contact",
       h1: "Tell us your priority.",
       lead: "A few lines are enough to begin. Choose the nature of your enquiry: it determines what we need to know.",
       talents: "Are you a creative business or a talent? The private register has its own form.",
@@ -77,7 +75,7 @@ const l = fr
 ---
 
 <BaseLayout lang={lang} title={l.title} description={l.description} footerLetter={false}>
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead}>
+  <PageHead lang={lang} titre={l.h1} texte={l.lead}>
     <div slot="cote" class="direct carte" id="direct">
       <h2 class="t-surtitre">{l.direct}</h2>
       <dl class="coordonnees">

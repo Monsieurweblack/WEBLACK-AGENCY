@@ -12,7 +12,7 @@ import { contactPath, insecable } from "../../lib/offers";
 import { NEXT_STEPS, PROGRAMME } from "../../lib/programme";
 import { PROGRAMME_PHOTO } from "../../lib/photos";
 import { photoCaption } from "../../lib/photo-captions";
-import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { HEAD_CROP, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 
 interface Props {
   lang: Lang;
@@ -29,7 +29,7 @@ const l = fr
   : { markers: [{ value: "15 businesses", label: "Designers, emerging brands, artisans and workshops" }, { value: "6 months", label: "From diagnosis to the report given to the institution" }, { value: "4 phases", label: "Diagnosis, structuring, offer and market, connections" }], objectives: "Objectives.", who: "Who it is for.", selection: "Selection.", structure: "Six months, four phases.", delivery: "How support is delivered.", outputs: "Expected outputs.", monitoring: "Monitoring and evaluation.", monitoringText: "Results will be presented with their limitations.", partnership: "The partnership model.", readiness: "Where the model stands.", next: "The next step.", cta: "Explore this programme with us." };
 ---
 
-<BaseLayout lang={lang} title={p.seoTitle} description={p.seoDescription} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES }}>
+<BaseLayout lang={lang} title={p.seoTitle} description={p.seoDescription} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES, crop: HEAD_CROP }}>
   <PageHead lang={lang} surtitre={p.status} titre={p.name} texte={p.subtitle} fil={p.name} image={image} reperes={l.markers}>
     <div class="actions-page">
       <Button href={contactPath(lang, { category: "partnership", from: "programmes" })} data-cta-division="partnership" data-cta-location="hero">{t("nav.partnership")}</Button>

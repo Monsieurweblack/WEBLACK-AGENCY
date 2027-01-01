@@ -7,108 +7,85 @@ import DocumentPhoto from "../media/DocumentPhoto.astro";
 import Markers, { type Marker } from "./Markers.astro";
 import type { Lang } from "../../i18n/utils";
 import { insecable } from "../../lib/offers";
-import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
-/** Ouverture de page : la promesse à gauche, l'explication et l'action à droite, puis une grande photographie ou des repères sur toute la largeur. */
+import { HEAD_CROP, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+/**
+ * Ouverture de page : l'image d'abord, d'un bord à l'autre de l'écran, puis une ligne discrète (où l'on
+ * est, ce que l'on voit), une phrase en très grand, une seule phrase d'explication et l'action.
+ */
 interface Props {
   lang: Lang;
-  /** Petite ligne au-dessus du titre : la rubrique ou le lieu. */
+  /** Statut ou lieu et année, au-dessus du titre. Le nom de la rubrique n'y va pas : le fil le dit déjà. */
   surtitre?: string;
   titre: string;
   texte?: string;
   /** Libellé du dernier maillon du fil, si la page n'est pas une rubrique. */
   fil?: string;
   image?: { src: string; alt: string; width: number; height: number; legende?: string; position?: string; document?: { year: string | number; place: string } };
-  /** L'image devient l'affiche du film de la Nuit du Textile Africain. */
-  film?: boolean;
-  /** Sans image : deux à quatre faits établis, composés en grand. Un contenu propre passe par le slot « cote ». */
+  /** L'image devient l'affiche d'un film d'ambiance. */
+  film?: "atelier" | "defile";
+  /** Accueil : ce que fait WEBLACK à la place du fil d'Ariane, et la première phrase du titre en retrait. */
+  accueil?: string;
+  /** Deux à quatre faits établis, composés en grand. Un contenu propre passe par le slot « cote ». */
   reperes?: readonly Marker[];
 }
-const { lang, surtitre, titre, texte, fil, image, reperes, film = false } = Astro.props;
+const { lang, surtitre, titre, texte, fil, image, film, accueil, reperes } = Astro.props;
 const cote = Astro.slots.has("cote");
-// Le titre de la carte qui mène ici : nom de l'expertise ou de l'offre au-dessus de la promesse, sinon le titre lui-même.
-const nomEnSurtitre = surtitre !== undefined && surtitre === fil;
+const coupe = accueil ? titre.indexOf(". ") + 1 : 0;
+const photo = image && { src: image.src, alt: image.alt, width: image.width, height: image.height, sizes: HEAD_IMAGE_SIZES, crop: HEAD_CROP, loading: "eager", fetchpriority: "high" } as const;
 ---
 
-<header class:list={["tete-page", { laterale: cote }]} data-surface="fond">
-  <Breadcrumb lang={lang} title={fil} />
-  <div class="promesse">
-    <div>
-      {surtitre && <p class="t-surtitre" data-vt-titre={nomEnSurtitre ? "" : undefined}>{insecable(surtitre)}</p>}
-      <h1 class="t-titre-1" data-vt-titre={nomEnSurtitre ? undefined : ""}>{insecable(titre)}</h1>
-      {cote && texte && <p class="t-appel t-doux">{insecable(texte)}</p>}
-    </div>
-    {cote ? (
-      <slot name="cote" />
-    ) : (
-      <div class="suite">
-        {texte && <p class="t-appel t-doux">{insecable(texte)}</p>}
-        <slot />
-      </div>
-    )}
-  </div>
+<header class:list={["tete-page", { laterale: cote, imagee: image }]} data-surface="fond">
   {
-    image && (
-      <figure>
-        <div class:list={["cadre", { documentaire: image.document }]} data-vt-image data-scene style={`--position:${image.position ?? "50% 50%"}`}>
-          {image.document ? (
-            <DocumentPhoto {...image.document} src={image.src} alt={image.alt} width={image.width} height={image.height} loading="eager" />
-          ) : film ? (
-            <AmbientFilm lang={lang}><RemoteImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={HEAD_IMAGE_SIZES} loading="eager" fetchpriority="high" /></AmbientFilm>
-          ) : (
-            <RemoteImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={HEAD_IMAGE_SIZES} loading="eager" fetchpriority="high" />
-          )}
-        </div>
-        {image.legende && <figcaption>{image.legende}</figcaption>}
-      </figure>
+    image && photo && (
+      <div class:list={["cadre", { documentaire: image.document }]} data-film-cadre={accueil ? "" : undefined} data-vt-image data-scene style={`--position:${image.position ?? "50% 50%"}`}>
+        {image.document ? (
+          <DocumentPhoto {...image.document} src={image.src} alt={image.alt} width={image.width} height={image.height} loading="eager" />
+        ) : film ? (
+          <AmbientFilm lang={lang} film={film}><RemoteImage {...photo} /></AmbientFilm>
+        ) : (
+          <RemoteImage {...photo} />
+        )}
+      </div>
     )
   }
-  {reperes?.length ? <Markers items={reperes} /> : null}
+  <div class="corps">
+    <div class="ligne">
+      {accueil ? <p>{insecable(accueil)}</p> : <Breadcrumb lang={lang} title={fil} />}
+      {image?.legende && <p class="legende">{image.legende}</p>}
+    </div>
+    <div class="promesse">
+      <div>
+        {surtitre && <p class="t-surtitre">{insecable(surtitre)}</p>}
+        <h1 class="t-monument" data-vt-titre>{coupe ? <><span>{insecable(titre.slice(0, coupe))}</span>{insecable(titre.slice(coupe))}</> : insecable(titre)}</h1>
+        {cote && texte && <p class="t-appel t-doux">{insecable(texte)}</p>}
+      </div>
+      {cote ? (
+        <slot name="cote" />
+      ) : (
+        <div class="suite">
+          {texte && <p class="t-appel t-doux">{insecable(texte)}</p>}
+          <slot />
+        </div>
+      )}
+    </div>
+    {reperes?.length ? <Markers items={reperes} /> : null}
+  </div>
 </header>
 
 <style>
   .tete-page {
-    padding: calc(var(--header-h) + clamp(0.75rem, 1.6vw, 1.5rem)) var(--marge) clamp(3rem, 5vw, 5rem);
+    padding: var(--header-h) 0 clamp(3.5rem, 6vw, 6.5rem);
   }
-  .promesse {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: 1.5rem clamp(2rem, 6vw, 6rem);
-    align-items: end;
-    margin-top: clamp(1.25rem, 3.2vw, 3.25rem);
-  }
-  .laterale .promesse {
-    align-items: center;
-  }
-  h1 {
-    max-width: 15em;
-  }
-  .t-surtitre {
-    margin: 0 0 0.9rem;
-  }
-  .t-appel {
-    max-width: 34rem;
-    margin: 0;
-  }
-  .laterale .t-appel {
-    margin-top: 1.5rem;
-  }
-  .suite > :global(.actions-page) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.5rem;
-    margin-top: 1.75rem;
-  }
-  figure {
-    margin: clamp(2rem, 4vw, 4rem) 0 0;
-  }
+  /* L'image prend l'écran et laisse paraître le début du titre. */
   .cadre {
-    aspect-ratio: 21 / 9;
-    max-height: 66svh;
     width: 100%;
+    height: clamp(20rem, 100svh - var(--header-h) - 19rem, 60rem);
     overflow: clip;
-    border-radius: var(--r-image);
     background: var(--voisin);
+  }
+  /* Vignette documentaire : trop petite pour tenir l'écran. */
+  .cadre.documentaire {
+    height: clamp(15rem, 38svh, 24rem);
   }
   .cadre :global(figure),
   .cadre :global(picture) {
@@ -117,26 +94,106 @@ const nomEnSurtitre = surtitre !== undefined && surtitre === fil;
     margin: 0;
   }
   .cadre :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     object-position: var(--position);
   }
-  figcaption {
-    padding-top: 0.75rem;
+  .corps {
+    padding-inline: var(--marge);
+  }
+  .ligne {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 2rem;
+    min-height: 2.75rem;
+    padding-top: clamp(0.5rem, 1vw, 1rem);
     color: var(--text-soft);
     font-size: var(--t-legende);
     line-height: 1.5;
   }
-  .tete-page > :global(.reperes) {
+  .ligne p {
+    margin: 0;
+  }
+  .promesse {
+    display: grid;
+    gap: clamp(1.5rem, 2.6vw, 2.5rem);
+    margin-top: clamp(1.5rem, 2.4vw, 2.5rem);
+  }
+  .laterale .promesse {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: center;
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  }
+  h1 {
+    max-width: 17em;
+    font-size: clamp(2.75rem, 6.4vw, 6.75rem);
+  }
+  h1 span {
+    color: var(--text-soft);
+  }
+  .t-surtitre {
+    margin: 0 0 0.9rem;
+  }
+  .t-appel {
+    max-width: 38rem;
+    margin: 0;
+  }
+  .laterale .t-appel {
+    margin-top: 1.5rem;
+  }
+  .suite {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.75rem clamp(2rem, 6vw, 6rem);
+  }
+  .suite > :global(.actions-page) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+  }
+  .corps > :global(.reperes) {
     margin-top: clamp(2.25rem, 4.5vw, 4.5rem);
   }
   @media (max-width: 860px) {
-    .promesse {
+    .cadre {
+      height: clamp(16rem, 47svh, 32rem);
+    }
+    .laterale .promesse {
       grid-template-columns: minmax(0, 1fr);
     }
-    .cadre {
-      aspect-ratio: 3 / 2;
+    /* La légende reste, après la promesse : le titre suit l'image sans attendre. */
+    .imagee .corps {
+      display: flex;
+      flex-direction: column;
     }
-    .cadre.documentaire {
-      aspect-ratio: 4 / 3;
+    .imagee .ligne {
+      display: contents;
+    }
+    .imagee .ligne > :first-child {
+      margin-top: 0.75rem;
+      color: var(--text-soft);
+      font-size: var(--t-legende);
+    }
+    .imagee .promesse {
+      margin-top: 0.75rem;
+    }
+    .imagee .ligne > .legende {
+      order: 1;
+      margin-top: 2rem;
+      color: var(--text-soft);
+      font-size: var(--t-legende);
+    }
+    .corps > :global(.reperes) {
+      order: 2;
+    }
+    h1 {
+      font-size: clamp(2.25rem, 11vw, 4rem);
     }
   }
 </style>

@@ -16,7 +16,7 @@ import { localizedPath, type Lang } from "../../i18n/utils";
 import { getEntriesByLang, sortByDateDesc } from "../../lib/content";
 import { insecable } from "../../lib/offers";
 import { RESULT_LEVELS } from "../../lib/programme";
-import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { HEAD_CROP, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { photoCaption } from "../../lib/photo-captions";
 
 interface Props {
@@ -36,7 +36,6 @@ const l = fr
   ? {
       title: "Impact et analyses : mesurer les programmes",
       description: "Suivi, évaluation et indicateurs : comment WEBLACK mesure un programme pour les industries créatives, sans confondre réalisations, effets et impact.",
-      eyebrow: "Impact & analyses",
       h1: "Dire ce qui a changé, et comment on le sait.",
       lead: "Un programme se juge à ce qu’il laisse aux entreprises. Nous distinguons ce qui a été fait, ce qui a changé et ce qui dure.",
       levels: "Trois niveaux de résultat.",
@@ -71,7 +70,6 @@ const l = fr
   : {
       title: "Impact & Insights: measuring programmes",
       description: "Monitoring, evaluation and indicators: how WEBLACK measures programmes for the creative industries while keeping outputs, outcomes and impact distinct.",
-      eyebrow: "Impact & Insights",
       h1: "Saying what changed, and how we know.",
       lead: "A programme is judged by what it leaves with businesses. We separate what was done, what changed and what lasts.",
       levels: "Three levels of result.",
@@ -105,8 +103,8 @@ const l = fr
     };
 ---
 
-<BaseLayout lang={lang} title={l.title} description={l.description} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES }}>
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} image={image} />
+<BaseLayout lang={lang} title={l.title} description={l.description} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES, crop: HEAD_CROP }}>
+  <PageHead lang={lang} titre={l.h1} texte={l.lead} image={image} />
 
   <Section surface="lecture" id={fr ? "resultats" : "results"}>
     <h2 class="t-titre-2">{l.levels}</h2>
