@@ -17,8 +17,8 @@ const LIMITED_USE = /Limited Use/;
 export const REQUIRED_PAGES = [
   // Accueil : présentation explicite de l'application (exigence Google Auth Platform), liens vers sa page,
   // le parcours de candidature et la politique.
-  { path: "/", lang: "fr", minText: 1500, privacyLink: PRIVACY_FR, links: ["/candidater/protection-des-donnees", "/candidater"], mentions: ["WEBLACK TALENTS", "La plateforme de candidature", "Google Drive"] },
-  { path: "/en/", lang: "en", minText: 1500, privacyLink: PRIVACY_EN, links: ["/en/apply/data-protection", "/en/apply"], mentions: ["WEBLACK TALENTS", "application platform", "Google Drive"] },
+  { path: "/", lang: "fr", minText: 1500, privacyLink: PRIVACY_FR, links: ["/candidater/protection-des-donnees", "/candidater"], mentions: ["WEBLACK TALENTS", "formulaire en ligne", "Google Drive"] },
+  { path: "/en/", lang: "en", minText: 1500, privacyLink: PRIVACY_EN, links: ["/en/apply/data-protection", "/en/apply"], mentions: ["WEBLACK TALENTS", "online application form", "Google Drive"] },
   { path: "/candidater/protection-des-donnees/", lang: "fr", minText: 3000, privacyLink: PRIVACY_FR, limitedUse: true, mentions: ["Google Drive", "drive.file", "18 ans"] },
   { path: "/en/apply/data-protection/", lang: "en", minText: 3000, privacyLink: PRIVACY_EN, limitedUse: true, mentions: ["Google Drive", "drive.file", "18"] },
   { path: "/politique-de-confidentialite/", lang: "fr", minText: 8000, limitedUse: true, links: ["/en/privacy-policy"], ids: ["donnees-google"], mentions: ["Google Drive", "Resend", "Cloudflare", "Durées de conservation", "CNIL", "drive.file", "Conservation et suppression"] },

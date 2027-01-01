@@ -18,34 +18,25 @@ const fr = lang === "fr";
 ---
 
   <div class="encart">
-    <h3 class="t-titre-5">{fr ? "La plateforme de candidature" : "The application platform"}</h3>
-    <div>
-      <p class="t-texte">
-        {
-          fr
-            ? "WEBLACK TALENTS permet aux mannequins, modèles et profils créatifs de 18 ans et plus de déposer leur candidature en ligne, sans créer de compte. Seule l’équipe WEBLACK habilitée examine les dossiers. Une copie d’archive est rangée dans le Google Drive de WEBLACK ; les dossiers ne sont jamais publics."
-            : "WEBLACK TALENTS lets models and creative profiles aged 18 and over apply online, without creating an account. Only authorised WEBLACK staff review applications. An archive copy is filed in WEBLACK’s Google Drive; applications are never public."
-        }
-      </p>
-      <p class="liens">
-        <TextLink href={localizedPath(lang, "/candidater")}>{fr ? "Déposer une candidature" : "Apply"}</TextLink>
-        <TextLink href={localizedPath(lang, "/candidater/donnees")}>{fr ? "Fonctionnement de la plateforme" : "How the platform works"}</TextLink>
-        <TextLink href={localizedPath(lang, "/politique-de-confidentialite")}>{fr ? "Politique de confidentialité" : "Privacy policy"}</TextLink>
-      </p>
-    </div>
+    <p class="t-doux">
+      {
+        fr
+          ? "Les candidatures passent par WEBLACK TALENTS, notre formulaire en ligne réservé aux personnes de 18 ans et plus, sans création de compte. Seule l’équipe WEBLACK habilitée examine les dossiers. Une copie d’archive est rangée dans le Google Drive de WEBLACK ; les dossiers ne sont jamais publics."
+          : "Applications go through WEBLACK TALENTS, our online application form for people aged 18 and over, with no account to create. Only authorised WEBLACK staff review applications. An archive copy is filed in WEBLACK’s Google Drive; applications are never public."
+      }
+    </p>
+    <p class="liens">
+      <TextLink href={localizedPath(lang, "/candidater")}>{fr ? "Déposer une candidature" : "Apply"}</TextLink>
+      <TextLink href={localizedPath(lang, "/candidater/donnees")}>{fr ? "Fonctionnement et données" : "How it works and your data"}</TextLink>
+      <TextLink href={localizedPath(lang, "/politique-de-confidentialite")}>{fr ? "Politique de confidentialité" : "Privacy policy"}</TextLink>
+    </p>
   </div>
 
 <style>
   .encart {
-    display: grid;
-    margin-top: 4rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--rule);
-    grid-template-columns: 5fr 7fr;
-    gap: 2rem 3rem;
-  }
-  h3 {
-    max-width: 12em;
+    max-width: 36rem;
+    margin-top: 1.25rem;
+    font-size: var(--t-cartel);
   }
   p {
     margin: 0;
@@ -53,12 +44,6 @@ const fr = lang === "fr";
   .liens {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 2rem;
-    margin-top: 0.8rem;
-  }
-  @media (max-width: 820px) {
-    .encart {
-      grid-template-columns: 1fr;
-    }
+    gap: 0 1.5rem;
   }
 </style>

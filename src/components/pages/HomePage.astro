@@ -1,33 +1,26 @@
 ---
 /**
- * Accueil, dans l'ordre : promesse et modèle, difficultés des entreprises
- * créatives, mission, expertises, méthode, secteurs, programme proposé,
- * modèle de partenariat, références, Journal, appel final.
+ * Accueil : une seule décision à préparer, celle d'une institution. Ordre :
+ * promesse, publics, appels, repères vérifiables, difficultés, expertises,
+ * programme pilote, méthode (renvoi), raisons, références, puis les deux
+ * portes secondaires. Aucun bloc ne répète la mission.
  *
- * Le sas d'entrée (Gate) s'ouvre par-dessus et garde ses propres couleurs
- * (styles/sas.css). La présentation de WEBLACK TALENTS reste obligatoire ici :
- * voir TalentsAppNotice.
+ * La présentation de WEBLACK TALENTS reste obligatoire ici : voir TalentsAppNotice.
  */
-import "../../styles/sas.css";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Gate from "../sections/Gate.astro";
 import TalentsAppNotice from "../sections/TalentsAppNotice.astro";
 import LivePriority from "../sections/LivePriority.astro";
 import ServiceCards from "../sections/ServiceCards.astro";
 import ProgrammeCard from "../sections/ProgrammeCard.astro";
-import PartnershipModel from "../sections/PartnershipModel.astro";
 import References from "../sections/References.astro";
 import CtaContact from "../sections/CtaContact.astro";
-import CardJournal from "../cards/CardJournal.astro";
 import RemoteImage from "../media/RemoteImage.astro";
 import Section from "../system/Section.astro";
-import StepLine from "../system/StepLine.astro";
 import TextLink from "../system/TextLink.astro";
 import Button from "../system/Button.astro";
 import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
-import { getEntriesByLang, getLiveEntries, primaryLive, sortByDateDesc } from "../../lib/content";
+import { getLiveEntries, primaryLive } from "../../lib/content";
 import { contactPath, insecable } from "../../lib/offers";
-import { CYCLE } from "../../lib/programme";
 
 interface Props {
   lang: Lang;
@@ -36,112 +29,116 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const fr = lang === "fr";
 const path = (key: string) => localizedPath(lang, key);
-const [journal, lives] = await Promise.all([getEntriesByLang("journal", lang), getLiveEntries(lang)]);
-const articles = sortByDateDesc(journal).slice(0, 3);
+const lives = await getLiveEntries(lang);
 const hero = { src: "/photos/nta-defile-satin.jpg", width: 1560, height: 1040, sizes: "(max-width: 900px) 100vw, 62vw" };
 
 const l = fr
   ? {
       eyebrow: "Opérateur de programmes pour les industries créatives",
-      h1: "Renforcer l’avenir des industries créatives.",
-      lead: "WEBLACK conçoit et déploie des programmes de développement qui renforcent les entreprises créatives, développent les compétences professionnelles et relient les talents aux opportunités économiques.",
-      approach: "Découvrir notre approche",
+      h1: "Le savoir-faire est là. L’entreprise reste à consolider.",
+      lead: "WEBLACK conçoit et déploie, pour les institutions, des programmes qui renforcent les entreprises de mode, de design et d’artisanat, développent les compétences professionnelles et relient les talents aux opportunités économiques.",
+      audience: "Pour les fondations, institutions culturelles, agences de coopération, organisations internationales et acteurs publics. Depuis la France, avec l’Afrique de l’Ouest francophone comme première zone d’intervention.",
+      pilot: "Découvrir le programme pilote",
       heroAlt: "Mannequins en tenues de satin orange et de franges dorées sur le podium de la Nuit du Textile Africain, à Bamako.",
       heroCaption: "Nuit du Textile Africain, Bamako",
-      model: [
-        ["Pour", "les fondations, les institutions culturelles, les agences de coopération et les acteurs publics"],
-        ["Au bénéfice", "des créateurs, des marques émergentes, des artisans et des PME créatives"],
-        ["À partir de", "la France, avec l’Afrique de l’Ouest francophone comme première zone d’intervention"],
+      proof: [
+        ["2010", "Année de fondation de WEBLACK par Deo-Gratias Kpodo."],
+        ["Paris et Bamako", "Deux missions documentées, auprès d’événements de mode et de textile."],
+        ["Trois secteurs", "La mode, le design et l’artisanat."],
+        ["Un programme modèle", "Prêt à être adapté avec une institution partenaire."],
       ],
-      challenges: "Le savoir-faire est là. L’entreprise reste à consolider.",
-      challengesLead: "La mode, le design et l’artisanat rassemblent des professionnels accomplis dont l’activité demeure fragile. Quatre difficultés reviennent.",
+      challenges: "Quatre difficultés reviennent.",
+      challengesLead: "La mode, le design et l’artisanat rassemblent des professionnels accomplis dont l’activité demeure fragile.",
       challengeItems: [
         { title: "Des entreprises peu structurées", body: "Coûts, prix, trésorerie et organisation reposent souvent sur une seule personne, sans outil adapté." },
         { title: "Des compétences à compléter", body: "La maîtrise du métier s’acquiert ; la gestion, la production en série et la vente s’apprennent rarement au même endroit." },
         { title: "Des marchés difficiles d’accès", body: "Les acheteurs attendent des volumes, des délais et des documents que peu d’ateliers peuvent présenter." },
         { title: "Des soutiens dispersés", body: "Une formation, un événement ou une aide ponctuelle produisent peu d’effet sans parcours ni suivi." },
       ],
-      mission: "Notre mission",
-      missionText: "WEBLACK conçoit et déploie des programmes destinés à renforcer les entreprises créatives, développer les compétences professionnelles et connecter les talents aux opportunités économiques.",
-      missionLink: "Qui nous sommes",
       services: "Quatre expertises, un même programme.",
       servicesText: "Une institution peut nous confier l’ensemble d’un programme ou l’une de ses composantes.",
-      method: "De la priorité à l’évaluation.",
-      methodText: "Chaque programme suit le même déroulé. Le point de départ est mesuré avant toute activité, pour que le changement puisse être établi à la fin.",
-      methodLink: "Programmes : notre méthode",
-      sectors: "Trois secteurs, une même économie.",
-      sectorItems: [
-        { title: "Mode", body: "Créateurs indépendants, marques émergentes, ateliers de confection et professionnels de la filière." },
-        { title: "Design", body: "Designers produit, textile et mobilier, studios et éditeurs de petites séries." },
-        { title: "Artisanat", body: "Artisans, tisserands, ateliers et entrepreneurs qui font vivre un savoir-faire." },
+      method: "Une méthode, six étapes.",
+      methodText: "Diagnostiquer, concevoir, sélectionner, accompagner, relier, évaluer. Le point de départ est mesuré avant toute activité, pour que le changement puisse être établi à la fin.",
+      methodLink: "Lire la méthode",
+      why: "Pourquoi WEBLACK.",
+      whyItems: [
+        { title: "Un regard de secteur", body: "Nous partons des collections, des matières, des séries courtes et du rythme d’un atelier." },
+        { title: "Un fondateur engagé", body: "Deo-Gratias Kpodo est entrepreneur et stratège en communication. Son parcours relie maisons de mode, événements et acteurs culturels, en Europe et en Afrique." },
+        { title: "Des experts par mission", body: "Chaque intervenant est choisi pour sa pratique et contractualisé pour un rôle défini." },
+        { title: "Des relais sur place", body: "Les partenaires locaux sont identifiés avec l’institution, dans le pays retenu." },
+        { title: "Une responsabilité d’exécution", body: "WEBLACK répond du calendrier, du budget confié, du suivi et de l’évaluation." },
       ],
-      sectorsNote: "Deux dimensions traversent ces secteurs : l’entrepreneuriat créatif et le développement commercial.",
-      partnership: "Un modèle de partenariat lisible.",
-      partnershipText: "Les institutions commandent et financent. Les entreprises créatives bénéficient. WEBLACK répond de l’exécution devant les premières et de la qualité de l’accompagnement auprès des secondes.",
-      references: "Des missions menées, un rôle précis.",
-      referencesText: "Ces missions de conseil et de communication précèdent notre modèle d’opérateur. Elles documentent une connaissance du secteur, non des programmes de développement.",
+      whyLink: "Qui nous sommes",
+      references: "Une expérience fondatrice.",
+      referencesText: "Deux missions de conseil et de communication, antérieures à notre activité d’opérateur. Elles témoignent d’une connaissance du secteur.",
       referencesLink: "Toutes les références",
-      journal: "Analyses et enseignements.",
-      journalLink: "Lire le Journal",
-      register: "Créateurs, artisans et professionnels",
+      doors: "Entreprises, talents, experts",
+      talents: "Entreprises et talents",
+      talentsText: "WEBLACK tient un registre privé de professionnels de la création. Les appels à candidatures de nos programmes seront publiés sur ce site. Une inscription n’ouvre pas d’opportunité immédiate.",
+      talentsLink: "Découvrir le registre",
+      experts: "Experts",
+      expertsText: "Vous exercez dans la mode, le design, l’artisanat, la gestion ou l’évaluation, et souhaitez intervenir dans un programme.",
+      expertsLink: "Proposer son expertise",
     }
   : {
-      eyebrow: "Creative Industry Programme Operator",
-      h1: "Strengthening the Future of Creative Industries.",
-      lead: "WEBLACK designs and delivers development programmes that strengthen creative businesses, develop professional capabilities and connect creative talent to economic opportunities.",
-      approach: "Explore our approach",
+      eyebrow: "Programme operator for the creative industries",
+      h1: "The craft is there. The business still needs strengthening.",
+      lead: "WEBLACK designs and delivers, for institutions, programmes that strengthen fashion, design and craft businesses, develop professional skills and connect talent to economic opportunities.",
+      audience: "For foundations, cultural institutions, development agencies, international organisations and public bodies. Based in France, with francophone West Africa as our first region of intervention.",
+      pilot: "Explore the pilot programme",
       heroAlt: "Models in orange satin and golden fringe on the Nuit du Textile Africain runway in Bamako.",
       heroCaption: "Nuit du Textile Africain, Bamako",
-      model: [
-        ["For", "foundations, cultural institutions, development agencies and public bodies"],
-        ["To the benefit of", "designers, emerging brands, artisans and creative SMEs"],
-        ["From", "France, with Francophone West Africa as our first region of intervention"],
+      proof: [
+        ["2010", "The year Deo-Gratias Kpodo founded WEBLACK."],
+        ["Paris and Bamako", "Two documented assignments, for fashion and textile events."],
+        ["Three sectors", "Fashion, design and craft."],
+        ["A programme model", "Ready to be adapted with a partner institution."],
       ],
-      challenges: "The craft is there. The business still needs strengthening.",
-      challengesLead: "Fashion, design and craft are full of accomplished professionals whose businesses remain fragile. Four difficulties recur.",
+      challenges: "Four difficulties recur.",
+      challengesLead: "Fashion, design and craft are full of accomplished professionals whose businesses remain fragile.",
       challengeItems: [
         { title: "Businesses with little structure", body: "Costing, pricing, cash flow and organisation often rest on one person, without suitable tools." },
-        { title: "Skills left incomplete", body: "Trade skills are acquired over time. Management, serial production and selling are rarely taught in the same place." },
-        { title: "Markets that are hard to enter", body: "Buyers expect volumes, lead times and paperwork that few workshops are able to offer." },
+        { title: "Skills left incomplete", body: "Trade skills are acquired over time. Management, batch production and selling are rarely taught in the same place." },
+        { title: "Markets that are hard to enter", body: "Buyers expect volumes, lead times and documentation that few workshops are able to offer." },
         { title: "Support that is scattered", body: "A single course, event or grant achieves little without a pathway and follow-up." },
       ],
-      mission: "Our mission",
-      missionText: "WEBLACK designs and delivers programmes that strengthen creative businesses, develop professional capabilities and connect creative talent to economic opportunities.",
-      missionLink: "Who we are",
       services: "Four areas of expertise, one programme.",
       servicesText: "An institution can entrust us with an entire programme, or with one of its components.",
-      method: "From priority to evaluation.",
-      methodText: "Every programme follows the same sequence. The baseline is measured before any activity begins, so that change can be established at the end.",
-      methodLink: "Programmes: our method",
-      sectors: "Three sectors, one economy.",
-      sectorItems: [
-        { title: "Fashion", body: "Independent designers, emerging brands, garment workshops and industry professionals." },
-        { title: "Design", body: "Product, textile and furniture designers, studios and small-series publishers." },
-        { title: "Craft", body: "Artisans, weavers, workshops and entrepreneurs who keep a skill alive." },
+      method: "One method, six stages.",
+      methodText: "Diagnose, design, select, support, connect, evaluate. The baseline is measured before any activity begins, so that change can be established at the end.",
+      methodLink: "Read the method",
+      why: "Why WEBLACK.",
+      whyItems: [
+        { title: "Knowledge of the sector", body: "We start from collections, materials, short runs and the rhythm of a workshop." },
+        { title: "A committed founder", body: "Deo-Gratias Kpodo is an entrepreneur and communications strategist. A career that links fashion houses, events and cultural organisations in Europe and Africa." },
+        { title: "Experts engaged by assignment", body: "Each contributor is chosen for their practice and contracted for a defined role." },
+        { title: "Partners on the ground", body: "Local partners are identified with the institution, in the country selected." },
+        { title: "Accountability for delivery", body: "WEBLACK answers for the schedule, the budget entrusted to it, monitoring and evaluation." },
       ],
-      sectorsNote: "Two dimensions run through all three: creative entrepreneurship and business development.",
-      partnership: "A partnership model that is easy to read.",
-      partnershipText: "Institutions commission and fund. Creative businesses benefit. WEBLACK answers to the former for delivery and to the latter for the quality of support.",
-      references: "Assignments completed, a precise role.",
-      referencesText: "These advisory and communications assignments predate our operator model. They document knowledge of the sector, not development programmes.",
+      whyLink: "Who we are",
+      references: "The experience we build on.",
+      referencesText: "Two advisory and communications assignments that predate our work as an operator. They show our knowledge of the sector.",
       referencesLink: "All references",
-      journal: "Analysis and insight.",
-      journalLink: "Read the Journal",
-      register: "Designers, artisans and professionals",
+      doors: "Businesses, talent, experts",
+      talents: "Businesses and talent",
+      talentsText: "WEBLACK keeps a private register of creative professionals. Calls for applications to our programmes will be published on this site. Joining the register does not open an immediate opportunity.",
+      talentsLink: "About the register",
+      experts: "Experts",
+      expertsText: "You work in fashion, design, craft, management or evaluation, and would like to contribute to a programme.",
+      expertsLink: "Offer your expertise",
     };
 ---
 
 <BaseLayout lang={lang} description={t("seo.default.description")} lcpImage={hero}>
-  <Gate lang={lang} />
-
   <section class="hero" data-surface="fond">
     <div class="promesse">
       <p class="t-surtitre">{l.eyebrow}</p>
-      <h1 class="t-titre-1">{insecable(l.h1)}</h1>
+      <h1 class="t-titre-2">{insecable(l.h1)}</h1>
       <p class="t-appel">{insecable(l.lead)}</p>
+      <p class="t-doux publics">{insecable(l.audience)}</p>
       <div class="actions">
         <Button href={contactPath(lang, { category: "partnership", from: "home" })} data-cta-division="partnership" data-cta-location="hero">{t("nav.partnership")}</Button>
-        <Button href={path("/expertises")} variant="contour">{l.approach}</Button>
+        <Button href={path("/programmes/creative-enterprise-programme")} variant="contour">{l.pilot}</Button>
       </div>
     </div>
     <figure>
@@ -150,7 +147,7 @@ const l = fr
     </figure>
     <dl class="modele">
       {
-        l.model.map(([term, text]) => (
+        l.proof.map(([term, text]) => (
           <div>
             <dt>{term}</dt>
             <dd>{insecable(text!)}</dd>
@@ -179,12 +176,6 @@ const l = fr
     </div>
   </Section>
 
-  <Section surface="bandeau" id="mission">
-    <h2 class="t-surtitre">{l.mission}</h2>
-    <p class="declaration">{insecable(l.missionText)}</p>
-    <TextLink href={path("/a-propos")}>{l.missionLink}</TextLink>
-  </Section>
-
   {/* Loin de l'écran, ces blocs ne coûtent ni style ni mise en page (voir .defer-render). */}
   <div class="defer-render">
   <Section surface="fond" id="expertises">
@@ -195,50 +186,42 @@ const l = fr
     <ServiceCards lang={lang} />
   </Section>
 
+  <Section surface="voisin" id="programme">
+    <ProgrammeCard lang={lang} />
+  </Section>
+
   <Section surface="lecture" id={fr ? "methode" : "method"}>
     <div class="tete">
       <h2 class="t-titre-2">{insecable(l.method)}</h2>
-      <p class="t-appel t-doux">{insecable(l.methodText)}</p>
+      <div>
+        <p class="t-appel t-doux">{insecable(l.methodText)}</p>
+        <p class="suite"><TextLink href={`${path("/programmes")}#${fr ? "methode" : "method"}`}>{l.methodLink}</TextLink></p>
+      </div>
     </div>
-    <StepLine items={CYCLE[lang]} />
-    <p class="suite"><TextLink href={path("/programmes")}>{l.methodLink}</TextLink></p>
   </Section>
+  </div>
 
-  <Section surface="voisin" id={fr ? "secteurs" : "sectors"} data-after-lcp>
-    <div class="secteurs">
+  <div class="defer-render">
+  <Section surface="fond" id={fr ? "pourquoi" : "why"} data-after-lcp>
+    <div class="raisons">
       <figure>
         <RemoteImage src="/photos/nta-textiles-cover.jpg" alt={fr ? "Étoffes imprimées pliées et empilées." : "Folded and stacked printed fabrics."} width={1600} height={1067} sizes="(max-width: 900px) 100vw, 42vw" />
       </figure>
       <div>
-        <h2 class="t-titre-2">{insecable(l.sectors)}</h2>
+        <h2 class="t-titre-2">{insecable(l.why)}</h2>
         <dl>
           {
-            l.sectorItems.map((item) => (
+            l.whyItems.map((item) => (
               <div>
-                <dt class="t-titre-3">{item.title}</dt>
+                <dt class="t-titre-5">{item.title}</dt>
                 <dd class="t-doux">{insecable(item.body)}</dd>
               </div>
             ))
           }
         </dl>
-        <p>{insecable(l.sectorsNote)}</p>
+        <TextLink href={path("/a-propos")}>{l.whyLink}</TextLink>
       </div>
     </div>
-  </Section>
-
-  <Section surface="fond" id="programme">
-    <ProgrammeCard lang={lang} />
-  </Section>
-
-  </div>
-
-  <div class="defer-render">
-  <Section surface="lecture" id={fr ? "partenariat" : "partnership"}>
-    <div class="tete">
-      <h2 class="t-titre-2">{insecable(l.partnership)}</h2>
-      <p class="t-appel t-doux">{insecable(l.partnershipText)}</p>
-    </div>
-    <PartnershipModel lang={lang} />
   </Section>
 
   <Section surface="voisin" id="references" data-after-lcp>
@@ -252,22 +235,26 @@ const l = fr
 
   {/* Masqué tant qu'aucun direct n'est confirmé par YouTube (live-experience.ts). */}
   <LivePriority lang={lang} live={primaryLive(lives, new Date())} />
-
-  <Section surface="fond" id="journal" data-after-lcp>
-    <div class="ligne">
-      <h2 class="t-titre-2">{l.journal}</h2>
-      <TextLink href={path("/journal")}>{l.journalLink}</TextLink>
-    </div>
-    <div class="articles">{articles.map((article, index) => <CardJournal lang={lang} article={article} index={index} />)}</div>
-    <div class="registre">
-      <h2 class="t-titre-3">{l.register}</h2>
-      <TalentsAppNotice lang={lang} />
-    </div>
-  </Section>
-
   </div>
 
-  <CtaContact lang={lang} from="home" approach />
+  <CtaContact lang={lang} from="home" />
+
+  <Section surface="fond" id={fr ? "entreprises-talents-experts" : "businesses-talent-experts"}>
+    <h2 class="sr-only">{l.doors}</h2>
+    <div class="portes">
+      <div>
+        <h3 class="t-titre-4">{l.talents}</h3>
+        <p class="t-doux">{insecable(l.talentsText)}</p>
+        <TextLink href={path("/talents")}>{l.talentsLink}</TextLink>
+        <TalentsAppNotice lang={lang} />
+      </div>
+      <div>
+        <h3 class="t-titre-4">{l.experts}</h3>
+        <p class="t-doux">{insecable(l.expertsText)}</p>
+        <TextLink href={contactPath(lang, { category: "expert", from: "home" })}>{l.expertsLink}</TextLink>
+      </div>
+    </div>
+  </Section>
 </BaseLayout>
 
 <style>
@@ -301,6 +288,10 @@ const l = fr
     max-width: 37rem;
     margin: 1.75rem 0 0;
   }
+  .promesse .publics {
+    max-width: 37rem;
+    margin: 1rem 0 0;
+  }
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -316,13 +307,13 @@ const l = fr
     inset: 0;
   }
   .hero > figure :global(picture),
-  .secteurs figure :global(:is(figure, picture)) {
+  .raisons figure :global(:is(figure, picture)) {
     display: block;
     height: 100%;
     margin: 0;
   }
   .hero > figure :global(img),
-  .secteurs figure :global(img) {
+  .raisons figure :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -341,8 +332,8 @@ const l = fr
   .modele {
     display: grid;
     grid-column: 1 / -1;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem clamp(2rem, 5vw, 5rem);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem clamp(1.5rem, 3vw, 3rem);
     padding: 1.75rem var(--marge);
     background: var(--voisin);
   }
@@ -371,13 +362,6 @@ const l = fr
   .enjeux p {
     margin-top: 0.6rem;
   }
-  .declaration {
-    max-width: 26em;
-    margin: 1.25rem 0 1.5rem;
-    font: 400 var(--t-titre-3) / 1.35 var(--font-display);
-    letter-spacing: -0.012em;
-    text-wrap: pretty;
-  }
   .tete {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -394,45 +378,35 @@ const l = fr
   .suite {
     margin-top: 2.5rem;
   }
-  .secteurs {
+  .raisons {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 3rem clamp(2rem, 7vw, 7rem);
     align-items: center;
   }
-  .secteurs figure {
+  .raisons figure {
     aspect-ratio: 4 / 5;
     overflow: hidden;
   }
-  .secteurs dl {
+  .raisons dl {
     display: grid;
     gap: 1.75rem;
     margin: 2.5rem 0 2rem;
   }
-  .secteurs dl div {
+  .raisons dl div {
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
     align-items: baseline;
     gap: 0.35rem 2rem;
   }
-  .ligne {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-    margin-bottom: 2.5rem;
-  }
-  .articles {
+  .portes {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem clamp(1.25rem, 2.5vw, 2.5rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem clamp(2rem, 6vw, 6rem);
   }
-  .registre {
-    margin-top: var(--e-lecture);
-  }
-  .registre :global(.encart) {
-    margin-top: 1.5rem;
+  .portes > div > p {
+    max-width: 36rem;
+    margin: 0.6rem 0 0.25rem;
   }
   @media (max-width: 900px) {
     .hero {
@@ -448,17 +422,22 @@ const l = fr
     .modele,
     .duo,
     .tete,
-    .secteurs,
-    .articles {
+    .raisons,
+    .portes {
       grid-template-columns: minmax(0, 1fr);
     }
-    .secteurs figure {
+    .raisons figure {
       aspect-ratio: 3 / 2;
+    }
+  }
+  @media (min-width: 561px) and (max-width: 900px) {
+    .modele {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (max-width: 560px) {
     .enjeux,
-    .secteurs dl div {
+    .raisons dl div {
       grid-template-columns: minmax(0, 1fr);
     }
   }
