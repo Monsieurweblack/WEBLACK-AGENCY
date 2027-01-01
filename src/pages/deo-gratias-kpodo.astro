@@ -7,6 +7,7 @@ import { useTranslations, localizedPath, type TranslationMap } from "../i18n/uti
 import Button from "../components/system/Button.astro";
 import { insecable } from "../lib/offers";
 import { getSiteSettings } from "../lib/content";
+import { founderBio } from "../data/founder-bio";
 
 const lang = "fr" as const;
 const t = useTranslations(lang);
@@ -17,7 +18,7 @@ const translations: TranslationMap = {
 };
 
 const founderName = "Deo-Gratias Kpodo";
-const founderTitle = "Fondateur de WEBLACK, opérateur de programmes pour les industries créatives. Stratégie de communication, direction éditoriale et artistique, développement de projets.";
+const founderTitle = "Entrepreneur et stratège en communication, fondateur de WEBLACK en 2010.";
 const founderPhotoUrl = "/photos/founder-deo-gratias-kpodo.png";
 const homeUrl = new URL("/", Astro.site).toString();
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
@@ -53,16 +54,7 @@ const structuredData = {
       worksFor: {
         "@id": `${homeUrl}#organization`,
       },
-      knowsAbout: [
-        "Direction artistique",
-        "Direction éditoriale",
-        "Stratégie de communication",
-        "Management de talents",
-        "Mode",
-        "Luxe",
-        "Industries créatives",
-        "Intelligence culturelle",
-      ],
+      knowsAbout: ["Stratégie de communication", "Direction éditoriale et artistique", "Mode", "Design", "Artisanat"],
       sameAs: [
         siteSettings?.linkedinUrl || "https://www.linkedin.com/in/deo-gratias-kpodo/",
       ].filter(Boolean),
@@ -74,7 +66,7 @@ const structuredData = {
 <BaseLayout
   lang={lang}
   title={`${founderName}, fondateur`}
-  description="Deo-Gratias Kpodo fonde WEBLACK en 2010 : stratégie de communication, direction éditoriale et artistique, développement de projets pour les industries créatives."
+  description="Deo-Gratias Kpodo, entrepreneur et stratège en communication, fonde WEBLACK en 2010. Parcours entre maisons de mode, événements et acteurs culturels."
   image={founderPhotoUrl}
   imageAlt={founderName}
   translations={translations}
@@ -107,29 +99,21 @@ const structuredData = {
 
     <div class="flex flex-col gap-8">
       <div data-reveal>
-        <h2 class="font-display text-2xl text-(--color-paper) sm:text-3xl">Positionnement</h2>
-        <p class="mt-4 text-(--color-paper)/80">
-          Deo-Gratias Kpodo fonde WEBLACK en 2010 et en assure la direction. Son parcours personnel, entre l’Afrique et l’Europe, l’a conduit auprès de maisons de mode, d’événements et d’acteurs culturels. Il oriente aujourd’hui la structure vers la conception et la conduite de programmes pour la mode, le design et l’artisanat.
-        </p>
+        <h2 class="font-display text-2xl text-(--color-paper) sm:text-3xl">Parcours</h2>
+        {founderBio[lang].paragraphs.map((text) => <p class="mt-4 text-(--color-paper)/80">{insecable(text)}</p>)}
       </div>
 
       <div data-reveal data-reveal-delay="0.1">
         <h2 class="font-display text-xl text-(--color-paper)">Expertise</h2>
         <ul class="mt-4 space-y-2 text-(--color-paper)/80">
-          <li>Direction artistique et éditoriale</li>
           <li>Stratégie de communication</li>
-          <li>Management de talents</li>
-          <li>Production de contenu</li>
-          <li>Intelligence culturelle</li>
-          <li>Événementiel et expériences</li>
+          <li>Direction éditoriale et artistique</li>
         </ul>
       </div>
 
       <div data-reveal data-reveal-delay="0.2">
         <h2 class="font-display text-xl text-(--color-paper)">Secteurs</h2>
-        <p class="mt-3 space-y-1 text-(--color-paper)/80">
-          Mode • Luxe • Industries créatives • Talents • Événements culturels
-        </p>
+        <p class="mt-3 text-(--color-paper)/80">Mode, design, artisanat</p>
       </div>
     </div>
   </section>

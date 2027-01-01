@@ -37,7 +37,8 @@ const translations = {
     "journal.hero.eyebrow": "Le Journal",
     "journal.readingTime": "{n} min de lecture",
     "selectedwork.detail.deliverables": "Livrables",
-    "selectedwork.detail.connections": "Les parties prenantes",
+    "selectedwork.detail.client": "Pour",
+    "selectedwork.detail.shows": "Ce que la mission apporte à notre modèle",
     "nav.showroom": "Showroom",
     "nav.language": "Voir cette page en anglais",
     "nav.breadcrumb": "Fil d’Ariane",
@@ -65,16 +66,6 @@ const translations = {
 
     "home.work.readCase": "Lire l’étude de cas",
 
-    "perspective.step1.name": "Potentiel",
-    "perspective.step1.desc": "Reconnaître une capacité avant qu’elle soit visible.",
-    "perspective.step2.name": "Talent",
-    "perspective.step2.desc": "La développer par la formation et l’accompagnement.",
-    "perspective.step3.name": "Valeur",
-    "perspective.step3.desc": "La structurer dans une entreprise viable.",
-    "perspective.step4.name": "Opportunité",
-    "perspective.step4.desc": "La relier à des marchés et à des partenaires.",
-    "perspective.step5.name": "Impact",
-    "perspective.step5.desc": "Construire une pertinence qui dure.",
 
     "about.founder.eyebrow": "Fondateur",
     "about.founder.name": "Deo-Gratias Kpodo",
@@ -312,12 +303,10 @@ const translations = {
     "talentApplication.success.next.title": "Et maintenant ?",
     "talentApplication.success.next.text": "L’équipe WEBLACK examine chaque dossier reçu. Si votre profil correspond à un projet, elle vous contactera par e-mail ou par téléphone. Conservez votre référence pour toute question.",
 
-    "selectedwork.detail.challenge": "Mission",
+    "selectedwork.detail.challenge": "Le besoin",
     "selectedwork.detail.role": "Rôle de WEBLACK",
     "selectedwork.detail.disciplines": "Disciplines",
-    "selectedwork.detail.response": "Démarche",
-    "selectedwork.detail.results": "Retombées",
-    "selectedwork.detail.related": "Projets liés",
+    "selectedwork.detail.related": "Autre référence",
     "selectedwork.empty": "Aucun projet publié pour le moment.",
 
     "newsletter.popup.eyebrow": "La lettre WEBLACK",
@@ -443,12 +432,6 @@ const translations = {
     "boutique.gallery.open": "Agrandir l’image",
     "boutique.collection.viewCatalogue": "Voir tout le Showroom",
 
-    "responsibility.people.name": "Personnes",
-    "responsibility.people.desc": "Égalité des chances et représentation équitable dans chaque collaboration.",
-    "responsibility.culture.name": "Culture",
-    "responsibility.culture.desc": "Représentation juste des créateurs et respect des savoir-faire.",
-    "responsibility.practice.name": "Pratique",
-    "responsibility.practice.desc": "Des choix de production responsables lorsqu’ils sont applicables.",
 
     "contact.info.email.label": "E-mail",
 
@@ -519,7 +502,8 @@ const translations = {
     "journal.hero.eyebrow": "The Journal",
     "journal.readingTime": "{n} min read",
     "selectedwork.detail.deliverables": "Deliverables",
-    "selectedwork.detail.connections": "The organisations involved",
+    "selectedwork.detail.client": "For",
+    "selectedwork.detail.shows": "What the assignment brings to our model",
     "nav.showroom": "Showroom",
     "nav.language": "View this page in French",
     "nav.breadcrumb": "Breadcrumb",
@@ -547,21 +531,11 @@ const translations = {
 
     "home.work.readCase": "Read the case study",
 
-    "perspective.step1.name": "Potential",
-    "perspective.step1.desc": "Recognise capability before it becomes visible.",
-    "perspective.step2.name": "Talent",
-    "perspective.step2.desc": "Develop it through training and support.",
-    "perspective.step3.name": "Value",
-    "perspective.step3.desc": "Structure it within a viable business.",
-    "perspective.step4.name": "Opportunity",
-    "perspective.step4.desc": "Connect it to markets and partners.",
-    "perspective.step5.name": "Impact",
-    "perspective.step5.desc": "Build relevance that lasts.",
 
     "about.founder.eyebrow": "Founder",
     "about.founder.name": "Deo-Gratias Kpodo",
     "about.founder.role": "Founder",
-    "about.founder.bio.short": "An entrepreneur and communications strategist, Deo-Gratias Kpodo founded WEBLACK in 2010. His work with fashion houses, events and cultural organisations across Europe and Africa informs the way programmes are designed.",
+    "about.founder.bio.short": "An entrepreneur and communications strategist, Deo-Gratias Kpodo founded WEBLACK in 2010. Experience with fashion houses, events and cultural organisations in Europe and Africa informs the way programmes are designed.",
     "about.founder.bio.cta": "Read the biography",
 
     "talent.cta.book": "Propose a collaboration",
@@ -794,12 +768,10 @@ const translations = {
     "talentApplication.success.next.title": "What happens next",
     "talentApplication.success.next.text": "The WEBLACK team reviews every application it receives. If your profile matches a project, the team will contact you by email or phone. Keep your reference for any question.",
 
-    "selectedwork.detail.challenge": "Assignment",
+    "selectedwork.detail.challenge": "The need",
     "selectedwork.detail.role": "WEBLACK’s role",
     "selectedwork.detail.disciplines": "Disciplines",
-    "selectedwork.detail.response": "Approach",
-    "selectedwork.detail.results": "Outcomes",
-    "selectedwork.detail.related": "Related work",
+    "selectedwork.detail.related": "Another reference",
     "selectedwork.empty": "No work published yet.",
 
     "newsletter.popup.eyebrow": "The WEBLACK letter",
@@ -925,12 +897,6 @@ const translations = {
     "boutique.gallery.open": "Enlarge image",
     "boutique.collection.viewCatalogue": "See the whole Showroom",
 
-    "responsibility.people.name": "People",
-    "responsibility.people.desc": "Equal opportunity and fair representation in every collaboration.",
-    "responsibility.culture.name": "Culture",
-    "responsibility.culture.desc": "Fair representation of creators and respect for their craft.",
-    "responsibility.practice.name": "Practice",
-    "responsibility.practice.desc": "Responsible production choices wherever they apply.",
 
     "contact.info.email.label": "Email",
 

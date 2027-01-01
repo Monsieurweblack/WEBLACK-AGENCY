@@ -1,12 +1,16 @@
 ---
-/** À propos : qui nous sommes, mission, vision, philosophie, expertises, fonctionnement, géographie, direction, experts, engagements. */
+/**
+ * À propos : qui nous sommes, mission, regard, fonctionnement, géographie,
+ * direction, experts, engagements. La méthode et la Perspective vivent sur
+ * Programmes. Parcours détaillé, experts nommés, relais locaux, gouvernance,
+ * gestion, conformité : PENDING.about (lib/contact.ts), rien n'est affiché.
+ */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import RemoteImage from "../media/RemoteImage.astro";
 import CtaContact from "../sections/CtaContact.astro";
 import FounderBioModal from "../sections/FounderBioModal.astro";
 import PageHead from "../system/PageHead.astro";
 import Section from "../system/Section.astro";
-import ServiceCards from "../sections/ServiceCards.astro";
 import Button from "../system/Button.astro";
 import TextLink from "../system/TextLink.astro";
 import { localizedPath, useTranslations, type Lang, type UiKey } from "../../i18n/utils";
@@ -22,7 +26,7 @@ const t = useTranslations(lang);
 const fr = lang === "fr";
 const [team, partners] = await Promise.all([getTeamMembers(lang), getEntriesByLang("partners", lang)]);
 const founder = team.find((person) => /kpodo/i.test(person.name));
-const founderName = founder?.name ?? t("about.founder.name");
+const founderName = t("about.founder.name");
 const stage = {
   src: "/photos/founder-ze-defile-stage.jpg",
   width: 1400,
@@ -44,11 +48,11 @@ const l = fr
       ],
       mission: "Mission",
       missionText: "WEBLACK conçoit et déploie des programmes destinés à renforcer les entreprises créatives, développer les compétences professionnelles et connecter les talents aux opportunités économiques.",
-      vision: "Vision",
-      visionText: "Des industries créatives où le savoir-faire fait vivre des entreprises solides, d’abord là où il est abondant et encore peu structuré. Notre regard est africain et afro-descendant ; notre travail est international.",
-      philosophy: "Notre philosophie : WEBLACK Perspective.",
-      philosophyText: "Cinq idées ordonnent chacun de nos programmes.",
-      expertise: "Nos expertises.",
+      vision: "Notre regard",
+      visionText: "Un regard africain et afro-descendant : la connaissance de scènes, de métiers et de réseaux professionnels. C’est une expertise située, jamais un critère d’éligibilité.",
+      method: "Une méthode, présentée en détail.",
+      methodText: "Les six étapes d’un programme et la Perspective WEBLACK, qui oriente la sélection, l’accompagnement, la mise en relation et l’évaluation, figurent sur la page Programmes.",
+      methodLink: "Lire la méthode",
       model: "Comment nous travaillons.",
       modelItems: [
         { title: "Un interlocuteur responsable", body: "WEBLACK répond de l’ensemble du programme devant l’institution, y compris du travail des experts." },
@@ -57,19 +61,27 @@ const l = fr
       ],
       geo: "Où nous intervenons.",
       geoItems: [
-        { title: "France", body: "Notre base." },
-        { title: "Afrique de l’Ouest francophone", body: "Notre première région d’intervention." },
-        { title: "International", body: "Les partenariats institutionnels que nous cherchons à construire." },
+        { title: "France", body: "Notre base, d’où les programmes sont conçus et pilotés." },
+        { title: "Afrique de l’Ouest francophone", body: "Notre première zone d’intervention. Chaque programme s’y appuie sur un relais local." },
+        { title: "Partenariats internationaux", body: "Recherchés avec des institutions. Ils ne désignent pas une présence établie." },
       ],
       story: "Lire son parcours",
-      experts: "Un réseau d’experts.",
+      experts: "Des experts par mission.",
       expertsText: [
         "WEBLACK est dirigée par son fondateur. Les experts en gestion, production, distribution ou évaluation sont associés selon les besoins d’une mission et rémunérés par contrat.",
-        "Ils ne sont pas présentés ici comme des salariés. Leurs noms et leurs parcours figurent dans chaque proposition remise à une institution.",
+        "Ce ne sont pas des salariés de WEBLACK. Leurs noms et leurs parcours figurent dans chaque proposition remise à une institution. Cette démarche est distincte du registre de talents.",
       ],
-      expertsCta: "Proposer votre expertise",
-      commitments: "Nos engagements.",
-      partners: "Les organisations de nos projets.",
+      expertsCta: "Proposer son expertise",
+      commitments: "Des engagements vérifiables.",
+      commitmentItems: [
+        { title: "Des critères publics", body: "Les critères de sélection sont publiés avec chaque appel." },
+        { title: "Des décisions motivées", body: "Chaque candidat reçoit la raison de la décision qui le concerne." },
+        { title: "Un accord préalable", body: "Aucune publication ni mise en relation sans le consentement de la personne." },
+        { title: "Un suivi documenté", body: "Les activités, les présences et les indicateurs sont consignés pendant le programme." },
+        { title: "Des résultats avec leurs limites", body: "Ce qui n’a pas été mesuré est signalé comme tel." },
+        { title: "Aucune vente garantie", body: "Nous préparons et organisons des rencontres ; la décision d’achat appartient à l’acheteur." },
+      ],
+      partners: "Les organisations de nos références.",
       project: "Voir la référence",
     }
   : {
@@ -85,11 +97,11 @@ const l = fr
       ],
       mission: "Mission",
       missionText: "WEBLACK designs and delivers programmes that strengthen creative businesses, develop professional capabilities and connect creative talent to economic opportunities.",
-      vision: "Vision",
-      visionText: "Creative industries in which skill sustains sound businesses, beginning where that skill is abundant and still loosely structured. Our perspective is African and Afro-descendant; our work is international.",
-      philosophy: "Our philosophy: WEBLACK Perspective.",
-      philosophyText: "Five ideas give order to every programme.",
-      expertise: "Our expertise.",
+      vision: "Our perspective",
+      visionText: "An African and Afro-descendant perspective: knowledge of scenes, trades and professional networks. It is situated expertise, never an eligibility criterion.",
+      method: "One method, set out in full.",
+      methodText: "The six stages of a programme, and the WEBLACK Perspective that guides selection, support, connections and evaluation, are on the Programmes page.",
+      methodLink: "Read the method",
       model: "How we operate.",
       modelItems: [
         { title: "One accountable lead", body: "WEBLACK answers to the institution for the whole programme, including the work of experts." },
@@ -98,19 +110,27 @@ const l = fr
       ],
       geo: "Where we work.",
       geoItems: [
-        { title: "France", body: "Our base." },
-        { title: "Francophone West Africa", body: "Our first region of intervention." },
-        { title: "International", body: "The institutional partnerships we aim to build." },
+        { title: "France", body: "Our base, from which programmes are designed and managed." },
+        { title: "Francophone West Africa", body: "Our first region of intervention. Each programme there relies on a local partner." },
+        { title: "International partnerships", body: "Sought with institutions. They do not indicate an established presence." },
       ],
       story: "Read the founder’s story",
-      experts: "An expert network.",
+      experts: "Experts engaged by assignment.",
       expertsText: [
         "WEBLACK is led by its founder. Experts in management, production, distribution or evaluation join according to the needs of an assignment and are paid under contract.",
-        "They are not presented here as staff. Their names and backgrounds appear in each proposal submitted to an institution.",
+        "They are not WEBLACK employees. Their names and backgrounds appear in each proposal submitted to an institution. This route is separate from the talent register.",
       ],
       expertsCta: "Offer your expertise",
-      commitments: "Our commitments.",
-      partners: "The organisations in our projects.",
+      commitments: "Commitments that can be checked.",
+      commitmentItems: [
+        { title: "Published criteria", body: "Selection criteria are published with each call." },
+        { title: "Reasoned decisions", body: "Each applicant receives the reason for the decision concerning them." },
+        { title: "Prior consent", body: "Nothing is published and no introduction is made without the person’s consent." },
+        { title: "Documented monitoring", body: "Activities, attendance and indicators are recorded throughout the programme." },
+        { title: "Results with their limitations", body: "Anything that was not measured is stated as such." },
+        { title: "No guaranteed sales", body: "We prepare and arrange meetings; the decision to buy rests with the buyer." },
+      ],
+      partners: "The organisations in our references.",
       project: "See the reference",
     };
 const k = (key: string) => insecable(t(key as UiKey));
@@ -137,26 +157,6 @@ const k = (key: string) => insecable(t(key as UiKey));
         <p class="t-titre-3">{insecable(l.visionText)}</p>
       </div>
     </div>
-  </Section>
-
-  <Section surface="fond" id="methode">
-    <h2 class="t-titre-2">{insecable(l.philosophy)}</h2>
-    <p class="t-appel t-doux chapo">{insecable(l.philosophyText)}</p>
-    <ol class="etapes">
-      {
-        [1, 2, 3, 4, 5].map((step) => (
-          <li>
-            <h3 class="t-titre-4">{k(`perspective.step${step}.name`)}</h3>
-            <p class="t-doux">{k(`perspective.step${step}.desc`)}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </Section>
-
-  <Section surface="voisin" id="expertises">
-    <h2 class="t-titre-2">{l.expertise}</h2>
-    <ServiceCards lang={lang} />
   </Section>
 
   <Section surface="lecture" id={fr ? "fonctionnement" : "operating-model"}>
@@ -186,6 +186,16 @@ const k = (key: string) => insecable(t(key as UiKey));
     </div>
   </Section>
 
+  <Section surface="voisin" id="methode">
+    <div class="duo">
+      <h2 class="t-titre-2">{insecable(l.method)}</h2>
+      <div>
+        <p class="t-appel">{insecable(l.methodText)}</p>
+        <TextLink href={`${localizedPath(lang, "/programmes")}#${fr ? "methode" : "method"}`}>{l.methodLink}</TextLink>
+      </div>
+    </div>
+  </Section>
+
   <Section surface="fond" id="equipe">
     <div class="fondateur">
       <RemoteImage src={founder?.photo?.url ?? "/photos/founder-deo-gratias-kpodo.png"} alt={founder?.photo?.alt || founderName} width={950} height={1266} sizes="(max-width: 860px) 100vw, 30vw" />
@@ -200,7 +210,7 @@ const k = (key: string) => insecable(t(key as UiKey));
       </div>
     </div>
   </Section>
-  <FounderBioModal lang={lang} member={founder} />
+  <FounderBioModal lang={lang} />
 
   <Section surface="lecture" id={fr ? "experts" : "expert-network"}>
     <div class="duo">
@@ -216,10 +226,10 @@ const k = (key: string) => insecable(t(key as UiKey));
     <h2 class="t-titre-2">{l.commitments}</h2>
     <ul class="grille">
       {
-        ["people", "culture", "practice"].map((key) => (
+        l.commitmentItems.map((item) => (
           <li>
-            <h3 class="t-titre-4">{k(`responsibility.${key}.name`)}</h3>
-            <p class="t-doux">{k(`responsibility.${key}.desc`)}</p>
+            <h3 class="t-titre-4">{item.title}</h3>
+            <p class="t-doux">{insecable(item.body)}</p>
           </li>
         ))
       }
@@ -266,20 +276,11 @@ const k = (key: string) => insecable(t(key as UiKey));
     margin: 1rem 0 0;
     line-height: 1.35;
   }
-  .chapo {
-    margin: 1.25rem 0 0;
-  }
-  ol,
   ul,
   dl {
     margin: clamp(2rem, 4vw, 3.5rem) 0 0;
     padding: 0;
     list-style: none;
-  }
-  .etapes {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 2rem;
   }
   .grille {
     display: grid;
@@ -323,11 +324,6 @@ const k = (key: string) => insecable(t(key as UiKey));
     align-items: center;
     gap: 0.75rem 1.75rem;
     margin-top: 2rem;
-  }
-  @media (max-width: 960px) {
-    .etapes {
-      grid-template-columns: 1fr;
-    }
   }
   @media (max-width: 860px) {
     .duo,

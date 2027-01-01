@@ -31,6 +31,8 @@ export function breadcrumb(lang: Lang, pathname: string, title?: string): Crumb[
   if (segments[0] === lang) segments.shift();
   if (!segments.length) return [];
   const crumbs: Crumb[] = [{ name: t("nav.home"), path: home }];
+  // Le fondateur appartient à la rubrique À propos, même si son adresse est à la racine.
+  if (segments[0] === "deo-gratias-kpodo") crumbs.push({ name: t("nav.about"), path: localizedPath(lang, "/a-propos/") });
   segments.forEach((_, index) => {
     const path = `${home}${segments.slice(0, index + 1).join("/")}/`;
     const label = LABELS[keyFor(lang, `/${segments.slice(0, index + 1).join("/")}`)];
