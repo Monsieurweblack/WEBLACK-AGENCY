@@ -13,7 +13,6 @@ export interface ServicePhoto {
   height: number;
   position?: string;
   alt: Record<Lang, string>;
-  legende: string;
 }
 
 export interface Service {
@@ -352,8 +351,8 @@ export const SERVICES: Record<Lang, Service[]> = { fr, en };
 
 /** Photographies de projets réels ; la légende nomme le projet, jamais le service. */
 export const SERVICE_PHOTOS: ServicePhoto[] = [
-  { src: "/photos/nta-exposition-textiles.jpg", width: 1440, height: 960, position: "50% 60%", alt: { fr: "Exposition de tenues textiles sur mannequins, sur une estrade rouge.", en: "Textile garments displayed on mannequins on a red platform." }, legende: "Nuit du Textile Africain, Bamako" },
-  { src: "/photos/nta-textiles-cover.jpg", width: 1600, height: 1067, position: "50% 50%", alt: { fr: "Étoffes imprimées pliées et empilées.", en: "Folded and stacked printed fabrics." }, legende: "Nuit du Textile Africain, Bamako" },
-  { src: "/photos/ze-defile-2026-cover.jpg", width: 1600, height: 900, position: "46% 50%", alt: { fr: "Mannequin en robe drapée sur le podium de ZÉ DÉFILÉ, devant le public.", en: "Model in a draped gown on the ZÉ DÉFILÉ runway, facing the audience." }, legende: "ZÉ DÉFILÉ by WAXFASHION, Paris" },
-  { src: "/photos/nta-prise-de-parole.jpg", width: 1600, height: 1067, position: "50% 40%", alt: { fr: "Prise de parole au pupitre lors de la Nuit du Textile Africain.", en: "Speakers at the lectern during the Nuit du Textile Africain." }, legende: "Nuit du Textile Africain, Bamako" },
+  { src: "/photos/nta-exposition-textiles.jpg", width: 1440, height: 960, position: "50% 60%", alt: { fr: "Exposition de tenues textiles sur mannequins, sur une estrade rouge.", en: "Textile garments displayed on mannequins on a red platform." } },
+  { src: "/photos/nta-textiles-cover.jpg", width: 1600, height: 1067, position: "50% 50%", alt: { fr: "Étoffes imprimées pliées et empilées.", en: "Folded and stacked printed fabrics." } },
+  { src: "/photos/ze-defile-2026-cover.jpg", width: 1600, height: 900, position: "46% 50%", alt: { fr: "Mannequin en robe drapée sur le podium de ZÉ DÉFILÉ, devant le public.", en: "Model in a draped gown on the ZÉ DÉFILÉ runway, facing the audience." } },
+  { src: "/photos/nta-prise-de-parole.jpg", width: 1600, height: 1067, position: "50% 40%", alt: { fr: "Prise de parole au pupitre lors de la Nuit du Textile Africain.", en: "Speakers at the lectern during the Nuit du Textile Africain." } },
 ];

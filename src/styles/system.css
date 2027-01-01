@@ -7,20 +7,23 @@
 :root {
   /* Matières. Seul endroit où une couleur s'écrit en clair. */
   --fond: #1c1c1a; /* charbon */
-  --voisin: #262623;
-  --bandeau: #3a322a; /* terre d'ombre */
+  --voisin: #242220;
+  --bandeau: #2d2823; /* le noir chaud, réchauffé d'un dixième d'or : appels de fin de page, barre légale */
   --lecture: #f6f4f0; /* blanc chaud */
   --nuit: #1c1c1a;
   --encre: #1c1c1a;
   --gris-encre: #1c1c1a; /* l'encre, sous un nom qu'aucun composant ne redéfinit */
   --clair: #f6f4f0;
-  --gris-clair: #c8c5be;
+  --gris-clair: #d6d2ca; /* texte secondaire sur fond sombre */
   --gris-sombre: #55534e;
-  --accent-vif: #a3c9b7; /* vert-de-gris, sur fond sombre */
-  --accent-clair: #1f5447; /* le même, sur fond clair */
-  --filet-fond: #403f3b;
-  --filet-voisin: #4a4944;
-  --filet-bandeau: #5d5246;
+  --accent-vif: #c2a477; /* or mat, sur fond sombre */
+  --accent-vif-survol: #d6c09b;
+  --accent-clair: #6d5633; /* bronze : le même or, lisible sur fond clair */
+  --accent-clair-survol: #4f3e24;
+  --direct: #e11d2e; /* sémantique : pastille « en direct », rien d'autre */
+  --filet-fond: #413e39;
+  --filet-voisin: #4b4742;
+  --filet-bandeau: #574c3e;
   --filet-lecture: #cdc8be;
 
   /* Échelle typographique */
@@ -45,8 +48,11 @@
 
   /* Bouton principal : aplat de l'accent, clair sur fond sombre, foncé sur fond clair (surface « lecture »). */
   --bouton-fond: var(--accent-vif);
-  --bouton-fond-survol: #c2ddd0;
+  --bouton-fond-survol: var(--accent-vif-survol);
   --bouton-texte: var(--encre);
+
+  /* Étalonnage commun des photographies : un peu moins saturé, un peu plus chaud. Les originaux restent intacts. */
+  --etalonnage: saturate(0.74) sepia(0.12);
 
   --duree-reponse: 200ms;
   --duree-geste: 700ms;
@@ -78,6 +84,7 @@
   --text-soft: var(--gris-clair);
   --accent: var(--accent-vif);
   --rule: var(--filet-bandeau);
+  box-shadow: inset 0 1px 0 var(--rule); /* sépare le bandeau de la section qui le précède : leurs fonds sont proches */
 }
 [data-surface="nuit"] {
   --surface: var(--nuit);
@@ -93,7 +100,7 @@
   --accent: var(--accent-clair);
   --rule: var(--filet-lecture);
   --bouton-fond: var(--accent-clair);
-  --bouton-fond-survol: #153c33;
+  --bouton-fond-survol: var(--accent-clair-survol);
   --bouton-texte: var(--clair);
 }
 
@@ -110,7 +117,7 @@
   --text-soft: var(--gris-sombre);
   --accent: var(--accent-clair);
   --bouton-fond: var(--accent-clair);
-  --bouton-fond-survol: #153c33;
+  --bouton-fond-survol: var(--accent-clair-survol);
   --bouton-texte: var(--clair);
 }
 [data-palette="claire"] [data-surface="nuit"] {

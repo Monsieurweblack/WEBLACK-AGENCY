@@ -1,6 +1,6 @@
 # DESIGN_SYSTEM — WEBLACK
 
-**Mise à jour du 31 décembre 2026 : opérateur de programmes.** Palette charbon, blanc chaud, terre d'ombre et un seul accent vert-de-gris ; l'or n'est plus une couleur d'interface. Le sas d'entrée a été retiré le 1er janvier 2027.
+**Mise à jour du 1er janvier 2027 : noir chaud, crème et or mat.** L'accent or mat désaturé, arrêté par Deo-Gratias Kpodo le 1er janvier 2027, remplace le vert-de-gris. Le sas d'entrée a été retiré le même jour.
 
 Direction validée le 26 décembre 2026 : **une forme, trois ouvertures** (depuis le même jour : le W du logo, à la demande du fondateur, à la place du bloc). Ce document dit comment l'appliquer. Les valeurs font foi dans le code : `src/styles/system.css`.
 
@@ -17,15 +17,31 @@ Deux palettes : **sombre** (par défaut) et **claire** (les deux fonds courants 
 | Surface | Usage | Palette sombre | Palette claire |
 |---|---|---|---|
 | `fond` | Fond courant, ouverture de page | `#1c1c1a` | `#f6f4f0` |
-| `voisin` | Section voisine d'un fond | `#262623` | `#e9e6df` |
-| `bandeau` | Bandeaux, barre légale | `#3a322a` | `#3a322a` |
+| `voisin` | Section voisine d'un fond | `#242220` | `#e9e6df` |
+| `bandeau` | Bandeaux, barre légale | `#2d2823` | `#2d2823` |
 | `lecture` | Méthode, lecture, offres (toujours claire) | `#f6f4f0` | `#ffffff` |
 | `nuit` | Menu, images plein écran (toujours sombre) | `#1c1c1a` | `#1c1c1a` |
 
 Rôles : `--surface`, `--text`, `--text-soft`, `--accent`, `--rule`. Un test calcule les contrastes depuis le fichier et échoue sous 4,5:1.
 
 - Texte secondaire : couleur pleine, pas de transparence.
-- Accent : `#a3c9b7` sur fond sombre, `#1f5447` sur fond clair. Boutons, liens, repères de méthode ; jamais une grande surface décorative.
+- Accent : or mat `#c2a477` sur fond sombre, bronze `#6d5633` sur fond clair (survols `#d6c09b` et `#4f3e24`). Pour l'action principale, les surtitres, filets, flèches, soulignements, l'état actif et le focus ; jamais une grande surface, jamais de dégradé ni d'effet métallique.
+- Origine : teinte de 36 à 37°, relevée sur le logo doré (`weblack-lockup-gold-900.png`, médiane `#a47c3c`) et sur l'or des tenues de Bamako (`nta-defile-satin.jpg`, `#b7995d`), saturation ramenée à 38 %. Le bronze garde cette teinte, plus sombre.
+- `bandeau` : l'ancien brun-olive `#3a322a` est retiré. `#2d2823` est le noir chaud réchauffé d'environ un dixième d'or, avec un filet en tête.
+- Gris secondaire sur fond sombre éclairci : `#d6d2ca` (avant : `#c8c5be`).
+- Aucune couleur de succès : l'accusé de réception emploie l'encre et un cadre d'accent. Seules couleurs sémantiques : erreur (`--color-erreur`) et pastille « en direct » (`--direct`).
+- Hors système : `malya.css` garde sa palette (assistant absent du site public), `/apercu/` aussi.
+
+| Contraste mesuré | Rapport |
+|---|---|
+| Or sur fond, voisin, bandeau | 7,21 · 6,70 · 6,16 |
+| Noir sur bouton or, repos et survol | 7,21 · 9,65 |
+| Bronze sur blanc, crème, voisin clair | 6,93 · 6,31 · 5,56 |
+| Crème sur bouton bronze, repos et survol | 6,31 · 9,34 |
+| Gris secondaire sur fond, bandeau | 11,32 · 9,68 |
+| Message d'erreur, affichage sombre et clair | 6,67 · 7,32 |
+
+Relevés dans le navigateur le 1er janvier 2027, FR et EN, 1440 et 390 px : 112 mesures d'états (repos, survol, actif, focus, désactivé, erreur, succès), aucune sous le seuil.
 - Hors système (utilitaires), les `--color-*` de `base.css` sont des rôles : `ink` = fond, `paper` = texte, `accent` = accent, `action` = aplat des boutons. `.nuit` garde une zone sombre dans la palette claire, `.panneau-clair` une zone claire dans la palette sombre. Ne jamais écrire une couleur en dur dans un composant.
 - Dark Earth `#2a211b` : réservé aux matières 3D, absent de l'interface.
 
@@ -64,15 +80,24 @@ Charbon, ou blanc chaud quand la barre passe sur une surface claire. Sept rubriq
 | `MediaFrame` | Photo, légende, crédit | Texte alternatif obligatoire |
 | `ProjectRoom` | Un projet, un écran | |
 | `DivisionHero` | Ouverture d'une division | Un cadrage par format, texte du côté libre |
-| `PageHead` | Ouverture d'une page | Fil d'Ariane, un seul H1 |
+| `PageHead` | Ouverture d'une page | Fil d'Ariane, un seul H1 ; à droite, une photographie, des repères ou un contenu propre (`slot="cote"`) |
+| `Markers` | Repères d'ouverture sans image | Deux à quatre faits établis, composés en grand |
+| `DocumentPhoto` (`media/`) | Photographie dominée par une affiche | Vignette recadrée sur la personne, année et lieu |
 | `Breadcrumb` | Pages profondes | |
 | `MomentRow` | Ligne d'« En ce moment » | Étiquette « Organisé » ou « Repéré par WEBLACK » |
 | `PerspectiveLine` | Philosophie WEBLACK Perspective, en cinq idées | Page À propos |
 | `StepLine` | Déroulé d'un programme ou d'une évaluation | Ligne horizontale, verticale sur mobile |
 | `ServiceCards`, `ProgrammeCard`, `PartnershipModel`, `References` (`sections/`) | Blocs réutilisés entre pages | Textes dans `src/lib/services.ts` et `programme.ts` |
 
+## Cartes Expertises
+
+Numéro, filet d'or et armure de tissage : toile, sergé, satin, chevron, dans l'ordre des expertises. Ce sont des schémas de tissage, pas des motifs décoratifs : 112 × 32 px, 40 % d'opacité, jamais agrandis.
+
 ## Images et mouvement
 
+- Étalonnage commun `--etalonnage` (moins saturé, un peu plus chaud), appliqué à l'affichage ; les originaux restent intacts et les logos en sont exclus.
+- Légendes centralisées dans `src/lib/photo-captions.ts` : sujet, lieu, et année seulement si elle est établie.
+- Aucune image dupliquée en fond flouté.
 - Photographies réelles des missions, avec légende (événement, ville). Pas de banque d'images illustrant l'Afrique, pas de motif décoratif, pas de logo tiers mis en avant.
 - Icônes : trait simple, seulement pour une commande (recherche, menu, réseaux). Jamais pour illustrer une idée.
 - Mouvement en CSS, bref, désactivé avec `prefers-reduced-motion`. Aucune vidéo automatique.

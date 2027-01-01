@@ -23,7 +23,7 @@ const bio = founderBio[lang];
       {
         bio.photos.map((photo) => (
           <figure class:list={{ large: photo.wide }}>
-            <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+            <img class="photo" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
             <figcaption>{photo.caption}</figcaption>
           </figure>
         ))

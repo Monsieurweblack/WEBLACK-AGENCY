@@ -3,6 +3,18 @@ import "../../styles/system.css";
 import { SERVICES } from "../../lib/services";
 import { insecable } from "../../lib/offers";
 import { localizedPath, type Lang } from "../../i18n/utils";
+/** Quatre armures de tissage, une par expertise : toile, sergé, satin, chevron. [côté du motif, fils levés] */
+const WEAVES: [number, (x: number, y: number) => boolean][] = [
+  [2, (x, y) => (x + y) % 2 === 0],
+  [4, (x, y) => (x + y) % 4 < 2],
+  [8, (x, y) => (y * 3) % 8 === x],
+  [8, (x, y) => ((x < 4 ? x : 7 - x) + y) % 4 < 2],
+];
+const draft = ([size, up]: (typeof WEAVES)[number]) =>
+  Array.from({ length: size * size }, (_, i) => [i % size, Math.floor(i / size)] as const)
+    .filter(([x, y]) => up(x, y))
+    .map(([x, y]) => `M${x} ${y}h1v1h-1z`)
+    .join("");
 /** Les quatre expertises ; une page de service peut retirer la sienne (`sauf`). */
 interface Props {
   lang: Lang;
@@ -10,13 +22,24 @@ interface Props {
   niveau?: "h2" | "h3";
 }
 const { lang, sauf, niveau: Titre = "h3" } = Astro.props;
-const items = SERVICES[lang].filter((service) => service.route !== sauf);
+const items = SERVICES[lang]
+  .map((service, index) => ({ ...service, number: `0${index + 1}`, weave: WEAVES[index]!, id: `armure-${index + 1}` }))
+  .filter((service) => service.route !== sauf);
 ---
 
 <ul class="cartes" style={`--n:${items.length === 3 ? 3 : 2}`}>
   {
     items.map((service) => (
       <li>
+        <p class="numero" aria-hidden="true">
+          {service.number}
+          <svg width="112" height="32">
+            <pattern id={service.id} width={service.weave[0]} height={service.weave[0]} patternUnits="userSpaceOnUse" patternTransform="scale(4)">
+              <path d={draft(service.weave)} fill="currentColor" />
+            </pattern>
+            <rect width="112" height="32" fill={`url(#${service.id})`} />
+          </svg>
+        </p>
         <Titre class="t-titre-3">
           <a href={localizedPath(lang, service.route)}>{service.name}</a>
         </Titre>
@@ -39,14 +62,28 @@ const items = SERVICES[lang].filter((service) => service.route !== sauf);
   li {
     position: relative;
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto auto 1fr auto;
     gap: 1rem;
     padding: clamp(1.5rem, 3vw, 2.5rem);
-    background: color-mix(in srgb, var(--text) 7%, var(--surface));
+    border-top: 1px solid var(--accent);
+    background: color-mix(in srgb, var(--text) 5%, var(--surface));
     transition: background-color var(--duree-reponse) ease;
   }
   li:hover {
-    background: color-mix(in srgb, var(--text) 12%, var(--surface));
+    background: color-mix(in srgb, var(--text) 9%, var(--surface));
+  }
+  .numero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: none;
+    margin: 0 0 clamp(1.25rem, 3vw, 2.5rem);
+    color: var(--accent);
+    font: 400 var(--t-titre-3) / 1 var(--font-display);
+    font-variant-numeric: lining-nums;
+  }
+  svg {
+    opacity: 0.4;
   }
   a {
     text-decoration: none;

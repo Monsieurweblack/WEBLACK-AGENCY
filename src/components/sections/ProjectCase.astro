@@ -5,6 +5,8 @@ import "../../styles/system.css";
  * que renseignés dans contact.ts (PENDING), avec l'autorisation du client.
  */
 import RemoteImage from "../media/RemoteImage.astro";
+import DocumentPhoto from "../media/DocumentPhoto.astro";
+import { isPosterPhoto, photoCaption } from "../../lib/photo-captions";
 import Cartel from "../system/Cartel.astro";
 import TextLink from "../system/TextLink.astro";
 import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
@@ -35,9 +37,13 @@ const quote = key ? PENDING.projectQuotes[key]?.[0] : undefined;
 <article class:list={["cas", { inverse }]}>
   <figure>
     <a class="cadre" href={href} tabindex="-1" aria-hidden="true">
-      <RemoteImage src={photo.url} alt="" width={photo.width ?? 1440} height={photo.height ?? 960} sizes="(max-width: 860px) 100vw, 56vw" />
+      {isPosterPhoto(photo.url) ? (
+        <DocumentPhoto src={photo.url} alt="" width={photo.width ?? 1068} height={photo.height ?? 1068} year={d.year} place={d.location.city} />
+      ) : (
+        <RemoteImage src={photo.url} alt="" width={photo.width ?? 1440} height={photo.height ?? 960} sizes="(max-width: 860px) 100vw, 56vw" />
+      )}
     </a>
-    <figcaption>{`${d.title}, ${place}`}</figcaption>
+    <figcaption>{photoCaption(photo.url, lang) ?? `${d.title}, ${place}`}</figcaption>
   </figure>
   <div>
     <Titre class="t-titre-3"><a href={href}>{d.title}</a></Titre>

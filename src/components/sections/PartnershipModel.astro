@@ -50,15 +50,15 @@ const roles =
     background: color-mix(in srgb, var(--text) 6%, var(--surface));
   }
   .roles > .centre {
-    background: var(--accent);
-    color: var(--surface);
+    background: color-mix(in srgb, var(--text) 12%, var(--surface));
+    box-shadow: inset 0 2px 0 var(--accent);
   }
   .role {
     margin: 0 0 0.5rem;
     color: var(--text-soft);
   }
   .centre .role {
-    color: inherit;
+    color: var(--accent);
   }
   .roles ul {
     display: grid;

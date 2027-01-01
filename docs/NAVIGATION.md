@@ -1,6 +1,6 @@
 # Inventaire de la navigation
 
-État au 1er janvier 2027, relevé sur le site construit. Captures : `docs/captures/`.
+État au 1er janvier 2027, relevé sur le site construit. Captures : `docs/captures/` ; les vues `charte-avant-apres-*` comparent le site en ligne le 1er janvier 2027 et cette branche.
 
 ## Menu principal (bureau et mobile, même ordre)
 

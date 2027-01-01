@@ -11,6 +11,7 @@ import { localizedPath, type Lang } from "../../i18n/utils";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { insecable } from "../../lib/offers";
 import { SERVICE_PHOTOS } from "../../lib/services";
+import { photoCaption } from "../../lib/photo-captions";
 
 interface Props {
   lang: Lang;
@@ -18,7 +19,7 @@ interface Props {
 const { lang } = Astro.props;
 const fr = lang === "fr";
 const { alt, ...photo } = SERVICE_PHOTOS[0]!;
-const image = { ...photo, alt: alt[lang] };
+const image = { ...photo, alt: alt[lang], legende: photoCaption(photo.src, lang) };
 const l = fr
   ? {
       title: "Expertises : conception et pilotage de programmes",

@@ -32,6 +32,9 @@ Aucun de ces éléments n'est affiché. « Emplacement » dit où il ira ; « d�
 | [ZÉ DÉFILÉ : « Retombées presse et réseaux sociaux renforcées »] | Retiré | Revue de presse ou chiffres |
 | [Nuit du Textile Africain : « Consolidation des partenariats »] | Retiré | Preuve |
 | [Nuit du Textile Africain : année] | 2024 | Des photographies datent de septembre 2025 : confirmer |
+| [Année des photographies] | Affichée pour deux images seulement (`nta-defile-satin`, 2024, lisible sur le décor ; `ze-defile-by-waxfashion-gallery-1`, 2023). Les autres légendes donnent sujet et lieu (`src/lib/photo-captions.ts`) | Année de chaque prise de vue |
+| [Photographie de ZÉ DÉFILÉ 2023 sans affiche] | Vignette recadrée sur la personne au micro | Une photographie du podium ou des coulisses de 2023, en haute définition |
+| [`evenement-nuit-textile.jpg` : fileuse de coton] | Non affichée | Lieu, année, auteur et accord : l’image conviendrait au programme pilote |
 | [Droits des photographies et accord des deux organisations] | Affichées | Accord écrit |
 | [Carrousel International de la Mode, Congo] | Non affiché | Rôle, date, livrables |
 

@@ -55,7 +55,7 @@ const collection = collectionSchema({
 
 <BaseLayout lang={lang} title={l.title} description={l.description} image={work[0] && projectPhoto(work[0]).url}>
   {collection && <JsonLd data={collection} />}
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} />
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} reperes={work.slice(0, 2).map(({ data }) => ({ value: `${data.location.city}, ${data.year}`, label: data.title }))} />
 
   <Section surface="voisin">
     <div class="cas">{work.map((entry, index) => <ProjectCase lang={lang} work={entry} niveau="h2" inverse={index % 2 === 1} />)}</div>

@@ -100,7 +100,7 @@ const finalSrc = image?.src;
           loading={loading}
           decoding="async"
           fetchpriority={fetchpriority}
-          class:list={["block h-full w-full", fit === "contain" ? "object-contain" : "object-cover"]}
+          class:list={["block h-full w-full", fit === "contain" ? "object-contain" : "photo object-cover"]}
           onerror="this.style.display='none';this.closest('figure')?.querySelector('[hidden]')?.removeAttribute('hidden')"
         />
       </picture>
@@ -115,7 +115,7 @@ const finalSrc = image?.src;
         loading={loading}
         decoding="async"
         fetchpriority={fetchpriority}
-        class:list={["block h-full w-full", fit === "contain" ? "object-contain" : "object-cover"]}
+        class:list={["block h-full w-full", fit === "contain" ? "object-contain" : "photo object-cover"]}
         onerror="this.style.display='none';this.nextElementSibling?.removeAttribute('hidden')"
       />
     ) : null
@@ -132,3 +132,10 @@ const finalSrc = image?.src;
     )
   }
 </figure>
+
+<style is:global>
+  /* Un logo garde ses couleurs ; une photographie reçoit l'étalonnage commun (system.css). */
+  .photo {
+    filter: var(--etalonnage, none);
+  }
+</style>

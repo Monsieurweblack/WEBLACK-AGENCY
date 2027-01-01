@@ -1,6 +1,8 @@
 ---
 import "../../styles/system.css";
 import RemoteImage from "../media/RemoteImage.astro";
+import DocumentPhoto from "../media/DocumentPhoto.astro";
+import { isPosterPhoto, photoCaption } from "../../lib/photo-captions";
 import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
 import { getEntriesByLang } from "../../lib/content";
 import { PROJECT_ORDER, projectPhoto } from "../../lib/projects";
@@ -24,8 +26,13 @@ const projects = PROJECT_ORDER.flatMap((key) => work.find((entry) => entry.data.
       return (
         <li>
           <div class="cadre">
-            <RemoteImage src={photo.url} alt="" width={photo.width ?? 1440} height={photo.height ?? 960} sizes="(max-width: 860px) 100vw, 45vw" />
+            {isPosterPhoto(photo.url) ? (
+              <DocumentPhoto src={photo.url} alt="" width={photo.width ?? 1068} height={photo.height ?? 1068} year={entry.data.year} place={entry.data.location.city} />
+            ) : (
+              <RemoteImage src={photo.url} alt="" width={photo.width ?? 1440} height={photo.height ?? 960} sizes="(max-width: 860px) 100vw, 45vw" />
+            )}
           </div>
+          <p class="legende">{photoCaption(photo.url, lang) ?? entry.data.title}</p>
           <h3 class="t-titre-3">
             <a href={localizedPath(lang, `/projets/${entry.data.slug}`)}>{entry.data.title}</a>
           </h3>
@@ -54,7 +61,6 @@ const projects = PROJECT_ORDER.flatMap((key) => work.find((entry) => entry.data.
   }
   .cadre {
     aspect-ratio: 3 / 2;
-    margin-bottom: 1.25rem;
     overflow: hidden;
     background: var(--voisin);
   }
@@ -88,6 +94,11 @@ const projects = PROJECT_ORDER.flatMap((key) => work.find((entry) => entry.data.
   }
   p {
     margin: 0.5rem 0 0;
+  }
+  .legende {
+    margin: 0.75rem 0 1.25rem;
+    color: var(--text-soft);
+    font-size: var(--t-legende);
   }
   .lieu {
     font-weight: 600;

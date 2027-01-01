@@ -85,7 +85,7 @@ export function candidateConfirmationEmail(lang: SubmissionLang, firstName: stri
   ].join("\n");
 
   const name = escapeHtml(firstName);
-  const mail = `<a href="mailto:${CONTACT_EMAIL}" style="color:#7a6544;">${CONTACT_EMAIL}</a>`;
+  const mail = `<a href="mailto:${CONTACT_EMAIL}" style="color:#6d5633;">${CONTACT_EMAIL}</a>`;
   const html = `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -98,18 +98,18 @@ export function candidateConfirmationEmail(lang: SubmissionLang, firstName: stri
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(c.preheader(reference))}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#efece4;">
 <tr><td align="center" style="padding:32px 16px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#f8f6f1;">
-<tr><td style="background:#0a0a0a;padding:28px 32px;">
-<p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:6px;color:#f8f6f1;">WEBLACK</p>
-<p style="margin:6px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;color:#d9bc86;">TALENTS</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#f6f4f0;">
+<tr><td style="background:#1c1c1a;padding:28px 32px;">
+<p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:6px;color:#f6f4f0;">WEBLACK</p>
+<p style="margin:6px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;color:#d6c09b;">TALENTS</p>
 </td></tr>
-<tr><td style="padding:32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#0a0a0a;">
+<tr><td style="padding:32px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1c1c1a;">
 <p style="margin:0 0 16px;">${c.greeting(name)}</p>
 <p style="margin:0 0 24px;">${c.thanks}</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #b8955f;margin:0 0 24px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #c2a477;margin:0 0 24px;">
 <tr><td style="padding:16px 20px;">
-<p style="margin:0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#7a6544;">${c.referenceLabel}</p>
-<p style="margin:4px 0 4px;font-family:'Courier New',Courier,monospace;font-size:24px;letter-spacing:3px;color:#0a0a0a;">${reference}</p>
+<p style="margin:0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6d5633;">${c.referenceLabel}</p>
+<p style="margin:4px 0 4px;font-family:'Courier New',Courier,monospace;font-size:24px;letter-spacing:3px;color:#1c1c1a;">${reference}</p>
 <p style="margin:0;font-size:13px;color:#555;">${c.referenceHint}</p>
 </td></tr>
 </table>
@@ -118,7 +118,7 @@ export function candidateConfirmationEmail(lang: SubmissionLang, firstName: stri
 ${c.next.map((line) => `<li style="margin:0 0 8px;">${line}</li>`).join("\n")}
 </ul>
 <p style="margin:0 0 24px;">${c.contact(mail)}</p>
-<p style="margin:0;">${c.signature}<br><a href="${SITE_URL}" style="color:#7a6544;">weblack.fr</a></p>
+<p style="margin:0;">${c.signature}<br><a href="${SITE_URL}" style="color:#6d5633;">weblack.fr</a></p>
 </td></tr>
 <tr><td style="padding:20px 32px;border-top:1px solid #e0dccf;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#666;">${c.footer}</td></tr>
 </table>
@@ -157,13 +157,13 @@ export function adminNotificationEmail(facts: NotificationFacts): RenderedEmail 
     "",
     `Dossier complet et photos (connexion requise) : ${adminUrl}`,
   ];
-  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"></head><body style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#0a0a0a;">
+  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"></head><body style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#1c1c1a;">
 ${lines
   .filter((line) => line !== "")
   .slice(0, -1)
   .map((line) => `<p style="margin:0 0 6px;">${escapeHtml(line)}</p>`)
   .join("\n")}
-<p style="margin:16px 0 0;"><a href="${adminUrl}" style="color:#7a6544;">Ouvrir l'administration</a> (connexion requise)</p>
+<p style="margin:16px 0 0;"><a href="${adminUrl}" style="color:#6d5633;">Ouvrir l'administration</a> (connexion requise)</p>
 </body></html>`;
   return { subject: `Nouvelle candidature Talent — ${facts.reference}`, text: lines.join("\n"), html };
 }

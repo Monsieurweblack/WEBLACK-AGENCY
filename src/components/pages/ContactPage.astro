@@ -77,9 +77,32 @@ const l = fr
 ---
 
 <BaseLayout lang={lang} title={l.title} description={l.description} footerLetter={false}>
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} />
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead}>
+    <div slot="cote" class="direct" id="direct">
+      <h2 class="t-surtitre">{l.direct}</h2>
+      <dl class="coordonnees">
+        <div>
+          <dt>{t("contact.info.email.label")}</dt>
+          <dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd>
+        </div>
+        <div>
+          <dt>{l.phone}</dt>
+          <dd><a href={CONTACT_PHONE.href}>{CONTACT_PHONE.label}</a></dd>
+        </div>
+        <div>
+          <dt>WhatsApp</dt>
+          <dd>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label={`${CONTACT_PHONE.label}, ${l.whatsapp} (${t("common.newTab")})`}>{CONTACT_PHONE.label} <span aria-hidden="true">&nearr;</span></a>
+          </dd>
+        </div>
+        {PENDING.officeCities.length > 0 && <div><dt>{l.city}</dt><dd>{PENDING.officeCities.join(", ")}</dd></div>}
+        {responseTime && <div><dt>{l.delay}</dt><dd>{responseTime}</dd></div>}
+      </dl>
+    </div>
+  </PageHead>
 
   <Section surface="lecture" id={fr ? "formulaire" : "form"}>
+    <div class="colonnes">
     <div class="saisie">
       <noscript><p class="avis">{insecable(c.noscript)} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p></noscript>
       <p class="avis" hidden data-offline role="status">{insecable(c.offline)} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
@@ -126,10 +149,6 @@ const l = fr
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
         </div>
         {/* Budget : facultatif et non affiché tant que sa présence n'est pas décidée (DONNEES-A-FOURNIR.md). */}
-        <div class="apres">
-          <h2 class="t-titre-5">{c.after}</h2>
-          <ol>{c.afterItems.map((item) => <li>{insecable(item)}</li>)}</ol>
-        </div>
         <p class="confidentialite">
           {insecable(c.privacy)} <TextLink href={localizedPath(lang, "/politique-de-confidentialite")}>{c.privacyLink}</TextLink>
         </p>
@@ -149,30 +168,17 @@ const l = fr
         </p>
       </div>
     </div>
+    <aside>
+      <div class="apres">
+        <h2 class="t-titre-4">{c.after}</h2>
+        <ol>{c.afterItems.map((item) => <li>{insecable(item)}</li>)}</ol>
+      </div>
+      <p class="t-doux">{insecable(l.talents)}</p>
+      <TextLink href={localizedPath(lang, "/candidater")}>{l.talentsLink}</TextLink>
+    </aside>
+    </div>
   </Section>
 
-  <Section surface="voisin" id="direct">
-    <h2 class="t-titre-3">{l.direct}</h2>
-    <dl class="coordonnees">
-      <div>
-        <dt>{t("contact.info.email.label")}</dt>
-        <dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd>
-      </div>
-      <div>
-        <dt>{l.phone}</dt>
-        <dd><a href={CONTACT_PHONE.href}>{CONTACT_PHONE.label}</a></dd>
-      </div>
-      <div>
-        <dt>WhatsApp</dt>
-        <dd>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label={`${CONTACT_PHONE.label}, ${l.whatsapp} (${t("common.newTab")})`}>{CONTACT_PHONE.label} <span aria-hidden="true">&nearr;</span></a>
-        </dd>
-      </div>
-      {PENDING.officeCities.length > 0 && <div><dt>{l.city}</dt><dd>{PENDING.officeCities.join(", ")}</dd></div>}
-      {responseTime && <div><dt>{l.delay}</dt><dd>{responseTime}</dd></div>}
-    </dl>
-    <p class="talents">{insecable(l.talents)} <TextLink href={localizedPath(lang, "/candidater")}>{l.talentsLink}</TextLink></p>
-  </Section>
 </BaseLayout>
 
 <script>
@@ -181,8 +187,24 @@ const l = fr
 </script>
 
 <style>
+  /* Le formulaire à gauche ; à droite, ce qui suit l'envoi, visible pendant la saisie. */
+  .colonnes {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 4rem clamp(2.5rem, 7vw, 7rem);
+    align-items: start;
+  }
   .saisie {
-    max-width: 52rem;
+    max-width: 46rem;
+  }
+  aside {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--accent);
+  }
+  aside > p {
+    margin: 2rem 0 0.5rem;
   }
   form > :global(.champ .choix) {
     grid-template-columns: minmax(0, 1fr);
@@ -212,15 +234,17 @@ const l = fr
   form :global(:is(.champ, input, select, textarea)) {
     scroll-margin-top: calc(var(--header-h) + 3rem);
   }
-  .apres {
-    margin: 3rem 0 0;
-  }
   .apres ol {
     display: grid;
-    gap: 0.5rem;
-    margin: 0.75rem 0 0;
-    padding-inline-start: 1.25rem;
+    gap: 1rem;
+    margin: 1.25rem 0 0;
+    padding-inline-start: 1.5rem;
+    list-style: decimal;
     color: var(--text-soft);
+  }
+  .apres li::marker {
+    color: var(--accent);
+    font-family: var(--font-display);
   }
   .confidentialite {
     max-width: 44rem;
@@ -290,11 +314,16 @@ const l = fr
   [hidden] {
     display: none;
   }
+  .direct .t-surtitre {
+    margin: 0 0 1rem;
+  }
   .coordonnees {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: 1.75rem 3rem;
-    margin: 1.75rem 0 0;
+    margin: 0;
+    border-top: 1px solid var(--accent);
+  }
+  .coordonnees > div {
+    padding: 0.9rem 0 0.5rem;
+    border-bottom: 1px solid var(--rule);
   }
   dt {
     color: var(--text-soft);
@@ -317,8 +346,29 @@ const l = fr
   dd a:hover {
     color: var(--accent);
   }
-  .talents {
-    margin: 2.5rem 0 0;
+  /* Téléphone : une ligne par moyen, pour que le formulaire reste proche. */
+  @media (max-width: 860px) {
+    .coordonnees > div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.25rem 0;
+    }
+    .coordonnees dt {
+      white-space: nowrap;
+    }
+    .coordonnees dd {
+      font-size: var(--t-cartel);
+    }
+  }
+  @media (max-width: 900px) {
+    .colonnes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    aside {
+      position: static;
+    }
   }
   @media (max-width: 640px) {
     .paire {

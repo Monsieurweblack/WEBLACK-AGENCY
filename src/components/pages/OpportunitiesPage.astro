@@ -94,13 +94,19 @@ const l = fr
       past: "Archive",
     };
 const rows = moment.events.map((event) => eventItem(event, lang));
+/** Chiffres d'ouverture, comptés dans le contenu publié. */
+const markers = [
+  ...(rows.length ? [{ value: String(rows.length), label: fr ? "Rendez-vous à venir, vérifiés à la source" : "Upcoming events, checked at the source", live: "events" }] : []),
+  ...(open.length ? [{ value: String(open.length), label: fr ? "Appels ouverts" : "Open calls" }] : []),
+  ...(past.length ? [{ value: String(past.length), label: fr ? "Annonces conservées dans les archives" : "Listings kept in the archive" }] : []),
+];
 const kinds = [...new Set(rows.map((row) => row.event!.kind))] as EventKind[];
 const months = [...new Set(rows.map((row) => row.event!.month))].sort();
 const ids = fr ? { open: "ouvertes", radar: "rendez-vous" } : { open: "open", radar: "events" };
 ---
 
 <BaseLayout lang={lang} title={l.title} description={l.description} footerLetter={false}>
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead}>
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} reperes={markers}>
     <div class="actions-page">
       <Button href={contactPath(lang, { category: "general", from: "opportunities" })}>{l.propose}</Button>
       <TextLink href={fr ? "#lettre" : "#letter"}>{t("newsletter.submit")}</TextLink>
@@ -226,6 +232,9 @@ const ids = fr ? { open: "ouvertes", radar: "rendez-vous" } : { open: "open", ra
 <script>
   import { initEvents } from "../../scripts/filters/events";
   initEvents();
+  // Un rendez-vous terminé depuis la construction du site est déjà retiré : le chiffre d'ouverture suit.
+  const total = document.querySelector('[data-live="events"]');
+  if (total) total.textContent = String(document.querySelectorAll("[data-events] li[data-end]").length);
   const list = document.querySelector("[data-open-list]");
   for (const row of list?.querySelectorAll<HTMLElement>("[data-deadline]") ?? []) if (Date.now() > Date.parse(row.dataset.deadline!)) row.remove();
   if (list && !list.children.length) {

@@ -2,6 +2,8 @@
 import "../../styles/system.css";
 import Breadcrumb from "./Breadcrumb.astro";
 import RemoteImage from "../media/RemoteImage.astro";
+import DocumentPhoto from "../media/DocumentPhoto.astro";
+import Markers, { type Marker } from "./Markers.astro";
 import type { Lang } from "../../i18n/utils";
 import { insecable } from "../../lib/offers";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
@@ -14,12 +16,15 @@ interface Props {
   texte?: string;
   /** Libellé du dernier maillon du fil, si la page n'est pas une rubrique. */
   fil?: string;
-  image?: { src: string; alt: string; width: number; height: number; legende?: string; position?: string };
+  image?: { src: string; alt: string; width: number; height: number; legende?: string; position?: string; document?: { year: string | number; place: string } };
+  /** Sans image : deux à quatre faits établis, composés en grand. Un contenu propre passe par le slot « cote ». */
+  reperes?: readonly Marker[];
 }
-const { lang, surtitre, titre, texte, fil, image } = Astro.props;
+const { lang, surtitre, titre, texte, fil, image, reperes } = Astro.props;
+const aside = Boolean(reperes?.length) || Astro.slots.has("cote");
 ---
 
-<header class:list={["tete-page", { illustree: image }]} data-surface="fond">
+<header class:list={["tete-page", { illustree: image || aside, composee: aside }]} data-surface="fond">
   <div class="texte">
     <Breadcrumb lang={lang} title={fil} />
     {surtitre && <p class="t-surtitre">{insecable(surtitre)}</p>}
@@ -30,13 +35,18 @@ const { lang, surtitre, titre, texte, fil, image } = Astro.props;
   {
     image && (
       <figure>
-        <div class="cadre" style={`--position:${image.position ?? "50% 50%"}`}>
-          <RemoteImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={HEAD_IMAGE_SIZES} loading="eager" fetchpriority="high" />
+        <div class:list={["cadre", { documentaire: image.document }]} style={`--position:${image.position ?? "50% 50%"}`}>
+          {image.document ? (
+            <DocumentPhoto {...image.document} src={image.src} alt={image.alt} width={image.width} height={image.height} loading="eager" />
+          ) : (
+            <RemoteImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={HEAD_IMAGE_SIZES} loading="eager" fetchpriority="high" />
+          )}
         </div>
         {image.legende && <figcaption>{image.legende}</figcaption>}
       </figure>
     )
   }
+  {reperes?.length ? <Markers items={reperes} /> : <slot name="cote" />}
 </header>
 
 <style>
@@ -48,6 +58,13 @@ const { lang, surtitre, titre, texte, fil, image } = Astro.props;
     grid-template-columns: 7fr 5fr;
     gap: clamp(2rem, 5vw, 5rem);
     align-items: center;
+  }
+  .composee {
+    grid-template-columns: 7fr 4fr;
+    align-items: end;
+  }
+  .cadre.documentaire {
+    aspect-ratio: 4 / 3;
   }
   h1 {
     max-width: 14em;

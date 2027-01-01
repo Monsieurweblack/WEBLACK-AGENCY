@@ -1,0 +1,71 @@
+---
+import "../../styles/system.css";
+import RemoteImage from "./RemoteImage.astro";
+/**
+ * Vignette documentaire : une photographie dominée par l'affiche de l'événement, recadrée sur la
+ * personne et montrée à petite taille, à côté de l'année et du lieu. Remplit le cadre qui la reçoit.
+ */
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  year: string | number;
+  place: string;
+  loading?: "lazy" | "eager";
+}
+const { src, alt, width, height, year, place, loading } = Astro.props;
+---
+
+<div class="document">
+  <div class="rogne"><RemoteImage src={src} alt={alt} width={width} height={height} sizes="(max-width: 860px) 130vw, 46rem" loading={loading} /></div>
+  <p><strong>{year}</strong><span>{place}</span></p>
+</div>
+
+<style>
+  .document {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 7%;
+    align-items: end;
+    width: 100%;
+    height: 100%;
+    padding: 7%;
+    background: color-mix(in srgb, var(--text) 6%, var(--surface));
+  }
+  .rogne {
+    position: relative;
+    align-self: center;
+    width: 100%;
+    max-width: 15rem;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+  /* L'original est carré : ces quatre valeurs isolent la personne au micro (28 % de sa largeur). */
+  .document .rogne :global(figure) {
+    position: absolute;
+    top: -100%;
+    left: -162.5%;
+    width: 357%;
+    height: 286%;
+    margin: 0;
+  }
+  p {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--accent);
+  }
+  strong {
+    color: var(--text);
+    font: 400 clamp(2rem, 13cqi, 4.5rem) / 1 var(--font-display);
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.03em;
+  }
+  span {
+    color: var(--text-soft);
+    font-size: var(--t-cartel);
+  }
+</style>

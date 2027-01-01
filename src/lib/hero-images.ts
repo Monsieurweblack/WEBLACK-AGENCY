@@ -53,6 +53,5 @@ export const PAGE_IMAGES = {
     height: 900,
     position: "46% 50%",
     alt: { fr: "Mannequin en robe drapée sur le podium de ZÉ DÉFILÉ, devant le public.", en: "Model in a draped gown on the ZÉ DÉFILÉ runway, facing the audience." },
-    legende: { fr: "ZÉ DÉFILÉ by WAXFASHION, Paris", en: "ZÉ DÉFILÉ by WAXFASHION, Paris" },
   },
 } as const;

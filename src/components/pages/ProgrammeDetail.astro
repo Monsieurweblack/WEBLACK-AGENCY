@@ -1,5 +1,5 @@
 ---
-/** Le programme proposé, en entier. Son statut ouvre la page, une seule fois (voir src/lib/programme.ts). */
+/** Le programme proposé, en entier. Participants et durée (PROGRAMME.facts, 1 et 2) sont dits en ouverture, le reste sous le statut. Son statut ouvre la page, une seule fois (voir src/lib/programme.ts). */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CtaContact from "../sections/CtaContact.astro";
 import Button from "../system/Button.astro";
@@ -18,12 +18,12 @@ const fr = lang === "fr";
 const p = PROGRAMME[lang];
 const t = useTranslations(lang);
 const l = fr
-  ? { objectives: "Objectifs.", who: "À qui il s’adresse.", selection: "La sélection.", structure: "Six mois, quatre temps.", delivery: "Le mode d’accompagnement.", outputs: "Les livrables attendus.", monitoring: "Suivi et évaluation.", monitoringText: "Les résultats seront présentés avec leurs limites.", partnership: "Le modèle de partenariat.", readiness: "Où en est le modèle.", next: "La prochaine étape.", cta: "Étudier ce programme avec nous." }
-  : { objectives: "Objectives.", who: "Who it is for.", selection: "Selection.", structure: "Six months, four phases.", delivery: "How support is delivered.", outputs: "Expected outputs.", monitoring: "Monitoring and evaluation.", monitoringText: "Results will be presented with their limitations.", partnership: "The partnership model.", readiness: "Where the model stands.", next: "The next step.", cta: "Explore this programme with us." };
+  ? { markers: [{ value: "15 entreprises", label: "Créateurs, marques émergentes, artisans et ateliers" }, { value: "6 mois", label: "Du diagnostic au bilan remis à l’institution" }, { value: "4 temps", label: "Diagnostic, structuration, offre et marché, mise en relation" }], objectives: "Objectifs.", who: "À qui il s’adresse.", selection: "La sélection.", structure: "Six mois, quatre temps.", delivery: "Le mode d’accompagnement.", outputs: "Les livrables attendus.", monitoring: "Suivi et évaluation.", monitoringText: "Les résultats seront présentés avec leurs limites.", partnership: "Le modèle de partenariat.", readiness: "Où en est le modèle.", next: "La prochaine étape.", cta: "Étudier ce programme avec nous." }
+  : { markers: [{ value: "15 businesses", label: "Designers, emerging brands, artisans and workshops" }, { value: "6 months", label: "From diagnosis to the report given to the institution" }, { value: "4 phases", label: "Diagnosis, structuring, offer and market, connections" }], objectives: "Objectives.", who: "Who it is for.", selection: "Selection.", structure: "Six months, four phases.", delivery: "How support is delivered.", outputs: "Expected outputs.", monitoring: "Monitoring and evaluation.", monitoringText: "Results will be presented with their limitations.", partnership: "The partnership model.", readiness: "Where the model stands.", next: "The next step.", cta: "Explore this programme with us." };
 ---
 
 <BaseLayout lang={lang} title={p.seoTitle} description={p.seoDescription}>
-  <PageHead lang={lang} surtitre={p.status} titre={p.name} texte={p.subtitle} fil={p.name}>
+  <PageHead lang={lang} surtitre={p.status} titre={p.name} texte={p.subtitle} fil={p.name} reperes={l.markers}>
     <div class="actions-page">
       <Button href={contactPath(lang, { category: "partnership", from: "programmes" })} data-cta-division="partnership" data-cta-location="hero">{t("nav.partnership")}</Button>
     </div>
@@ -33,7 +33,7 @@ const l = fr
     <p class="t-appel avis">{insecable(p.statusText)}</p>
     <dl class="faits">
       {
-        p.facts.map((fact) => (
+        p.facts.slice(2).map((fact) => (
           <div>
             <dt class="t-doux">{fact.label}</dt>
             <dd>{insecable(fact.value)}</dd>

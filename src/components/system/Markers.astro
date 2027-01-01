@@ -1,0 +1,51 @@
+---
+import "../../styles/system.css";
+import { insecable } from "../../lib/offers";
+/** Repères d'ouverture : deux à quatre faits établis, composés en grand, à la place d'une image. */
+export interface Marker {
+  value: string;
+  label: string;
+  /** Valeur tenue à jour dans la page (script). */
+  live?: string;
+}
+interface Props {
+  items: readonly Marker[];
+}
+const { items } = Astro.props;
+---
+
+<dl class="reperes">
+  {
+    items.map((item) => (
+      <div>
+        <dt>{insecable(item.label)}</dt>
+        <dd data-live={item.live}>{insecable(item.value)}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .reperes {
+    margin: 0;
+    border-top: 1px solid var(--accent);
+  }
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.4rem;
+    padding: clamp(1rem, 1.8vw, 1.6rem) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  dt {
+    color: var(--text-soft);
+    font-size: var(--t-cartel);
+    line-height: 1.5;
+  }
+  dd {
+    margin: 0;
+    font: 400 var(--t-titre-2) / 1.05 var(--font-display);
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.025em;
+  }
+</style>

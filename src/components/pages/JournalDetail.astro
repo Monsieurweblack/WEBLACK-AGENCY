@@ -1,5 +1,6 @@
 ---
 import RemoteImage from "../media/RemoteImage.astro";
+import { photoCaption } from "../../lib/photo-captions";
 import CardJournal from "../cards/CardJournal.astro";
 import CtaContact from "../sections/CtaContact.astro";
 import Breadcrumb from "../system/Breadcrumb.astro";
@@ -36,6 +37,8 @@ const related = allArticles
 const relatedProject = getProjectForArticle(article, await getEntriesByLang("work", lang));
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const credit = article.data.coverImage.credit?.photographer;
+const coverCaption = photoCaption(article.data.coverImage.url, lang) ?? (credit && `${lang === "fr" ? "Photographie : " : "Photograph: "}${credit}`);
 const imageUrl = new URL(article.data.coverImage.url, Astro.site).toString();
 // NewsArticle only for content actually tagged "news" (article.data.format,
 // set by an editor in Studio — never inferred/guessed here); every other
@@ -112,6 +115,9 @@ const structuredData = {
       class="h-full w-full"
     />
   </div>
+  {
+    coverCaption && <p class="mx-auto max-w-5xl px-6 pt-3 text-xs text-(--text-soft) md:px-10">{coverCaption}</p>
+  }
 
   <div class="prose-weblack mx-auto max-w-3xl px-6 py-16 md:px-10" set:html={article.data.bodyHtml} />
 

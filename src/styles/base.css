@@ -63,14 +63,14 @@
    * action = aplat des boutons.
    */
   --color-ink: #1c1c1a;
-  --color-ink-soft: #262623;
+  --color-ink-soft: #242220;
   --color-paper: #f6f4f0;
-  --color-accent: #a3c9b7;
-  --color-accent-bright: #c2ddd0;
+  --color-accent: #c2a477;
+  --color-accent-bright: #d6c09b;
   --color-line: rgb(246 244 240 / 18%);
   --color-erreur: #fca5a5;
-  --color-action: #a3c9b7;
-  --color-action-hover: #c2ddd0;
+  --color-action: #c2a477;
+  --color-action-hover: #d6c09b;
   --color-on-accent: #1c1c1a;
 
   /* Type */
@@ -109,12 +109,12 @@
     --color-ink: #f6f4f0;
     --color-ink-soft: #e9e6df;
     --color-paper: #1c1c1a;
-    --color-accent: #1f5447;
+    --color-accent: #6d5633;
     --color-accent-bright: #1c1c1a;
     --color-line: rgb(28 28 26 / 20%);
     --color-erreur: #a3271f;
-    --color-action: #1f5447;
-    --color-action-hover: #153c33;
+    --color-action: #6d5633;
+    --color-action-hover: #4f3e24;
     --color-on-accent: #f6f4f0;
     --text: var(--color-paper);
     --accent: var(--color-accent);
@@ -126,12 +126,12 @@
     --color-ink: #f6f4f0;
     --color-ink-soft: #e9e6df;
     --color-paper: #1c1c1a;
-    --color-accent: #1f5447;
+    --color-accent: #6d5633;
     --color-accent-bright: #1c1c1a;
     --color-line: rgb(28 28 26 / 20%);
     --color-erreur: #a3271f;
-    --color-action: #1f5447;
-    --color-action-hover: #153c33;
+    --color-action: #6d5633;
+    --color-action-hover: #4f3e24;
     --color-on-accent: #f6f4f0;
   }
   /* Zones qui restent sombres dans la palette claire (cartes photo, visionneuse, recherche). */
@@ -139,14 +139,14 @@
   [data-palette="claire"] [data-surface="bandeau"],
   [data-palette="claire"] [data-surface="nuit"] {
     --color-ink: #1c1c1a;
-    --color-ink-soft: #262623;
+    --color-ink-soft: #242220;
     --color-paper: #f6f4f0;
-    --color-accent: #a3c9b7;
-    --color-accent-bright: #c2ddd0;
+    --color-accent: #c2a477;
+    --color-accent-bright: #d6c09b;
     --color-line: rgb(246 244 240 / 20%);
     --color-erreur: #fca5a5;
-    --color-action: #a3c9b7;
-    --color-action-hover: #c2ddd0;
+    --color-action: #c2a477;
+    --color-action-hover: #d6c09b;
     --color-on-accent: #1c1c1a;
     --text: var(--color-paper);
     --accent: var(--color-accent);

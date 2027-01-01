@@ -21,6 +21,7 @@ import Button from "../system/Button.astro";
 import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
 import { getLiveEntries, primaryLive } from "../../lib/content";
 import { contactPath, insecable } from "../../lib/offers";
+import { photoCaption } from "../../lib/photo-captions";
 
 interface Props {
   lang: Lang;
@@ -40,8 +41,7 @@ const l = fr
       audience: "Pour les fondations, institutions culturelles, agences de coopération, organisations internationales et acteurs publics. Depuis la France, avec l’Afrique de l’Ouest francophone comme première zone d’intervention.",
       pilot: "Découvrir le programme pilote",
       heroAlt: "Mannequins en tenues de satin orange et de franges dorées sur le podium de la Nuit du Textile Africain, à Bamako.",
-      heroCaption: "Nuit du Textile Africain, Bamako",
-      proof: [
+            proof: [
         ["2010", "Année de fondation de WEBLACK par Deo-Gratias Kpodo."],
         ["Paris et Bamako", "Deux missions documentées, auprès d’événements de mode et de textile."],
         ["Trois secteurs", "La mode, le design et l’artisanat."],
@@ -87,8 +87,7 @@ const l = fr
       audience: "For foundations, cultural institutions, development agencies, international organisations and public bodies. Based in France, with francophone West Africa as our first region of intervention.",
       pilot: "Explore the pilot programme",
       heroAlt: "Models in orange satin and golden fringe on the Nuit du Textile Africain runway in Bamako.",
-      heroCaption: "Nuit du Textile Africain, Bamako",
-      proof: [
+            proof: [
         ["2010", "The year Deo-Gratias Kpodo founded WEBLACK."],
         ["Paris and Bamako", "Two documented assignments, for fashion and textile events."],
         ["Three sectors", "Fashion, design and craft."],
@@ -143,7 +142,7 @@ const l = fr
     </div>
     <figure>
       <RemoteImage src={hero.src} alt={l.heroAlt} width={hero.width} height={hero.height} sizes={hero.sizes} loading="eager" fetchpriority="high" />
-      <figcaption>{l.heroCaption}</figcaption>
+      <figcaption>{photoCaption(hero.src, lang)}</figcaption>
     </figure>
     <dl class="modele">
       {
@@ -206,6 +205,7 @@ const l = fr
     <div class="raisons">
       <figure>
         <RemoteImage src="/photos/nta-textiles-cover.jpg" alt={fr ? "Étoffes imprimées pliées et empilées." : "Folded and stacked printed fabrics."} width={1600} height={1067} sizes="(max-width: 900px) 100vw, 42vw" />
+        <figcaption>{photoCaption("/photos/nta-textiles-cover.jpg", lang)}</figcaption>
       </figure>
       <div>
         <h2 class="t-titre-2">{insecable(l.why)}</h2>
@@ -384,9 +384,14 @@ const l = fr
     gap: 3rem clamp(2rem, 7vw, 7rem);
     align-items: center;
   }
-  .raisons figure {
+  .raisons > figure > :global(figure) {
     aspect-ratio: 4 / 5;
     overflow: hidden;
+  }
+  .raisons figcaption {
+    padding-top: 0.75rem;
+    color: var(--text-soft);
+    font-size: var(--t-legende);
   }
   .raisons dl {
     display: grid;
@@ -426,7 +431,7 @@ const l = fr
     .portes {
       grid-template-columns: minmax(0, 1fr);
     }
-    .raisons figure {
+    .raisons > figure > :global(figure) {
       aspect-ratio: 3 / 2;
     }
   }

@@ -15,6 +15,7 @@ import Button from "../system/Button.astro";
 import TextLink from "../system/TextLink.astro";
 import { localizedPath, useTranslations, type Lang, type UiKey } from "../../i18n/utils";
 import { getEntriesByLang, getTeamMembers } from "../../lib/content";
+import { photoCaption } from "../../lib/photo-captions";
 import { PROJECT_ORDER } from "../../lib/projects";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { contactPath, insecable } from "../../lib/offers";
@@ -35,7 +36,7 @@ const stage = {
   width: 1400,
   height: 933,
   alt: fr ? "Deo-Gratias Kpodo sur la scène de ZÉ DÉFILÉ, à Paris." : "Deo-Gratias Kpodo on stage at ZÉ DÉFILÉ, Paris.",
-  legende: fr ? "Deo-Gratias Kpodo à ZÉ DÉFILÉ, Paris" : "Deo-Gratias Kpodo at ZÉ DÉFILÉ, Paris",
+  legende: photoCaption("/photos/founder-ze-defile-stage.jpg", lang),
 };
 const l = fr
   ? {
@@ -201,7 +202,10 @@ const k = (key: string) => insecable(t(key as UiKey));
 
   <Section surface="fond" id="equipe">
     <div class="fondateur">
-      <RemoteImage src={founder?.photo?.url ?? "/photos/founder-deo-gratias-kpodo.png"} alt={founder?.photo?.alt || founderName} width={950} height={1266} sizes="(max-width: 860px) 100vw, 30vw" />
+      <figure>
+        <RemoteImage src={founder?.photo?.url ?? "/photos/founder-deo-gratias-kpodo.png"} alt={founder?.photo?.alt || founderName} width={950} height={1266} sizes="(max-width: 860px) 100vw, 30vw" />
+        <figcaption>{photoCaption("/photos/founder-deo-gratias-kpodo.png", lang)}</figcaption>
+      </figure>
       <div>
         <p class="t-surtitre">{t("about.founder.role")}</p>
         <h2 class="t-titre-2">{founderName}</h2>
@@ -312,6 +316,14 @@ const k = (key: string) => insecable(t(key as UiKey));
     display: block;
     width: 100%;
     height: auto;
+  }
+  .fondateur > figure {
+    margin: 0;
+  }
+  .fondateur figcaption {
+    padding-top: 0.75rem;
+    color: var(--text-soft);
+    font-size: var(--t-legende);
   }
   .fondateur h2 {
     margin: 0.75rem 0 1.25rem;

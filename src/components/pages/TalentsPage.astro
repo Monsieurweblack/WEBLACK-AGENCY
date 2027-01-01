@@ -13,6 +13,7 @@ import Button from "../system/Button.astro";
 import TextLink from "../system/TextLink.astro";
 import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
 import { getEntriesByLang } from "../../lib/content";
+import { photoCaption } from "../../lib/photo-captions";
 import { PAGE_IMAGES, HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { contactPath, insecable } from "../../lib/offers";
 import { BRIEF_OPTIONS } from "../../lib/start-options";
@@ -28,7 +29,7 @@ const t = useTranslations(lang);
 const fr = lang === "fr";
 const talents = await getEntriesByLang("talent", lang);
 const { alt, ...photo } = PAGE_IMAGES.talents;
-const image = { ...photo, alt: alt[lang], legende: photo.legende[lang] };
+const image = { ...photo, alt: alt[lang], legende: photoCaption(photo.src, lang) };
 const casting = contactPath(lang, { category: "general", from: "talents" });
 const l = fr
   ? {
