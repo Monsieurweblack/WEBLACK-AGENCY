@@ -49,7 +49,7 @@ function capacity(lang) {
   ${governance(lang)}
   <h2>${t.risks}</h2>${risks(lang)}
   <h2>${t.monitoring}</h2>${cards(p.monitoring)}
-  <h2>${t.next}</h2>${steps(NEXT_STEPS[lang])}
+  <h2 class="page">${t.next}</h2>${steps(NEXT_STEPS[lang])}
   <h2>${t.contact}</h2>${contact(lang)}`;
 }
 
@@ -101,7 +101,7 @@ a{color:inherit}ul{padding-left:4.5mm}li{margin:1mm 0}
 .offre{margin-bottom:6mm;break-inside:avoid}.question{color:#775c29;font-weight:600}.note{color:#55504a}
 .reperes{display:grid;grid-template-columns:1fr .8fr 2fr 1.2fr;gap:5mm;margin:5mm 0}.reperes dt{color:#55504a;font-size:9pt}.reperes dd{font-weight:600;font-size:12pt;line-height:1.3}
 .roles div{display:grid;grid-template-columns:52mm 1fr;gap:5mm;padding:2.6mm 0;border-bottom:.25mm solid #ddd7cd;break-inside:avoid}.roles dt{font-weight:600}
-table{width:100%;border-collapse:collapse}th,td{padding:2.6mm 4mm 2.6mm 0;text-align:left;vertical-align:top;border-bottom:.25mm solid #ddd7cd}tr{break-inside:avoid}th{font-weight:600}th small{font-weight:400}.preuve tbody th{width:30mm}
+table,ul,.contact{break-inside:avoid}.cartes+h3{margin-top:6mm;margin-bottom:3mm}table{width:100%;border-collapse:collapse}th,td{padding:2.6mm 4mm 2.6mm 0;text-align:left;vertical-align:top;border-bottom:.25mm solid #ddd7cd}tr{break-inside:avoid}th{font-weight:600}th small{font-weight:400}.preuve tbody th{width:30mm}
 .contact{line-height:1.7}`;
 const SLIDE_CSS = `
 body{font-size:15pt;line-height:1.45}.couverture,.ecran{width:338.67mm;height:190.4mm;padding:16mm 20mm;break-after:page;overflow:hidden}.ecran:last-child{break-after:auto}
