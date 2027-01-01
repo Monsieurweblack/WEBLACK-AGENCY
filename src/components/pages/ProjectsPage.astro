@@ -1,5 +1,5 @@
 ---
-/** Projets : les études de cas en grand, puis les organisations partenaires et le Showroom. Pas de filtre à deux projets. */
+/** Références : les missions documentées, rien d'autre. Pas de filtre à deux missions. */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import JsonLd from "../layout/JsonLd.astro";
 import CtaContact from "../sections/CtaContact.astro";
@@ -9,7 +9,7 @@ import Section from "../system/Section.astro";
 import TextLink from "../system/TextLink.astro";
 import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
 import { collectionSchema } from "../../lib/structured-data";
-import { getBoutiqueSettings, getEntriesByLang, sortByDateDesc } from "../../lib/content";
+import { getEntriesByLang, sortByDateDesc } from "../../lib/content";
 import { PROJECT_ORDER, projectPhoto } from "../../lib/projects";
 import { insecable } from "../../lib/offers";
 
@@ -19,7 +19,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const fr = lang === "fr";
-const [entries, partners, showroom] = await Promise.all([getEntriesByLang("work", lang), getEntriesByLang("partners", lang), getBoutiqueSettings(lang)]);
+const entries = await getEntriesByLang("work", lang);
 const rank = (slug: string) => PROJECT_ORDER.findIndex((key) => slug.includes(key)) + 1 || PROJECT_ORDER.length + 1;
 const work = sortByDateDesc(entries).sort((a, b) => rank(a.data.slug) - rank(b.data.slug));
 const seeking = work.filter((entry) => entry.data.openCall);
@@ -33,10 +33,6 @@ const l = fr
       seeking: "Projets qui cherchent des collaborateurs.",
       until: "Jusqu’au",
       join: "Proposer sa collaboration",
-      partners: "Les organisations concernées.",
-      showroom: "Des pièces de créateurs, sur demande",
-      showroomText: "Le Showroom présente des pièces avec leur contexte. Prix et disponibilité sur demande.",
-      showroomLink: "Voir le Showroom",
     }
   : {
       title: "References: documented assignments",
@@ -47,10 +43,6 @@ const l = fr
       seeking: "Projects looking for collaborators.",
       until: "Until",
       join: "Offer to collaborate",
-      partners: "The organisations concerned.",
-      showroom: "Designers’ pieces, on request",
-      showroomText: "The Showroom presents pieces with their context. Price and availability on request.",
-      showroomLink: "See the Showroom",
     };
 const collection = collectionSchema({
   lang,
@@ -90,38 +82,6 @@ const collection = collectionSchema({
     )
   }
 
-  {
-    partners.length > 0 && (
-      <Section surface="lecture" id="partenaires">
-        <h2 class="t-titre-2">{l.partners}</h2>
-        <ul>
-          {partners.map(({ data }) => (
-            <li>
-              <h3 class="t-titre-4">{data.name.trim()}</h3>
-              <div>
-                {data.description.split(/\n\s*\n|\n/).filter((text: string) => text.trim()).map((text: string) => <p>{insecable(text.trim())}</p>)}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-    )
-  }
-
-  {
-    showroom.active && (
-      <Section surface="fond">
-        <div class="showroom">
-          <div>
-            <h2 class="t-titre-3">{l.showroom}</h2>
-            <p class="t-doux">{l.showroomText}</p>
-          </div>
-          <TextLink href={localizedPath(lang, "/showroom")}>{l.showroomLink}</TextLink>
-        </div>
-      </Section>
-    )
-  }
-
   <CtaContact lang={lang} from="work" />
 </BaseLayout>
 
@@ -145,16 +105,6 @@ const collection = collectionSchema({
   li p {
     max-width: 42rem;
     margin: 0 0 1rem;
-  }
-  .showroom {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 1.5rem 3rem;
-  }
-  .showroom p {
-    margin: 0.75rem 0 0;
   }
   @media (max-width: 760px) {
     li {

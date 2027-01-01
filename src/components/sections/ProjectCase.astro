@@ -1,8 +1,7 @@
 ---
 import "../../styles/system.css";
 /**
- * Une étude de cas en grand : photographie, rôle, livrables et résultats
- * qualitatifs publiés dans Sanity. Chiffres et témoignages n'apparaissent
+ * Une référence en grand : contexte, rôle exact et livrables (lib/projects.ts). Chiffres et témoignages n'apparaissent
  * que renseignés dans contact.ts (PENDING), avec l'autorisation du client.
  */
 import RemoteImage from "../media/RemoteImage.astro";
@@ -10,7 +9,7 @@ import Cartel from "../system/Cartel.astro";
 import TextLink from "../system/TextLink.astro";
 import { localizedPath, useTranslations, type Lang } from "../../i18n/utils";
 import type { WorkEntry } from "../../lib/content";
-import { PROJECT_LINKS, disciplineLabels, projectPhoto, projectKey, splitResults } from "../../lib/projects";
+import { projectPhoto, projectKey } from "../../lib/projects";
 import { PENDING } from "../../lib/contact";
 import { insecable } from "../../lib/offers";
 
@@ -21,10 +20,8 @@ interface Props {
   inverse?: boolean;
   /** Photographie déjà montrée ailleurs dans la page : la suivante du même projet prend sa place. */
   sauf?: string;
-  /** Accueil : le projet se lit par les personnes et organisations reliées, sans livrables ni disciplines. */
-  liens?: boolean;
 }
-const { lang, work, niveau: Titre = "h3", inverse = false, sauf, liens = false } = Astro.props;
+const { lang, work, niveau: Titre = "h3", inverse = false, sauf } = Astro.props;
 const t = useTranslations(lang);
 const d = work.data;
 const href = localizedPath(lang, `/projets/${d.slug}`);
@@ -32,8 +29,6 @@ const photo = projectPhoto(work, sauf);
 const place = `${d.location.city}, ${d.location.country}`;
 const key = projectKey(d.slug);
 const figures = (key && PENDING.projectFigures[key]) || [];
-const links = key ? PROJECT_LINKS[key]?.[lang] : undefined;
-const { deliverables, outcomes } = splitResults(d.results);
 const quote = key ? PENDING.projectQuotes[key]?.[0] : undefined;
 ---
 
@@ -47,31 +42,24 @@ const quote = key ? PENDING.projectQuotes[key]?.[0] : undefined;
   <div>
     <Titre class="t-titre-3"><a href={href}>{d.title}</a></Titre>
     <p class="lieu">{`${place} · ${d.year}`}</p>
-    <p class="t-doux">{insecable(liens && links ? links : d.context)}</p>
+    <p class="t-doux">{insecable(d.context)}</p>
     <Cartel
       items={[
         { label: t("selectedwork.detail.role"), value: d.role },
-        ...(liens ? [] : [{ label: t("selectedwork.detail.disciplines"), value: disciplineLabels(d.disciplines, lang).join(", ") }]),
+        { label: t("selectedwork.detail.disciplines"), value: d.disciplines.join(", ") },
       ]}
     />
     {
-      !liens &&
-        [
-          [t("selectedwork.detail.deliverables"), deliverables] as const,
-          [t("selectedwork.detail.results"), outcomes] as const,
-        ].map(
-          ([label, items]) =>
-            items.length > 0 && (
-              <div class="faits">
-                <p>{label}</p>
-                <ul>
-                  {items.map((item) => (
-                    <li>{insecable(item)}</li>
-                  ))}
-                </ul>
-              </div>
-            ),
-        )
+      d.results && d.results.length > 0 && (
+        <div class="faits">
+          <p>{t("selectedwork.detail.deliverables")}</p>
+          <ul>
+            {d.results.map((item) => (
+              <li>{insecable(item)}</li>
+            ))}
+          </ul>
+        </div>
+      )
     }
     {
       figures.length > 0 && (

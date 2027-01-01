@@ -1,5 +1,6 @@
 import { buildMoment, type Moment } from "./moment.ts";
 import { cityName, polishDocument } from "./text-fixes.ts";
+import { withReference } from "./projects.ts";
 import { AVAILABILITY, isPublishable, offeringCodes, publicEmail, seekingCodes, type Availability } from "./talents.ts";
 import { createClient, type SanityClient } from "@sanity/client";
 import { normalizeOpportunity, OPPORTUNITY_PROJECTION, type Opportunity } from "./opportunities";
@@ -352,7 +353,7 @@ function mapEntry<C extends CollectionKey>(collection: C, raw: any): CollectionM
         },
       } as CollectionMap[C];
     case "work":
-      return {
+      return withReference({
         data: {
           slug,
           lang: doc.lang,
@@ -375,7 +376,7 @@ function mapEntry<C extends CollectionKey>(collection: C, raw: any): CollectionM
           order: doc.order,
           seo: doc.seo,
         },
-      } as CollectionMap[C];
+      } as WorkEntry) as CollectionMap[C];
     case "journal": {
       const bodyHtml = toHtmlSafe(doc.body);
       return {
