@@ -15,6 +15,7 @@ import Button from "../system/Button.astro";
 import TextLink from "../system/TextLink.astro";
 import { localizedPath, useTranslations, type Lang, type UiKey } from "../../i18n/utils";
 import { getEntriesByLang, getTeamMembers } from "../../lib/content";
+import { PROJECT_ORDER } from "../../lib/projects";
 import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 import { contactPath, insecable } from "../../lib/offers";
 
@@ -24,7 +25,9 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const fr = lang === "fr";
-const [team, partners] = await Promise.all([getTeamMembers(lang), getEntriesByLang("partners", lang)]);
+const [team, work] = await Promise.all([getTeamMembers(lang), getEntriesByLang("work", lang)]);
+// Même source que Références : les deux langues montrent les mêmes organisations.
+const references = PROJECT_ORDER.flatMap((key) => work.find((entry) => entry.data.slug.includes(key)) ?? []);
 const founder = team.find((person) => /kpodo/i.test(person.name));
 const founderName = t("about.founder.name");
 const stage = {
@@ -81,12 +84,12 @@ const l = fr
         { title: "Des résultats avec leurs limites", body: "Ce qui n’a pas été mesuré est signalé comme tel." },
         { title: "Aucune vente garantie", body: "Nous préparons et organisons des rencontres ; la décision d’achat appartient à l’acheteur." },
       ],
-      partners: "Les organisations de nos références.",
+      partners: "Nos références.",
       project: "Voir la référence",
     }
   : {
       title: "About: an independent programme operator",
-      description: "WEBLACK, an independent company founded in 2010, designs and implements creative industry programmes. Mission, vision, method and leadership.",
+      description: "WEBLACK, an independent company founded in 2010, designs and implements programmes for the creative industries. Mission, vision, method and leadership.",
       eyebrow: "About",
       h1: "An independent company serving the creative industries.",
       lead: "Founded in 2010, WEBLACK designs, coordinates and implements development programmes for fashion, design and craft.",
@@ -130,7 +133,7 @@ const l = fr
         { title: "Results with their limitations", body: "Anything that was not measured is stated as such." },
         { title: "No guaranteed sales", body: "We prepare and arrange meetings; the decision to buy rests with the buyer." },
       ],
-      partners: "The organisations in our references.",
+      partners: "Our references.",
       project: "See the reference",
     };
 const k = (key: string) => insecable(t(key as UiKey));
@@ -235,17 +238,15 @@ const k = (key: string) => insecable(t(key as UiKey));
       }
     </ul>
     {
-      partners.length > 0 && (
+      references.length > 0 && (
         <div id="partenaires" class="geographie">
           <h2 class="t-titre-3">{l.partners}</h2>
           <ul class="grille">
-            {partners.map(({ data }) => (
+            {references.map(({ data }) => (
               <li>
-                <h3 class="t-titre-4">{data.name.trim()}</h3>
-                <p class="t-doux">{[data.location?.city, data.location?.country].filter(Boolean).join(", ")}</p>
-                {data.relatedWorkSlug && (
-                  <TextLink href={localizedPath(lang, `/projets/${data.relatedWorkSlug}`)} aria-label={`${l.project} ${data.name.trim()}`}>{l.project}</TextLink>
-                )}
+                <h3 class="t-titre-4">{data.title}</h3>
+                <p class="t-doux">{`${data.location.city}, ${data.location.country}`}</p>
+                <TextLink href={localizedPath(lang, `/projets/${data.slug}`)} aria-label={`${l.project}, ${data.title}`}>{l.project}</TextLink>
               </li>
             ))}
           </ul>

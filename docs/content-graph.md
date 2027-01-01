@@ -37,11 +37,11 @@ talent    → exists as a type and a route (talent/[slug]), 0 published entries 
 Sanity has no field that ties together the FR and EN documents for "the same" piece of content — they are two unrelated documents with unrelated `_id`s. `resolveContentId(type, lang, slug)` derives a locale-independent `contentId` (`"{type}:{canonicalSlug}"`):
 
 - **Common case** (matching slug in both languages — true for every `work` entry and most `journal` entries today): the contentId falls out of the slug automatically, no configuration needed.
-- **Exception**: when the FR and EN slugs genuinely differ for the same content, a hand-verified entry in `CONTENT_ID_ALIASES` bridges them. **This table is never inferred automatically.** As of this writing it has exactly one entry, for the NTA partnership announcement:
+- **Exception**: when the FR and EN slugs genuinely differ for the same content, a hand-verified entry in `CONTENT_ID_ALIASES` bridges them. **This table is never inferred automatically.** As of this writing it bridges the slugs listed in `src/lib/content-graph.ts`. Since 2027-01-01, `journalSlug()` (`src/lib/text-fixes.ts`) also maps three old Journal slugs to their public address; aliases use the public one. First entry, the NTA partnership announcement:
 
   ```text
-  fr: l-agence-weblack-annonce-un-partenariat-avec-la-nuit-du-textile-africain-une-nouvelle-ambition-pour-la-creation-africaine
-  en: partenariat-nuit-du-textile-africain
+  fr (Studio): l-agence-weblack-annonce-un-partenariat-avec-la-nuit-du-textile-africain-une-nouvelle-ambition-pour-la-creation-africaine
+  public: partenariat-nuit-du-textile-africain
   ```
 
   Verified directly against live Sanity data before being added: both documents independently declare the same `relatedWorkSlug` (`nuit-du-textile-africain-bamako`), confirming they cover the same real announcement — not a guess.
