@@ -1,0 +1,90 @@
+/*
+ * Matières et rôles — seul endroit du site où une couleur s'écrit en clair.
+ * Charte du 1er janvier 2027 (DESIGN_SYSTEM.md). Le clair est l'affichage par
+ * défaut ; le sombre est choisi par le visiteur (html[data-palette="sombre"]).
+ * scripts/lib/design-tokens.test.mjs calcule les contrastes d'ici.
+ */
+:root {
+  /* Surfaces */
+  --fond: #faf8f5; /* page : blanc chaud */
+  --voisin: #f3f0ea; /* section alternée */
+  --bandeau: #ebe7e0; /* appel de fin de page, barre légale */
+  --lecture: #fefdfb; /* lecture longue */
+  --carte: #ffffff; /* carte, champ, menu */
+  /* Texte */
+  --encre: #1d1c1a;
+  --gris: #5c5953;
+  /* Or mat : seul accent. Surtitres, focus, lien actif. Jamais un aplat. */
+  --or: #6f5936;
+  /* Action : pilule noire, texte clair */
+  --bouton-fond: #1d1c1a;
+  --bouton-fond-survol: #3b3935;
+  --bouton-texte: #faf8f5;
+  /* Filets et contours de champ (3:1 sur la carte) */
+  --filet: #dcd7ce;
+  --contour: #86817a;
+  /* États */
+  --erreur: #a3271f;
+  --succes: #2c6142;
+  --direct: #d3202f; /* pastille « en direct », rien d'autre */
+  --ombre: 0 1px 2px rgb(29 28 26 / 4%), 0 10px 30px rgb(29 28 26 / 5%);
+  --ombre-survol: 0 2px 4px rgb(29 28 26 / 5%), 0 18px 44px rgb(29 28 26 / 9%);
+}
+
+:root[data-palette="sombre"],
+.nuit {
+  --fond: #161614;
+  --voisin: #1d1c1a;
+  --bandeau: #262522;
+  --lecture: #1a1917;
+  --carte: #252421;
+  --encre: #f6f4f0;
+  --gris: #b8b4ab;
+  --or: #c9ad82;
+  --bouton-fond: #f6f4f0;
+  --bouton-fond-survol: #d9d5cc;
+  --bouton-texte: #1d1c1a;
+  --filet: #3a3834;
+  --contour: #807b71;
+  --erreur: #fca5a5;
+  --succes: #93cfa9;
+  --direct: #f0525e;
+  --ombre: none;
+  --ombre-survol: 0 0 0 1px rgb(246 244 240 / 18%);
+}
+
+:root {
+  /* Une seule famille : celle du système. Aucun fichier de police n'est chargé. */
+  --police: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+
+  /* Échelle : promesse, chapitre, section, sous-titre, carte, texte, métadonnée. */
+  --t-monument: clamp(2.75rem, 7vw, 7.25rem);
+  --t-titre-1: clamp(2.5rem, 5.1vw, 5.25rem);
+  --t-titre-2: clamp(2rem, 3.5vw, 3.5rem);
+  --t-titre-3: clamp(1.5rem, 2vw, 2rem);
+  --t-titre-4: clamp(1.25rem, 1.45vw, 1.375rem);
+  --t-titre-5: 1.125rem;
+  --t-appel: clamp(1.1875rem, 1.5vw, 1.4375rem);
+  --t-texte: 1.0625rem;
+  --t-cartel: 1rem;
+  --t-legende: 0.8125rem;
+  --t-surtitre: 1rem;
+
+  /* Espaces */
+  --marge: clamp(1.25rem, 5vw, 6rem);
+  --e-vide: clamp(6rem, 11vw, 11rem);
+  --e-lecture: clamp(4.5rem, 8.5vw, 8.5rem);
+  --gouttiere: clamp(1rem, 1.6vw, 1.5rem);
+
+  /* Rayons */
+  --r-image: clamp(1.125rem, 2vw, 1.875rem);
+  --r-carte: 1.375rem;
+  --r-champ: 0.75rem;
+  --r-pilule: 999px;
+
+  /* Étalonnage commun des photographies : à peine désaturé, lumière d'origine gardée. */
+  --etalonnage: saturate(0.9);
+
+  --duree-reponse: 220ms;
+  --duree-geste: 700ms;
+}

@@ -54,7 +54,7 @@ const collection = collectionSchema({
             href={localizedPath(lang, `/journal/${featuredFirst.data.slug}`)}
             class="group grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center lg:gap-12"
           >
-            <div class="aspect-[4/3] overflow-hidden bg-(--color-ink-soft) lg:aspect-[16/11]">
+            <div class="aspect-[4/3] overflow-hidden rounded-(--r-image) bg-(--color-ink-soft) lg:aspect-[16/11]">
               <RemoteImage
                 src={featuredFirst.data.coverImage.url}
                 alt={featuredFirst.data.coverImage.alt}
@@ -68,7 +68,7 @@ const collection = collectionSchema({
               />
             </div>
             <div>
-              <p class="label-tracked label-tracked-dot text-(--color-accent)">{t("journal.featured.eyebrow")}</p>
+              <p class="label-tracked text-(--color-accent)">{t("journal.featured.eyebrow")}</p>
               <p class="label-tracked mt-4 text-(--color-paper)/70">
                 {leadCategoryLabel} · {leadDate} · {readingTime(featuredFirst.data.bodyHtml, lang)}
               </p>

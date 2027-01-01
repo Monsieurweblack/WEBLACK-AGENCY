@@ -12,8 +12,7 @@ const c = malyaCopy(lang);
   <span class="label-tracked hidden text-(--ml-encre) sm:inline" aria-hidden="true">MALYA</span>
 </button>
 <style is:global>
-  #malya-launcher{--ml-bord:#a9834c;--ml-fond:#faf6ec;--ml-encre:#7a5b2b;--ml-survol:#f3ecdd}
-  [data-palette="claire"] #malya-launcher{--ml-bord:#f0a800;--ml-fond:#fff;--ml-encre:#2b4c70;--ml-survol:#eceff2}
+  #malya-launcher{--ml-bord:var(--filet);--ml-fond:var(--carte);--ml-encre:var(--encre);--ml-survol:var(--voisin)}
   @keyframes mly-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 <script>

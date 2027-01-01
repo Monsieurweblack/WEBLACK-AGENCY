@@ -7,12 +7,11 @@ import { defineConfig } from 'astro/config';
 
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import { designPreview } from './scripts/lib/design-preview.mjs';
 import { pruneInlineCss } from './scripts/lib/prune-css.mjs';
 import { typographieFinale } from './scripts/lib/typographie.mjs';
 
 // https://astro.build/config
-const NOINDEX_PATHS = ['/404/', '/en/404/', '/admin/', '/admin/candidatures/', '/admin/demandes/', '/espace/', '/en/espace/', '/malya/', '/en/malya/', '/apercu/systeme/', '/apercu/core/'];
+const NOINDEX_PATHS = ['/404/', '/en/404/', '/admin/', '/admin/candidatures/', '/admin/demandes/', '/espace/', '/en/espace/', '/malya/', '/en/malya/'];
 
 // astro.config.mjs runs outside Vite, so `import.meta.env` (populated by
 // Vite for the rest of the app) isn't available here — same constraint
@@ -162,7 +161,6 @@ export default defineConfig({
         return lastmod ? { ...item, lastmod } : item;
       },
     }),
-    designPreview(),
     // Après toutes les autres : retire de chaque page le CSS qui ne peut pas s'y appliquer.
     pruneInlineCss(),
     typographieFinale(),

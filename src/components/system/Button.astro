@@ -1,6 +1,6 @@
 ---
 import "../../styles/system.css";
-/** Action : `plein` (or, une seule par écran) ou `contour` (secondaire). Lien si `href`, bouton sinon. */
+/** Action : `plein` (pilule noire, une seule par écran) ou `contour` (secondaire : un lien, sans cadre). Lien si `href`, bouton sinon. */
 interface Props {
   href?: string;
   variant?: "plein" | "contour";
@@ -18,44 +18,54 @@ const Tag = href ? "a" : "button";
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 3.25rem;
-    padding: 0.5rem 1.75rem;
-    border: 1px solid var(--text);
-    font: 600 1rem / 1.2 var(--font-sans);
+    min-height: 3rem;
+    padding: 0.5rem 1.6rem;
+    border: 0;
+    border-radius: var(--r-pilule);
+    font: 600 1.0625rem / 1.2 var(--font-sans);
+    letter-spacing: -0.01em;
     text-decoration: none;
     cursor: pointer;
     transition:
       background-color var(--duree-reponse) ease,
-      border-color var(--duree-reponse) ease,
-      color var(--duree-reponse) ease;
+      transform var(--duree-reponse) ease;
   }
   .plein {
-    border-color: var(--bouton-fond);
     background-color: var(--bouton-fond);
     color: var(--bouton-texte);
   }
   .plein:hover {
-    border-color: var(--bouton-fond-survol);
     background-color: var(--bouton-fond-survol);
   }
   .contour {
+    gap: 0.35em;
+    padding-inline: 0.25rem;
     background-color: transparent;
     color: var(--text);
   }
+  .contour::after {
+    content: "\203A" / "";
+    font-size: 1.3em;
+    line-height: 0.8;
+    transition: translate var(--duree-reponse) ease;
+  }
   .contour:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+  .contour:hover::after {
+    translate: 0.2em 0;
   }
   .bouton:active {
-    transform: translateY(1px);
+    transform: scale(0.98);
   }
   .bouton:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 4px;
+    outline-offset: 3px;
   }
   .bouton:disabled {
-    border-color: var(--rule);
-    background-color: transparent;
+    background-color: var(--rule);
     color: var(--text-soft);
     cursor: not-allowed;
   }

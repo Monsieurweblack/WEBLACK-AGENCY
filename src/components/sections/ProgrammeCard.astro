@@ -20,7 +20,7 @@ const p = PROGRAMME[lang];
     <p class="t-doux">{insecable(p.statusText)}</p>
     <Button href={localizedPath(lang, "/programmes/creative-enterprise-programme")}>{lang === "fr" ? "Découvrir le programme pilote" : "Explore the pilot programme"}</Button>
   </div>
-  <dl>
+  <dl class="carte">
     {
       p.facts.map((fact) => (
         <div>
@@ -43,7 +43,8 @@ const p = PROGRAMME[lang];
     display: inline-block;
     margin: 0 0 1.5rem;
     padding: 0.35rem 0.8rem;
-    border: 1px solid var(--accent);
+    border-radius: var(--r-pilule);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
     color: var(--accent);
     font-weight: 600;
   }
@@ -65,7 +66,7 @@ const p = PROGRAMME[lang];
   }
   dd {
     margin: 0.15rem 0 0;
-    font: 400 var(--t-titre-4) / 1.35 var(--font-display);
+    font-weight: 600;
   }
   @media (max-width: 900px) {
     .programme {

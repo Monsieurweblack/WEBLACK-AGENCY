@@ -4,8 +4,7 @@
  * le téléphone, l'affichage clair ou sombre, la langue et une action.
  * Pendant la saisie d'un formulaire (`reduit`), il se réduit aux outils et au menu.
  *
- * Toujours sur un fond plein : charbon, ou blanc chaud quand la barre passe
- * sur une surface claire (nav.ts suit la surface). Affichage clair : charbon.
+ * Un fond clair translucide, comme la page ; en affichage sombre, le même en sombre.
  * Sous 1280 px, les rubriques passent dans le menu.
  */
 import "../../styles/system.css";
@@ -54,7 +53,7 @@ const otherLabel = translated ? t("nav.language") : t("nav.languageSection");
 const { onAir } = await getMoment(lang);
 ---
 
-<header id="site-header" class="nuit" data-header data-tone="sombre" data-reduit={reduit ? "" : undefined}>
+<header id="site-header" data-surface="fond" data-header data-reduit={reduit ? "" : undefined}>
   <div class="barre">
     <a href={localizedPath(lang, "/")} class="marque" aria-label={`WEBLACK, ${t("nav.home").toLowerCase()}`}>
       <Image src={symbole} alt="" width={40} height={39} densities={[1, 2]} loading="eager" />
@@ -107,7 +106,7 @@ const { onAir } = await getMoment(lang);
   </noscript>
 </header>
 
-<div id="site-menu" data-surface="nuit" data-menu-panel inert>
+<div id="site-menu" data-surface="fond" data-menu-panel inert>
   <nav aria-label={t("nav.ariaLabel")}>
     <ul>
       {items.map((item) => (
@@ -140,39 +139,22 @@ const { onAir } = await getMoment(lang);
 <style>
   /* Empilement : 80 préférences · 76 en-tête · 75 menu · 70 consentement. */
   #site-header {
-    --fond: var(--nuit);
-    --encre: var(--clair);
-    --filet: var(--filet-fond);
-    --trait: var(--accent-vif);
     position: fixed;
     inset: 0 0 auto;
     z-index: 76;
-    border-bottom: 1px solid var(--filet);
-    background-color: var(--fond);
-    color: var(--encre);
+    border-bottom: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+    background-color: color-mix(in srgb, var(--fond) 88%, transparent);
     font-family: var(--font-sans);
   }
-  :global(:root:not([data-palette="claire"])) #site-header[data-tone="clair"] {
-    --fond: var(--lecture);
-    --encre: var(--gris-encre);
-    --filet: var(--filet-lecture);
-    --bouton-fond: var(--accent-clair);
-    --bouton-fond-survol: var(--accent-clair-survol);
-    --bouton-texte: var(--clair);
-    --trait: var(--accent-clair);
+  @supports (backdrop-filter: blur(1px)) {
+    #site-header {
+      background-color: color-mix(in srgb, var(--fond) 80%, transparent);
+      backdrop-filter: saturate(1.6) blur(20px);
+    }
   }
-  :global([data-palette="claire"]) #site-header {
-    --filet: var(--filet-bandeau);
-  }
-  /* Le symbole est blanc : il s'inverse avec la barre. */
-  :global(:root:not([data-palette="claire"])) #site-header[data-tone="clair"] .marque :global(img) {
+  /* Le fichier du symbole est blanc : il passe au noir sur fond clair. */
+  :global(:root:not([data-palette="sombre"])) .marque :global(img) {
     filter: invert(0.9);
-  }
-  /* Fond et textes changent de ton dans la même image : une transition les ferait se croiser, illisibles. */
-  #site-header,
-  #site-header .rubriques,
-  #site-header :is(.marque, .rubriques a, .rubriques button, .outil, .langue, #menu-trigger) {
-    transition: none;
   }
   .barre {
     display: flex;
@@ -200,7 +182,7 @@ const { onAir } = await getMoment(lang);
     gap: 0.7rem;
     min-height: 2.75rem;
     font: 600 1.0625rem / 1 var(--font-sans);
-    letter-spacing: 0.14em;
+    letter-spacing: 0.06em;
   }
   .rubriques ul {
     display: flex;
@@ -230,9 +212,11 @@ const { onAir } = await getMoment(lang);
     display: grid;
     gap: 0;
     min-width: 21rem;
-    padding: 0.5rem 1.25rem 0.75rem;
-    border: 1px solid var(--filet);
-    background-color: var(--fond);
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-carte);
+    background-color: var(--carte);
+    box-shadow: var(--ombre-survol);
     visibility: hidden;
     opacity: 0;
     transition: opacity var(--duree-reponse) ease, visibility 0s var(--duree-reponse);
@@ -260,7 +244,7 @@ const { onAir } = await getMoment(lang);
   .rubriques a[aria-current],
   .langue:hover {
     text-decoration: underline;
-    text-decoration-color: var(--trait);
+    text-decoration-color: var(--accent);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.5em;
   }
@@ -286,9 +270,9 @@ const { onAir } = await getMoment(lang);
     transition: rotate var(--duree-reponse) ease;
   }
   .outil:hover {
-    color: var(--trait);
+    color: var(--accent);
   }
-  :global([data-palette="claire"]) .palette svg {
+  :global([data-palette="sombre"]) .palette svg {
     rotate: 180deg;
   }
   @media (scripting: none) {
@@ -310,7 +294,8 @@ const { onAir } = await getMoment(lang);
     align-items: center;
     justify-content: center;
     min-height: 2.75rem;
-    padding: 0.35rem 1.1rem;
+    padding: 0.35rem 1.2rem;
+    border-radius: var(--r-pilule);
     font-size: 0.9375rem;
     font-weight: 600;
     white-space: nowrap;
@@ -359,7 +344,7 @@ const { onAir } = await getMoment(lang);
   #site-header a:focus-visible,
   #site-header button:focus-visible,
   #site-menu :is(a, button):focus-visible {
-    outline: 2px solid var(--trait, var(--accent-vif));
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
   .repli {
@@ -403,7 +388,8 @@ const { onAir } = await getMoment(lang);
     display: flex;
     align-items: center;
     min-height: 3.25rem;
-    font: 400 1.625rem / 1.2 var(--font-display);
+    font: 600 1.75rem / 1.2 var(--font-display);
+    letter-spacing: -0.026em;
   }
   #site-menu [data-submenu] {
     display: grid;
@@ -431,6 +417,7 @@ const { onAir } = await getMoment(lang);
   #site-menu li li a {
     min-height: 2.75rem;
     font: 400 1.0625rem / 1.3 var(--font-sans);
+    letter-spacing: 0;
   }
   #site-menu li a[aria-current] {
     text-decoration: underline;

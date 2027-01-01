@@ -21,10 +21,10 @@ const roles =
       ];
 ---
 
-<ul class="roles">
+<ul class="roles cartes">
   {
     roles.map((entry, index) => (
-      <li class:list={{ centre: index === 1 }}>
+      <li class:list={["carte", { centre: index === 1 }]}>
         <p class="role">{entry.role}</p>
         <h3 class="t-titre-3">{entry.who}</h3>
         <ul>
@@ -41,17 +41,10 @@ const roles =
   .roles {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .roles > li {
-    padding: clamp(1.5rem, 3vw, 2.5rem);
-    background: color-mix(in srgb, var(--text) 6%, var(--surface));
   }
   .roles > .centre {
-    background: color-mix(in srgb, var(--text) 12%, var(--surface));
-    box-shadow: inset 0 2px 0 var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
   }
   .role {
     margin: 0 0 0.5rem;

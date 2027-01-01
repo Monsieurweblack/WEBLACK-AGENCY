@@ -3,120 +3,42 @@ import "../../styles/system.css";
 import { SERVICES } from "../../lib/services";
 import { insecable } from "../../lib/offers";
 import { localizedPath, type Lang } from "../../i18n/utils";
-/** Quatre armures de tissage, une par expertise : toile, sergé, satin, chevron. [côté du motif, fils levés] */
-const WEAVES: [number, (x: number, y: number) => boolean][] = [
-  [2, (x, y) => (x + y) % 2 === 0],
-  [4, (x, y) => (x + y) % 4 < 2],
-  [8, (x, y) => (y * 3) % 8 === x],
-  [8, (x, y) => ((x < 4 ? x : 7 - x) + y) % 4 < 2],
-];
-const draft = ([size, up]: (typeof WEAVES)[number]) =>
-  Array.from({ length: size * size }, (_, i) => [i % size, Math.floor(i / size)] as const)
-    .filter(([x, y]) => up(x, y))
-    .map(([x, y]) => `M${x} ${y}h1v1h-1z`)
-    .join("");
-/** Les quatre expertises ; une page de service peut retirer la sienne (`sauf`). */
+/** Les quatre expertises : ce que c'est, ce que l'institution reçoit. Toute la carte mène à la page. */
 interface Props {
   lang: Lang;
-  sauf?: string;
   niveau?: "h2" | "h3";
+  /** Sans les livrables, quand la page ne fait que les annoncer. */
+  bref?: boolean;
 }
-const { lang, sauf, niveau: Titre = "h3" } = Astro.props;
-const items = SERVICES[lang]
-  .map((service, index) => ({ ...service, number: `0${index + 1}`, weave: WEAVES[index]!, id: `armure-${index + 1}` }))
-  .filter((service) => service.route !== sauf);
+const { lang, niveau: Titre = "h3", bref = false } = Astro.props;
+const fr = lang === "fr";
 ---
 
-<ul class="cartes" style={`--n:${items.length === 3 ? 3 : 2}`}>
+<ul class="cartes deux">
   {
-    items.map((service) => (
-      <li>
-        <p class="numero" aria-hidden="true">
-          {service.number}
-          <svg width="112" height="32">
-            <pattern id={service.id} width={service.weave[0]} height={service.weave[0]} patternUnits="userSpaceOnUse" patternTransform="scale(4)">
-              <path d={draft(service.weave)} fill="currentColor" />
-            </pattern>
-            <rect width="112" height="32" fill={`url(#${service.id})`} />
-          </svg>
-        </p>
+    SERVICES[lang].map((service) => (
+      <li class="carte">
         <Titre class="t-titre-3">
-          <a href={localizedPath(lang, service.route)}>{service.name}</a>
+          <a class="lien-carte" href={localizedPath(lang, service.route)}>{service.name}</a>
         </Titre>
         <p class="t-doux">{insecable(service.summary)}</p>
-        <span aria-hidden="true">&rarr;</span>
+        {!bref && (
+          <div class="recus">
+            <p class="t-surtitre">{fr ? "Ce que vous recevez" : "What you receive"}</p>
+            <ul class="points">{service.deliverables.slice(0, 3).map((item) => <li>{insecable(item)}</li>)}</ul>
+          </div>
+        )}
+        <p class="suite-carte" aria-hidden="true">{fr ? "Voir l’expertise" : "See this expertise"}</p>
       </li>
     ))
   }
 </ul>
 
 <style>
-  .cartes {
-    display: grid;
-    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    gap: 1rem;
-    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
-    padding: 0;
-    list-style: none;
+  .recus {
+    margin-top: 1.5rem;
   }
-  li {
-    position: relative;
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    gap: 1rem;
-    padding: clamp(1.5rem, 3vw, 2.5rem);
-    border-top: 1px solid var(--accent);
-    background: color-mix(in srgb, var(--text) 5%, var(--surface));
-    transition: background-color var(--duree-reponse) ease;
-  }
-  li:hover {
-    background: color-mix(in srgb, var(--text) 9%, var(--surface));
-  }
-  .numero {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: none;
-    margin: 0 0 clamp(1.25rem, 3vw, 2.5rem);
-    color: var(--accent);
-    font: 400 var(--t-titre-3) / 1 var(--font-display);
-    font-variant-numeric: lining-nums;
-  }
-  svg {
-    opacity: 0.4;
-  }
-  a {
-    text-decoration: none;
-  }
-  /* Toute la carte est cliquable, un seul lien est annoncé. */
-  a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-  a:focus-visible {
-    outline: none;
-  }
-  li:has(a:focus-visible) {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-  p {
-    max-width: 34rem;
-    margin: 0;
-  }
-  span {
-    color: var(--accent);
-    font-size: 1.5rem;
-    line-height: 1;
-    transition: translate var(--duree-reponse) ease;
-  }
-  li:hover span {
-    translate: 0.35rem 0;
-  }
-  @media (max-width: 900px) {
-    .cartes {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .recus .t-surtitre {
+    margin: 0 0 0.75rem;
   }
 </style>

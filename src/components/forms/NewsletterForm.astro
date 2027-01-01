@@ -39,27 +39,16 @@ const t = useTranslations(lang);
   data-copy-error={t("newsletter.error")}
 >
   <label class="newsletter-field relative block">
+    <span class="mb-2 block text-sm font-semibold text-(--text)">{t("newsletter.field")}</span>
     <input
       type="email"
       name="email"
       required
       inputmode="email"
       autocomplete="email"
-      placeholder=" "
       aria-describedby={`${idPrefix}-status ${idPrefix}-consent`}
-      class="peer w-full border-b border-(--color-paper)/55 bg-transparent pb-2 pt-5 text-(--color-paper) outline-none transition-colors focus-visible:border-(--color-accent) aria-[invalid=true]:border-(--color-accent)"
+      class="form-input"
     />
-    {/*
-      Le libellé flotte au-dessus du champ dès qu'il est rempli ou survolé
-      par le clavier. `placeholder=" "` est ce qui rend `:placeholder-shown`
-      utilisable — c'est un libellé véritable, pas un placeholder déguisé,
-      qui disparaîtrait à la saisie et laisserait l'utilisateur sans repère.
-    */}
-    <span
-      class="label-tracked pointer-events-none absolute left-0 top-5 text-(--color-paper)/75 transition-all duration-300 ease-(--ease-signature) peer-focus:top-0 peer-focus:text-(--color-accent) peer-[:not(:placeholder-shown)]:top-0"
-    >
-      {t("newsletter.field")}
-    </span>
   </label>
 
   {/*
@@ -76,7 +65,7 @@ const t = useTranslations(lang);
   <button
     type="submit"
     data-press
-    class="label-tracked mt-5 inline-flex items-center gap-2 border border-(--color-accent) px-5 py-3 text-(--color-accent) transition-colors hover:bg-(--color-action) hover:text-(--color-on-accent) disabled:opacity-50"
+    class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-(--color-action) px-6 py-3 font-semibold text-(--color-on-accent) transition-colors hover:bg-(--color-action-hover) disabled:opacity-50"
     data-newsletter-submit
   >
     <span data-newsletter-label>{t("newsletter.submit")}</span>
@@ -112,22 +101,17 @@ const t = useTranslations(lang);
 </script>
 
 <style>
-  /*
-    Le trait sous le champ se colore de l'or au succès, et la coche apparaît
-    en s'écrivant. Rien ne bouge en dehors de la zone du formulaire : une
-    confirmation qui déplace le contenu de la page ferait sursauter le
-    lecteur plus qu'elle ne le rassurerait.
-  */
+  /* Succès : le contour prend la couleur de confirmation, rien ne bouge autour. */
   .newsletter-form[data-state="success"] .newsletter-field input {
-    border-color: var(--color-accent);
+    border-color: var(--succes);
   }
 
   .newsletter-status[data-tone="success"] {
-    color: var(--color-accent);
+    color: var(--succes);
   }
 
   .newsletter-status[data-tone="error"] {
-    color: var(--color-paper);
+    color: var(--erreur);
   }
 
   @media (prefers-reduced-motion: no-preference) {

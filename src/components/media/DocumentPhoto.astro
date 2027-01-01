@@ -32,7 +32,7 @@ const { src, alt, width, height, year, place, loading } = Astro.props;
     width: 100%;
     height: 100%;
     padding: 7%;
-    background: color-mix(in srgb, var(--text) 6%, var(--surface));
+    background: var(--bandeau);
   }
   .rogne {
     position: relative;
@@ -41,6 +41,7 @@ const { src, alt, width, height, year, place, loading } = Astro.props;
     max-width: 15rem;
     aspect-ratio: 4 / 5;
     overflow: hidden;
+    border-radius: var(--r-carte);
   }
   /* L'original est carré : ces quatre valeurs isolent la personne au micro (28 % de sa largeur). */
   .document .rogne :global(figure) {
@@ -55,12 +56,10 @@ const { src, alt, width, height, year, place, loading } = Astro.props;
     display: grid;
     gap: 0.5rem;
     margin: 0;
-    padding-top: 1rem;
-    border-top: 1px solid var(--accent);
   }
   strong {
     color: var(--text);
-    font: 400 clamp(2rem, 13cqi, 4.5rem) / 1 var(--font-display);
+    font: 600 clamp(2rem, 13cqi, 4.5rem) / 1 var(--font-display);
     font-variant-numeric: lining-nums;
     letter-spacing: -0.03em;
   }

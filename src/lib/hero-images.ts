@@ -43,7 +43,7 @@ export const TALENT_APPLICATION_IMAGE = {
 } as const;
 
 /** Photographie d'ouverture des pages (PageHead) : colonne de droite sur grand écran, bandeau 3:2 sur téléphone. */
-export const HEAD_IMAGE_SIZES = "(max-width: 860px) 100vw, 38vw";
+export const HEAD_IMAGE_SIZES = "(max-width: 860px) 100vw, 90vw";
 
 /** Une photographie de projet réel par page. Les légendes ne donnent pas de date : elle vient des fiches projet. */
 export const PAGE_IMAGES = {

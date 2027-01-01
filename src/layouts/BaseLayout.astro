@@ -9,12 +9,6 @@ import { useTranslations, type Lang, type TranslationMap } from "../i18n/utils";
 import { LOCALES } from "../i18n/locales";
 import { getSiteSettings } from "../lib/content";
 import { responsiveImage, type ImageCrop } from "../lib/responsive-image";
-// Importées en `?url` pour que Vite renvoie le chemin empreinté réellement
-// servi : écrire ces noms à la main préchargerait un fichier périmé au
-// premier changement de version de la police. Même fichier que l'@import
-// de global.css (« standard ») : en diverger ferait télécharger les deux.
-import fraunces from "@fontsource-variable/fraunces/files/fraunces-latin-standard-normal.woff2?url";
-import manrope from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
 
 interface Props {
   lang: Lang;
@@ -84,16 +78,18 @@ const lcpPreload = lcpPreloads.length > 0;
 <html lang={LOCALES[lang].htmlLang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#1c1c1a" />
+    <meta name="theme-color" content="#faf8f5" />
     {/* Palette choisie par le visiteur, posée avant le premier affichage : aucun éclair de l'autre palette. */}
     <script is:inline>
       (function () {
         var root = document.documentElement;
         window.weblackPalette = function (value) {
-          var light = value === "claire";
-          if (light) root.dataset.palette = "claire";
+          // Le clair est l'affichage de la marque ; le sombre n'apparaît que choisi.
+          var dark = value === "sombre";
+          if (dark) root.dataset.palette = "sombre";
           else delete root.dataset.palette;
-          return light;
+          document.querySelector('meta[name="theme-color"]').content = dark ? "#161614" : "#faf8f5";
+          return !dark;
         };
         try {
           window.weblackPalette(localStorage.getItem("weblack-palette"));
@@ -127,7 +123,6 @@ const lcpPreload = lcpPreloads.length > 0;
     */}
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
     <link rel="dns-prefetch" href="https://cdn.sanity.io" />
-    {/* Avant les fontes : l'image LCP part en premier sur la connexion. */}
     {
       lcpPreloads.map((preload) => (
         <link
@@ -142,29 +137,6 @@ const lcpPreload = lcpPreloads.length > 0;
       ))
     }
     {lcpPreload && <script is:inline>document.documentElement.classList.add("defer-media");</script>}
-    {/*
-      Les deux seules fontes réellement téléchargées sur une page FR/EN —
-      les autres sous-ensembles (cyrillique, grec, vietnamien) portent un
-      unicode-range et ne sont jamais demandés. Elles sont découvertes
-      aujourd'hui APRÈS l'analyse de la feuille de style ; avec
-      font-display:swap, cela se voit à l'œil sous forme de bascule de
-      police. Les URL sont importées plutôt qu'écrites en dur : leur
-      empreinte change à chaque build.
-
-      Sauf quand la page précharge une image LCP (bandeaux Talent, études de
-      cas) : les fontes (91 Ko) partageaient alors la bande passante avec
-      l'image et l'arrivaient avant elle. Le texte s'affiche d'abord dans les
-      polices de repli calibrées (global.css), aux mêmes métriques : la
-      bascule ne décale rien (mesuré, bascule forcée sur 6 routes × 6 largeurs).
-    */}
-    {
-      !lcpPreload && (
-        <>
-          <link rel="preload" as="font" type="font/woff2" href={fraunces} crossorigin />
-          <link rel="preload" as="font" type="font/woff2" href={manrope} crossorigin />
-        </>
-      )
-    }
     {/*
       Basic Consent Mode: gtag.js itself is never requested — no script, no
       cookie, no request to googletagmanager.com — until the visitor grants
@@ -278,7 +250,7 @@ const lcpPreload = lcpPreloads.length > 0;
   <body class:list={["bg-(--color-ink)", bodyClass]}>
     <a
       href="#main-content"
-      class="label-tracked fixed left-4 top-4 z-[100] -translate-y-24 bg-(--color-action) px-4 py-2 text-(--color-on-accent) transition-transform focus-visible:translate-y-0"
+      class="label-tracked rounded-full fixed left-4 top-4 z-[100] -translate-y-24 bg-(--color-action) px-4 py-2 text-(--color-on-accent) transition-transform focus-visible:translate-y-0"
     >
       {t("common.skipToContent")}
     </a>

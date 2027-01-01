@@ -128,7 +128,7 @@ const ids = fr ? { open: "ouvertes", radar: "rendez-vous" } : { open: "open", ra
       open.length > 0 && (
         <ul class="ouvertes" data-open-list>
           {open.map(({ item, row }) => (
-            <li data-deadline={item.deadline}>
+            <li class="carte" data-deadline={item.deadline}>
               <h3 class="t-titre-3">{row.title}</h3>
               <p class="t-doux">{insecable(item.text[lang].summary)}</p>
               <dl>
@@ -254,8 +254,7 @@ const ids = fr ? { open: "ouvertes", radar: "rendez-vous" } : { open: "open", ra
     margin-top: clamp(2rem, 4vw, 3rem);
   }
   .ouvertes > li {
-    padding: 2rem 0 2.5rem;
-    border-top: 1px solid var(--rule);
+    margin-top: var(--gouttiere);
   }
   .ouvertes p {
     max-width: 42rem;

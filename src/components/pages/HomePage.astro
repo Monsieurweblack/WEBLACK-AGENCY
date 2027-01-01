@@ -1,9 +1,8 @@
 ---
 /**
- * Accueil : une seule décision à préparer, celle d'une institution. Ordre :
- * promesse, publics, appels, repères vérifiables, difficultés, expertises,
- * programme pilote, méthode (renvoi), raisons, références, puis les deux
- * portes secondaires. Aucun bloc ne répète la mission.
+ * Accueil : un message par écran, une action principale. Ordre : promesse,
+ * trois entrées (institution, expert, entreprise), programme en quatre temps,
+ * constat, expertises, méthode et raisons, références, appel.
  *
  * La présentation de WEBLACK TALENTS reste obligatoire ici : voir TalentsAppNotice.
  */
@@ -17,11 +16,15 @@ import CtaContact from "../sections/CtaContact.astro";
 import RemoteImage from "../media/RemoteImage.astro";
 import Section from "../system/Section.astro";
 import TextLink from "../system/TextLink.astro";
+import StepLine from "../system/StepLine.astro";
+import Markers from "../system/Markers.astro";
 import Button from "../system/Button.astro";
 import { useTranslations, localizedPath, type Lang } from "../../i18n/utils";
 import { getLiveEntries, primaryLive } from "../../lib/content";
 import { contactPath, insecable } from "../../lib/offers";
 import { photoCaption } from "../../lib/photo-captions";
+import { PROGRAMME } from "../../lib/programme";
+import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
 
 interface Props {
   lang: Lang;
@@ -31,7 +34,8 @@ const t = useTranslations(lang);
 const fr = lang === "fr";
 const path = (key: string) => localizedPath(lang, key);
 const lives = await getLiveEntries(lang);
-const hero = { src: "/photos/nta-defile-satin.jpg", width: 1560, height: 1040, sizes: "(max-width: 900px) 100vw, 62vw" };
+const hero = { src: "/photos/nta-scene-invites.jpg", width: 1600, height: 1067, sizes: HEAD_IMAGE_SIZES };
+const phases = PROGRAMME[lang].phases.map(({ when, title, body, output }) => ({ when, title, body, output }));
 
 const l = fr
   ? {
@@ -40,7 +44,7 @@ const l = fr
       lead: "WEBLACK conçoit et déploie, pour les institutions, des programmes qui renforcent les entreprises de mode, de design et d’artisanat, développent les compétences professionnelles et relient les talents aux opportunités économiques.",
       audience: "Pour les fondations, institutions culturelles, agences de coopération, organisations internationales et acteurs publics. Depuis la France, avec l’Afrique de l’Ouest francophone comme première zone d’intervention.",
       pilot: "Découvrir le programme pilote",
-      heroAlt: "Mannequins en tenues de satin orange et de franges dorées sur le podium de la Nuit du Textile Africain, à Bamako.",
+      heroAlt: "Invités et créateurs réunis sur la scène de la Nuit du Textile Africain, en tenues tissées et imprimées.",
             proof: [
         ["2010", "Année de fondation de WEBLACK par Deo-Gratias Kpodo."],
         ["Paris et Bamako", "Deux missions documentées, auprès d’événements de mode et de textile."],
@@ -72,13 +76,14 @@ const l = fr
       references: "Une expérience fondatrice.",
       referencesText: "Deux missions de conseil et de communication, antérieures à notre activité d’opérateur. Elles témoignent d’une connaissance du secteur.",
       referencesLink: "Toutes les références",
-      doors: "Entreprises, talents, experts",
-      talents: "Entreprises et talents",
-      talentsText: "WEBLACK tient un registre privé de professionnels de la création. Les appels à candidatures de nos programmes seront publiés sur ce site. Une inscription n’ouvre pas d’opportunité immédiate.",
-      talentsLink: "Découvrir le registre",
-      experts: "Experts",
-      expertsText: "Vous exercez dans la mode, le design, l’artisanat, la gestion ou l’évaluation, et souhaitez intervenir dans un programme.",
-      expertsLink: "Proposer son expertise",
+      doors: "Vous êtes",
+      doorItems: [
+        { title: "Une institution", body: "Fondation, institution culturelle, agence de coopération ou acteur public : confiez-nous un programme entier, ou l’une de ses phases.", link: "Construire un programme" },
+        { title: "Un expert", body: "Mode, design, artisanat, gestion ou évaluation : intervenez dans un programme, sur une mission définie et contractualisée.", link: "Proposer son expertise" },
+        { title: "Une entreprise ou un talent", body: "Le registre privé réunit des professionnels de la création. Une inscription n’ouvre pas d’opportunité immédiate.", link: "Découvrir le registre" },
+      ],
+      steps: "Six mois, quatre temps.",
+      register: "Le formulaire du registre.",
     }
   : {
       eyebrow: "Programme operator for the creative industries",
@@ -86,7 +91,7 @@ const l = fr
       lead: "WEBLACK designs and delivers, for institutions, programmes that strengthen fashion, design and craft businesses, develop professional skills and connect talent to economic opportunities.",
       audience: "For foundations, cultural institutions, development agencies, international organisations and public bodies. Based in France, with francophone West Africa as our first region of intervention.",
       pilot: "Explore the pilot programme",
-      heroAlt: "Models in orange satin and golden fringe on the Nuit du Textile Africain runway in Bamako.",
+      heroAlt: "Guests and designers gathered on stage at the Nuit du Textile Africain, in woven and printed garments.",
             proof: [
         ["2010", "The year Deo-Gratias Kpodo founded WEBLACK."],
         ["Paris and Bamako", "Two documented assignments, for fashion and textile events."],
@@ -118,44 +123,61 @@ const l = fr
       references: "The experience we build on.",
       referencesText: "Two advisory and communications assignments that predate our work as an operator. They show our knowledge of the sector.",
       referencesLink: "All references",
-      doors: "Businesses, talent, experts",
-      talents: "Businesses and talent",
-      talentsText: "WEBLACK keeps a private register of creative professionals. Calls for applications to our programmes will be published on this site. Joining the register does not open an immediate opportunity.",
-      talentsLink: "About the register",
-      experts: "Experts",
-      expertsText: "You work in fashion, design, craft, management or evaluation, and would like to contribute to a programme.",
-      expertsLink: "Offer your expertise",
+      doors: "You are",
+      doorItems: [
+        { title: "An institution", body: "A foundation, cultural institution, development agency or public body: entrust us with an entire programme, or one of its phases.", link: "Build a programme" },
+        { title: "An expert", body: "Fashion, design, craft, management or evaluation: contribute to a programme on a defined, contracted assignment.", link: "Offer your expertise" },
+        { title: "A business or a talent", body: "The private register brings together creative professionals. Joining it does not open an immediate opportunity.", link: "About the register" },
+      ],
+      steps: "Six months, four phases.",
+      register: "The register’s form.",
     };
+const doors = [contactPath(lang, { category: "partnership", from: "home" }), contactPath(lang, { category: "expert", from: "home" }), path("/talents")];
 ---
 
 <BaseLayout lang={lang} description={t("seo.default.description")} lcpImage={hero}>
   <section class="hero" data-surface="fond">
+    <p class="t-surtitre">{l.eyebrow}</p>
+    <h1 class="t-monument">{insecable(l.h1)}</h1>
     <div class="promesse">
-      <p class="t-surtitre">{l.eyebrow}</p>
-      <h1 class="t-titre-2">{insecable(l.h1)}</h1>
-      <p class="t-appel">{insecable(l.lead)}</p>
-      <p class="t-doux publics">{insecable(l.audience)}</p>
+      <p class="t-appel t-doux">{insecable(l.lead)}</p>
       <div class="actions">
         <Button href={contactPath(lang, { category: "partnership", from: "home" })} data-cta-division="partnership" data-cta-location="hero">{t("nav.partnership")}</Button>
         <Button href={path("/programmes/creative-enterprise-programme")} variant="contour">{l.pilot}</Button>
       </div>
     </div>
     <figure>
-      <RemoteImage src={hero.src} alt={l.heroAlt} width={hero.width} height={hero.height} sizes={hero.sizes} loading="eager" fetchpriority="high" />
+      <div class="photo-cadre"><RemoteImage src={hero.src} alt={l.heroAlt} width={hero.width} height={hero.height} sizes={hero.sizes} loading="eager" fetchpriority="high" /></div>
       <figcaption>{photoCaption(hero.src, lang)}</figcaption>
     </figure>
-    <dl class="modele">
-      {
-        l.proof.map(([term, text]) => (
-          <div>
-            <dt>{term}</dt>
-            <dd>{insecable(text!)}</dd>
-          </div>
-        ))
-      }
-    </dl>
   </section>
 
+  <Section surface="fond" densite="plein" id={fr ? "entrees" : "entry-points"}>
+    <h2 class="t-titre-2">{l.doors}</h2>
+    <ul class="cartes">
+      {
+        l.doorItems.map((item, index) => (
+          <li class="carte">
+            <h3 class="t-titre-3">
+              <a class="lien-carte" href={doors[index]}>{item.title}</a>
+            </h3>
+            <p class="t-doux">{insecable(item.body)}</p>
+            <p class="suite-carte" aria-hidden="true">{item.link}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="t-doux publics">{insecable(l.audience)}</p>
+  </Section>
+
+  <Section surface="voisin" id="programme">
+    <ProgrammeCard lang={lang} />
+    <h3 class="t-titre-3 temps">{l.steps}</h3>
+    <StepLine items={phases} niveau="h4" />
+  </Section>
+
+  {/* Loin de l'écran, ces blocs ne coûtent ni style ni mise en page (voir .defer-render). */}
+  <div class="defer-render">
   <Section surface="lecture" id={fr ? "enjeux" : "challenges"}>
     <div class="duo">
       <div>
@@ -175,36 +197,20 @@ const l = fr
     </div>
   </Section>
 
-  {/* Loin de l'écran, ces blocs ne coûtent ni style ni mise en page (voir .defer-render). */}
-  <div class="defer-render">
   <Section surface="fond" id="expertises">
     <div class="tete">
       <h2 class="t-titre-2">{insecable(l.services)}</h2>
       <p class="t-appel t-doux">{insecable(l.servicesText)}</p>
     </div>
-    <ServiceCards lang={lang} />
-  </Section>
-
-  <Section surface="voisin" id="programme">
-    <ProgrammeCard lang={lang} />
-  </Section>
-
-  <Section surface="lecture" id={fr ? "methode" : "method"}>
-    <div class="tete">
-      <h2 class="t-titre-2">{insecable(l.method)}</h2>
-      <div>
-        <p class="t-appel t-doux">{insecable(l.methodText)}</p>
-        <p class="suite"><TextLink href={`${path("/programmes")}#${fr ? "methode" : "method"}`}>{l.methodLink}</TextLink></p>
-      </div>
-    </div>
+    <ServiceCards lang={lang} bref />
   </Section>
   </div>
 
   <div class="defer-render">
-  <Section surface="fond" id={fr ? "pourquoi" : "why"} data-after-lcp>
+  <Section surface="voisin" id={fr ? "pourquoi" : "why"} data-after-lcp>
     <div class="raisons">
       <figure>
-        <RemoteImage src="/photos/nta-textiles-cover.jpg" alt={fr ? "Étoffes imprimées pliées et empilées." : "Folded and stacked printed fabrics."} width={1600} height={1067} sizes="(max-width: 900px) 100vw, 42vw" />
+        <div class="photo-cadre"><RemoteImage src="/photos/nta-textiles-cover.jpg" alt={fr ? "Étoffes imprimées pliées et empilées." : "Folded and stacked printed fabrics."} width={1600} height={1067} sizes="(max-width: 900px) 100vw, 42vw" /></div>
         <figcaption>{photoCaption("/photos/nta-textiles-cover.jpg", lang)}</figcaption>
       </figure>
       <div>
@@ -222,15 +228,23 @@ const l = fr
         <TextLink href={path("/a-propos")}>{l.whyLink}</TextLink>
       </div>
     </div>
+    <div class="tete methode" id={fr ? "methode" : "method"}>
+      <h2 class="t-titre-2">{insecable(l.method)}</h2>
+      <div>
+        <p class="t-appel t-doux">{insecable(l.methodText)}</p>
+        <p class="suite"><TextLink href={`${path("/programmes")}#${fr ? "methode" : "method"}`}>{l.methodLink}</TextLink></p>
+      </div>
+    </div>
   </Section>
 
-  <Section surface="voisin" id="references" data-after-lcp>
+  <Section surface="lecture" id="references" data-after-lcp>
     <div class="tete">
       <h2 class="t-titre-2">{insecable(l.references)}</h2>
       <p class="t-appel t-doux">{insecable(l.referencesText)}</p>
     </div>
     <References lang={lang} sauf={hero.src} />
     <p class="suite"><TextLink href={path("/projets")}>{l.referencesLink}</TextLink></p>
+    <div class="preuves"><Markers items={l.proof.map(([value, label]) => ({ value: value!, label: label! }))} /></div>
   </Section>
 
   {/* Masqué tant qu'aucun direct n'est confirmé par YouTube (live-experience.ts). */}
@@ -239,26 +253,16 @@ const l = fr
 
   <CtaContact lang={lang} from="home" />
 
-  <Section surface="fond" id={fr ? "entreprises-talents-experts" : "businesses-talent-experts"}>
-    <h2 class="sr-only">{l.doors}</h2>
-    <div class="portes">
-      <div>
-        <h3 class="t-titre-4">{l.talents}</h3>
-        <p class="t-doux">{insecable(l.talentsText)}</p>
-        <TextLink href={path("/talents")}>{l.talentsLink}</TextLink>
-        <TalentsAppNotice lang={lang} />
-      </div>
-      <div>
-        <h3 class="t-titre-4">{l.experts}</h3>
-        <p class="t-doux">{insecable(l.expertsText)}</p>
-        <TextLink href={contactPath(lang, { category: "expert", from: "home" })}>{l.expertsLink}</TextLink>
-      </div>
+  <Section surface="fond" id={fr ? "registre" : "register"}>
+    <div class="duo">
+      <h2 class="t-titre-3">{l.register}</h2>
+      <TalentsAppNotice lang={lang} />
     </div>
   </Section>
 </BaseLayout>
 
 <style>
-  ul,
+  ul:not(.cartes),
   dl {
     margin: 0;
     padding: 0;
@@ -269,89 +273,71 @@ const l = fr
     margin: 0;
   }
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-rows: 1fr auto;
-    min-height: min(100svh, 60rem);
-    padding-top: var(--header-h);
+    padding: calc(var(--header-h) + clamp(2rem, 5.5vw, 5.5rem)) var(--marge) clamp(4rem, 7vw, 7rem);
+  }
+  h1 {
+    max-width: 13.5em;
   }
   .promesse {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 3rem clamp(1.5rem, 4vw, 4.5rem) 3rem var(--marge);
-  }
-  .promesse .t-surtitre {
-    margin: 0 0 1.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) auto;
+    align-items: end;
+    gap: 1.75rem clamp(2rem, 6vw, 6rem);
+    margin-top: clamp(1.5rem, 2.6vw, 2.5rem);
   }
   .promesse .t-appel {
-    max-width: 37rem;
-    margin: 1.75rem 0 0;
-  }
-  .promesse .publics {
-    max-width: 37rem;
-    margin: 1rem 0 0;
+    max-width: 42rem;
+    margin: 0;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.9rem;
-    margin-top: 2.25rem;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
   }
   .hero figure {
-    position: relative;
-    min-height: 0;
+    margin-top: clamp(2.25rem, 4.5vw, 4.5rem);
   }
-  .hero > figure :global(figure) {
-    position: absolute;
-    inset: 0;
+  .hero .photo-cadre {
+    aspect-ratio: 2 / 1;
+    max-height: 82svh;
+    width: 100%;
   }
-  .hero > figure :global(picture),
-  .raisons figure :global(:is(figure, picture)) {
+  .photo-cadre :global(:is(figure, picture)) {
     display: block;
     height: 100%;
     margin: 0;
   }
-  .hero > figure :global(img),
-  .raisons figure :global(img) {
+  .photo-cadre :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .hero > figure :global(img) {
-    object-position: 32% 50%;
+  .hero .photo-cadre :global(img) {
+    object-position: 50% 42%;
   }
-  .hero figcaption {
-    position: absolute;
-    inset: auto 0 0 auto;
-    padding: 0.4rem 0.8rem;
-    background: var(--nuit);
-    color: var(--clair);
+  figcaption {
+    padding-top: 0.75rem;
+    color: var(--text-soft);
     font-size: var(--t-legende);
   }
-  .modele {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.25rem clamp(1.5rem, 3vw, 3rem);
-    padding: 1.75rem var(--marge);
-    background: var(--voisin);
+  #entrees,
+  #entry-points {
+    padding: 0 var(--marge) var(--e-lecture);
   }
-  .modele dt {
-    color: var(--accent);
-    font-weight: 600;
+  .publics {
+    max-width: 52rem;
+    margin: 2rem 0 0;
   }
-  .modele dd {
-    max-width: 26rem;
-    line-height: 1.45;
+  .temps {
+    margin-top: clamp(3.5rem, 6vw, 6rem);
   }
   .duo {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 3rem clamp(2rem, 7vw, 7rem);
+    gap: 2.5rem clamp(2rem, 7vw, 7rem);
   }
-  .duo .t-appel,
-  .enjeux p {
+  .duo .t-appel {
     margin: 1.25rem 0 0;
   }
   .enjeux {
@@ -360,7 +346,7 @@ const l = fr
     gap: 2.75rem clamp(1.5rem, 4vw, 4rem);
   }
   .enjeux p {
-    margin-top: 0.6rem;
+    margin: 0.6rem 0 0;
   }
   .tete {
     display: grid;
@@ -376,7 +362,17 @@ const l = fr
     margin: 0;
   }
   .suite {
-    margin-top: 2.5rem;
+    margin-top: 2rem;
+  }
+  .methode {
+    margin-top: var(--e-lecture);
+    scroll-margin-top: calc(var(--header-h) + 2rem);
+  }
+  .methode .suite {
+    margin-top: 0.75rem;
+  }
+  .preuves {
+    margin-top: clamp(3rem, 5vw, 5rem);
   }
   .raisons {
     display: grid;
@@ -384,19 +380,13 @@ const l = fr
     gap: 3rem clamp(2rem, 7vw, 7rem);
     align-items: center;
   }
-  .raisons > figure > :global(figure) {
+  .raisons .photo-cadre {
     aspect-ratio: 4 / 5;
-    overflow: hidden;
-  }
-  .raisons figcaption {
-    padding-top: 0.75rem;
-    color: var(--text-soft);
-    font-size: var(--t-legende);
   }
   .raisons dl {
     display: grid;
-    gap: 1.75rem;
-    margin: 2.5rem 0 2rem;
+    gap: 1.5rem;
+    margin: 2.25rem 0 1.75rem;
   }
   .raisons dl div {
     display: grid;
@@ -404,40 +394,22 @@ const l = fr
     align-items: baseline;
     gap: 0.35rem 2rem;
   }
-  .portes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3rem clamp(2rem, 6vw, 6rem);
-  }
-  .portes > div > p {
-    max-width: 36rem;
-    margin: 0.6rem 0 0.25rem;
+  @media (max-width: 1100px) {
+    .promesse {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   @media (max-width: 900px) {
-    .hero {
-      grid-template-columns: minmax(0, 1fr);
-      min-height: 0;
+    .hero .photo-cadre {
+      aspect-ratio: 4 / 3;
     }
-    .promesse {
-      padding: 2.25rem var(--marge);
-    }
-    .hero > figure {
-      aspect-ratio: 3 / 2;
-    }
-    .modele,
     .duo,
     .tete,
-    .raisons,
-    .portes {
+    .raisons {
       grid-template-columns: minmax(0, 1fr);
     }
-    .raisons > figure > :global(figure) {
+    .raisons .photo-cadre {
       aspect-ratio: 3 / 2;
-    }
-  }
-  @media (min-width: 561px) and (max-width: 900px) {
-    .modele {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (max-width: 560px) {

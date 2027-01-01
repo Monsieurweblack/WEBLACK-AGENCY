@@ -26,7 +26,7 @@ const documents = [
 const ordered = lang === "fr" ? documents : [...documents].reverse();
 ---
 
-<aside class="border border-(--color-line) p-6 md:p-8" aria-labelledby="talent-pdf-title">
+<aside class="rounded-(--r-carte) bg-(--carte) shadow-(--ombre) p-6 md:p-8" aria-labelledby="talent-pdf-title">
   <h2 id="talent-pdf-title" class="font-display text-xl text-(--color-paper)">{t("talentApplication.pdf.title")}</h2>
   <p class="mt-3 text-sm text-(--color-paper)/70">
     {before}<a href={`mailto:${CONTACT_EMAIL}`} class="text-(--color-accent) underline underline-offset-4">{CONTACT_EMAIL}</a>{after}
@@ -41,7 +41,7 @@ const ordered = lang === "fr" ? documents : [...documents].reverse();
             hreflang={doc.docLang}
             lang={doc.docLang}
             download
-            class="inline-flex min-h-11 flex-wrap items-center gap-x-2 text-(--color-accent) underline underline-offset-4 transition-colors hover:text-(--color-accent-bright)"
+            class="inline-flex min-h-11 flex-wrap items-center gap-x-2 text-(--color-accent) underline underline-offset-4 transition-colors hover:text-(--text)"
           >
             {doc.label}
             <span class="text-(--color-paper)/70" lang={lang}>· {t("talentApplication.pdf.size")}</span>

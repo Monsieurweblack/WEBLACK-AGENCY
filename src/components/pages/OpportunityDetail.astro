@@ -50,7 +50,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
     <div class="mx-auto grid max-w-(--container-content) grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-16">
       <div class="min-w-0">
       <Breadcrumb lang={lang} title={x.title} />
-      <p class="label-tracked label-tracked-dot mt-10 text-(--color-accent)">{c.catalogEyebrow} · {x.category}</p>
+      <p class="label-tracked mt-10 text-(--color-accent)">{c.catalogEyebrow} · {x.category}</p>
       <h1 class="font-display mt-5 max-w-4xl text-4xl leading-[1.05] text-balance text-(--color-paper) sm:text-6xl">{x.title}</h1>
       <p class="mt-6 max-w-2xl text-lg text-(--color-paper)/75">{x.summary}</p>
 
@@ -59,11 +59,11 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
           <p class="label-tracked text-(--color-paper)/70">{c.deadline}</p>
           <p class="font-display mt-1 text-3xl text-(--color-accent) sm:text-4xl">{deadline}</p>
         </div>
-        <p class="label-tracked border border-(--color-accent) px-3 py-2 text-(--color-accent)" data-when="open" hidden={closedAtBuild}>{c.open}</p>
-        <p class="label-tracked border border-(--color-paper)/40 px-3 py-2 text-(--color-paper)/70" data-when="closed" hidden={!closedAtBuild}>{c.closed}</p>
+        <p class="label-tracked rounded-full border border-(--color-accent) px-3 py-2 text-(--color-accent)" data-when="open" hidden={closedAtBuild}>{c.open}</p>
+        <p class="label-tracked rounded-full border border-(--color-paper)/40 px-3 py-2 text-(--color-paper)/70" data-when="closed" hidden={!closedAtBuild}>{c.closed}</p>
         <a
           href="#contact-opportunity"
-          class="inline-flex min-h-12 w-full items-center justify-center bg-(--color-action) px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-accent) transition-colors hover:bg-(--color-action-hover) sm:w-auto lg:hidden"
+          class="inline-flex min-h-12 w-full items-center justify-center bg-(--color-action) px-6 py-3 text-sm font-semibold rounded-full text-(--color-on-accent) transition-colors hover:bg-(--color-action-hover) sm:w-auto lg:hidden"
           data-when="open"
           hidden={closedAtBuild}>{c.jump} &darr;</a
         >
@@ -72,7 +72,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
       {
         o.image && (
           <figure class="mx-auto w-full max-w-md lg:max-w-none">
-            <div class="aspect-[4/5] overflow-hidden bg-(--color-ink-soft)">
+            <div class="aspect-[4/5] overflow-hidden rounded-(--r-carte) bg-(--color-ink-soft)">
               <RemoteImage
                 src={o.image.src}
                 alt={o.image.alt[lang]}
@@ -126,14 +126,14 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
       </div>
 
       <aside class="space-y-10 lg:sticky lg:top-28 lg:self-start">
-        <div class="scroll-mt-28 border border-(--color-accent) p-6 sm:p-8" id="contact-opportunity">
+        <div class="scroll-mt-28 rounded-(--r-carte) bg-(--carte) shadow-(--ombre) p-6 sm:p-8" id="contact-opportunity">
           <h2 class="font-display text-2xl text-(--color-paper)">{c.contactTitle}</h2>
           {x.specialOffer && <p class="mt-3 font-semibold text-(--color-accent)">{x.specialOffer}</p>}
           <div data-when="open" hidden={closedAtBuild}>
             <p class="mt-3 text-(--color-paper)/75">{c.contactLead}</p>
             <a
               href={mailto}
-              class="mt-6 inline-flex min-h-12 w-full items-center justify-center bg-(--color-action) px-6 py-3 text-center text-sm font-semibold uppercase tracking-[0.08em] text-(--color-on-accent) transition-colors hover:bg-(--color-action-hover)"
+              class="mt-6 inline-flex min-h-12 w-full items-center justify-center bg-(--color-action) px-6 py-3 text-center text-sm font-semibold rounded-full text-(--color-on-accent) transition-colors hover:bg-(--color-action-hover)"
               data-opportunity-contact={o.slug}
             >
               {c.contactCta}
@@ -199,7 +199,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
             {g.items.map((item) => (
               <li>
                 <figure>
-                  <div class="aspect-[4/5] overflow-hidden bg-(--color-ink-soft)">
+                  <div class="aspect-[4/5] overflow-hidden rounded-(--r-carte) bg-(--color-ink-soft)">
                     <RemoteImage src={item.src} alt={item.alt[lang]} width={item.width} height={item.height} sizes={GALLERY_SIZES} class="h-full w-full" />
                   </div>
                   {item.caption && <figcaption class="mt-2 text-xs text-(--color-paper)/70">{item.caption[lang]}</figcaption>}

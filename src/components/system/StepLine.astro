@@ -1,7 +1,7 @@
 ---
 import "../../styles/system.css";
 import { insecable } from "../../lib/offers";
-/** Étapes d'un vrai déroulé, reliées par un fil continu : horizontal sur grand écran, vertical sinon. */
+/** Étapes d'un vrai déroulé : des cartes numérotées, dans l'ordre de lecture. Le numéro est celui de la liste. */
 interface Props {
   items: readonly { title: string; body: string; when?: string; output?: string }[];
   niveau?: "h3" | "h4";
@@ -24,36 +24,34 @@ const { items, niveau: Titre = "h3" } = Astro.props;
 
 <style>
   .fil {
+    --colonnes: 4;
     display: grid;
-    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+    gap: var(--gouttiere);
     margin: clamp(2rem, 4vw, 3.5rem) 0 0;
     padding: 0;
     list-style: none;
+    counter-reset: etape;
+  }
+  .fil[style*="--n:3"],
+  .fil[style*="--n:5"],
+  .fil[style*="--n:6"] {
+    --colonnes: 3;
   }
   li {
-    position: relative;
-    padding: 2rem 1.5rem 0 0;
+    padding: clamp(1.25rem, 2vw, 1.875rem);
+    border-radius: var(--r-carte);
+    background: var(--carte);
+    box-shadow: var(--ombre);
+    counter-increment: etape;
   }
   li::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 2px;
-    background: var(--accent);
-  }
-  li::after {
-    content: "";
-    position: absolute;
-    top: -0.3125rem;
-    left: 0;
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-  li:last-child::before {
-    right: auto;
-    width: 0.75rem;
+    content: counter(etape);
+    display: block;
+    margin-bottom: clamp(1.25rem, 2.4vw, 2.25rem);
+    color: var(--text-soft);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
   p {
     margin: 0.6rem 0 0;
@@ -67,26 +65,27 @@ const { items, niveau: Titre = "h3" } = Astro.props;
     font-weight: 600;
   }
   @media (max-width: 1100px) {
-    .fil {
-      grid-template-columns: minmax(0, 1fr);
-      max-width: 44rem;
+    .fil,
+    .fil[style*="--n"] {
+      --colonnes: 2;
+    }
+  }
+  @media (max-width: 680px) {
+    .fil,
+    .fil[style*="--n"] {
+      --colonnes: 1;
     }
     li {
-      padding: 0 0 2rem 2.25rem;
+      display: grid;
+      grid-template-columns: 1.75rem minmax(0, 1fr);
     }
     li::before {
-      inset: 0.6rem auto -0.6rem 0.3125rem;
-      width: 2px;
-      height: auto;
+      grid-row: 1 / span 9;
+      margin: 0;
+      line-height: 1.45;
     }
-    li::after {
-      top: 0.5rem;
-    }
-    li:last-child {
-      padding-bottom: 0;
-    }
-    li:last-child::before {
-      display: none;
+    li > :global(*) {
+      grid-column: 2;
     }
   }
 </style>

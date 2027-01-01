@@ -16,12 +16,21 @@ import { localizedPath, type Lang } from "../../i18n/utils";
 import { getEntriesByLang, sortByDateDesc } from "../../lib/content";
 import { insecable } from "../../lib/offers";
 import { RESULT_LEVELS } from "../../lib/programme";
+import { HEAD_IMAGE_SIZES } from "../../lib/hero-images";
+import { photoCaption } from "../../lib/photo-captions";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const fr = lang === "fr";
+const image = {
+  src: "/photos/nta-prise-de-parole.jpg",
+  width: 1600,
+  height: 1067,
+  alt: fr ? "Prise de parole devant le public de la Nuit du Textile Africain." : "An address to the audience at the Nuit du Textile Africain.",
+  legende: photoCaption("/photos/nta-prise-de-parole.jpg", lang),
+};
 const articles = sortByDateDesc(await getEntriesByLang("journal", lang)).slice(0, 3);
 const l = fr
   ? {
@@ -96,18 +105,18 @@ const l = fr
     };
 ---
 
-<BaseLayout lang={lang} title={l.title} description={l.description}>
-  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} reperes={RESULT_LEVELS[lang].map((level) => ({ value: level.title, label: level.when }))} />
+<BaseLayout lang={lang} title={l.title} description={l.description} image={image.src} imageAlt={image.alt} lcpImage={{ src: image.src, width: image.width, sizes: HEAD_IMAGE_SIZES }}>
+  <PageHead lang={lang} surtitre={l.eyebrow} titre={l.h1} texte={l.lead} image={image} />
 
   <Section surface="lecture" id={fr ? "resultats" : "results"}>
     <h2 class="t-titre-2">{l.levels}</h2>
-    <ol class="niveaux">
+    <ol class="niveaux cartes">
       {
         RESULT_LEVELS[lang].map((level) => (
-          <li>
+          <li class="carte">
             <h3 class="t-titre-3">{level.title}</h3>
             <p>{insecable(level.body)}</p>
-            <ul>{level.examples.map((example) => <li>{insecable(example)}</li>)}</ul>
+            <ul class="points">{level.examples.map((example) => <li>{insecable(example)}</li>)}</ul>
             <p class="t-doux">{level.when}</p>
           </li>
         ))
@@ -157,7 +166,7 @@ const l = fr
 </BaseLayout>
 
 <style>
-  ol,
+  ol:not(.cartes),
   ul,
   dl {
     margin: 0;
@@ -174,29 +183,9 @@ const l = fr
   .niveaux {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: end;
-    gap: 1rem;
-    margin-top: clamp(2rem, 4vw, 3.5rem);
   }
-  /* Chaque niveau pose un pas de plus : la hauteur dit l'éloignement dans le temps. */
-  .niveaux > li {
-    padding: clamp(1.5rem, 2.5vw, 2.25rem);
-    background: color-mix(in srgb, var(--text) 6%, var(--surface));
-  }
-  .niveaux > li:nth-child(2) {
-    padding-bottom: clamp(3rem, 5vw, 5rem);
-  }
-  .niveaux > li:nth-child(3) {
-    padding-bottom: clamp(4.5rem, 8vw, 8rem);
-  }
-  .niveaux ul {
-    display: grid;
-    gap: 0.5rem;
+  .niveaux .points {
     margin: 1.25rem 0;
-  }
-  .niveaux ul li {
-    padding-inline-start: 1.5rem;
-    background: linear-gradient(var(--accent), var(--accent)) 0 0.75em / 0.75rem 2px no-repeat;
   }
   .niveaux p {
     margin: 0.75rem 0 0;
@@ -220,9 +209,6 @@ const l = fr
     .niveaux,
     .articles {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .niveaux > li:nth-child(n) {
-      padding-bottom: 1.5rem;
     }
     dl {
       grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -111,6 +111,7 @@ const quote = key ? PENDING.projectQuotes[key]?.[0] : undefined;
     display: block;
     aspect-ratio: 4 / 3;
     overflow: hidden;
+    border-radius: var(--r-image);
     background: var(--rule);
   }
   .cadre :global(figure),
@@ -154,8 +155,7 @@ const quote = key ? PENDING.projectQuotes[key]?.[0] : undefined;
     list-style: none;
   }
   li {
-    padding: 0.6rem 0;
-    border-top: 1px solid var(--rule);
+    padding: 0.3rem 0;
   }
   .chiffres {
     display: flex;
@@ -164,7 +164,7 @@ const quote = key ? PENDING.projectQuotes[key]?.[0] : undefined;
   }
   .chiffres dd {
     margin: 0;
-    font: 300 var(--t-titre-3) / 1.1 var(--font-display);
+    font: 600 var(--t-titre-3) / 1.1 var(--font-display);
   }
   blockquote {
     margin: 1.5rem 0;

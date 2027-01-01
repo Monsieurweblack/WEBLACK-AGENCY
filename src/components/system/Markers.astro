@@ -1,7 +1,7 @@
 ---
 import "../../styles/system.css";
 import { insecable } from "../../lib/offers";
-/** Repères d'ouverture : deux à quatre faits établis, composés en grand, à la place d'une image. */
+/** Repères d'ouverture : deux à quatre faits établis, en cartes sur toute la largeur. */
 export interface Marker {
   value: string;
   label: string;
@@ -14,7 +14,7 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<dl class="reperes">
+<dl class="reperes" style={`--n:${items.length}`}>
   {
     items.map((item) => (
       <div>
@@ -27,15 +27,20 @@ const { items } = Astro.props;
 
 <style>
   .reperes {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: var(--gouttiere);
     margin: 0;
-    border-top: 1px solid var(--accent);
   }
   div {
     display: flex;
     flex-direction: column-reverse;
-    gap: 0.4rem;
-    padding: clamp(1rem, 1.8vw, 1.6rem) 0;
-    border-bottom: 1px solid var(--rule);
+    justify-content: space-between;
+    gap: clamp(1rem, 2.6vw, 2.5rem);
+    padding: clamp(1.25rem, 2.2vw, 2rem);
+    border-radius: var(--r-carte);
+    background: var(--carte);
+    box-shadow: var(--ombre);
   }
   dt {
     color: var(--text-soft);
@@ -44,8 +49,16 @@ const { items } = Astro.props;
   }
   dd {
     margin: 0;
-    font: 400 var(--t-titre-2) / 1.05 var(--font-display);
-    font-variant-numeric: lining-nums;
-    letter-spacing: -0.025em;
+    font: 600 var(--t-titre-3) / 1.12 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  @media (max-width: 860px) {
+    .reperes {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+    div {
+      gap: 0.35rem;
+    }
   }
 </style>

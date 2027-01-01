@@ -22,7 +22,7 @@ const views = [
   rétabli avant le premier rendu (script en ligne ci-dessous) : la page ne
   saute jamais d'une présentation à l'autre sous les yeux.
 */}
-<div role="group" aria-label={t("view.label")} class="inline-flex border border-(--color-line)" data-view-toggle>
+<div role="group" aria-label={t("view.label")} class="inline-flex overflow-hidden rounded-full border border-(--color-line)" data-view-toggle>
   {
     views.map((view) => (
       <button

@@ -80,7 +80,7 @@ const common = { id: name, name, "aria-describedby": describedby, required, maxl
   }
   .choix {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
     gap: 0.6rem;
     margin-top: 1rem;
   }
@@ -90,7 +90,9 @@ const common = { id: name, name, "aria-describedby": describedby, required, maxl
     gap: 0.8rem;
     min-height: 3rem;
     padding: 0.6rem 1rem;
-    border: 1px solid var(--rule);
+    border: 1px solid var(--contour);
+    border-radius: var(--r-champ);
+    background: var(--carte);
     cursor: pointer;
   }
   .choix small {
@@ -102,8 +104,12 @@ const common = { id: name, name, "aria-describedby": describedby, required, maxl
   [hidden] {
     display: none;
   }
+  .choix label:hover {
+    border-color: var(--text);
+  }
   .choix label:has(input:checked) {
-    border-color: var(--accent);
+    border-color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--text);
   }
   .choix label:has(input:focus-visible) {
     outline: 2px solid var(--accent);
@@ -114,7 +120,7 @@ const common = { id: name, name, "aria-describedby": describedby, required, maxl
     width: 1.15rem;
     height: 1.15rem;
     margin: 0;
-    accent-color: var(--color-accent);
+    accent-color: var(--color-action);
     outline: none;
   }
   .champ[data-invalid] .choix label {
@@ -129,13 +135,13 @@ const common = { id: name, name, "aria-describedby": describedby, required, maxl
     padding-inline-end: 2rem;
     background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
     background-position:
-      calc(100% - 12px) 55%,
-      calc(100% - 7px) 55%;
+      calc(100% - 20px) 55%,
+      calc(100% - 15px) 55%;
     background-size: 5px 5px;
     background-repeat: no-repeat;
   }
   .liste option {
-    background: var(--color-ink);
+    background: var(--carte);
     color: var(--color-paper);
   }
 </style>

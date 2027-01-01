@@ -134,7 +134,7 @@ const stateLabel = t(`live.status.${publicState}` as UiKey);
         {showCountdown && live.scheduledStart && (
           <a
             href={icsHref}
-            class="label-tracked inline-flex items-center gap-2 border border-(--color-line) px-5 py-2.5 text-(--color-paper) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
+            class="label-tracked inline-flex items-center gap-2 rounded-full border border-(--color-line) px-5 py-2.5 text-(--color-paper) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
           >
             {t("live.cta.addToCalendar")}
           </a>
@@ -142,7 +142,7 @@ const stateLabel = t(`live.status.${publicState}` as UiKey);
         {!isDetailPage && (
           <a
             href={detailHref}
-            class="label-tracked inline-flex items-center gap-2 border border-(--color-line) px-5 py-2.5 text-(--color-paper) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
+            class="label-tracked inline-flex items-center gap-2 rounded-full border border-(--color-line) px-5 py-2.5 text-(--color-paper) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
           >
             {t("live.cta.share")}
           </a>

@@ -165,10 +165,10 @@ const k = (key: string) => insecable(t(key as UiKey));
 
   <Section surface="lecture" id={fr ? "fonctionnement" : "operating-model"}>
     <h2 class="t-titre-2">{l.model}</h2>
-    <ul class="grille">
+    <ul class="cartes">
       {
         l.modelItems.map((item) => (
-          <li>
+          <li class="carte">
             <h3 class="t-titre-4">{item.title}</h3>
             <p class="t-doux">{insecable(item.body)}</p>
           </li>
@@ -231,10 +231,10 @@ const k = (key: string) => insecable(t(key as UiKey));
 
   <Section surface="voisin" id="engagements">
     <h2 class="t-titre-2">{l.commitments}</h2>
-    <ul class="grille">
+    <ul class="cartes">
       {
         l.commitmentItems.map((item) => (
-          <li>
+          <li class="carte">
             <h3 class="t-titre-4">{item.title}</h3>
             <p class="t-doux">{insecable(item.body)}</p>
           </li>
@@ -245,9 +245,9 @@ const k = (key: string) => insecable(t(key as UiKey));
       references.length > 0 && (
         <div id="partenaires" class="geographie">
           <h2 class="t-titre-3">{l.partners}</h2>
-          <ul class="grille">
+          <ul class="cartes">
             {references.map(({ data }) => (
-              <li>
+              <li class="carte">
                 <h3 class="t-titre-4">{data.title}</h3>
                 <p class="t-doux">{`${data.location.city}, ${data.location.country}`}</p>
                 <TextLink href={localizedPath(lang, `/projets/${data.slug}`)} aria-label={`${l.project}, ${data.title}`}>{l.project}</TextLink>
@@ -281,17 +281,6 @@ const k = (key: string) => insecable(t(key as UiKey));
     margin: 1rem 0 0;
     line-height: 1.35;
   }
-  ul,
-  dl {
-    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .grille {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
-  }
   li p {
     margin: 0.6rem 0 0;
   }
@@ -316,6 +305,7 @@ const k = (key: string) => insecable(t(key as UiKey));
     display: block;
     width: 100%;
     height: auto;
+    border-radius: var(--r-image);
   }
   .fondateur > figure {
     margin: 0;

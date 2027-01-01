@@ -191,7 +191,7 @@ const pictograms: Record<string, string> = {
             <li>
               <button type="button" class="stepper-item group" data-stepper-go={n} data-state={n === 1 ? "current" : "todo"} aria-current={n === 1 ? "step" : undefined}>
                 <span class="stepper-bar" aria-hidden="true"></span>
-                <span class="stepper-num font-display" aria-hidden="true">{n === 6 ? "✓" : `0${n}`}</span>
+                <span class="stepper-num font-display" aria-hidden="true">{n === 6 ? "✓" : n}</span>
                 <span class="stepper-text">
                   <span class="stepper-title">{n === 6 ? k("talentApplication.review.stepTitle") : k(`talentApplication.step.${n}.title`)}</span>
                   {n < 6 && <span class="stepper-summary">{k(`talentApplication.step.${n}.summary`)}</span>}
@@ -242,7 +242,7 @@ const pictograms: Record<string, string> = {
             <p id="birthDate-error" class="field-error" data-error-for="birthDate" hidden></p>
           </div>
 
-          <div hidden data-minor-block class="border border-(--color-accent)/40 bg-(--color-ink-soft) p-5 text-(--color-paper)/85" role="alert"></div>
+          <div hidden data-minor-block class="rounded-(--r-champ) bg-(--color-ink-soft) p-5 text-(--color-paper)/85" role="alert"></div>
 
           <div data-minor-gated class="space-y-8">
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -585,7 +585,7 @@ const pictograms: Record<string, string> = {
             <div class="mt-4 flex flex-wrap gap-2" data-languages-chips aria-live="polite"></div>
             <label for="languagesSearch" class="sr-only">{k("talentApplication.field.languagesSearch")}</label>
             <input id="languagesSearch" type="search" placeholder={k("talentApplication.field.languagesSearch")} autocomplete="off" class={fieldClass} data-languages-search aria-describedby="languages-error" />
-            <div role="group" aria-labelledby="languages-label" class="mt-3 grid max-h-64 grid-cols-1 gap-x-6 overflow-y-auto border border-(--color-line) p-4 sm:grid-cols-2" data-languages-list>
+            <div role="group" aria-labelledby="languages-label" class="mt-3 grid max-h-64 grid-cols-1 gap-x-6 overflow-y-auto rounded-(--r-champ) border border-(--color-line) p-4 sm:grid-cols-2" data-languages-list>
               {languages.map((language) => (
                 <label class="flex min-h-11 cursor-pointer items-center gap-3 text-(--color-paper)/80" data-language-option data-search={language.name.toLocaleLowerCase(intlTagFor(lang))}>
                   <input type="checkbox" name="languages" value={language.code} class="h-5 w-5 shrink-0 accent-(--color-accent)" />
@@ -634,7 +634,7 @@ const pictograms: Record<string, string> = {
 
           {
             settings.privacyNoticeHtml && (
-              <details class="group border border-(--color-line) p-6">
+              <details class="group rounded-(--r-champ) border border-(--color-line) p-6">
                 <summary class="font-semibold flex min-h-11 cursor-pointer items-center justify-between gap-4 text-(--color-accent)">
                   {k("talentApplication.privacyNotice.title")}
                   <span aria-hidden="true" class="transition-transform group-open:rotate-45">+</span>
@@ -689,7 +689,7 @@ const pictograms: Record<string, string> = {
         </svg>
         <h2 class="font-display mt-8 text-4xl text-(--color-paper) sm:text-5xl">{k("talentApplication.success.title")}</h2>
         <p class="mt-5 max-w-xl text-lg text-(--color-paper)/80" data-success-message></p>
-        <div class="mt-10 inline-block border border-(--color-accent)/50 px-6 py-5">
+        <div class="mt-10 inline-block rounded-(--r-champ) bg-(--voisin) px-6 py-5">
           <p class="font-semibold text-(--color-paper)/70">{k("talentApplication.success.reference")}</p>
           <p class="font-display mt-2 text-3xl tracking-wide text-(--color-accent)" data-success-reference></p>
         </div>
@@ -728,15 +728,16 @@ const pictograms: Record<string, string> = {
 </script>
 
 <style>
-  /* Champ rempli et conforme (form.ts, à la sortie du champ) : un filet doré discret. */
+  /* Champ rempli et conforme (form.ts, à la sortie du champ) : le contour passe à la couleur de confirmation. */
   .form-input[data-valid]:not([aria-invalid="true"]) {
-    border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+    border-color: var(--succes);
   }
 
   .notice {
     max-width: 42rem;
-    border-left: 1px solid var(--color-accent);
-    padding-inline-start: 1.25rem;
+    border-radius: var(--r-champ);
+    padding: 1rem 1.25rem;
+    background: var(--voisin);
     color: color-mix(in srgb, var(--color-paper) 75%, transparent);
   }
 
@@ -845,7 +846,9 @@ const pictograms: Record<string, string> = {
     cursor: pointer;
     align-items: center;
     gap: 0.85rem;
-    border: 1px solid var(--color-line);
+    border: 1px solid var(--contour);
+    border-radius: var(--r-champ);
+    background: var(--carte);
     padding: 0.85rem 1rem;
     color: color-mix(in srgb, var(--color-paper) 85%, transparent);
     transition:
@@ -878,8 +881,8 @@ const pictograms: Record<string, string> = {
   }
 
   .choice:has(.choice-input:checked) {
-    border-color: var(--color-accent);
-    background-color: color-mix(in srgb, var(--color-accent) 9%, transparent);
+    border-color: var(--encre);
+    box-shadow: inset 0 0 0 1px var(--encre);
     color: var(--color-paper);
   }
 
@@ -903,7 +906,7 @@ const pictograms: Record<string, string> = {
   }
 
   .choice-mark-square {
-    border-radius: 0;
+    border-radius: 0.3rem;
   }
 
   .choice-mark::after {
@@ -911,7 +914,7 @@ const pictograms: Record<string, string> = {
     position: absolute;
     inset: 3px;
     border-radius: inherit;
-    background: var(--color-accent);
+    background: var(--encre);
     transform: scale(0);
     transition: transform 200ms var(--ease-signature);
   }
@@ -937,6 +940,7 @@ const pictograms: Record<string, string> = {
     position: absolute;
     inset-inline-end: 0;
     bottom: 0.85rem;
+    margin-inline-end: 0.9rem;
     font-size: 0.85rem;
     color: color-mix(in srgb, var(--color-paper) 70%, transparent);
   }
@@ -949,6 +953,7 @@ const pictograms: Record<string, string> = {
     margin-top: 0.75rem;
     aspect-ratio: 3 / 4;
     overflow: hidden;
+    border-radius: var(--r-champ);
     border: 1px dashed color-mix(in srgb, var(--color-paper) 22%, transparent);
     background: var(--color-ink-soft);
     color: color-mix(in srgb, var(--color-paper) 28%, transparent);
@@ -1053,7 +1058,8 @@ const pictograms: Record<string, string> = {
 
   .photo-button {
     min-height: 3rem;
-    border: 1px solid var(--color-line);
+    border: 1px solid var(--contour);
+    border-radius: var(--r-pilule);
     padding: 0.75rem 1rem;
     font-size: 0.875rem;
     color: color-mix(in srgb, var(--color-paper) 85%, transparent);

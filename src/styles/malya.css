@@ -138,8 +138,8 @@ dialog.mly-dialog::backdrop { background: rgb(27 23 18 / .38); }
 .mly-hero { display: flex; gap: 1.25rem; align-items: flex-end; }
 .mly-hero .mly-figwrap { flex: none; width: 5.5rem; }
 .mly-hero__eyebrow { margin: 0; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--m-gold-ink); }
-.mly-hero h1 { font-family: var(--font-display, Georgia, serif); font-weight: 400; font-size: clamp(2.5rem, 7vw, 4.25rem); line-height: 1; margin: .25rem 0 .5rem; letter-spacing: .02em; }
-.mly-hero__sig { margin: 0 0 .75rem; font-family: var(--font-display, Georgia, serif); font-style: italic; color: var(--m-gold-ink); }
+.mly-hero h1 { font-family: var(--font-display, Georgia, serif); font-weight: 600; font-size: clamp(2.5rem, 7vw, 4.25rem); line-height: 1; margin: .25rem 0 .5rem; letter-spacing: .02em; }
+.mly-hero__sig { margin: 0 0 .75rem; font-family: var(--font-display, Georgia, serif); color: var(--m-gold-ink); }
 .mly-hero__lead { margin: 0; max-width: 34rem; color: var(--m-muted); }
 .mly-panel { background: var(--m-paper); border: 1px solid var(--m-line); border-radius: 22px; box-shadow: 0 24px 60px -30px rgb(60 45 20 / .35); display: flex; flex-direction: column; min-height: 36rem; overflow: hidden; }
 .mly-tabs { display: flex; gap: 1.5rem; padding: 0 1.25rem; border-bottom: 1px solid var(--m-line); background: var(--m-paper); }
@@ -147,7 +147,7 @@ dialog.mly-dialog::backdrop { background: rgb(27 23 18 / .38); }
 .mly-tab[aria-selected="true"] { color: var(--m-gold-ink); border-bottom-color: var(--m-gold-ink); }
 .mly-panel .mly-log { max-height: 34rem; }
 .mly-builder { padding: 1.5rem 1.25rem 2rem; }
-.mly-builder h2 { font-family: var(--font-display, Georgia, serif); font-weight: 400; font-size: 1.75rem; margin: 0 0 .5rem; }
+.mly-builder h2 { font-family: var(--font-display, Georgia, serif); font-weight: 600; font-size: 1.75rem; margin: 0 0 .5rem; }
 .mly-builder p.lead { margin: 0 0 1.25rem; color: var(--m-muted); max-width: 36rem; }
 .mly-form { display: grid; gap: 1rem; }
 .mly-form label { display: block; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--m-gold-ink); margin-bottom: .3rem; }
@@ -178,7 +178,7 @@ dialog.mly-dialog::backdrop { background: rgb(27 23 18 / .38); }
 .mly-consent input:checked::after { content: ""; width: .7rem; height: .4rem; border-left: 2px solid #fffdf8; border-bottom: 2px solid #fffdf8; transform: rotate(-45deg) translate(1px, -1px); }
 .mly-page .mly-welcome .mly-figwrap { display: none; }
 .mly-page { position: relative; padding-top: 9rem; }
-.mly-page::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 7rem; background: var(--nuit, #0a0a0a); }
+.mly-page::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 7rem; background: var(--fond); }
 @media (min-width: 960px) { .mly-page { padding-top: 8.5rem; } .mly-page::before { height: 5.5rem; } }
 
 /* Fenêtre : suggestions sur une seule ligne défilante, pied repliable (plus de place pour la conversation) */
@@ -189,9 +189,9 @@ dialog.mly-dialog::backdrop { background: rgb(27 23 18 / .38); }
 .mly-foot--fold[open] { overflow-y: auto; max-height: 45%; }
 .mly-dialog .mly-log { min-height: 12rem; }
 
-/* ── Palette claire choisie par le visiteur (html[data-palette="claire"]) ── */
-[data-palette="claire"] .mly, [data-palette="claire"] dialog.mly-dialog {
-  --m-ivory: #fafaf8; --m-cream: #eceff2; --m-paper: #ffffff; --m-champagne: #dde4ec; --m-line: #cdd3da;
-  --m-gold: #f0a800; --m-gold-ink: #2b4c70; --m-ink: #0b111c; --m-muted: #465260;
-  --m-bulle-filet: #c0c8d1; --m-indice: #56616e; --m-action-survol: #1d3650;
+/* ── Couleurs : celles du site, dans les deux affichages (tokens.css) ── */
+.mly, dialog.mly-dialog {
+  --m-ivory: var(--fond); --m-cream: var(--voisin); --m-paper: var(--carte); --m-champagne: var(--bandeau); --m-line: var(--filet);
+  --m-gold: var(--or); --m-gold-ink: var(--or); --m-ink: var(--encre); --m-muted: var(--gris);
+  --m-bulle-filet: var(--filet); --m-indice: var(--gris); --m-action-survol: var(--encre);
 }

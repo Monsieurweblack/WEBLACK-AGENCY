@@ -49,16 +49,16 @@ const l = fr
         <h2 class="t-titre-2">{l.objectives}</h2>
         <p class="t-appel t-doux">{insecable(p.lead)}</p>
       </div>
-      <ol class="objectifs">{p.objectives.map((item) => <li class="t-appel">{insecable(item)}</li>)}</ol>
+      <ol class="objectifs points">{p.objectives.map((item) => <li class="t-appel">{insecable(item)}</li>)}</ol>
     </div>
   </Section>
 
   <Section surface="fond" id={fr ? "beneficiaires" : "beneficiaries"}>
     <h2 class="t-titre-2">{l.who}</h2>
-    <ul class="grille">
+    <ul class="cartes">
       {
         p.beneficiaries.map((item) => (
-          <li>
+          <li class="carte">
             <h3 class="t-titre-4">{item.title}</h3>
             <p class="t-doux">{insecable(item.body)}</p>
           </li>
@@ -73,7 +73,7 @@ const l = fr
         <h2 class="t-titre-2">{l.selection}</h2>
         <p class="t-doux">{insecable(p.selectionNote)}</p>
       </div>
-      <ul class="tirets">{p.selection.map((item) => <li>{insecable(item)}</li>)}</ul>
+      <ul class="points">{p.selection.map((item) => <li>{insecable(item)}</li>)}</ul>
     </div>
   </Section>
 
@@ -84,10 +84,10 @@ const l = fr
 
   <Section surface="fond" id={fr ? "accompagnement" : "delivery"}>
     <h2 class="t-titre-2">{l.delivery}</h2>
-    <ul class="grille">
+    <ul class="cartes">
       {
         p.delivery.map((item) => (
-          <li>
+          <li class="carte">
             <h3 class="t-titre-4">{item.title}</h3>
             <p class="t-doux">{insecable(item.body)}</p>
           </li>
@@ -96,7 +96,7 @@ const l = fr
     </ul>
     <div class="duo livrables">
       <h2 class="t-titre-2">{l.outputs}</h2>
-      <ul class="tirets">{p.outputs.map((item) => <li>{insecable(item)}</li>)}</ul>
+      <ul class="points">{p.outputs.map((item) => <li>{insecable(item)}</li>)}</ul>
     </div>
   </Section>
 
@@ -122,12 +122,12 @@ const l = fr
 
   <Section surface="fond" id={fr ? "etat" : "status-of-model"}>
     <h2 class="t-titre-2">{l.readiness}</h2>
-    <ul class="grille">
+    <ul class="cartes">
       {
         p.readiness.map((column) => (
-          <li>
+          <li class="carte">
             <h3 class="t-titre-4">{column.title}</h3>
-            <ul class="tirets">{column.items.map((item) => <li>{insecable(item)}</li>)}</ul>
+            <ul class="points">{column.items.map((item) => <li>{insecable(item)}</li>)}</ul>
           </li>
         ))
       }
@@ -164,7 +164,9 @@ const l = fr
   }
   .faits dd {
     margin-top: 0.25rem;
-    font: 400 var(--t-titre-4) / 1.35 var(--font-display);
+    font-size: var(--t-titre-4);
+    font-weight: 600;
+    line-height: 1.35;
   }
   .duo {
     display: grid;
@@ -179,30 +181,12 @@ const l = fr
     gap: 1.5rem;
   }
   .objectifs li {
-    padding-inline-start: 1.5rem;
-    border-inline-start: 2px solid var(--accent);
-  }
-  .grille {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
-    margin-top: clamp(2rem, 4vw, 3.5rem);
-  }
-  .grille p {
-    margin: 0.6rem 0 0;
+    max-width: 40rem;
   }
   .livrables {
     margin-top: var(--e-lecture);
   }
-  .tirets {
-    display: grid;
-    gap: 0.9rem;
-  }
-  .tirets li {
-    padding-inline-start: 1.5rem;
-    background: linear-gradient(var(--accent), var(--accent)) 0 0.75em / 0.75rem 2px no-repeat;
-  }
-  .grille .tirets {
+  .cartes .points {
     margin-top: 1rem;
   }
   .roles {
@@ -223,7 +207,6 @@ const l = fr
   }
   @media (max-width: 860px) {
     .duo,
-    .grille,
     .roles div {
       grid-template-columns: minmax(0, 1fr);
     }
