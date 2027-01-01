@@ -1,6 +1,6 @@
 # Inventaire de la navigation
 
-État au 1er janvier 2027, relevé sur le site construit. Captures : `docs/captures/` ; `apple-avant-apres-*` compare le site en ligne le 1er janvier 2027 et cette branche. Les autres vues datent du lot précédent.
+État au 1er janvier 2027, relevé sur le site construit. Captures : `docs/captures/` ; `mouvement-avant-apres-*` compare le site en ligne le 1er janvier 2027 et cette branche ; `mouvement-sas` et `mouvement-gestes` montrent le sas, sa sortie et les animations. `apple-avant-apres-*` date du lot précédent. Les autres vues datent du lot précédent.
 
 ## Menu principal (bureau et mobile, même ordre)
 
@@ -27,6 +27,10 @@ Le logo mène à l'accueil. Outils : recherche, téléphone, langue, affichage c
 | Moins de 360 px | La recherche passe aussi dans le menu |
 
 Le menu mobile contient les sept rubriques, les quatre expertises (à déplier), l'action, le téléphone, la recherche et l'autre langue.
+
+## Sas d'ouverture
+
+Sur l'accueil seulement, à la première visite puis après 90 jours d'absence. « Entrer », « Passer », la touche Entrée et Échap mènent à l'accueil. Les liens profonds, ancres, liens de campagne et retours depuis une autre page ne le montrent pas.
 
 ## Pied de page
 

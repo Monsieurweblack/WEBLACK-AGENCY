@@ -35,6 +35,7 @@ Contrats de sous-traitance et registre des traitements : à réunir hors du dép
 |---|---|---|---|
 | `weblack-consent` | Stockage local | Choix du visiteur | Jusqu'à effacement |
 | `weblack-palette` | Stockage local | Changement d'affichage | Jusqu'à effacement |
+| `weblack-sas` | Stockage local (date, rien d'autre) | Sortie de l'écran d'ouverture | Relue 90 jours, puis remplacée |
 | `weblack-collection-view` | Stockage local | Changement de présentation du Journal | Jusqu'à effacement |
 | `weblack-origin`, `weblack-ev:*` | Stockage de session | Après accord, pour ne compter un événement qu'une fois | Fermeture de l'onglet |
 | `_ga`, `_ga_*` | Cookies Google Analytics | Après accord seulement | Fixée par Google |

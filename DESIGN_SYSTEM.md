@@ -58,7 +58,8 @@ Titres en demi-gras, interlettrage serré. Pas de sérif, d'italique doré, de t
 | `TextLink` | Souligné en permanence |
 | `PageHead` | Fil d'Ariane, un seul H1, action, puis image ou contenu |
 | `.cartes`, `.carte`, `.lien-carte` | Toute la carte est cliquable, un seul lien pour les lecteurs d'écran, retour au survol et au focus |
-| `StepLine` | Suite d'étapes |
+| `StepLine` | Suite d'étapes, avec une photographie par étape si `photos` est donné |
+| `CardPhoto`, `AmbientFilm`, `Gate` | Photographie de carte, film d'ambiance, sas d'ouverture |
 | `OfferCards`, `ServiceCards`, `ProgrammeCard`, `References`, `ProofMatrix` | Textes dans `src/lib`, jamais dans le composant |
 | `DocumentPhoto` | Photographie dominée par une affiche : vignette cadrée sur la personne |
 
@@ -66,7 +67,32 @@ Titres en demi-gras, interlettrage serré. Pas de sérif, d'italique doré, de t
 
 - Photographies réelles des missions. Priorité aux visages, aux gestes, aux ateliers et aux œuvres. Étalonnage `--etalonnage` à l'affichage, originaux intacts.
 - Légendes dans `src/lib/photo-captions.ts` : sujet, lieu, et année seulement si elle est établie.
-- Mouvement bref, en CSS, supprimé avec `prefers-reduced-motion`. Ni vidéo automatique, ni son, ni écran d'entrée.
+- Photographies réutilisables : `src/lib/photos.ts` (texte alternatif FR et EN, cadrage). Une phrase par page rappelle qu'elles viennent des deux missions, pas d'un programme réalisé.
+
+### Film d'ambiance
+
+`AmbientFilm` : sept plans du défilé de la Nuit du Textile Africain (Bamako, 2024), 8,8 s, muets, montés depuis les rushes fournis par le fondateur. Cadrages distincts : 960 × 540 (1,5 Mo) et 560 × 420 (0,6 Mo). La photographie est l'affiche et l'image LCP ; le film se charge après la page, s'arrête hors écran et porte un bouton pause. Mouvement réduit, économie de données ou réseau lent : la photographie seule.
+
+### Sas d'ouverture
+
+`Gate.astro`, sur l'accueil FR et EN. Première visite, puis après 90 jours d'absence (`localStorage`, `weblack-sas`, une date). Jamais sur une adresse avec ancre ou paramètres, depuis une autre page du site, pour un robot, sans JavaScript ou si le stockage est refusé. Il emprunte le film de l'accueil et le rend à la sortie ; « Entrer » relie logo, phrase et image au héros, « Passer » et Échap ferment aussitôt. Son calculé par le navigateur, créé au premier clic sur le réglage.
+
+### Mouvement
+
+| Geste | Où | Repli |
+|---|---|---|
+| Transition entre pages : logo, titre, image | Cartes `[data-vt]` vers `[data-vt-image]` et `[data-vt-titre]` | Navigation ordinaire |
+| Titres levés, blocs en fondu montant, nombres comptés une fois | `motion/choreography.ts` | Page immobile et complète |
+| Masque arrondi et léger zoom interne | `[data-unveil]` | Photographie entière |
+| Parcours en quatre temps épinglé | `[data-parcours]`, dès 1101 × 700 px | Quatre cartes |
+| Titre des références tenu à l'écran | Accueil, dès 901 px | Colonne simple |
+| Progression de lecture | Pages longues, sous l'en-tête | Absente |
+| Inclinaison, lumière et ombre des cartes ; profondeur des héros | Souris seulement, `motion/interactions.ts` | Carte à plat |
+| Étoffe qui ondule (WebGL, sans bibliothèque) | « Pourquoi WEBLACK », s'éteint en moins de cinq secondes | Photographie |
+| Retour élastique des boutons, trait des liens, flèches, menu | `--ressort` | État final |
+| Vibration de 8 ms | Tactile, après un appui sur une action principale | Rien |
+
+Règles : les animations liées au défilement attendent la fin du chargement (`data-defile`), sinon la mise en page est refaite au premier affichage ; `transform`, `opacity` et `clip-path` seulement ; `prefers-reduced-motion` coupe tout ; rien n'est masqué d'avance par un script. Pas de curseur personnalisé : aucun n'informerait mieux que celui du système.
 
 ## Documents PDF
 

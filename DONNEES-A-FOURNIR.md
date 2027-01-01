@@ -85,7 +85,20 @@ Lignes publiées pour les deux missions : nature, commanditaire, rôle, livrable
 | [Contrats avec Cloudflare, Resend, Google, Sanity ; registre des traitements ; durée de conservation dans GA4] | À réunir |
 | [Tests utilisateurs] | Recruter neuf personnes (`docs/PROTOCOLE-TESTS-UTILISATEURS.md`) |
 | [Suppléant de publication et fréquence de révision] | `docs/GOUVERNANCE-EDITORIALE.md` |
-| [Sous-titres et transcriptions] | À exiger pour toute vidéo ajoutée ; aucune vidéo publiée aujourd'hui |
+| [Sous-titres et transcriptions] | À exiger pour toute vidéo avec parole ; le seul film publié est muet |
+
+### Photographies et vidéos
+
+| Élément | Emplacement prévu | Décision attendue |
+|---|---|---|
+| [Vidéo d'atelier, 6 à 12 s] | Accueil et sas : `src/assets/video/`, `AmbientFilm.astro` | Fournir des images d'un atelier réel. En attendant, le film montre le défilé de Bamako 2024, et sa légende le dit |
+| [Vidéos de processus, 15 à 45 s, sous-titrées FR et EN] | Programmes, une par étape | Aucune image d'étape de programme n'existe ; les étapes sont illustrées par des photographies des deux missions |
+| [Film de la Nuit du Textile Africain, 2024 : auteur, droits, consentement des mannequins et du public] | Accueil, sas, fiche de référence | Confirmer par écrit, ou demander le retrait |
+| [Photographies `nta-*`, `ze-defile-*`, `founder-*` : auteur, droits, consentements] | Toutes les pages | Confirmer par écrit ; créditer le photographe si l'accord l'exige |
+| [Couvertures de « Crise du luxe » et « Accompagner une nouvelle génération de marques de mode »] | Sanity, type `journal`, champ de couverture | Images de banque (Unsplash) saisies dans le Studio : les remplacer par des photographies liées au sujet |
+| [Atelier d'une entreprise, expert en séance, institution en réunion] | Accueil, « Vous êtes » | Fournir des photographies autorisées pour remplacer celles des événements |
+| [Film « 7e Défilé », WaxFashion] | Références | Non publié : filigrane « WEBLACK AFRICA » et personnes identifiables. Fournir une version sans filigrane et les accords |
+| [VALIDATION JURIDIQUE À CONFIRMER] Date de passage par l'écran d'ouverture, gardée dans le navigateur | Politique de confidentialité 2.7, mentions légales | Relire la mention ajoutée en français et en anglais |
 
 ### Comptes et contenus hors du dépôt
 
