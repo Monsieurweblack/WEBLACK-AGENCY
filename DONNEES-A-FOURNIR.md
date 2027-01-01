@@ -91,7 +91,7 @@ Lignes publiées pour les deux missions : nature, commanditaire, rôle, livrable
 
 | Élément | Emplacement prévu | Décision attendue |
 |---|---|---|
-| [Accord écrit de la Maison Marie Kaba : atelier filmé dans « Nouveau Locale MARIE KABA 04 »] | Accueil, sas, « Vous êtes », Expertises, Programmes : `film-atelier-podium-*.mp4`, `marie-kaba-atelier-*.jpg` | Confirmer par écrit l'usage des images, l'auteur du film et l'accord des personnes visibles dans « Visite de l'atelier » |
+| [Accord écrit de la Maison Marie Kaba : atelier filmé dans « Nouveau Locale MARIE KABA 04 »] | Accueil, sas, « Vous êtes », Expertises, Programmes : `film-atelier-podium-*.mp4`, `marie-kaba-atelier-*.jpg` | Accords confirmés par le fondateur le 1er janvier 2027 (maison, auteur du film, personnes visibles) ; documents écrits non versés au dépôt |
 | [Casting de ZÉ DÉFILÉ, Paris, 17 décembre 2023] | Programmes, étape « Sélectionner » | Non publié : âge et accord des candidats inconnus |
 | [Vidéos de processus, 15 à 45 s, sous-titrées FR et EN] | Programmes, une par étape | Aucune image d'étape de programme n'existe ; les étapes sont illustrées par des photographies des deux missions |
 | [Film de la Nuit du Textile Africain, 2024 : auteur, droits, consentement des mannequins et du public] | Accueil, sas, fiche de référence | Confirmer par écrit, ou demander le retrait |
